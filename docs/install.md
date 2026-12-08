@@ -20,27 +20,52 @@ Copy `magik.css`, `css/`, `fonts/` (it holds `OFL.txt`, the font licence), `LICE
   <meta charset="utf-8">
   <!-- 1. a theme snippet of your own, if any (Follow the OS on the first visit, below) -->
   <!-- 2. the stylesheet: one of the three -->
-  <link rel="stylesheet" href="/magik-0.3.1/magik.css">
-  <!-- <link rel="stylesheet" href="/magik-0.3.1/dist/magik.css"> -->
-  <!-- <link rel="stylesheet" href="/magik-0.3.1/dist/magik.min.css"> -->
+  <link rel="stylesheet" href="/magik-0.3.2/magik.css">
+  <!-- <link rel="stylesheet" href="/magik-0.3.2/dist/magik.css"> -->
+  <!-- <link rel="stylesheet" href="/magik-0.3.2/dist/magik.min.css"> -->
   <!-- 3. the script, without defer: it restores the stored theme before the first paint -->
-  <script src="/magik-0.3.1/js/magik.js"></script>
+  <script src="/magik-0.3.2/js/magik.js"></script>
 </head>
 ```
 
 The order in `<head>`: a theme snippet first, then the stylesheet, then `magik.js`. A plain script after a stylesheet waits for it to download, so the snippet goes before it and sets `data-theme` at once. Anywhere in `<head>` it still runs before the first paint, unless it is `defer`, `async` or a module: those can run after the page has painted once.
 
-Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.3.1`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
+Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.3.2`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
+
+### Preload the fonts of the first screen
+
+The fonts use `font-display: swap`: the text shows at once in a fallback font and is set again when Plex arrives, and on a large hero that moves lines. Preload the two Plex Sans files the first screen uses, so they usually arrive before the first paint:
+
+- a site: **Regular** (running text, navigation) and **Light** (`.mg-text-display`, `.mg-text-hero`);
+- an app screen: Regular and **Medium** (buttons, names, panel headings).
+
+Put the lines above the stylesheet. The `href` must be the URL the stylesheet asks for (the `fonts/` folder next to `magik.css` or next to `dist/`), and `crossorigin` is required even on your own domain: fonts are fetched in CORS mode, and a preload without it is downloaded a second time.
+
+```html
+<!-- static layout: the release folder as above -->
+<link rel="preload" href="/magik-0.3.2/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/magik-0.3.2/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/magik-0.3.2/dist/magik.min.css">
+```
+
+```html
+<!-- vendored layout: the files copied into the site's own assets (dist/ and fonts/ side by side) -->
+<link rel="preload" href="/assets/magik-0.3.2/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/magik-0.3.2/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/magik-0.3.2/dist/magik.min.css">
+```
+
+Preload no more than these two: every preload competes with the stylesheet. Mono, Medium and the rest load when the page first uses them. A bundled app (Vite) renames the files with a hash, so a static `<link>` cannot name them; an app has no hero to move, so skip the preload there. To check the lines, open the page with the console showing: the browser warns about a preload it did not use within a few seconds (a wrong `href` or a missing `crossorigin`).
 
 ## Vite / React / Electron
 
 Install from GitHub, pinned to a release tag:
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.1
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.2
 ```
 
-npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.3.1` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
+npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.3.2` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
 
 ```ts
 // main.tsx
@@ -118,7 +143,7 @@ The CSS never reads `prefers-color-scheme`. To start from the OS setting and kee
         document.documentElement.setAttribute('data-theme', 'light');
     } catch (e) {}
   </script>
-  <script src="/magik-0.3.1/js/magik.js"></script>
+  <script src="/magik-0.3.2/js/magik.js"></script>
 </head>
 ```
 
@@ -165,11 +190,22 @@ function Confirm({ onClose }: { onClose: (value: string) => void }) {
 ```
 
 - To close it from code, call `Magik.dialog.close(dialog, value)` rather than `dialog.close()` or unmounting: it plays the fade, then fires the native `close` event, and your handler unmounts it.
-- Focus: React's `autoFocus` focuses on mount and writes no attribute, so the dialog cannot see it. Put `data-mg-autofocus` on the field instead. When Magik opens the dialog it focuses `[data-mg-autofocus]`, else `[autofocus]`, else the first text field, else the `data-mg-close` button, else the first control that arrow keys do not change (selects, radios, number fields and sliders are skipped), never the scrolling body. Focusing does not scroll: the body opens at the top, or only as far down as the focused field needs.
+- Focus: React's `autoFocus` focuses on mount and writes no attribute, so the dialog cannot see it. Put `data-mg-autofocus` on the field instead. When Magik opens the dialog it focuses `[data-mg-autofocus]`, else `[autofocus]`, else the first text field, else the `data-mg-close` button, else the first control that arrow keys do not change (selects, radios, number fields and sliders are skipped), never the scrolling body. Focusing does not scroll the page. The body opens at the top, and scrolls only when the focused field starts below its visible part: then only as far as the field needs, so the title may scroll away. A field whose first line already shows keeps the title in view (a tall textarea low in a short window). With `data-mg-scroll="start"` on the dialog or drawer it always opens at the top, even when the focused field is out of sight below; use it when the title or the text above the field matters more than seeing the caret.
 - While a request is in flight, set `data-mg-busy` (`data-mg-busy={saving ? '' : undefined}`): Escape, the backdrop, `data-mg-close` and submit buttons stop closing it. `Magik.dialog.close()` from code still closes it.
 - Do not drive it with `<dialog open>`: that opens it non-modally, without the backdrop, focus trap or fade.
 - The dialog does not clip its content; the body scrolls when the content is tall, and a footer outside the body (as above) stays in view and may hold menus. Sizes: `mg-dialog--md` (560px), `mg-dialog--lg` (720px), `mg-dialog--xl` (960px).
 - A drawer, `<dialog class="mg-drawer">`, works the same way.
+
+### Menus rendered by a framework
+
+A `.mg-menu` (button plus list) rendered by React and opened by `magik.js` works, with two rules:
+
+- **`hidden` on the list and `aria-expanded` on the button belong to the script.** Render them once, as constants (`hidden` on the list, `aria-expanded="false"` on the button), never from state: a re-render that writes them back closes the menu, or leaves a closed menu marked as open. To know whether it is open, read the button's `aria-expanded` (a `MutationObserver` on that attribute tells you when it changes); to open or close it from code, call `button.click()`.
+- **Placement is the script's.** It places the list when it opens it, and again when the list changes size (a pane switched inside a picker), on window resize and on scroll. After you change the list's content in a way that does not change its size, or when you open it yourself, call `Magik.menu.place(menuOrButtonOrList)`. A list opened by your own code without the script is not placed.
+
+Inside an open list, Tab and Shift+Tab move through everything focusable in it, items and controls of its own (an `mg-seg` effort switch above the items, a search field); the menu closes when focus leaves it. Arrow keys move between items from an item, and belong to the control when focus is on a radio group, a select or a text field.
+
+`--mg-menu-split-w` is the side-by-side width of a split list. Below 560px the panes stack and a popup list takes `min(320px, 100vw - 32px)`, whatever `--mg-menu-split-w` says; a static split list keeps it, but never grows past its container.
 
 ### Menus owned by a framework
 
@@ -187,6 +223,8 @@ function Confirm({ onClose }: { onClose: (value: string) => void }) {
 Load `magik.js` in `<head>` without `defer` when you use `data-mg-remember`, to avoid a flash, or see [Theme before the first paint](#theme-before-the-first-paint).
 
 Theme buttons: `data-mg-set-theme="light"` and `"dark"` get `aria-pressed="true"` when they match. A single `data-mg-set-theme="toggle"` is a switch for the light theme, pressed while the theme is light, so label it "Light theme". `data-mg-set-temp` works the same way, with warm greys.
+
+The browser's toolbar colour follows the theme: when the page has a `<meta name="theme-color">` without a `media` attribute, `magik.js` sets its `content` to the page background (`--mg-bg`) on load and on every theme change. Write the dark value in the markup (`#0f1012`, or `#111110` with warm greys) for visitors without the script. For an app drawn on the frame plane, `data-mg-token="--mg-frame"` on the meta picks that token; `data-mg-token="off"` (or a `media` pair of your own) leaves it alone.
 
 `magik.js` adds the class `mg-js` to `<html>` as soon as it runs. `.mg-js-only` hides an element until then, so controls that need the script (theme buttons, dialog openers) are not shown when it does not run.
 
@@ -226,6 +264,8 @@ Magik.dialog.close('#id', value)       // closes even while data-mg-busy is set
 Magik.palette.names                    // ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet']
 Magik.palette.nearest('#e5604f')       // 'red': the closest palette colour, null if not a hex colour
 Magik.palette.nearest('#8a8f98', { neutral: true })  // 'neutral' for a grey (chroma under 0.04; or { neutral: 0.06 })
+Magik.menu.place('#picker')            // place an open .mg-menu's list again (menu, button or list); returns the list
+Magik.ascii.animate('#sea', (t) => frame(t), { fps: 8 })  // your own ASCII piece on Magik's clock: { stop(), stats() }
 ```
 
 | Attribute | Does |
@@ -234,6 +274,7 @@ Magik.palette.nearest('#8a8f98', { neutral: true })  // 'neutral' for a grey (ch
 | `data-mg-open="#id"`, `data-mg-close`, `data-mg-backdrop="static"` | open/close a `<dialog class="mg-dialog">`, `mg-drawer` or `mg-palette` |
 | `data-mg-autofocus` | inside a dialog or drawer: focused when it opens (before `[autofocus]`) |
 | `data-mg-busy` | on an open dialog or drawer: the user cannot close it while set |
+| `data-mg-scroll="start"` | on a dialog or drawer: open at the top even when the focused field is further down |
 | `data-mg-hotkey="mod+k"` | click the element on that shortcut |
 | `data-mg-command`, `data-mg-label` | command palette options (filter ignores diacritics) |
 | `data-mg-select` | table row selection with click and arrow keys |
@@ -247,10 +288,11 @@ Magik.palette.nearest('#8a8f98', { neutral: true })  // 'neutral' for a grey (ch
 | `data-mg-bar="64"`, `data-mg-spark="1,4,2"`, `data-mg-blockchart="…"` | character bar, sparkline, block chart |
 | `data-mg-frames`, `data-mg-interval`, `data-mg-paused` | spinner |
 | `data-mg-reg` | add registration `+` marks to a framed element |
+| `data-mg-token="--mg-frame\|off"` | on `<meta name="theme-color">`: the token it follows (default `--mg-bg`), or off |
 
 Events (bubbling): `magik:theme`, `magik:tabchange`, `magik:select`, `magik:command`, `magik:toggle`, `magik:open`.
 
-Without the script everything still renders and works, except opening dialogs and drawers, filtering the palette and drawing the animated ASCII pieces. An ASCII figure that must be there without the script is written into the markup; the renderer keeps it as the first frame ([ascii.md](ascii.md)).
+Without the script everything still renders and works, except opening dialogs and drawers, filtering the palette and drawing the animated ASCII pieces. An ASCII figure that must be there without the script is written into the markup; the renderer keeps it as the first frame ([ascii.md](ascii.md)). A piece of your own uses the same contract through `Magik.ascii.animate` ([ascii.md, Your own piece](ascii.md#your-own-piece)).
 
 ## Tokens outside CSS
 

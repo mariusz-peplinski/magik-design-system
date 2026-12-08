@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.1 */
+/* magik-design-system 0.3.2 */
 /* Magik Design System · base (opt-in)
    Applies only inside an element with class "mg" (usually <html class="mg"> or <body class="mg">).
    Everything is wrapped in :where(), so specificity is zero and any utility or component wins.
@@ -199,10 +199,13 @@
   .mg-toasts,
   .mg-ascii--field { display: none !important; }
   :where(.mg) :where(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
-  :where(.mg) :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: avoid; }
+  :where(.mg) :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-callout, .mg-msg) { break-inside: avoid; }
   /* .mg-print-flow: this element and everything in it may break across pages (a long list, a chat log) */
   .mg-print-flow,
-  .mg-print-flow :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: auto; }
+  .mg-print-flow :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-callout, .mg-msg) { break-inside: auto; }
   :where(.mg) :where(p) { orphans: 3; widows: 3; }
   :where(.mg) pre:not(.mg-ascii__art) { white-space: pre-wrap !important; overflow: visible !important; }
+  /* paper: the hero statement at the display size; a cropped Mono frame shows all of its text */
+  :where(.mg) .mg-text-hero { font-size: var(--mg-text-display); }
+  :where(.mg) .mg-frame--mono.mg-frame--crop { aspect-ratio: auto; }
 }

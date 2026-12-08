@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small 
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.1
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.2
 ```
 
 ```ts

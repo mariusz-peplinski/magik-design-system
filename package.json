@@ -1,6 +1,6 @@
 {
   "name": "magik-design-system",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Monochrome, dark-first, ASCII-friendly design system for sites and web apps. Plain CSS tokens and components, one small vanilla JS file, no build step.",
   "license": "MIT",
   "main": "js/magik.js",

@@ -66,6 +66,48 @@ export interface MagikNearestOptions {
   neutral?: boolean | number;
 }
 
+export interface MagikMenuApi {
+  /** Place an open .mg-menu's list again inside the window and any clipping ancestor (the script
+   *  already does this on open, when the list changes size, on window resize and on scroll). Takes
+   *  the menu, its button or its list; returns the list, or null when there is no menu. Menus with
+   *  --static or data-mg-place="off", and closed ones, are left as they are. */
+  place(menu: MagikTarget): HTMLElement | null;
+}
+
+/** One string per layer (<pre>), a single string for one layer, or null to keep what is there. */
+export type MagikAsciiFrame = string | ReadonlyArray<string | null | undefined> | null | undefined;
+
+export interface MagikAsciiOptions {
+  /** Frames per second, 1–12. Default 8. */
+  fps?: number;
+}
+
+export interface MagikAsciiStats {
+  /** Frames drawn so far (not counting frame 0). */
+  frames: number;
+  /** Cells in the grid (rows × widest line). */
+  cells: number;
+  /** Share of cells changed by the last frame, 0–1. */
+  last: number;
+  /** Mean share changed per frame; aim for under 0.05. */
+  mean: number;
+  max: number;
+}
+
+export interface MagikAsciiHandle {
+  /** Stop ticking; the last frame stays. */
+  stop(): void;
+  stats(): MagikAsciiStats;
+}
+
+export interface MagikAsciiApi {
+  /** Animate a piece of your own on Magik's clock: the layers are the element's <pre> children
+   *  (or the element itself if it is a <pre>), the markup is frame 0, and frame(t) gets the running
+   *  time in seconds. Pauses off-screen, in a hidden tab, under reduced motion and inside
+   *  [data-mg-paused]; writes a layer only when it changed. Null if the element or its layers are missing. */
+  animate(el: MagikTarget, frame: (t: number) => MagikAsciiFrame, options?: MagikAsciiOptions): MagikAsciiHandle | null;
+}
+
 export interface MagikApi {
   readonly version: string;
   /** Set up indicators, ASCII renderers, spinners, bars and marks inside root (default: document). Idempotent. */
@@ -77,6 +119,8 @@ export interface MagikApi {
   readonly theme: MagikThemeApi;
   readonly dialog: MagikDialogApi;
   readonly palette: MagikPaletteApi;
+  readonly menu: MagikMenuApi;
+  readonly ascii: MagikAsciiApi;
   /** True when prefers-reduced-motion: reduce matches. */
   reducedMotion(): boolean;
 }

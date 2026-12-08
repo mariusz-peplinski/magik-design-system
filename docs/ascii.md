@@ -75,7 +75,7 @@ ASCII is grey. Use the neutral tokens as three tones and nothing else:
 
 - **Static first frame.** The piece must look finished before it moves. Render frame 0 immediately. The ready-made `data-mg-ascii` renderers draw in the browser, so without JavaScript they are empty: when a piece must be there without scripts (a site hero, a plate in an article), put frame 0 in the markup (see [Frame 0 in the markup](#frame-0-in-the-markup)).
 - **6–12 fps** for fields, 8–10 fps for spinners. Never `requestAnimationFrame` at 60 fps for text.
-- **Pause** when off-screen (`IntersectionObserver`), when the tab is hidden (`visibilitychange`), and stop entirely under `prefers-reduced-motion: reduce` (keep the static frame).
+- **Pause** when off-screen (`IntersectionObserver`), when the tab is hidden (`visibilitychange`), and stop entirely under `prefers-reduced-motion: reduce` (keep the static frame). `Magik.ascii.animate` does all three for a piece of your own (see [Your own piece](#your-own-piece)).
 - **Change little per frame.** A good target is under 5% of cells. The eye should find the moving part, not a shimmering wall.
 - **Ease through the ramp.** A cell brightens or decays one or two ramp steps per frame.
 - **Loops are long or invisible.** Either the loop is 20 s or more, or the simulation never visibly repeats.
@@ -128,6 +128,56 @@ Paste it inside the element. A plate or trace is one `<pre class="mg-ascii__art"
 ```
 
 Keep the frame as short as the piece allows (a trace is two lines, a plate six): it is page weight, and a field pre-rendered at 6 000 cells is up to 18 KB of text.
+
+## Your own piece
+
+A piece with its own subject (a product's sea, a log being written, a graph filling in) does not need its own runtime. Write one pure function and hand it to `Magik.ascii.animate`; the clock, the pausing and the writes are the same as for the ready-made renderers.
+
+**The contract.**
+
+| Part | What you write | What magik.js does |
+|---|---|---|
+| Layers | one `pre.mg-ascii__art` per tone (`__far`, `__mid`, `__near`, at most one `__accent`), stacked in `.mg-ascii__layers` (sized by the art) or in a sized `.mg-ascii--field`; or a single `pre` | reads them once: the element's `pre` children in order, or the element itself if it is a `pre` |
+| Frame | `frame(t)`: a pure function of the time `t` in seconds (0 = the frame in the markup), returning an array with one string per layer (lines joined with `\n`), a plain string for a single layer, or `null` to keep the frame | calls it once per tick and writes `textContent` of a layer only when its string changed |
+| Frame 0 | `frame(0)` written into the markup at build time (or by hand) | writes nothing until the first tick; if every layer is empty it draws `frame(0)` at once |
+| Rate | `{ fps }`, 1–12, default 8 | ticks on the shared clock (one timer for every moving thing on the page) |
+| Pausing | nothing | no ticks off screen (64px margin), in a hidden tab, under `prefers-reduced-motion: reduce` or inside `[data-mg-paused]`; `t` resumes where it stopped |
+| Budget | keep the change per frame low (aim for a mean under 5% of cells) | `stats()` reports `{ frames, cells, last, mean, max }`, the share of cells changed per frame |
+| Lifetime | `stop()` when you remove or replace the piece | drops it when the element leaves the document |
+
+```html
+<div class="mg-ascii__layers" id="sea" aria-hidden="true">
+  <pre class="mg-ascii__art mg-ascii__far">…frame 0, far tone…</pre>
+  <pre class="mg-ascii__art mg-ascii__mid">…frame 0, mid tone…</pre>
+</div>
+<script src="/sea.js"></script>
+<script>
+  const sea = Magik.ascii.animate('#sea', (t) => Sea.frame(76, 12, t), { fps: 8 });
+  // in development: sea.stats().mean  → 0.027
+</script>
+```
+
+**Frame 0 at build time.** Keep the function in a file that both the build and the browser load, with no DOM access and no randomness that is not seeded, so `frame(0)` in Node is exactly what the browser would draw first:
+
+```js
+// sea.js: plain script in the page, require() or node:vm in the build
+(function (root) {
+  function frame(cols, rows, t) { /* … */ return [far, mid, near]; }
+  const api = { frame };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Sea = api;
+})(this);
+```
+
+```js
+// build: put frame 0 into the HTML (escape it: a frame may contain < or &)
+const Sea = require('./sea.js');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const [far, mid] = Sea.frame(76, 12, 0);
+html = html.replace('<!--sea-->', `<pre class="mg-ascii__art mg-ascii__far">${esc(far)}</pre><pre class="mg-ascii__art mg-ascii__mid">${esc(mid)}</pre>`);
+```
+
+The parser drops one newline right after `<pre>`: start a frame with a space rather than an empty line, or add a newline in front of it. A piece that depends on its container's width computes its columns from the container in the browser instead; then put a frame for the most common width in the markup and accept the redraw on other widths. A loop recorded at build time as changes per frame fits too: `t` only grows, so `frame(t)` may keep state, apply the changes of each new step (`Math.floor(t * fps)`) and return the changed layers, or `null` while the step is the same.
 
 Checklist before shipping a piece:
 

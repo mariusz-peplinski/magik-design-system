@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.1 */
+/* magik-design-system 0.3.2 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
@@ -26,6 +26,8 @@
    data-mg-busy (on a dialog or drawer: Escape, backdrop, data-mg-close and submit do not close it)
    data-mg-keep-open (a menu, or a part of it, whose items do not close it)
    data-mg-place="off" (a menu the script does not keep inside the window)
+   data-mg-scroll="start" (a dialog or drawer that opens at its start, even when the focused field
+   is further down)  data-mg-token="--mg-frame|off" (on <meta name="theme-color">: what it follows)
 
    Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
    magik:toggle  magik:open                                                                         */
@@ -200,7 +202,8 @@
         if (io) io.observe(el);
         schedule();
         return it;
-      }
+      },
+      remove: function (it) { remove(it); schedule(); }
     };
   })();
 
@@ -256,6 +259,30 @@
       var v = b.getAttribute('data-mg-set-temp');
       if (v === 'cool' || v === 'warm') b.setAttribute('aria-pressed', String(v === s.temp));
       else if (v === 'toggle') b.setAttribute('aria-pressed', String(s.temp === 'warm'));
+    });
+  }
+  /* <meta name="theme-color"> (the browser's toolbar colour) follows the theme: on load and on every
+     change it gets the page background, --mg-bg, or the token named in its data-mg-token
+     (data-mg-token="--mg-frame" for an app shell drawn on the frame plane). A meta with a media
+     attribute (a light/dark pair) or data-mg-token="off" is left alone. */
+  function syncThemeColor() {
+    $$('meta[name="theme-color"]:not([media])', doc.head || doc).forEach(function (m) {
+      var tok = m.getAttribute('data-mg-token') || '--mg-bg';
+      if (tok === 'off' || tok.indexOf('--') !== 0) return;
+      var raw = getComputedStyle(m).getPropertyValue(tok).trim();
+      if (!raw) return;
+      /* resolve through the colour property, so a token written as color-mix() or var() becomes rgb() */
+      var old = m.style.color;
+      m.style.color = 'var(' + tok + ')';
+      var c = getComputedStyle(m).color, n = /^rgba?\(/.test(c) ? c.match(/[\d.]+/g) : null;
+      m.style.color = old;
+      if (!m.getAttribute('style')) m.removeAttribute('style');
+      var val = raw;
+      if (n && n.length >= 3) {
+        if (n.length > 3 && +n[3] < 1) return;
+        val = '#' + n.slice(0, 3).map(function (v) { return ('0' + Math.round(+v).toString(16)).slice(-2); }).join('');
+      }
+      if (m.getAttribute('content') !== val) m.setAttribute('content', val);
     });
   }
 
@@ -470,7 +497,9 @@
      field; else to the data-mg-close button; else to the first other button or link; else to the
      dialog itself. It never starts on a select, a radio, a checkbox, a number field or a range
      (arrow keys would change a value) and never on a scrolling body. Focus does not scroll: the
-     body opens at its top, and moves only as far as needed to show a target below the fold.
+     body opens at its top, and moves only as far as needed to show a target below the fold; when
+     the target's first line already shows, it stays at the top (see reveal). data-mg-scroll="start"
+     on the dialog keeps the body at its top even when the target is below the fold.
      While data-mg-busy is set, the user cannot close it (Escape, backdrop, data-mg-close, form
      submit); Magik.dialog.close() from code still can. */
   var closing = new WeakMap(), openers = new WeakMap();
@@ -501,14 +530,32 @@
     if (!t) { if (!d.hasAttribute('tabindex')) d.tabIndex = -1; t = d; }
     t.focus({ preventScroll: true });
     /* showModal() may already have scrolled to its own pick: open the body at the top, then
-       scroll only as far as the focused control needs */
+       scroll only as far as the focused control needs (not at all with data-mg-scroll="start") */
+    var start = d.getAttribute('data-mg-scroll') === 'start', inBody = false;
     d.scrollTop = 0;
     $$(SCROLL_BODY, d).forEach(function (b) {
       b.scrollTop = 0;
       if (t === d || !b.contains(t)) return;
-      var br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
-      if (tr.bottom > br.bottom) b.scrollTop = Math.min(tr.top - br.top - 8, tr.bottom - br.bottom + 8);
+      inBody = true;
+      if (!start) reveal(b, t);
     });
+    if (t !== d && !inBody && !start && d.scrollHeight > d.clientHeight) reveal(d, t);
+  }
+  /* Scroll box b down as little as needed to show the focused control t. The start of the dialog
+     (its title) stays in view when it can: if the control's first line already shows at the top
+     (the first text line of a textarea, the whole of any other control), nothing scrolls and
+     typing brings the rest into view. Otherwise the whole control is shown, or its top when it is
+     taller than the box. */
+  function reveal(b, t) {
+    var br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    if (tr.bottom <= br.bottom) return;
+    var first = tr.height;
+    if (t.matches('textarea, [contenteditable="true"]')) {
+      var cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4 || 20;
+      first = Math.min(tr.height, (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0) + lh);
+    }
+    if (tr.top + first <= br.bottom) return;
+    b.scrollTop += Math.min(tr.top - br.top - 8, tr.bottom - br.bottom + 8);
   }
   function topModal() {
     var open = $$('dialog[open]').filter(function (d) {
@@ -642,12 +689,22 @@
      aria-controls toggles that [hidden] list. Script adds: one menu open at a time, outside click,
      Escape, arrow keys, Home/End, and closing after an item is chosen (not inside an element with
      data-mg-keep-open: a picker that stays open while you switch group or effort).
-     On open the list is kept inside the window and inside any clipping ancestor (a dialog body):
-     it shifts sideways, opens upward when there is more room above, and caps its height (lists
-     with panes cap the panes through --mg-menu-pane-max) and, on a narrow screen, its width.
+     Keyboard inside the open list: Tab and Shift+Tab move through everything focusable in it
+     (items and controls of its own, such as an mg-seg); the menu closes when focus leaves the menu.
+     Arrow keys, Home and End move between items when focus is on an item (or on a plain button
+     or link of the list); on a control whose keys change a value or move a caret (radios, a
+     segmented control, selects, text fields) they belong to that control.
+     The list is kept inside the window and inside any clipping ancestor (a dialog body): on open it
+     shifts sideways, opens upward when there is more room above, and caps its height (lists with
+     panes cap the panes through --mg-menu-pane-max) and, on a narrow screen, its width. While it is
+     open it is placed again when its size changes (another pane shown), when the window is resized
+     and when the page or a scrolling ancestor scrolls; it keeps the side it opened on and its own
+     scroll position. Magik.menu.place(menu) places it again on demand.
      A list that fits gets no inline style; on close its own inline values come back.
-     data-mg-place="off" on the .mg-menu turns this off. */
+     data-mg-place="off" on the .mg-menu turns this off. Placement applies to menus this script
+     opens (and to Magik.menu.place); a popup opened by a framework positions itself. */
   var placed = new WeakMap(); /* list -> the inline values it had before placement */
+  var sides = new WeakMap(); /* list -> 'up' | 'down': the side chosen when it opened */
   function placeSet(l, prop, value) {
     var saved = placed.get(l);
     if (!saved) placed.set(l, saved = {});
@@ -675,9 +732,17 @@
     }
     return b;
   }
-  function menuPlace(m) {
+  /* again: a re-place of an open list, which keeps the side it opened on (a pane that grows must not
+     flip the list away from the pointer) and the scroll position of the list and its panes */
+  function menuPlace(m, again) {
     var l = menuList(m);
     if (!l || l.hidden || m.classList.contains('mg-menu--static') || m.getAttribute('data-mg-place') === 'off') return;
+    var scrolls = [l].concat($$(':scope > .mg-menu__pane', l)).map(function (p) { return [p, p.scrollTop]; });
+    try { placeList(m, l, again ? sides.get(l) : null); } finally {
+      scrolls.forEach(function (s) { if (s[1] && s[0].scrollTop !== s[1]) s[0].scrollTop = s[1]; });
+    }
+  }
+  function placeList(m, l, keep) {
     menuUnplace(l);
     if (getComputedStyle(l).position !== 'absolute' || l.offsetParent !== m) return;
     var gap = 8, b = clipBox(m), a = m.getBoundingClientRect();
@@ -689,11 +754,17 @@
     if (x + w > b.right - gap) dx = b.right - gap - (x + w);
     if (x + dx < b.left + gap) dx = b.left + gap - x;
     if (Math.round(dx)) placeSet(l, 'translate', Math.round(dx) + 'px 0');
-    var up = y < a.top, below = b.bottom - gap - (a.bottom + 6), above = a.top - 6 - (b.top + gap);
-    var room = up ? above : below;
-    if (h <= room) return;
-    if (!up && above > below) { placeSet(l, 'top', 'auto'); placeSet(l, 'bottom', 'calc(100% + 6px)'); room = above; }
-    else if (up && below > above) { placeSet(l, 'top', 'calc(100% + 6px)'); placeSet(l, 'bottom', 'auto'); room = below; }
+    var natural = y < a.top ? 'up' : 'down', below = b.bottom - gap - (a.bottom + 6), above = a.top - 6 - (b.top + gap);
+    var side = keep || natural;
+    if (!keep && h > (natural === 'up' ? above : below) && (natural === 'up' ? below > above : above > below)) {
+      side = natural === 'up' ? 'down' : 'up';
+    }
+    sides.set(l, side);
+    if (side !== natural) {
+      if (side === 'up') { placeSet(l, 'top', 'auto'); placeSet(l, 'bottom', 'calc(100% + 6px)'); }
+      else { placeSet(l, 'top', 'calc(100% + 6px)'); placeSet(l, 'bottom', 'auto'); }
+    }
+    var room = side === 'up' ? above : below;
     if (h <= room) return;
     room = Math.max(120, Math.floor(room));
     var panes = $$(':scope > .mg-menu__pane', l);
@@ -704,6 +775,52 @@
     } else {
       placeSet(l, 'max-height', room + 'px');
       placeSet(l, 'overflow-y', 'auto');
+    }
+  }
+  /* open menus whose lists are placed again on resize and scroll: menu -> its list */
+  var watched = new Map(), placeQueued = false;
+  var placeRO = 'ResizeObserver' in window ? new ResizeObserver(function () { queuePlace(); }) : null;
+  function queuePlace() {
+    if (placeQueued) return;
+    placeQueued = true;
+    requestAnimationFrame(function () {
+      placeQueued = false;
+      watched.forEach(function (l, m) {
+        /* closed, removed or re-rendered by someone else: stop watching */
+        if (!m.isConnected || !l.isConnected || menuList(m) !== l || !menuIsOpen(m)) { menuUnwatch(m); return; }
+        safe('place', function () { menuPlace(m, true); });
+      });
+    });
+  }
+  function placeOnScroll(e) {
+    var t = e.target;
+    /* the list or a pane scrolling is not a reason to move the list */
+    if (t && t.nodeType === 1) {
+      var inside = false;
+      watched.forEach(function (l) { if (l.contains(t)) inside = true; });
+      if (inside) return;
+    }
+    queuePlace();
+  }
+  function menuWatch(m) {
+    var l = menuList(m);
+    if (!l || watched.has(m)) return;
+    watched.set(m, l);
+    if (placeRO) placeRO.observe(l);
+    if (watched.size === 1) {
+      window.addEventListener('resize', queuePlace);
+      doc.addEventListener('scroll', placeOnScroll, true);
+    }
+  }
+  function menuUnwatch(m) {
+    var l = watched.get(m);
+    if (!l) return;
+    watched.delete(m);
+    if (placeRO) placeRO.unobserve(l);
+    sides.delete(l);
+    if (!watched.size) {
+      window.removeEventListener('resize', queuePlace);
+      doc.removeEventListener('scroll', placeOnScroll, true);
     }
   }
   function menuButton(m) {
@@ -730,10 +847,10 @@
     var b = menuButton(m), l = menuList(m);
     if (m.tagName === 'DETAILS') m.open = open;
     else if (b && l) { l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
-    if (!open) menuUnplace(l);
+    if (!open) { menuUnwatch(m); menuUnplace(l); }
     if (open) {
       closeMenus(m, null);
-      safe('place', function () { menuPlace(m); });
+      safe('place', function () { menuPlace(m); menuWatch(m); });
       var it = menuItems(m);
       if (focus === 'first' && it.length) it[0].focus();
       else if (focus === 'last' && it.length) it[it.length - 1].focus();
@@ -741,33 +858,64 @@
       b.focus();
     }
   }
+  /* the .mg-menu of a menu, its button or its list (also a list outside it, found by aria-controls) */
+  function menuOf(el) {
+    var m = el.closest('.mg-menu');
+    if (m) return m;
+    var l = el.closest('.mg-menu__list');
+    var b = l && l.id ? doc.querySelector('.mg-menu > [aria-controls="' + (window.CSS && CSS.escape ? CSS.escape(l.id) : l.id) + '"]') : null;
+    return b ? b.parentNode : null;
+  }
+  /* inside the menu, or inside its list where aria-controls points outside the .mg-menu */
+  function menuHas(m, node) {
+    if (m.contains(node)) return true;
+    var l = menuList(m);
+    return !!l && l.contains(node);
+  }
   function closeMenus(except, target) {
     $$('.mg-menu').forEach(function (m) {
       if (m === except || m.classList.contains('mg-menu--static')) return;
       if (except && (m.contains(except) || except.contains(m))) return;
-      if (target && m.contains(target)) return;
+      if (target && menuHas(m, target)) return;
       if (menuIsOpen(m)) menuSet(m, false, null);
     });
+  }
+  /* keys that change a value or move a caret: they stay with the control that has focus */
+  function ownsArrows(el) {
+    return isEditable(el) || el.matches(VALUE_KEYS) ||
+      !!el.closest('[role="radiogroup"], [role="slider"], [role="spinbutton"], [role="tablist"], [role="grid"], [role="tree"]');
   }
   function menuKey(e) {
     var m = e.target.closest('.mg-menu');
     if (!m || m.classList.contains('mg-menu--static')) return false;
-    var b = menuButton(m), l = menuList(m);
-    if (b && e.target === b) {
+    var b = menuButton(m), l = menuList(m), t = e.target;
+    if (b && t === b) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { menuSet(m, true, e.key === 'ArrowDown' ? 'first' : 'last'); return true; }
       if (e.key === 'Escape' && menuIsOpen(m)) { menuSet(m, false, 'button'); return true; }
       return false;
     }
-    if (!l || !l.contains(e.target)) return false;
-    var it = menuItems(m), i = it.indexOf(doc.activeElement);
+    if (!l || !l.contains(t)) return false;
     if (e.key === 'Escape') { menuSet(m, false, 'button'); return true; }
-    if (e.key === 'Tab') { menuSet(m, false, null); return false; }
+    /* Tab is not handled: focus moves through the list, and leaving the menu closes it (focusin) */
+    var k = e.key;
+    if ((k !== 'ArrowDown' && k !== 'ArrowUp' && k !== 'Home' && k !== 'End') || e.altKey || e.ctrlKey || e.metaKey) return false;
+    var it = menuItems(m);
     if (!it.length) return false;
-    if (e.key === 'ArrowDown') it[(i + 1) % it.length].focus();
-    else if (e.key === 'ArrowUp') it[(i - 1 + it.length) % it.length].focus();
-    else if (e.key === 'Home') it[0].focus();
-    else if (e.key === 'End') it[it.length - 1].focus();
-    else return false;
+    var item = t.closest('.mg-menu__item'), i = item ? it.indexOf(item) : -1, next = null;
+    if (i >= 0) {
+      /* on an item (role="option" items in a listbox included): move between items */
+      if (k === 'ArrowDown') next = it[(i + 1) % it.length];
+      else if (k === 'ArrowUp') next = it[(i - 1 + it.length) % it.length];
+    } else {
+      if (ownsArrows(t)) return false;
+      /* a plain button or link of the list: to the nearest item after or before it */
+      if (k === 'ArrowDown') next = it.filter(function (x) { return t.compareDocumentPosition(x) & 4; })[0] || it[0];
+      else if (k === 'ArrowUp') next = it.filter(function (x) { return t.compareDocumentPosition(x) & 2; }).pop() || it[it.length - 1];
+    }
+    if (k === 'Home') next = it[0];
+    else if (k === 'End') next = it[it.length - 1];
+    if (!next) return false;
+    next.focus();
     return true;
   }
 
@@ -1231,6 +1379,78 @@
     else if (kind === 'trace') initTrace(el);
   }
 
+  /* Magik.ascii.animate(el, frame, { fps }): runs a piece of your own on the same clock as the
+     ready-made ones. The layers are the element's <pre> children (one per tone), or the element
+     itself if it is a <pre>. frame(t) gets the running time in seconds (0 is the first frame) and
+     returns one string per layer (an array; a string for a single layer; null in a slot or for the
+     whole frame keeps what is there). The markup is frame 0: nothing is written until the first
+     tick, so a frame written at build time with the same function is what visitors without
+     JavaScript, or with reduced motion, keep. Only when every layer is empty is frame(0) drawn at
+     once. Ticks (fps 1–12, default 8) stop off-screen, in a hidden tab, under reduced motion and
+     inside [data-mg-paused]; t then resumes where it stopped. A layer is written only when its
+     text changed. Returns { stop(), stats() }: stats() is { frames, cells, last, mean, max }, the
+     share of cells changed per frame (aim for a mean under 0.05). */
+  function diffCells(a, b, seen) {
+    var la = a.split('\n'), lb = b.split('\n');
+    for (var y = 0, ny = Math.max(la.length, lb.length); y < ny; y++) {
+      var sa = la[y] || '', sb = lb[y] || '';
+      if (sa === sb) continue;
+      for (var x = 0, nx = Math.max(sa.length, sb.length); x < nx; x++) {
+        if ((sa.charAt(x) || ' ') !== (sb.charAt(x) || ' ')) seen[y + ':' + x] = 1;
+      }
+    }
+  }
+  function gridCells(texts) {
+    var rows = 0, cols = 0;
+    texts.forEach(function (s) {
+      var l = s.split('\n');
+      rows = Math.max(rows, l.length);
+      l.forEach(function (r) { cols = Math.max(cols, r.length); });
+    });
+    return rows * cols;
+  }
+  function animateAscii(ref, frame, opts) {
+    var el = resolve(ref);
+    if (!el || typeof frame !== 'function') return null;
+    opts = opts || {};
+    var layers = el.tagName === 'PRE' ? [el] : $$(':scope > pre', el);
+    if (!layers.length) return null;
+    var fps = clamp(+opts.fps || 8, 1, 12);
+    var prev = layers.map(function (p) { return p.textContent; });
+    var T = 0, st = { frames: 0, cells: gridCells(prev), last: 0, sum: 0, max: 0 };
+    function put(out, count) {
+      if (out == null) return;
+      if (typeof out === 'string') out = [out];
+      var seen = {}, n = 0, k;
+      for (var i = 0; i < layers.length && i < out.length; i++) {
+        var s = out[i];
+        if (s == null || s === prev[i]) continue;
+        if (count) diffCells(prev[i], s, seen);
+        layers[i].textContent = s;
+        prev[i] = s;
+      }
+      if (!count) { st.cells = gridCells(prev); return; }
+      for (k in seen) n++;
+      st.cells = st.cells || gridCells(prev);
+      st.last = st.cells ? n / st.cells : 0;
+      st.frames++;
+      st.sum += st.last;
+      st.max = Math.max(st.max, st.last);
+    }
+    if (prev.every(function (s) { return !s; })) safe('ascii', function () { put(frame(0), false); });
+    var it = Live.add(el, 1000 / fps, function (t, dt) {
+      if (el.closest('[data-mg-paused]')) return;
+      T += dt / 1000;
+      put(frame(T), true);
+    });
+    return {
+      stop: function () { Live.remove(it); },
+      stats: function () {
+        return { frames: st.frames, cells: st.cells, last: st.last, mean: st.frames ? st.sum / st.frames : 0, max: st.max };
+      }
+    };
+  }
+
   /* ---------------------------------------------------------------- character bars, sparks, charts */
   /* █ full cells, ▓ ▒ for the fraction, ░ for the rest */
   function barChars(v, n) {
@@ -1456,11 +1676,18 @@
     if (!m || m.tagName !== 'DETAILS' || !m.classList.contains('mg-menu')) return;
     if (m.open) {
       closeMenus(m, null);
-      safe('place', function () { menuPlace(m); });
+      safe('place', function () { menuPlace(m); menuWatch(m); });
     } else {
+      menuUnwatch(m);
       menuUnplace(menuList(m));
     }
   }, true);
+  /* focus leaving an open menu (Tab past its last control, a click elsewhere that focuses) closes it */
+  doc.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || t.nodeType !== 1 || t === doc.body || t === html) return;
+    safe('menus', function () { closeMenus(null, t); });
+  });
 
   /* theme attributes on <html>, and data-driven ASCII whose data changes after render */
   new MutationObserver(function (recs) {
@@ -1474,6 +1701,7 @@
     });
     if (themeChanged) {
       syncThemeButtons();
+      safe('theme-color', syncThemeColor);
       emit(doc, 'magik:theme', theme.get());
     }
   }).observe(html, {
@@ -1563,6 +1791,7 @@
     each(root, '.mg-spinner', 'spinner', initSpinner);
     each(root, '[data-mg-ascii]', 'ascii', initAscii);
     syncThemeButtons();
+    if (root === doc) safe('theme-color', syncThemeColor);
     return api;
   }
 
@@ -1581,7 +1810,7 @@
   }
 
   var api = {
-    version: '0.3.1',
+    version: '0.3.2',
     init: init,
     refresh: refresh,
     toast: toast,
@@ -1591,6 +1820,16 @@
       close: function (ref, value) { closeDialog(ref, value, false); }
     },
     palette: { names: PALETTE_NAMES, nearest: nearest },
+    ascii: { animate: animateAscii },
+    menu: {
+      /* place an open menu's list again (inside the window and any clipping ancestor) */
+      place: function (ref) {
+        var el = resolve(ref), m = el && menuOf(el);
+        if (!m) return null;
+        safe('place', function () { menuPlace(m, watched.has(m)); });
+        return menuList(m);
+      }
+    },
     reducedMotion: reduced
   };
   window.Magik = api;

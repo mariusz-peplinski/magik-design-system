@@ -64,7 +64,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 | Page whitespace | 136px between sections (`--mg-section`) | 72–160px | Sites only. A dense personal site: `.site { --mg-section: 88px; }` |
 | Sidebar width | 216px (`--mg-rail`) | 200–280px | One width per product. Only `.mg-window` reads it; an app with its own shell uses `var(--mg-rail)` for its sidebar column. |
 | Line length | 680px (`--mg-measure`), 760px under `.mg-reading` | 560–840px | Prose and documents. `.mg-reading` also sets running text to 16/27. |
-| Display size | `--mg-text-display` | up to 1.5× on a site hero | Weight stays 300–400. |
+| Display size | `--mg-text-display` | up to `--mg-text-hero` (exactly 1.5×, `.mg-text-hero`) for one statement on a site's first screen | Weight stays 300–400. Hero: a few short words, once per page. |
 | Accent shades | `--mg-accent` | any step of `--mg-accent-100…900` | For hover/pressed, soft backgrounds and charts. Same hue only. |
 | Accent frequency | one moment per view | zero to three | A site hero may use it a little more; an app screen should sit near one. |
 | ASCII amount | marks + one figure | from "marks only" to "living field behind the hero" | Tools: marks, bars, sparklines, spinners. Sites: fields and plates are welcome. |

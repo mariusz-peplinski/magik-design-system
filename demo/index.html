@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the browser toolbar colour: magik.js keeps it on the page background when the theme changes -->
+<meta name="theme-color" content="#0f1012">
 <title>Magik Design System · components</title>
 <link rel="stylesheet" href="../magik.css">
 <!-- in <head> without defer: restores the remembered theme before first paint -->
@@ -252,6 +254,10 @@
   <div class="demo-comp" id="colour">
     <h3 class="mg-text-heading">Colour</h3>
     <p>Every colour is a <code>--mg-*</code> custom property. The values below are read from the page right now, so they change with the theme and grey buttons above.</p>
+    <p>The browser's toolbar follows too: this page has <code>&lt;meta name="theme-color" content="#0f1012"&gt;</code>, and <code>magik.js</code> sets it to <code>--mg-bg</code> on load and on every theme change (<code>data-mg-token</code> on the meta picks another token, <code>"off"</code> leaves it alone; a meta with <code>media</code> is never touched). The value it holds now:</p>
+    <div class="demo-stage">
+      <span class="mg-text-small">theme-color now: <code data-demo-themecolor>#0f1012</code></span>
+    </div>
     <div class="demo-stage demo-stage--col">
       <span class="demo-cap">Neutrals</span>
       <div class="demo-swatches" data-demo-swatches="--mg-bg page|--mg-surface surface|--mg-surface-2 surface 2|--mg-surface-3 surface 3|--mg-paper light raised plane|--mg-line divider|--mg-line-strong frame, ASCII far|--mg-ink headings, values|--mg-ink-2 body text|--mg-mute meta, labels"></div>
@@ -309,6 +315,10 @@
         <div><code>.mg-text-label</code><span class="mg-text-label">Caps label</span></div>
         <div><code>.mg-text-mono</code><span class="mg-text-mono">GŻ-412 · 14:02:11 · 47/59 · 0123456789</span></div>
       </div>
+    </div>
+    <p>A site's first screen may carry one statement larger than display: <code>.mg-text-hero</code> (<code>--mg-text-hero</code>) is exactly 1.5× display, 66px on a phone to 132px on a wide screen, with the same leading, tracking and light weight. Use it once per page, for a name or a masthead line of a few short words; everything else stays at display or below. On paper it prints at the display size.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <h1 class="mg-text-hero">Każdy ślad</h1>
     </div>
   </div>
 
@@ -389,8 +399,10 @@
   <div class="demo-comp" id="rule">
     <h3 class="mg-text-heading">Section rule</h3>
     <p><code>.mg-rule</code> opens a page section: <code>──┤ LABEL ├──── meta ──</code>. The lines are CSS borders; the box-drawing glyphs only notch the label. <code>.mg-rule--sub</code> is the small group heading inside panels.</p>
+    <p>Below 860px the meta stays in a compact form, without its notches: keep it short (a section number, a count), since a long one is cut with an ellipsis. A label too long for the line wraps.</p>
     <div class="demo-stage demo-stage--col" data-demo-example>
       <header class="mg-rule demo-w" style="max-width:none;width:100%"><h2 class="mg-rule__label">Three moments of work</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">GŻ-412 · 6.12.2026 → 6.2027</span></header>
+      <header class="mg-rule" style="width:100%"><h2 class="mg-rule__label">Projects</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">02</span></header>
       <header class="mg-rule" style="width:100%"><h2 class="mg-rule__label">Changelog</h2></header>
       <h4 class="mg-rule mg-rule--sub" style="width:100%;max-width:340px">Parameters</h4>
     </div>
@@ -404,6 +416,17 @@
       <div class="demo-box mg-reg">Marked in markup
         <span class="mg-reg__marks" aria-hidden="true"><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span></span>
       </div>
+    </div>
+    <p>Put the marks on a wrapper rather than on an <code>.mg-frame</code>, which clips what sits outside it. <code>.mg-reg--hover</code> keeps the marks hidden and tucked in (<code>--mg-reg-rest</code>, 3px) until the frame is hovered or holds keyboard focus; then they move out to <code>--mg-reg-offset</code>. Put <code>.mg-reg-scope</code> on a card around it and any link or button in the card moves them too, so hovering the title marks the picture it opens. On touch screens the marks stay out; under reduced motion they only fade.</p>
+    <div class="demo-stage demo-stage--grid" style="padding:32px" data-demo-example>
+      <article class="mg-reg-scope" style="display:grid;gap:12px;align-content:start">
+        <h4 class="mg-text-subhead" style="margin:0"><a href="#reg">Run list, phone width</a></h4>
+        <div class="mg-reg mg-reg--hover">
+          <a class="mg-frame mg-frame--crop mg-frame--link" href="#reg" tabindex="-1" aria-hidden="true"><img src="../docs/screenshots/app-mobile.png" alt="" width="390" height="844" loading="lazy"></a>
+          <span class="mg-reg__marks" aria-hidden="true"><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span></span>
+        </div>
+      </article>
+      <div class="demo-box mg-reg--hover" data-mg-reg tabindex="0">Hover or focus me</div>
     </div>
   </div>
 
@@ -493,6 +516,49 @@
       <pre class="mg-ascii__art" data-mg-ascii="trace" data-mg-live data-mg-peak="0.3" data-mg-rows="3" aria-hidden="true" style="width:100%;height:42px"></pre>
       <pre class="mg-ascii__art" data-mg-ascii="trace" aria-hidden="true" style="width:50ch;height:28px"><span class="mg-ascii__far">                 .    ::----==+*++=---:.:..  .    </span>
 <span class="mg-ascii__mid">                  .. .:-=*#*@@@@@@#%#*=:-:.       </span></pre>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="ascii-own">
+    <h3 class="mg-text-heading">Your own piece</h3>
+    <p>A piece of your own (the product's subject, drawn in characters) runs on the same clock as the ready-made ones with <code>Magik.ascii.animate(el, frame, { fps })</code>. Stack one <code>pre.mg-ascii__art</code> per tone in <code>.mg-ascii__layers</code> (or in a sized <code>.mg-ascii--field</code>) and write a pure <code>frame(t)</code> that returns one string per layer for the time <code>t</code> in seconds. The markup is frame 0: write <code>frame(0)</code> into it at build time with the same function, and the piece is finished without JavaScript and under reduced motion. The script writes nothing until the first tick, stops off screen, in hidden tabs, under reduced motion and inside <code>[data-mg-paused]</code>, writes a layer only when it changed, and returns <code>{ stop(), stats() }</code>; <code>stats().mean</code> is the share of cells changed per frame (this swell: about 2%). See <a href="../docs/ascii.md#your-own-piece">docs/ascii.md</a> for the contract.</p>
+    <div class="demo-stage demo-stage--panel" data-demo-example>
+      <figure class="mg-ascii mg-ascii--plate">
+        <figcaption class="mg-ascii__cap">Swell</figcaption>
+        <div class="mg-ascii__layers" id="demo-swell" aria-hidden="true">
+          <pre class="mg-ascii__art mg-ascii__far">.                       .  .  .  .  .
+                   .  .  .  .  .                       .
+           .  .  .     .  .  .                       .
+      .  .           .  .                       .
+ .  .              .  .                    .</pre>
+          <pre class="mg-ascii__art mg-ascii__mid">   -  ^  ^  ^  ^  ^  -                 -  ^  ^  ^  ^  ^
+ ^  ^  ^  ^  -  -                 -  ^  ^  ^  ^  ^  -
+  ^  ^  -                       -  ^  ^  ^  ^  -  -
+-  -                       -  ^  ^  ^  ^  -  -
+                         -  ^  ^  ^  -  -</pre>
+        </div>
+      </figure>
+      <script>
+        function swell(t) {
+          var far = [], mid = [];
+          for (var y = 0; y < 5; y++) {
+            var a = '', b = '';
+            for (var x = 0; x < 56; x++) {
+              var c = ' ';
+              if ((x + y * 2) % 3 === 0) {
+                var v = Math.sin(x * 0.16 - t * 0.6 + y * 0.7) + 0.5 * Math.sin(x * 0.05 + t * 0.2) - (y - 2) * 0.15;
+                c = v > 0.9 ? '^' : v > 0.3 ? '-' : v > -0.5 ? '.' : ' ';
+              }
+              a += c === '.' ? c : ' ';
+              b += c === '-' || c === '^' ? c : ' ';
+            }
+            far.push(a.replace(/ +$/, ''));
+            mid.push(b.replace(/ +$/, ''));
+          }
+          return [far.join('\n'), mid.join('\n')];
+        }
+        Magik.ascii.animate('#demo-swell', swell, { fps: 8 });
+      </script>
     </div>
   </div>
 
@@ -829,17 +895,28 @@
   <div class="demo-comp" id="swatches">
     <h3 class="mg-text-heading">Swatches</h3>
     <p><code>.mg-swatches</code> picks one of the seven palette colours (a tag, a label, a calendar): a radio group of squares, the chosen one with an ink ring and a <code>✓</code>, so the choice never rests on colour alone. Name each swatch (<code>.mg-sr</code>). To map colours saved by an older UI onto the palette, <code>Magik.palette.nearest('#e5604f')</code> returns the closest name; <code>Magik.palette.names</code> lists all seven. Greys get the nearest hue too, unless you pass <code>{ neutral: true }</code>: then a colour with almost no chroma returns <code>'neutral'</code>, for a plain <code>.mg-tag</code>.</p>
+    <p>The <code>.mg-sr</code> name is read out but not shown: add the same name as <code>title</code> so a mouse user can see it too. Two swatches are not palette colours: <code>--neutral</code> is the grey of a tag or chip without a colour (what <code>nearest(hex, { neutral: true })</code> calls <code>'neutral'</code>), and <code>--none</code> is no colour at all, an empty box with a dashed edge. Put them before the seven.</p>
     <div class="demo-stage" data-demo-example>
       <div class="mg-swatches" role="radiogroup" aria-label="Tag colour">
-        <label class="mg-swatch mg-swatch--red"><input type="radio" name="demo-colour" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
-        <label class="mg-swatch mg-swatch--orange"><input type="radio" name="demo-colour" value="orange"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Orange</span></label>
-        <label class="mg-swatch mg-swatch--yellow"><input type="radio" name="demo-colour" value="yellow"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Yellow</span></label>
-        <label class="mg-swatch mg-swatch--green"><input type="radio" name="demo-colour" value="green" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
-        <label class="mg-swatch mg-swatch--cyan"><input type="radio" name="demo-colour" value="cyan"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Cyan</span></label>
-        <label class="mg-swatch mg-swatch--blue"><input type="radio" name="demo-colour" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
-        <label class="mg-swatch mg-swatch--violet"><input type="radio" name="demo-colour" value="violet" disabled><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Violet (in use)</span></label>
+        <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
+        <label class="mg-swatch mg-swatch--orange" title="Orange"><input type="radio" name="demo-colour" value="orange"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Orange</span></label>
+        <label class="mg-swatch mg-swatch--yellow" title="Yellow"><input type="radio" name="demo-colour" value="yellow"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Yellow</span></label>
+        <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour" value="green" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
+        <label class="mg-swatch mg-swatch--cyan" title="Cyan"><input type="radio" name="demo-colour" value="cyan"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Cyan</span></label>
+        <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
+        <label class="mg-swatch mg-swatch--violet" title="Violet, in use"><input type="radio" name="demo-colour" value="violet" disabled><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Violet (in use)</span></label>
       </div>
       <span class="mg-text-small" data-demo-nearest>#e5604f → nearest: red · #8a8f98 → neutral</span>
+    </div>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-swatches" role="radiogroup" aria-label="Persona colour">
+        <label class="mg-swatch mg-swatch--none" title="No colour"><input type="radio" name="demo-colour-2" value=""><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">No colour</span></label>
+        <label class="mg-swatch mg-swatch--neutral" title="Grey"><input type="radio" name="demo-colour-2" value="neutral" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Grey</span></label>
+        <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour-2" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
+        <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour-2" value="green"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
+        <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour-2" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
+      </div>
+      <span class="mg-tag">grey tag</span>
     </div>
   </div>
 </section>
@@ -949,7 +1026,7 @@
 
   <div class="demo-comp" id="nav">
     <h3 class="mg-text-heading">Site nav</h3>
-    <p><code>.mg-nav</code>: wordmark, links, end actions. A muted <code>^</code> rises on hover; the current page (<code>aria-current</code> with any value but <code>false</code>: <code>page</code>, <code>true</code>) gets it in accent. Below 760px the script collapses the links behind <code>.mg-nav__toggle</code>; without the script they stay visible and scroll. <code>.mg-nav--inline</code> is the short form for small sites, with no toggle: the links stay beside the wordmark at every width (scrolling sideways if they must), and the end wraps below them when it does not fit (8px of padding above and below keep a second row off the edges; one row still sits in 64px). The second example adds the two usual end patterns: a language switch (<code>.mg-nav__langs</code>: language names in the same Sans as the other links, the current language marked like the current page) and a theme toggle (<code>data-mg-set-theme="toggle"</code>, pressed while the theme is light) that is hidden until the script runs (<code>.mg-js-only</code>). A site with its own logo keeps it in place of the wordmark.</p>
+    <p><code>.mg-nav</code>: wordmark, links, end actions. A muted <code>^</code> rises on hover; the current page (<code>aria-current</code> with any value but <code>false</code>: <code>page</code>, <code>true</code>) gets it in accent. Below 760px the script collapses the links behind <code>.mg-nav__toggle</code>; without the script they stay visible and scroll. <code>.mg-nav--inline</code> is the short form for small sites, with no toggle: the links stay beside the wordmark at every width (scrolling sideways if they must; a row that scrolls keeps every item whole, so "About us" never breaks in two), and the end wraps below them when it does not fit (8px of padding above and below keep a second row off the edges; one row still sits in 64px). The second example adds the two usual end patterns: a language switch (<code>.mg-nav__langs</code>: language names in the same Sans as the other links, the current language marked like the current page) and a theme toggle (<code>data-mg-set-theme="toggle"</code>, pressed while the theme is light) that is hidden until the script runs (<code>.mg-js-only</code>). A site with its own logo keeps it in place of the wordmark.</p>
     <div class="demo-stage demo-stage--block" data-demo-example>
       <nav class="mg-nav" aria-label="Main">
         <a class="mg-wordmark" href="#nav"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
@@ -1255,6 +1332,19 @@
         </table>
       </div>
     </div>
+    <p>Column alignment from Markdown (<code>|--:|</code>, <code>|:-:|</code>), written by the renderer as <code>align="right"</code> or <code>style="text-align: right"</code> on each cell, is kept in every table, also in plain tables inside <code>.mg-prose</code>; right-aligned columns get tabular figures. In a stacked row an <code>align</code> attribute gives way, so every value starts under its label; an inline <code>style</code> wins over the stylesheet and keeps its side there too.</p>
+    <div class="demo-stage demo-stage--block" style="margin-top:16px" data-demo-example>
+      <div class="mg-table-wrap">
+        <table class="mg-table mg-table--wrap mg-table--reading">
+          <thead><tr><th scope="col">Plan</th><th scope="col" align="center">Seats</th><th scope="col" align="right">Price a month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Solo</th><td data-label="Seats" align="center">1</td><td data-label="Price a month" align="right">29 zł</td></tr>
+            <tr><th scope="row">Studio</th><td data-label="Seats" align="center">5</td><td data-label="Price a month" align="right">119 zł</td></tr>
+            <tr><th scope="row">Redakcja</th><td data-label="Seats" align="center">20</td><td data-label="Price a month" align="right">1 240 zł</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <div class="demo-comp" id="kv">
@@ -1347,6 +1437,28 @@
     </div>
   </div>
 
+  <div class="demo-comp" id="callout">
+    <h3 class="mg-text-heading">Callout</h3>
+    <p><code>aside.mg-callout</code> is a box inside an article, with its label notched into the top edge like a plate: “In brief” over a summary, “Disclaimer” at the end of a legal text, “Method” over a note on how the piece was made. It is part of the text and reads in the text's size; <code>.mg-alert</code> is for a status the reader has to notice. <code>--quiet</code> (dashed edge, mute text) is for a disclaimer or a side note. Repeat the label in <code>aria-label</code>, so the aside is a named landmark, and keep it to a word or two: it stays on one line. In <code>.mg-prose</code> a callout gets room above and below.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <article class="mg-prose mg-reading">
+        <p>Until now the query “zolc” did not find “żółć”. From 0.9 the search folds characters to their base form.</p>
+        <aside class="mg-callout" aria-label="In brief">
+          <p class="mg-callout__label">In brief</p>
+          <ul>
+            <li>“zolc” finds “żółć”, and “Lodz” finds “Łódź”.</li>
+            <li>The API takes either spelling in <code>?q=</code>.</li>
+          </ul>
+        </aside>
+        <p>The details, with the list of exceptions, are in the search documentation.</p>
+        <aside class="mg-callout mg-callout--quiet" aria-label="Disclaimer">
+          <p class="mg-callout__label">Disclaimer</p>
+          <p>This note describes the state on 6 December 2026. It is not legal or tax advice.</p>
+        </aside>
+      </article>
+    </div>
+  </div>
+
   <div class="demo-comp" id="dense">
     <h3 class="mg-text-heading">Dense prose</h3>
     <p><code>.mg-prose--dense</code> is for chat answers and tool output: 14/22 text, h1–h4 in small steps, tight gaps, compact code and tables. Its carets are grey, because a thread repeats lists and the accent would repeat with them. It fills its container; give the container the width.</p>
@@ -1391,7 +1503,7 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
   <div class="demo-comp" id="frame">
     <h3 class="mg-text-heading">Figure and frame</h3>
     <p><code>figure.mg-figure</code> frames an image or screenshot with a caption: a 1px line and the panel radius, never a shadow. <code>.mg-frame</code> on its own frames an image, video, iframe or canvas; <code>.mg-frame--sample</code> frames a text sample (a type specimen, a quoted message, UI copy) with padding on the panel plane, and <code>.mg-frame--mono</code> a Mono one (terminal output, a log) that keeps its line breaks and scrolls sideways. In <code>.mg-prose</code> a figure gets room above and below.</p>
-    <p><code>.mg-frame--crop</code> cuts the picture to <code>--mg-frame-ratio</code> (16 / 10) from <code>--mg-frame-position</code> (top left), so portrait and landscape shots line up in a row. <code>.mg-frame--link</code> on an <code>a.mg-frame</code> gives it a hover edge and a focus ring.</p>
+    <p><code>.mg-frame--crop</code> cuts the picture to <code>--mg-frame-ratio</code> (16 / 10) from <code>--mg-frame-position</code> (top left), so portrait and landscape shots line up in a row. <code>.mg-frame--link</code> on an <code>a.mg-frame</code> gives it a hover edge and a focus ring. On a <code>.mg-frame--mono</code>, <code>--crop</code> gives the text the same shape as the pictures beside it: lines past the box are cut like a picture (keep the excerpt short, or link it to the full output), long lines still scroll sideways, and on paper the frame grows to show all of it.</p>
     <div class="demo-stage demo-stage--grid" data-demo-example>
       <figure class="mg-figure">
         <div class="mg-frame"><img src="../docs/screenshots/app-dark.png" alt="The app example: a sidebar, a list of runs and a detail panel" width="1440" height="900"></div>
@@ -1400,6 +1512,11 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
       <figure class="mg-figure">
         <div class="mg-frame mg-frame--sample">Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</div>
         <figcaption class="mg-figure__cap"><span class="mg-figure__num">Fig. 3</span>IBM Plex Sans 16/27, the reading size</figcaption>
+      </figure>
+      <figure class="mg-figure">
+        <pre class="mg-frame mg-frame--mono">$ npm run build
+69 components documented</pre>
+        <figcaption class="mg-figure__cap"><span class="mg-figure__num">Fig. 4</span>Terminal output in <span class="mg-mono">.mg-frame--mono</span></figcaption>
       </figure>
     </div>
     <div class="demo-stage demo-stage--grid" style="margin-top:16px" data-demo-example>
@@ -1412,11 +1529,11 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
         <figcaption class="mg-figure__cap">A landscape one, the same shape</figcaption>
       </figure>
       <figure class="mg-figure">
-        <pre class="mg-frame mg-frame--mono">$ npm run build
-67 components documented
-dist/magik.css      157 KB
-dist/magik.min.css  110 KB</pre>
-        <figcaption class="mg-figure__cap">Terminal output in <span class="mg-mono">.mg-frame--mono</span></figcaption>
+        <pre class="mg-frame mg-frame--mono mg-frame--crop">$ npm run build
+69 components documented
+dist/magik.css      164 KB
+dist/magik.min.css  113 KB</pre>
+        <figcaption class="mg-figure__cap">Terminal output in <span class="mg-mono">.mg-frame--mono.mg-frame--crop</span>, the same shape</figcaption>
       </figure>
     </div>
   </div>
@@ -1707,7 +1824,7 @@ dist/magik.min.css  110 KB</pre>
     <h3 class="mg-text-heading">Message</h3>
     <p><code>.mg-msg</code> is what a person wrote: a square bubble on the raised plane. A plain-text <code>__body</code> keeps the line breaks of the text inside it; a body that is (or holds) <code>.mg-prose</code> is rendered Markdown and wraps normally. <code>--user</code> sits on the right under a small caps label; <code>--system</code> is a quiet notice across the thread.</p>
     <p>An agent’s answer is not a bubble. <code>--agent</code> is a speaker line (the name as an inline tag, mono meta, <code>__actions</code> at its end) over a <code>.mg-prose--dense</code> body, the full width of the thread.</p>
-    <p><code>--user</code> takes the same <code>__speaker</code> line, right-aligned, with its <code>__actions</code> on the inner side. <code>.mg-msg__actions--reveal</code> shows the actions on hover and keyboard focus (always on touch screens); the speaker line then stays on one row, so hidden actions never leave a blank row and long meta is cut with an ellipsis rather than covered. <code>.mg-mention</code> sets an @mention in ink and medium; with <code>.mg-tag.mg-tag--inline</code> it also carries the person's swatch. The second example is a narrow thread.</p>
+    <p><code>--user</code> takes the same <code>__speaker</code> line, right-aligned, with its <code>__actions</code> on the inner side. <code>.mg-msg__actions--reveal</code> shows the actions on hover and keyboard focus. Until then they take no room, so the name and meta have the whole line; they appear over its end on the line's own background (<code>--mg-plate-bg</code>), so nothing moves under the pointer. The speaker line stays on one row and a long meta is cut with an ellipsis. On touch screens the actions always show, in their own place at the end of the line. <code>.mg-mention</code> sets an @mention in ink and medium; with <code>.mg-tag.mg-tag--inline</code> it also carries the person's swatch. The second example is a narrow thread.</p>
     <div class="demo-stage demo-stage--col demo-stage--panel" data-demo-example>
       <div class="mg-msg mg-msg--system"><p class="mg-msg__body">Session started · Pracownia Źdźbło · agent sójka-2</p></div>
       <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:02</span><div class="mg-msg__body">Plan the migration of `faktury` to Postgres 17.&#10;Keep the night export working.</div></div>
@@ -1732,6 +1849,7 @@ dist/magik.min.css  110 KB</pre>
       </article>
       <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:05</span><div class="mg-msg__body mg-prose mg-prose--dense"><p>Good. Before the swap, check:</p><ul><li>row counts per year</li><li>file names with <code>ł</code></li></ul></div></div>
     </div>
+    <p>Keep the meta in one <code>__meta</code> element (time, model, duration joined with <code>·</code>) and put the most important part first: when the line is short it is cut from its end, and a meta split into several elements would lose whole pieces instead. Give it a <code>title</code> with the full text, so a mouse user can read what was cut. Anything else in the line, an <code>mg-status</code> for a failed answer for example, goes between the name and the meta: it keeps its width and only the meta gives way.</p>
     <div class="demo-stage demo-stage--col demo-stage--panel" style="max-width:460px;margin-top:16px" data-demo-example>
       <div class="mg-msg mg-msg--user">
         <header class="mg-msg__speaker">
@@ -1747,13 +1865,24 @@ dist/magik.min.css  110 KB</pre>
       <article class="mg-msg mg-msg--agent">
         <header class="mg-msg__speaker">
           <span class="mg-msg__name mg-tag mg-tag--inline mg-tag--cyan">puchacz</span>
-          <span class="mg-msg__meta">8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok</span>
+          <span class="mg-msg__meta" title="8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok">8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok</span>
           <div class="mg-msg__actions mg-msg__actions--reveal">
             <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
             <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Retry</button>
           </div>
         </header>
         <div class="mg-msg__body mg-prose mg-prose--dense"><p>The swap is safe once the counts match. <span class="mg-mention">@You</span>, the night export needs no change.</p></div>
+      </article>
+      <article class="mg-msg mg-msg--agent">
+        <header class="mg-msg__speaker">
+          <span class="mg-msg__name mg-tag mg-tag--inline mg-tag--violet">sójka-2</span>
+          <span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span>
+          <span class="mg-msg__meta" title="8.12.2026, 14:08:40 · sójka-large · 3 s">8.12.2026, 14:08:40 · sójka-large · 3 s</span>
+          <div class="mg-msg__actions mg-msg__actions--reveal">
+            <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Retry</button>
+          </div>
+        </header>
+        <div class="mg-msg__body mg-prose mg-prose--dense"><p>The copy stopped: the connection to Postgres 17 was refused.</p></div>
       </article>
     </div>
   </div>
@@ -2033,6 +2162,13 @@ dist/magik.min.css  110 KB</pre>
     if (!o || o.getAttribute('aria-disabled') === 'true') return;
     Array.prototype.forEach.call(o.parentNode.children, function (x) { x.setAttribute('aria-selected', String(x === o)); });
   });
+  function themeColorReadout() {
+    var m = doc.querySelector('meta[name="theme-color"]');
+    doc.querySelectorAll('[data-demo-themecolor]').forEach(function (el) { el.textContent = m ? m.content : '–'; });
+  }
+  themeColorReadout();
+  window.addEventListener('load', themeColorReadout);
+  doc.addEventListener('magik:theme', themeColorReadout);
   doc.querySelectorAll('[data-demo-nearest]').forEach(function (el) {
     if (window.Magik && Magik.palette) el.textContent = '#e5604f → ' + Magik.palette.nearest('#e5604f') + ' · #8a8f98 with { neutral: true } → ' + Magik.palette.nearest('#8a8f98', { neutral: true });
   });
