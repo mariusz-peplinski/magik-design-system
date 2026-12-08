@@ -14,6 +14,7 @@ ASCII is Magik's ornament and its illustration style. This guide is for whoever 
 Rules of thumb:
 - **An app screen gets marks and micro-texture.** At most one plate (the empty state). No fields behind working UI: they compete with the data.
 - **A site gets one field or one large plate per page**, usually in the hero, plus marks.
+- **A site with its own logo keeps its logo.** The `^` then only marks what is current (the nav item, a kicker), never a second brand mark.
 - **Use ASCII where another system would use an illustration, an icon set, a gradient or a loading shimmer.** If none of those would have been there, ASCII probably should not be either.
 - **It should be about something.** The best pieces visualise the product's own subject: runs leaving trails, a write head moving over a log, a signal settling, a graph filling in. Generic "matrix rain" and random noise are the ASCII equivalent of a stock photo.
 - **Never use it for information that has no text alternative.** A bar needs its number next to it.
@@ -66,12 +67,13 @@ ASCII is grey. Use the neutral tokens as three tones and nothing else:
 
 - `font-family: var(--mg-font-mono)`, `line-height: 1` to `1.2`, `letter-spacing: 0`, `white-space: pre`, `font-variant-ligatures: none`.
 - Size 11–14px. Large pieces can go down to 10px; never scale glyphs up into "pixel art".
+- Plates and fields take their size from `--mg-ascii-size` / `--mg-ascii-leading`: md 12/14 by default, sm 10/12 with `.mg-ascii--sm`. Set the tokens (or the class) on the piece rather than a font size.
 - A cell is roughly 0.6em wide and 1.2em tall: correct your maths for the 1:2 aspect or circles become ovals.
 - Let the piece be cut off by its container (`overflow: hidden`) rather than reflowed. Compute columns and rows from the container size.
 
 ## Motion
 
-- **Static first frame.** The piece must look finished before any script runs and with scripts disabled. Render frame 0 immediately (or server-side / in markup).
+- **Static first frame.** The piece must look finished before it moves. Render frame 0 immediately. The ready-made `data-mg-ascii` renderers draw in the browser, so without JavaScript they are empty: when a piece must be there without scripts (a site hero, a plate in an article), put frame 0 in the markup (see [Frame 0 in the markup](#frame-0-in-the-markup)).
 - **6–12 fps** for fields, 8–10 fps for spinners. Never `requestAnimationFrame` at 60 fps for text.
 - **Pause** when off-screen (`IntersectionObserver`), when the tab is hidden (`visibilitychange`), and stop entirely under `prefers-reduced-motion: reduce` (keep the static frame).
 - **Change little per frame.** A good target is under 5% of cells. The eye should find the moving part, not a shimmering wall.
@@ -107,10 +109,30 @@ function frame(t, cols, rows, sample) {          // sample(x, y, t) -> 0..1
 }
 ```
 
+### Frame 0 in the markup
+
+Write the first frame into the HTML, as a server, a build step or by hand. The renderers keep markup that is already there as frame 0: a plate or trace until the container no longer fits its column count, a field until its first animation tick (so under reduced motion it stays). With a fixed `data-mg-seed` a renderer draws the same frame at the same width every time, so the easiest source is the renderer itself. Open the page at the width the piece will have, then copy what it drew:
+
+```js
+copy(document.querySelector('#hero-field').innerHTML)   // browser devtools console
+```
+
+Paste it inside the element. A plate or trace is one `<pre class="mg-ascii__art">` with tone spans; a field is three, one per tone:
+
+```html
+<div class="mg-ascii mg-ascii--field" id="hero-field" data-mg-ascii="field" data-mg-seed="412" aria-hidden="true">
+  <pre class="mg-ascii__art mg-ascii__far">  .  .:  ..</pre>
+  <pre class="mg-ascii__art mg-ascii__mid">     -=  </pre>
+  <pre class="mg-ascii__art mg-ascii__near">      #</pre>
+</div>
+```
+
+Keep the frame as short as the piece allows (a trace is two lines, a plate six): it is page weight, and a field pre-rendered at 6 000 cells is up to 18 KB of text.
+
 Checklist before shipping a piece:
 
 1. Does it say something about the product, and would the page be worse without it?
-2. Still frame looks finished; scripts off still shows it.
+2. Still frame looks finished. If the piece must survive without scripts, frame 0 is in the markup.
 3. Only covered glyphs; one ramp.
 4. Three grey tones from tokens; zero or one accent mark.
 5. ≤ 12 fps, pauses off-screen and on hidden tab, stops under reduced motion.

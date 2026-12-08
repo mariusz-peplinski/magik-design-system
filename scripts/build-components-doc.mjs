@@ -58,7 +58,10 @@ for (let i = 0; i < lines.length; i++) {
     if (!/^    <div class="demo-stage[^"]*"[^>]*data-demo-example/.test(body[j])) continue;
     let k = j + 1;
     while (k < body.length && body[k] !== '    </div>') k++;
-    const html = dedent(body.slice(j + 1, k));
+    // the same clean-up as the demo's own snippets: no data-demo-* hooks, no data-demo-skip lines
+    const html = dedent(body.slice(j + 1, k)
+      .filter((l) => !/\bdata-demo-skip\b/.test(l))
+      .map((l) => l.replace(/\s+data-demo-[a-z-]+(="[^"]*")?/g, '')));
     if (html.trim()) out.push('```html', html, '```', '');
     j = k;
   }

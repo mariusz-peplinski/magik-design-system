@@ -1,6 +1,8 @@
+/* magik-design-system 0.3.0 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
+   - Adds class "mg-js" to <html> as soon as it runs (.mg-js-only elements stay hidden without it).
    - Runs on DOMContentLoaded (or at once if the document is already parsed).
    - Clicks, keys and dialogs are delegated from document, so markup rendered later (React, Vue,
      innerHTML) works without any call. Things that need to touch the DOM once (sliding indicators,
@@ -20,7 +22,8 @@
    data-mg-indicator="off"  data-mg-ascii="field|plate|trace"  data-mg-target  data-mg-live
    data-mg-bar="0..100|indeterminate"  data-mg-cells  data-mg-spark="1,2,3"  data-mg-blockchart
    data-mg-reg  data-mg-frames  data-mg-interval  data-mg-paused  data-mg-backdrop="static"
-   data-mg-step="-1|1" (stepper buttons)
+   data-mg-step="-1|1" (stepper buttons)  data-mg-autofocus (focused when its dialog opens)
+   data-mg-busy (on a dialog or drawer: Escape, backdrop, data-mg-close and submit do not close it)
 
    Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
    magik:toggle  magik:open                                                                         */
@@ -31,7 +34,8 @@
 
   var doc = document;
   var html = doc.documentElement;
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  html.classList.add('mg-js');
+  var mq =window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function reduced() { return !!(mq && mq.matches); }
 
   /* ---------------------------------------------------------------- utilities */
@@ -237,15 +241,19 @@
     if (savedTemp === 'warm') html.setAttribute('data-mg-temp', 'warm');
     else if (savedTemp === 'cool') html.removeAttribute('data-mg-temp');
   }
+  /* light/dark (cool/warm) buttons are pressed when they match; a toggle is pressed while the
+     theme is light (the temperature warm), so label it "Light theme" ("Warm greys") */
   function syncThemeButtons() {
     var s = theme.get();
     $$('[data-mg-set-theme]').forEach(function (b) {
       var v = b.getAttribute('data-mg-set-theme');
       if (v === 'light' || v === 'dark') b.setAttribute('aria-pressed', String(v === s.theme));
+      else if (v === 'toggle') b.setAttribute('aria-pressed', String(s.theme === 'light'));
     });
     $$('[data-mg-set-temp]').forEach(function (b) {
       var v = b.getAttribute('data-mg-set-temp');
       if (v === 'cool' || v === 'warm') b.setAttribute('aria-pressed', String(v === s.temp));
+      else if (v === 'toggle') b.setAttribute('aria-pressed', String(s.temp === 'warm'));
     });
   }
 
@@ -318,7 +326,7 @@
     tabs: {
       inset: function (el) { return parseFloat(getComputedStyle(el).paddingLeft) || 0; },
       current: function (box) {
-        return box.querySelector('[role="tab"][aria-selected="true"], .mg-tabs__tab[aria-current="page"], .mg-tabs__tab[aria-current="true"], .mg-tabs__tab.is-selected');
+        return box.querySelector('[role="tab"][aria-selected="true"], .mg-tabs__tab[aria-current]:not([aria-current="false"]), .mg-tabs__tab.is-selected');
       }
     },
     seg: {
@@ -331,7 +339,7 @@
     side: {
       box: true,
       current: function (box) {
-        return box.querySelector('.mg-sidebar__link[aria-current="page"], .mg-sidebar__link[aria-current="true"]');
+        return box.querySelector('.mg-sidebar__link[aria-current]:not([aria-current="false"])');
       }
     }
   };
@@ -452,14 +460,32 @@
   }
 
   /* ---------------------------------------------------------------- dialog + palette */
-  /* <dialog class="mg-dialog|mg-palette">: data-mg-open="#id" opens it with showModal(). Every close
-     (data-mg-close, form method="dialog", Escape, backdrop click, Magik.dialog.close) fades and
-     scales to .98 first via data-mg-closing, then calls dialog.close(), so the native "close" event
-     and returnValue work as usual. Reduced motion closes at once. */
+  /* <dialog class="mg-dialog|mg-palette|mg-drawer">: data-mg-open="#id" opens it with showModal().
+     Every close (data-mg-close, form method="dialog", Escape, backdrop click, Magik.dialog.close)
+     plays the exit animation first via data-mg-closing, then calls dialog.close(), so the native
+     "close" event and returnValue work as usual. Reduced motion closes at once.
+     On open, focus goes to [data-mg-autofocus] (or [autofocus]) inside, and never rests on a
+     scrolling body. While data-mg-busy is set, the user cannot close it (Escape, backdrop,
+     data-mg-close, form submit); Magik.dialog.close() from code still can. */
   var closing = new WeakMap(), openers = new WeakMap();
   function isOverlay(el) {
     return !!el && el.nodeType === 1 && el.tagName === 'DIALOG' &&
-      (el.classList.contains('mg-dialog') || el.classList.contains('mg-palette'));
+      (el.classList.contains('mg-dialog') || el.classList.contains('mg-palette') || el.classList.contains('mg-drawer'));
+  }
+  function isBusy(d) { return !!d && d.hasAttribute('data-mg-busy'); }
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), ' +
+    'textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+  var SCROLL_BODY = '.mg-dialog__body, .mg-drawer__body';
+  function focusInto(d) {
+    var t = d.querySelector('[data-mg-autofocus]') || d.querySelector('[autofocus]');
+    if (t && typeof t.focus === 'function') { t.focus(); return; }
+    var a = doc.activeElement;
+    if (a && a !== d && d.contains(a) && !a.matches(SCROLL_BODY)) return;
+    var first = $$(FOCUSABLE, d).filter(function (el) {
+      return !el.matches(SCROLL_BODY) && el.getClientRects().length && !el.closest('[hidden], [inert]');
+    })[0];
+    if (first) first.focus();
+    else if (a && a.matches(SCROLL_BODY)) { d.tabIndex = -1; d.focus(); }
   }
   function topModal() {
     var open = $$('dialog[open]').filter(function (d) {
@@ -479,16 +505,17 @@
     if (d.classList.contains('mg-palette')) palReset(d);
     if (typeof d.showModal === 'function') d.showModal();
     else d.setAttribute('open', '');
-    if (d.classList.contains('mg-palette')) {
-      var input = d.querySelector('.mg-palette__input');
-      if (input) input.focus();
-    }
+    var input = d.classList.contains('mg-palette') ? d.querySelector('.mg-palette__input') : null;
+    if (input) input.focus();
+    else safe('autofocus', function () { focusInto(d); });
     emit(d, 'magik:open');
     return d;
   }
-  function closeDialog(ref, value) {
+  /* byUser: Escape, backdrop, data-mg-close, submit, hotkey. These respect data-mg-busy. */
+  function closeDialog(ref, value, byUser) {
     var d = resolve(ref);
     if (!d || !d.open || closing.has(d)) return;
+    if (byUser && isBusy(d)) return;
     if (value != null && 'returnValue' in d) d.returnValue = String(value);
     var finished = false, timer = 0;
     function stop() {
@@ -795,7 +822,7 @@
     if (el.hasAttribute('data-mg-copy')) copyFrom(el);
     if (el.hasAttribute('data-mg-close')) {
       var d = el.closest('dialog');
-      if (d) closeDialog(d, el.getAttribute('data-mg-close') || null);
+      if (d) closeDialog(d, el.getAttribute('data-mg-close') || null, true);
     }
     if ((v = el.getAttribute('data-mg-open'))) {
       if (e && el.tagName === 'A') e.preventDefault();
@@ -832,7 +859,7 @@
       if (isDisabled(el) || !hotkeyMatches(el.getAttribute('data-mg-hotkey'), e)) continue;
       var dlg = el.tagName === 'DIALOG' ? el : (el.hasAttribute('data-mg-open') ? resolve(el.getAttribute('data-mg-open')) : null);
       if (dlg && dlg.tagName === 'DIALOG') {
-        if (dlg.open) { closeDialog(dlg, 'cancel'); return true; }
+        if (dlg.open) { closeDialog(dlg, 'cancel', true); return true; }
         if (modal) continue;
         openDialog(dlg, null);
         return true;
@@ -866,6 +893,16 @@
     return p;
   }
   function line(cls, text) { return '<span class="' + cls + '">' + text + '</span>'; }
+  /* Markup rendered ahead (by a server, a build step or by hand) is frame 0: a renderer keeps it
+     until it animates, or until the container no longer fits its column count. Returns the
+     widest line of the pre-rendered text, or 0 when there is none. */
+  function preCols(pres) {
+    var w = 0;
+    pres.forEach(function (p) {
+      p.textContent.split('\n').forEach(function (s) { w = Math.max(w, s.length); });
+    });
+    return w;
+  }
 
   /* Field: density rises toward the frame of data-mg-target (or the centre), ripples run outward.
      Cheap by construction: at most data-mg-cells cells (default 6000; the font grows to 14px first,
@@ -968,6 +1005,7 @@
     var seed = num(host, 'data-mg-seed', 412);
     var target = resolve(host.getAttribute('data-mg-target'));
     var g = null, T = 0, prev = ['', '', ''];
+    var keep = preCols(L) > 0, keepGeo = ''; /* pre-rendered frame 0 stays until the first tick */
 
     function write() {
       var out = fieldText(g);
@@ -1014,6 +1052,12 @@
       g = layout();
       if (!g) return;
       fieldStep(g, T, false);
+      if (keep) {
+        var geo = g.n + 'x' + g.rows + '@' + g.c0;
+        if (!keepGeo) keepGeo = geo;
+        if (geo === keepGeo) { prev = L.map(function (p) { return p.textContent; }); return; }
+        keep = false;
+      }
       write();
     }
     redraw();
@@ -1022,14 +1066,16 @@
     Live.add(host, 1000 / fps, function (t, dt) {
       if (!g) return;
       T += dt / 1000 * speed;
-      if (fieldStep(g, T, true)) write();
+      var moved = fieldStep(g, T, true);
+      if (keep) { keep = false; write(); }
+      else if (moved) write();
     });
   }
 
   /* Plate: the quiet "nothing here" figure: settling dust, a ▁ baseline, · ticks. Static. */
   function initPlate(el) {
     var pre = artOf(el);
-    var cols = 0;
+    var cols = preCols([pre]); /* pre-rendered at this width: kept */
     function draw() {
       if (!pre.clientWidth) return;
       var c = Math.max(12, Math.floor(pre.clientWidth / metrics(pre).cw));
@@ -1058,6 +1104,7 @@
   function initTrace(el) {
     var pre = artOf(el), live = el.hasAttribute('data-mg-live');
     var cols = 0, T = 0, last = '';
+    var keepCols = preCols([pre]); /* pre-rendered frame 0, kept while the width matches */
     function draw() {
       if (!cols) return;
       var rows = Math.max(1, Math.round(num(el, 'data-mg-rows', 2)));
@@ -1078,11 +1125,13 @@
     function layout() {
       if (!pre.clientWidth) return;
       cols = Math.max(16, Math.floor(pre.clientWidth / metrics(pre).cw));
+      if (keepCols && cols === keepCols) return;
+      keepCols = 0;
       draw();
     }
     layout();
     onSize(pre, layout);
-    if (live) Live.add(el, 1000 / 6, function (t, dt) { T += dt / 1000; draw(); });
+    if (live) Live.add(el, 1000 / 6, function (t, dt) { T += dt / 1000; keepCols = 0; draw(); });
   }
 
   function initAscii(el) {
@@ -1203,7 +1252,7 @@
       if (isOverlay(t) && t.open) {
         if (t.getAttribute('data-mg-backdrop') !== 'static' && downTarget === t) {
           var r = t.getBoundingClientRect();
-          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(t, 'cancel');
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(t, 'cancel', true);
         }
         return;
       }
@@ -1237,8 +1286,9 @@
     });
   });
 
+  var busyEscape = null; /* an Escape we cancelled for a busy dialog still reaches menus and tips */
   doc.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented && e !== busyEscape) return;
     var t = e.target && e.target.nodeType === 1 ? e.target : null;
     if (!t) return;
     var handled = safe('keys', function () {
@@ -1279,12 +1329,19 @@
   doc.addEventListener('mouseout', function (e) { var tip = tipFrom(e); if (tip) tipLeave(tip); });
   doc.addEventListener('focusout', function (e) { var tip = tipFrom(e); if (tip) tipLeave(tip); });
 
-  /* Escape on a modal: animate the close instead of the instant native one */
+  /* Escape on a modal: animate the close instead of the instant native one. On a busy modal the
+     Escape keydown itself is cancelled too: browsers close a dialog anyway on a second Escape
+     whose cancel event was prevented without user activation in between. */
+  doc.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var m = topModal();
+    if (m && isOverlay(m) && isBusy(m)) { e.preventDefault(); busyEscape = e; }
+  }, true);
   doc.addEventListener('cancel', function (e) {
     var d = e.target;
     if (!isOverlay(d)) return;
     e.preventDefault();
-    closeDialog(d, 'cancel');
+    closeDialog(d, 'cancel', true);
   }, true);
   /* closed natively while fading (or by dialog.close() elsewhere): drop the fade state */
   doc.addEventListener('close', function (e) {
@@ -1299,7 +1356,7 @@
     var d = form.closest('dialog');
     if (!isOverlay(d)) return;
     e.preventDefault();
-    closeDialog(d, s && s.hasAttribute('value') ? s.value : null);
+    closeDialog(d, s && s.hasAttribute('value') ? s.value : null, true);
   }, true);
 
   /* one menu open at a time (details menus) */
@@ -1326,6 +1383,57 @@
     subtree: true, attributes: true,
     attributeFilter: ['data-theme', 'data-mg-temp', 'data-mg-bar', 'data-mg-spark', 'data-mg-blockchart', 'data-mg-max']
   });
+
+  /* ---------------------------------------------------------------- palette */
+  /* The seven extended colours. Magik.palette.nearest('#e5604f') returns the closest name, for
+     mapping colours stored by an older UI (tags, labels, calendars) onto the palette. Each name is
+     matched by its fill and its dark and light text colours (css/tokens.css), in OKLab with
+     lightness weighted down, so a dark red and a pale red both land on "red". Greys go to the
+     nearest hue too; anything that is not a hex colour returns null. */
+  var PALETTE = {
+    red: ['#e06479', '#f17488', '#a62f49'],
+    orange: ['#e5974c', '#8d5000'],
+    yellow: ['#e0b85c', '#7b5c00'],
+    green: ['#8db456', '#486900'],
+    cyan: ['#6cc7d7', '#006b79'],
+    blue: ['#599fd8', '#5fa5df', '#166297'],
+    violet: ['#d387c2', '#d487c2', '#8c457d']
+  };
+  var PALETTE_NAMES = Object.freeze(Object.keys(PALETTE));
+  function hexToLab(hex) {
+    var h = String(hex == null ? '' : hex).trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3,4}$/i.test(h)) h = h.replace(/./g, '$&$&');
+    if (!/^[0-9a-f]{6}([0-9a-f]{2})?$/i.test(h)) return null;
+    var c = [0, 2, 4].map(function (i) {
+      var v = parseInt(h.substr(i, 2), 16) / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    var l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+    var m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+    var s = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+    return [
+      0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    ];
+  }
+  var paletteLab = null;
+  function nearest(hex) {
+    var p = hexToLab(hex);
+    if (!p) return null;
+    if (!paletteLab) {
+      paletteLab = PALETTE_NAMES.map(function (n) { return { name: n, labs: PALETTE[n].map(hexToLab) }; });
+    }
+    var best = null, bd = Infinity;
+    paletteLab.forEach(function (e) {
+      e.labs.forEach(function (q) {
+        var dl = (p[0] - q[0]) * 0.35, da = p[1] - q[1], db = p[2] - q[2];
+        var d = dl * dl + da * da + db * db;
+        if (d < bd) { bd = d; best = e.name; }
+      });
+    });
+    return best;
+  }
 
   /* ---------------------------------------------------------------- init */
   function init(root) {
@@ -1368,12 +1476,16 @@
   }
 
   var api = {
-    version: '0.2.0',
+    version: '0.3.0',
     init: init,
     refresh: refresh,
     toast: toast,
     theme: theme,
-    dialog: { open: openDialog, close: closeDialog },
+    dialog: {
+      open: function (ref, opener) { return openDialog(ref, opener); },
+      close: function (ref, value) { closeDialog(ref, value, false); }
+    },
+    palette: { names: PALETTE_NAMES, nearest: nearest },
     reducedMotion: reduced
   };
   window.Magik = api;

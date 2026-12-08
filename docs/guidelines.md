@@ -16,6 +16,10 @@ When a rule and a product need collide, the order of authority is: accessibility
 - **Extended colours are for data and status only**: tags, status labels, charts, syntax. Never for chrome, backgrounds of sections, or decoration.
 - **All colour comes from tokens.** No literal hex in product CSS.
 
+### Tokens
+- **Colour always through tokens; spacing through tokens where a step exists.** The steps are `--mg-space-1…9` (4 to 128px) and the fine steps the components use, `--mg-space-fine-6`, `-10`, `-14`, `-18`, `-20`, `-22`, `-28`. A value between steps (a 1px nudge, an optical offset) may stay literal.
+- **Change density on the tokens, on your root.** A product may re-declare density and spacing tokens (`--mg-row`, `--mg-control-*`, `--mg-section`, `--mg-rail`, `--mg-measure`) on its root element, within the Adjustable ranges below. Never colour tokens. The one place colour tokens are re-declared is the system's own print block in `base.css`: every theme prints black on white.
+
 ### Depth
 - Depth is **surface tone plus a 1px line**. `bg` → `surface` → `surface-2`, each step one layer up.
 - No shadows, gradients, blur, glow or translucency (the dialog scrim is the single exception).
@@ -31,6 +35,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 
 ### Marks
 - **`^`** in accent is the brand mark and the "current" marker. Use it for: the wordmark, the current nav item, section kickers, row hover, list bullets. Nowhere else.
+- A site with its own logo keeps its logo. There `^` is only the "current" marker, not a second wordmark.
 - **Section rule** `──┤ LABEL ├──` separates page sections. One per section, label in Sans.
 - **Registration `+`** marks sit on the corners of at most one or two framed objects per view.
 
@@ -55,8 +60,10 @@ When a rule and a product need collide, the order of authority is: accessibility
 |---|---|---|---|
 | Grey temperature | cool | cool or warm (`data-mg-temp="warm"`) | One temperature per product. |
 | Theme | dark | dark or light | Ship both when you can; dark is the reference. |
-| Density | 44px rows, 34px controls (28px small) | rows 36–48px, controls 28–36px (24px only inside chips and dense rows) | Tools go denser, sites go looser. Change the tokens, not individual components. |
-| Page whitespace | 136px between sections | 72–160px | Sites only. |
+| Density | 44px rows, 34px controls (28px small) | rows 36–48px, controls 28–36px (24px only inside chips and dense rows) | Tools go denser, sites go looser. Re-declare `--mg-row` and `--mg-control-*` on your root, not sizes on individual components. |
+| Page whitespace | 136px between sections (`--mg-section`) | 72–160px | Sites only. A dense personal site: `.site { --mg-section: 88px; }` |
+| Sidebar width | 216px (`--mg-rail`) | 200–280px | One width per product. |
+| Line length | 680px (`--mg-measure`), 760px under `.mg-reading` | 560–840px | Prose and documents. `.mg-reading` also sets running text to 16/27. |
 | Display size | `--mg-text-display` | up to 1.5× on a site hero | Weight stays 300–400. |
 | Accent shades | `--mg-accent` | any step of `--mg-accent-100…900` | For hover/pressed, soft backgrounds and charts. Same hue only. |
 | Accent frequency | one moment per view | zero to three | A site hero may use it a little more; an app screen should sit near one. |

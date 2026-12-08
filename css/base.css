@@ -1,3 +1,4 @@
+/* magik-design-system 0.3.0 */
 /* Magik Design System · base (opt-in)
    Applies only inside an element with class "mg" (usually <html class="mg"> or <body class="mg">).
    Everything is wrapped in :where(), so specificity is zero and any utility or component wins.
@@ -8,14 +9,19 @@
   background-color: var(--mg-bg);
   color: var(--mg-ink-2);
   font-family: var(--mg-font-sans);
-  font-size: var(--mg-text-ui);
   font-weight: var(--mg-weight-regular);
-  line-height: var(--mg-leading-ui);
-  letter-spacing: var(--mg-tracking-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+/* The text size goes on body, never on <html>: the root keeps the visitor's own font size, so
+   rem units (yours, Tailwind's) follow their browser setting. .mg-reading switches the tokens. */
+:where(.mg:not(html)),
+:where(html.mg) :where(body) {
+  font-size: var(--mg-text-base);
+  line-height: var(--mg-leading-base);
+  letter-spacing: var(--mg-tracking-ui);   /* em: computed against the body size, not the root */
 }
 :where(.mg),
 :where(.mg) *,
@@ -139,10 +145,60 @@
 :where(.mg) ::-webkit-scrollbar-thumb:hover { background-color: var(--mg-mute); }
 :where(.mg)::-webkit-scrollbar-corner,
 :where(.mg) ::-webkit-scrollbar-corner { background: transparent; }
+/* textarea grip: two 1px diagonals drawn with hard colour stops (no visible gradient; Chrome
+   ignores size and borders on the resizer would merge with the field's own border) */
+:where(.mg) ::-webkit-resizer {
+  background:
+    linear-gradient(135deg, transparent 0 52%, var(--mg-line-strong) 52% 58%, transparent 58% 70%,
+      var(--mg-line-strong) 70% 76%, transparent 76%) no-repeat;
+}
 @supports not selector(::-webkit-scrollbar) {
   :where(.mg) { scrollbar-color: var(--mg-line-strong) transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :where(.mg) { scroll-behavior: auto; }
+  :where(.mg) :where(a:not([class])) { transition: none; }
+}
+
+/* ---- print: black on white ----
+   The one place the system re-declares colour tokens. Every theme and every data-theme island
+   prints as plain paper; !important on the tokens beats the theme selectors at any specificity.
+   .mg-noprint hides an element on paper (navigation, toolbars, composers); ASCII fields, which are
+   decoration, are hidden too. Code wraps instead of being cut at the margin. */
+@media print {
+  :where(.mg),
+  :where(.mg) :where([data-theme], [data-mg-temp]) {
+    --mg-scheme: light !important;
+    --mg-bg: #ffffff !important;
+    --mg-surface: #ffffff !important;
+    --mg-surface-2: #f2f3f5 !important;
+    --mg-paper: #ffffff !important;
+    --mg-line: #c9cdd3 !important;
+    --mg-line-strong: #8e939b !important;
+    --mg-ink: #000000 !important;
+    --mg-ink-2: #1b1c1f !important;
+    --mg-mute: #4f545c !important;
+    --mg-accent-text: #c1004b !important;
+    --mg-c-red: #a62f49 !important;
+    --mg-c-orange: #8d5000 !important;
+    --mg-c-yellow: #7b5c00 !important;
+    --mg-c-green: #486900 !important;
+    --mg-c-cyan: #006b79 !important;
+    --mg-c-blue: #166297 !important;
+    --mg-c-violet: #8c457d !important;
+    --mg-frame: #ffffff !important;
+    --mg-panel: #ffffff !important;
+    --mg-raised: #ffffff !important;
+    --mg-selected: #f2f3f5 !important;
+    --mg-field: #ffffff !important;
+    --mg-code-bg: #ffffff !important;
+  }
+  .mg-noprint,
+  .mg-toasts,
+  .mg-ascii--field { display: none !important; }
+  :where(.mg) :where(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+  :where(.mg) :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: avoid; }
+  :where(.mg) :where(p) { orphans: 3; widows: 3; }
+  :where(.mg) pre:not(.mg-ascii__art) { white-space: pre-wrap !important; overflow: visible !important; }
 }

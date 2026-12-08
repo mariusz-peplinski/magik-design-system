@@ -1,3 +1,4 @@
+/* magik-design-system 0.3.0 */
 /* Magik Design System · tokens
    Custom properties only. Nothing here styles an element.
 
@@ -52,8 +53,18 @@
   --mg-text-micro: 11px;                               /* kbd, counts, notches */
   --mg-text-mono: 12.5px;                              /* IDs, times, numbers */
   --mg-leading-mono: 20px;
+  --mg-text-base: var(--mg-text-ui);                   /* running text under .mg (on body, never on <html>) */
+  --mg-leading-base: var(--mg-leading-ui);             /* .mg-reading switches both to body 16/27 */
+  --mg-measure: 680px;                                 /* line length of .mg-prose */
+  --mg-measure-reading: 760px;                         /* line length of .mg-prose inside .mg-reading */
+  --mg-ascii-size-sm: 10px;                            /* ASCII art: plates and fields */
+  --mg-ascii-leading-sm: 12px;
+  --mg-ascii-size-md: 12px;
+  --mg-ascii-leading-md: 14px;
+  --mg-ascii-size: var(--mg-ascii-size-md);            /* .mg-ascii--sm switches to the sm step */
+  --mg-ascii-leading: var(--mg-ascii-leading-md);
 
-  /* space */
+  /* space: the scale 1–9, then the fine steps the components use inside controls and rows */
   --mg-space-1: 4px;
   --mg-space-2: 8px;
   --mg-space-3: 12px;
@@ -63,6 +74,13 @@
   --mg-space-7: 48px;
   --mg-space-8: 64px;
   --mg-space-9: 128px;
+  --mg-space-fine-6: 6px;
+  --mg-space-fine-10: 10px;
+  --mg-space-fine-14: 14px;
+  --mg-space-fine-18: 18px;
+  --mg-space-fine-20: 20px;
+  --mg-space-fine-22: 22px;
+  --mg-space-fine-28: 28px;
   --mg-section: 136px;        /* between page sections on a site */
 
   /* radii: no pills, no circles */
@@ -78,7 +96,8 @@
   --mg-row: 44px;             /* table row */
   --mg-row-head: 38px;        /* table header */
   --mg-tab-h: 46px;
-  --mg-rail: 216px;           /* sidebar width */
+  --mg-rail: 216px;           /* sidebar width; adjustable 200–280px */
+  --mg-drawer: 320px;         /* off-canvas drawer width (capped at the viewport minus 48px) */
   --mg-detail: 360px;         /* detail panel width */
   --mg-inset: 10px;           /* gap between a layer and its parent's edge */
   --mg-wrap: 1232px;          /* page content width */

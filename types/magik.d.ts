@@ -40,10 +40,22 @@ export interface MagikToastHandle {
 }
 
 export interface MagikDialogApi {
-  /** showModal() with the fade/scale; focus returns to `opener` (or the active element) on close. */
+  /** showModal() with the entry animation (.mg-dialog, .mg-palette, .mg-drawer); focuses
+   *  [data-mg-autofocus] or [autofocus] inside; focus returns to `opener` (or the active element) on close. */
   open(dialog: MagikTarget, opener?: Element | null): HTMLDialogElement | null;
-  /** Close with the fade/scale; `value` becomes the dialog's returnValue. The native `close` event fires afterwards. */
+  /** Close with the exit animation; `value` becomes the dialog's returnValue. The native `close`
+   *  event fires afterwards. Closes even while data-mg-busy is set (only user closes are blocked). */
   close(dialog: MagikTarget, value?: string | null): void;
+}
+
+/** The seven extended palette colours, in order. */
+export type MagikPaletteName = 'red' | 'orange' | 'yellow' | 'green' | 'cyan' | 'blue' | 'violet';
+
+export interface MagikPaletteApi {
+  /** ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet'] (frozen). */
+  readonly names: readonly MagikPaletteName[];
+  /** The palette colour closest to a hex colour ('#e5604f', 'e5604f', '#e56'); null if not a hex colour. */
+  nearest(hex: string): MagikPaletteName | null;
 }
 
 export interface MagikApi {
@@ -56,6 +68,7 @@ export interface MagikApi {
   toast(message: string, options?: MagikToastOptions | MagikToastTone): MagikToastHandle | null;
   readonly theme: MagikThemeApi;
   readonly dialog: MagikDialogApi;
+  readonly palette: MagikPaletteApi;
   /** True when prefers-reduced-motion: reduce matches. */
   reducedMotion(): boolean;
 }
