@@ -55,7 +55,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 |---|---|---|---|
 | Grey temperature | cool | cool or warm (`data-mg-temp="warm"`) | One temperature per product. |
 | Theme | dark | dark or light | Ship both when you can; dark is the reference. |
-| Density | 44px rows, 34px controls (28px small) | rows 36–48px, controls 28–36px | Tools go denser, sites go looser. Change the tokens, not individual components. |
+| Density | 44px rows, 34px controls (28px small) | rows 36–48px, controls 28–36px (24px only inside chips and dense rows) | Tools go denser, sites go looser. Change the tokens, not individual components. |
 | Page whitespace | 136px between sections | 72–160px | Sites only. |
 | Display size | `--mg-text-display` | up to 1.5× on a site hero | Weight stays 300–400. |
 | Accent shades | `--mg-accent` | any step of `--mg-accent-100…900` | For hover/pressed, soft backgrounds and charts. Same hue only. |

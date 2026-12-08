@@ -295,7 +295,7 @@ body { overflow-x: clip; }
     </div>
     <article class="mg-prose" aria-labelledby="post-t">
       <p class="mg-prose__meta">6 December 2026 · release 0.9 “Źdźbło” · 4 min read</p>
-      <h2 id="post-t">Search finally understands diacritics</h2>
+      <h2 class="mg-prose__title" id="post-t">Search finally understands diacritics</h2>
       <p>Until now the query “zolc” did not find “żółć”, and “Lodz” missed “Łódź”. From 0.9 the search compares text after folding characters to their base form, so both spellings find both.</p>
       <p>The API filters changed too: <code>?q=</code> accepts either spelling. The details, with the list of exceptions, are in the <a href="index.html">search documentation</a>.</p>
       <h3>What else changed</h3>

@@ -1,16 +1,20 @@
 {
   "name": "magik-design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Monochrome, dark-first, ASCII-friendly design system for sites and web apps. Plain CSS tokens and components, one small vanilla JS file, no build step.",
   "license": "MIT",
   "main": "js/magik.js",
   "style": "magik.css",
+  "types": "types/magik.d.ts",
   "files": [
     "magik.css",
     "css/",
     "fonts/",
     "js/",
     "tokens/",
+    "types/",
+    "demo/",
+    "scripts/",
     "docs/",
     "AGENTS.md"
   ],
@@ -27,11 +31,17 @@
   "author": "Mariusz Peplinski",
   "repository": "github:mariusz-peplinski/magik-design-system",
   "exports": {
-    ".": "./js/magik.js",
+    ".": {
+      "types": "./types/magik.d.ts",
+      "default": "./js/magik.js"
+    },
     "./magik.css": "./magik.css",
     "./css/*": "./css/*",
     "./fonts/*": "./fonts/*",
     "./js/*": "./js/*",
-    "./tokens.json": "./tokens/tokens.json"
+    "./types/*": "./types/*",
+    "./tokens.json": "./tokens/tokens.json",
+    "./tokens/tokens.json": "./tokens/tokens.json",
+    "./package.json": "./package.json"
   }
 }

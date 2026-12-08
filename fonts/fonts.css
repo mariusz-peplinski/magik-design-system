@@ -1,6 +1,10 @@
 /* Magik Design System · fonts
    IBM Plex Sans (300, 400, 400 italic, 500, 600) and IBM Plex Mono (400, 500), bundled as woff2.
    SIL Open Font License 1.1, see OFL.txt. No CDN: works from file://, Vite and Electron.
+   Sans is font version 3.005 (npm @ibm/plex-sans@1.1.0, fonts/complete/woff2), unmodified. Do not
+   upgrade to 3.006 (@ibm/plex-sans@2.0.0): its `mark` feature treats the spacing accents ` ´ ¨ ˜
+   as combining marks, so "`merge`" renders as "mergè". 3.005 has the same metrics and features.
+   Mono is font version 2.005.
    Coverage: Latin incl. Polish (ą ć ę ł ń ó ś ź ż). Mono also has box drawing (U+2500–257F),
    block elements (▁…█ ░▒▓ ▖▗▘▝), arrows ← ↑ → ↓ and ✓ × » · …; neither font has braille,
    ✕ (U+2715), ⋯, ‖, ■ □ ◆ ◇ ▲ or ●. Sans has no box drawing or blocks: set ASCII in mono. */

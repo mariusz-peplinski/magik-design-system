@@ -71,6 +71,7 @@
   --mg-radius-panel: 4px;     /* panels, window, dialog, palette */
 
   /* sizes */
+  --mg-control-xs: 24px;      /* controls inside chips and dense rows */
   --mg-control-sm: 28px;
   --mg-control-md: 34px;
   --mg-input-h: 36px;

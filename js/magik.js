@@ -6,6 +6,9 @@
      innerHTML) works without any call. Things that need to touch the DOM once (sliding indicators,
      ASCII renderers, spinners, character bars, registration marks) are set up by Magik.init(root):
      call it after rendering new markup, for example in a React effect. It is idempotent.
+   - Sliding indicators re-measure by themselves after clicks, keys, change/input events, mutations
+     and resizes. If state changes with none of those (a controlled radio's checked property set
+     from a store), call Magik.refresh(root) after the render.
    - Without this file every component still works with CSS alone, except opening <dialog> modals
      and filtering the command palette.
    - All motion stops under prefers-reduced-motion: ASCII and spinners stay on their first frame,
@@ -17,6 +20,7 @@
    data-mg-indicator="off"  data-mg-ascii="field|plate|trace"  data-mg-target  data-mg-live
    data-mg-bar="0..100|indeterminate"  data-mg-cells  data-mg-spark="1,2,3"  data-mg-blockchart
    data-mg-reg  data-mg-frames  data-mg-interval  data-mg-paused  data-mg-backdrop="static"
+   data-mg-step="-1|1" (stepper buttons)
 
    Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
    magik:toggle  magik:open                                                                         */
@@ -128,6 +132,7 @@
     sizeFns.forEach(function (fns, el) {
       if (!el.isConnected) { if (ro) ro.unobserve(el); sizeFns.delete(el); }
     });
+    indicators.forEach(function (rec) { if (!rec.box.isConnected) indicators.delete(rec); });
   }
 
   /* ---------------------------------------------------------------- live clock */
@@ -330,6 +335,10 @@
       }
     }
   };
+  /* Frameworks (React, Vue) often change state through DOM properties (input.checked) or after the
+     event, so the indicator re-measures on the next frame after any click/key/change/input inside
+     the group, on any relevant mutation, on resize, and whenever Magik.refresh() is called. */
+  var indicators = new Set();
   function initIndicator(box, kind) {
     if (box.getAttribute('data-mg-indicator') === 'off') return;
     var cfg = KINDS[kind];
@@ -340,7 +349,15 @@
       ind.setAttribute('aria-hidden', 'true');
       box.appendChild(ind);
     }
-    var first = true, hover = null;
+    var first = true, hover = null, queued = false;
+    function later() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (box.isConnected) safe('indicator', function () { sync(false); });
+      });
+    }
     function place(el, instant) {
       if (!el || !el.getClientRects().length) { ind.style.opacity = '0'; return; }
       var jump = instant || first || reduced();
@@ -356,13 +373,22 @@
         first = false;
       }
     }
-    function sync(instant) { place(hover && hover.isConnected ? hover : cfg.current(box), instant); }
+    function sync(instant) {
+      if (ind.parentNode !== box) box.appendChild(ind); /* a re-render dropped it */
+      place(hover && hover.isConnected ? hover : cfg.current(box), instant);
+    }
     sync(true);
+    indicators.add({ box: box, sync: sync });
     onSize(box, function () { sync(true); });
-    new MutationObserver(function () { sync(false); }).observe(box, {
-      subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current', 'class', 'hidden']
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].target !== ind) { later(); return; }
+      }
+    }).observe(box, {
+      subtree: true, childList: true, characterData: true, attributes: true,
+      attributeFilter: ['aria-selected', 'aria-current', 'aria-checked', 'aria-pressed', 'checked', 'class', 'hidden', 'disabled']
     });
-    if (kind === 'seg') box.addEventListener('change', function () { sync(false); });
+    ['click', 'keyup', 'change', 'input'].forEach(function (t) { box.addEventListener(t, later); });
     if (kind === 'side') {
       box.addEventListener('mouseover', function (e) {
         var a = e.target.closest('.mg-sidebar__link');
@@ -740,6 +766,22 @@
         copyLabels.delete(b);
       }, 1600);
     }, function () { toast('Could not copy. Select the text by hand.', 'error'); });
+  }
+
+  /* ---------------------------------------------------------------- stepper */
+  /* .mg-stepper buttons with data-mg-step="-1" / "1" step the group's number input, then fire input
+     and change (bubbling), so framework onChange handlers see it. */
+  function step(btn) {
+    var box = btn.closest('.mg-stepper');
+    var input = box && box.querySelector('input.mg-stepper__value');
+    if (!input || input.disabled || input.readOnly) return;
+    var by = num(btn, 'data-mg-step', 1), n = Math.round(Math.abs(by)) || 1, before = input.value;
+    try {
+      if (by < 0) input.stepDown(n); else input.stepUp(n);
+    } catch (e) { return; } /* step="any" or a non-number input */
+    if (input.value === before) return; /* already at min / max */
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   /* ---------------------------------------------------------------- actions + hotkeys */
@@ -1190,6 +1232,8 @@
       }
       var tr = t.closest('table[data-mg-select] > tbody > tr');
       if (tr && !tr.hidden) selectRow(tr.closest('table'), tr, false);
+      var st = t.closest('[data-mg-step]');
+      if (st && !isDisabled(st)) step(st);
     });
   });
 
@@ -1309,9 +1353,24 @@
     return api;
   }
 
+  /* Re-measure after a framework changed state without an event or attribute the script can see
+     (for example a controlled radio's checked property, or a group that was re-mounted). Runs init
+     first, so new groups inside root are set up too. Omit root to refresh the whole document. */
+  function refresh(root) {
+    root = typeof root === 'string' ? resolve(root) : (root || doc);
+    if (!root) return api;
+    init(root);
+    indicators.forEach(function (rec) {
+      if (!rec.box.isConnected) { indicators.delete(rec); return; }
+      if (root === doc || root.contains(rec.box) || rec.box.contains(root)) safe('refresh', function () { rec.sync(false); });
+    });
+    return api;
+  }
+
   var api = {
-    version: '0.1.0',
+    version: '0.2.0',
     init: init,
+    refresh: refresh,
     toast: toast,
     theme: theme,
     dialog: { open: openDialog, close: closeDialog },

@@ -15,10 +15,10 @@ Monochrome, dark-first UI with one accent (`#ff0066`), IBM Plex Sans + Mono, 3â€
 
 ## How to work
 
-1. **Look first.** Open `demo/app.html` or `demo/site.html` in a browser (or read the source) before writing anything. Match that, not your idea of a dark UI.
+1. **Look first.** Open `demo/app.html` or `demo/site.html` in a browser (or read the source) before writing anything. Match that, not your idea of a dark UI. In a project that installed the package they are at `node_modules/magik-design-system/demo/` (`index.html` is the component catalogue) and open straight from disk. Install with the pinned HTTPS URL from [docs/install.md](docs/install.md), not the `github:` shorthand.
 2. **Install, do not copy values.** Import `magik.css`; put `class="mg"` on `<html>`. Never paste hex values or re-declare tokens in the product.
 3. **Replace, do not layer.** Remove the product's old colours, radii, shadows, fonts and component styles as you go. A restyle that leaves the old theme underneath is not done.
-4. **Use the components.** Buttons, fields, tabs, tables, status labels, dialogs, menus, toasts already exist. Compose them. Write new CSS only for layout and for things the library does not have, and build those from tokens.
+4. **Use the components.** Buttons, fields, tabs, tables, status labels, dialogs, menus, toasts, cards, chips, steppers, disclosures, and chat messages and a composer already exist; rendered Markdown goes in `mg-prose` (`mg-prose--dense` for chat answers). Compose them. Write new CSS only for layout and for things the library does not have, and build those from tokens.
 5. **Keep behaviour.** A restyle changes markup classes and CSS. It does not change features, data flow, shortcuts or copy, unless asked.
 6. **Check it in a browser**, dark and light, at a narrow width, with the keyboard. Take a screenshot and compare it with the demo.
 

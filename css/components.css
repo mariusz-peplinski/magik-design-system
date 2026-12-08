@@ -12,6 +12,21 @@
 :where([class^="mg-"], [class*=" mg-"])::after {
   box-sizing: border-box;
 }
+/* scroll areas in and inside components (a Markdown table in .mg-prose, say): same
+   one-mechanism-per-engine rule as base.css, so they look right without class="mg" on the root */
+:where([class^="mg-"], [class*=" mg-"], [class^="mg-"] *, [class*=" mg-"] *)::-webkit-scrollbar { width: 10px; height: 10px; }
+:where([class^="mg-"], [class*=" mg-"], [class^="mg-"] *, [class*=" mg-"] *)::-webkit-scrollbar-track { background: transparent; }
+:where([class^="mg-"], [class*=" mg-"], [class^="mg-"] *, [class*=" mg-"] *)::-webkit-scrollbar-thumb {
+  background-color: var(--mg-line-strong);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: var(--mg-radius-control);
+}
+:where([class^="mg-"], [class*=" mg-"], [class^="mg-"] *, [class*=" mg-"] *)::-webkit-scrollbar-thumb:hover { background-color: var(--mg-mute); }
+:where([class^="mg-"], [class*=" mg-"], [class^="mg-"] *, [class*=" mg-"] *)::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  :where([class^="mg-"], [class*=" mg-"]) { scrollbar-color: var(--mg-line-strong) transparent; }
+}
 :where([class^="mg-"], [class*=" mg-"])[hidden],
 :where(.mg-table) :where(tr, td, th)[hidden] { display: none !important; }
 
@@ -393,6 +408,7 @@
 .mg-leader {
   display: flex;
   flex: 1 1 0;
+  width: 0; /* the dot string must not set the row's min-content width (it would widen grids) */
   min-width: 12px;
   overflow: hidden;
 }
@@ -476,6 +492,7 @@
 .mg-btn:active:not(:disabled, [aria-disabled="true"]),
 .mg-btn.is-active { transform: translateY(1px) scale(.98); }
 .mg-btn--sm { height: var(--mg-control-sm); padding: 0 10px; gap: 6px; font-size: 12.5px; }
+.mg-btn--xs { height: var(--mg-control-xs); padding: 0 8px; gap: 4px; font-size: 12px; }
 .mg-btn__glyph {
   display: inline-block;
   min-width: 1em;
@@ -535,8 +552,20 @@
   cursor: not-allowed;
   transform: none;
 }
+/* ghost and icon buttons say "disabled" by colour only, so dense rows stay quiet */
+.mg-btn--ghost:disabled,
+.mg-btn--ghost[aria-disabled="true"],
+.mg-btn--ghost.is-disabled { border-color: transparent; }
+.mg-btn--icon:disabled,
+.mg-btn--icon[aria-disabled="true"],
+.mg-btn--icon.is-disabled { border-style: solid; }
+.mg-btn--icon:not(.mg-btn--primary, .mg-btn--secondary, .mg-btn--danger):disabled,
+.mg-btn--icon:not(.mg-btn--primary, .mg-btn--secondary, .mg-btn--danger)[aria-disabled="true"],
+.mg-btn--icon:not(.mg-btn--primary, .mg-btn--secondary, .mg-btn--danger).is-disabled { border-color: transparent; }
 .mg-btn--icon { width: var(--mg-control-md); padding: 0; }
 .mg-btn--icon.mg-btn--sm { width: var(--mg-control-sm); }
+.mg-btn--icon.mg-btn--xs { width: var(--mg-control-xs); }
+.mg-btn--icon.mg-btn--xs .mg-btn__glyph { font-size: 13px; }
 .mg-btn--icon .mg-btn__glyph { font-size: 15px; }
 
 /* small CSS chevron (no glyph) */
@@ -586,7 +615,7 @@
 }
 
 /* ==========================================================================
-   Forms
+   Forms: fields, select, search, checkbox, radio, switch, segmented, chip, stepper
    ========================================================================== */
 .mg-field { display: grid; gap: 9px; align-content: start; min-width: 0; }
 .mg-label {
@@ -657,6 +686,13 @@
   font-size: 13px;
   border-bottom-color: var(--mg-line);
 }
+.mg-input--xs {
+  height: var(--mg-control-xs);
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  border-bottom-color: var(--mg-line);
+}
 .mg-input--textarea {
   height: auto;
   min-height: 96px;
@@ -684,6 +720,9 @@
 .mg-select--sm { flex: none; }
 .mg-select--sm > .mg-input { width: auto; padding-right: 30px; }
 .mg-select--sm::after { right: 11px; }
+.mg-select--xs { flex: none; }
+.mg-select--xs > .mg-input { width: auto; padding-right: 22px; }
+.mg-select--xs::after { right: 8px; width: 5px; height: 5px; }
 
 /* search field with a key hint */
 .mg-search { position: relative; min-width: 0; }
@@ -930,6 +969,166 @@
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-mark);
 }
+
+/* Chip: a 34px framed item in a row of choices: a tag square, a label, an optional count or
+   measure, optional inline controls (an --xs select or stepper) and a remove ×. As a <button> with
+   aria-pressed it is a toggle (filters, attachments, options).
+   <span class="mg-chip mg-chip--cyan"><span class="mg-chip__tag" aria-hidden="true"></span>
+   <span class="mg-chip__label">database</span><span class="mg-chip__meta">12</span>
+   <button class="mg-chip__remove" type="button" aria-label="Remove database">×</button></span> */
+.mg-chip {
+  --mg-chip-c: var(--mg-mute);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mg-space-2);
+  height: var(--mg-control-md);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px;
+  border: var(--mg-line-w) solid var(--mg-line-strong);
+  border-radius: var(--mg-radius-control);
+  background: transparent;
+  color: var(--mg-ink);
+  font: var(--mg-weight-regular) 13px / 1 var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--mg-dur-fast) var(--mg-ease), background-color var(--mg-dur-fast) var(--mg-ease),
+              color var(--mg-dur-fast) var(--mg-ease);
+}
+.mg-chip:has(> .mg-chip__remove, > .mg-select, > .mg-stepper, > .mg-btn) { padding-right: 4px; }
+/* 28px, for option rows next to --xs controls (the composer) */
+.mg-chip--sm { height: var(--mg-control-sm); gap: 6px; padding: 0 8px; font-size: 12.5px; }
+.mg-chip--sm:has(> .mg-chip__remove, > .mg-select, > .mg-stepper, > .mg-btn) { padding-right: 2px; }
+.mg-chip--red { --mg-chip-c: var(--mg-c-red); }
+.mg-chip--orange { --mg-chip-c: var(--mg-c-orange); }
+.mg-chip--yellow { --mg-chip-c: var(--mg-c-yellow); }
+.mg-chip--green { --mg-chip-c: var(--mg-c-green); }
+.mg-chip--cyan { --mg-chip-c: var(--mg-c-cyan); }
+.mg-chip--blue { --mg-chip-c: var(--mg-c-blue); }
+.mg-chip--violet { --mg-chip-c: var(--mg-c-violet); }
+.mg-chip__tag { flex: none; width: 8px; height: 8px; background: var(--mg-chip-c); }
+.mg-chip__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mg-chip__meta { flex: none; color: var(--mg-ink-2); font: var(--mg-weight-regular) 12px / 1 var(--mg-font-mono); letter-spacing: 0; }
+.mg-chip .mg-input--xs { border-color: var(--mg-line); background: transparent; }
+/* a chip that is itself a button: hover by line, pressed by fill */
+button.mg-chip,
+a.mg-chip { cursor: pointer; }
+button.mg-chip:hover:not(:disabled),
+a.mg-chip:hover,
+.mg-chip.is-hover { border-color: var(--mg-ink-2); }
+.mg-chip[aria-pressed="true"],
+.mg-chip.is-selected { background: var(--mg-press); border-color: var(--mg-ink-2); }
+.mg-chip:focus-visible,
+.mg-chip.is-focus { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 2px; }
+.mg-chip:disabled,
+.mg-chip[aria-disabled="true"],
+.mg-chip.is-disabled { border-color: var(--mg-line); color: var(--mg-mute); cursor: not-allowed; }
+.mg-chip:disabled .mg-chip__tag,
+.mg-chip[aria-disabled="true"] .mg-chip__tag,
+.mg-chip.is-disabled .mg-chip__tag { opacity: 0.45; }
+.mg-chip:disabled .mg-chip__meta,
+.mg-chip[aria-disabled="true"] .mg-chip__meta,
+.mg-chip.is-disabled .mg-chip__meta { color: var(--mg-mute); }
+.mg-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--mg-control-xs);
+  height: var(--mg-control-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mg-radius-mark);
+  background: transparent;
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) 15px / 1 var(--mg-font-sans);
+  cursor: pointer;
+  transition: background-color var(--mg-dur-fast) var(--mg-ease), color var(--mg-dur-fast) var(--mg-ease);
+}
+.mg-chip__remove:hover,
+.mg-chip__remove.is-hover { background: var(--mg-hover); color: var(--mg-ink); }
+.mg-chip__remove:focus-visible { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 0; }
+.mg-chip__remove:disabled { color: var(--mg-mute); background: none; cursor: not-allowed; }
+
+/* Stepper: − value +. Put data-mg-step="-1" / "1" on the buttons and js/magik.js steps the number
+   input (stepUp/stepDown, then input and change events), or handle the clicks yourself.
+   <span class="mg-stepper" role="group" aria-label="Retries">
+   <button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer retries">−</button>
+   <input class="mg-stepper__value" type="number" value="3" min="0" max="9" aria-label="Retries">
+   <button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More retries">+</button></span>
+   Sizes: default 34px, --sm 28px, --xs 24px (inside chips). */
+.mg-stepper {
+  --mg-stepper-h: var(--mg-control-md);
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  width: fit-content; /* never stretched by a grid or column parent (.mg-field) */
+  height: var(--mg-stepper-h);
+  margin: 0;
+  border: var(--mg-line-w) solid var(--mg-line-strong);
+  border-radius: var(--mg-radius-control);
+  background: transparent;
+  color: var(--mg-ink);
+  vertical-align: middle;
+}
+.mg-stepper--sm { --mg-stepper-h: var(--mg-control-sm); }
+.mg-stepper--xs { --mg-stepper-h: var(--mg-control-xs); border-color: var(--mg-line); }
+.mg-stepper__btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--mg-stepper-h) - 2px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) 15px / 1 var(--mg-font-sans);
+  cursor: pointer;
+  transition: background-color var(--mg-dur-fast) var(--mg-ease), color var(--mg-dur-fast) var(--mg-ease);
+}
+.mg-stepper__btn:first-child { border-radius: var(--mg-radius-mark) 0 0 var(--mg-radius-mark); }
+.mg-stepper__btn:last-child { border-radius: 0 var(--mg-radius-mark) var(--mg-radius-mark) 0; }
+.mg-stepper__btn:hover:not(:disabled),
+.mg-stepper__btn.is-hover { background: var(--mg-hover); color: var(--mg-ink); }
+.mg-stepper__btn:active:not(:disabled) { background: var(--mg-press); }
+.mg-stepper__btn:focus-visible { position: relative; outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 0; }
+.mg-stepper__btn:disabled { color: var(--mg-mute); cursor: not-allowed; }
+.mg-stepper__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5ch;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-inline: var(--mg-line-w) solid var(--mg-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mg-ink);
+  font: var(--mg-weight-regular) var(--mg-text-mono) / 1 var(--mg-font-mono);
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.mg-stepper__value::-webkit-inner-spin-button,
+.mg-stepper__value::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mg-stepper__value:focus-visible { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: -1px; }
+.mg-stepper__value:disabled { color: var(--mg-mute); }
+.mg-stepper--sm .mg-stepper__btn { font-size: 14px; }
+.mg-stepper--xs .mg-stepper__btn { font-size: 13px; }
+.mg-stepper--xs .mg-stepper__value { width: 4ch; font-size: 11.5px; }
 
 /* ==========================================================================
    Status: labels, tags, counts, alerts, toasts, progress
@@ -1200,6 +1399,7 @@
 .mg-nav__toggle { display: none; }
 @media (max-width: 760px) {
   .mg-nav__links { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }
+  .mg-nav__links::-webkit-scrollbar { display: none; }
   .mg-nav__toggle[aria-expanded] { display: inline-flex; }
   .mg-nav:has(.mg-nav__toggle[aria-expanded="false"]) .mg-nav__links { display: none; }
   .mg-nav:has(.mg-nav__toggle[aria-expanded="true"]) .mg-nav__links {
@@ -1412,6 +1612,9 @@
   animation: mg-pop var(--mg-dur-base) var(--mg-ease-out);
 }
 .mg-menu__list--end { right: 0; left: auto; transform-origin: top right; }
+/* opens upward: for menus in a dialog footer or a composer at the bottom of the screen */
+.mg-menu__list--up { top: auto; bottom: calc(100% + 6px); transform-origin: bottom left; }
+.mg-menu__list--up.mg-menu__list--end { transform-origin: bottom right; }
 .mg-menu--static .mg-menu__list { position: static; z-index: auto; width: 228px; max-width: 100%; animation: none; }
 .mg-menu__item {
   display: grid;
@@ -1469,7 +1672,7 @@
 }
 
 /* ==========================================================================
-   Data: table, key–value list, run log, empty state, code, prose, timeline
+   Data: table, key–value list, run log, empty state, code, prose, timeline, card, disclosure
    ========================================================================== */
 /* Table with 44px rows. Wrap it in .mg-table-wrap (horizontal scroll + container queries).
    .mg-table--interactive: hover rows, ^ in the first cell, the current row (aria-current="true")
@@ -1478,7 +1681,6 @@
   container: mg-table / inline-size;
   min-width: 0;
   overflow-x: auto;
-  scrollbar-color: var(--mg-line-strong) transparent;
 }
 .mg-table {
   width: 100%;
@@ -1689,7 +1891,6 @@
   font: var(--mg-weight-regular) 13px / 21px var(--mg-font-mono);
   letter-spacing: 0;
   color: var(--mg-ink-2);
-  scrollbar-color: var(--mg-line-strong) transparent;
 }
 .mg-code__pre:has(.mg-code__line) { padding-left: 0; }
 .mg-code__line::before {
@@ -1708,43 +1909,87 @@
 .mg-tk-com { color: var(--mg-mute); }
 .mg-tk-var { color: var(--mg-ink); }
 
-/* Long text: the article / changelog voice. Only direct children are styled. */
+/* Long text: articles, changelogs and rendered Markdown (chat answers, READMEs).
+   Styles plain descendants (elements without an mg- class), so nested lists, tables and code from
+   a Markdown renderer work; mg- components inside keep their own styles.
+   .mg-prose__title is the article title (36px); h1–h4 are the headings below it.
+   .mg-prose--dense: 14/22 for chat and tool output, small heading steps, tight gaps. */
 .mg-prose {
+  --mg-prose-gap: 18px;
   max-width: 680px;
   min-width: 0;
   color: var(--mg-ink-2);
   font: var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
+  overflow-wrap: break-word;
 }
-.mg-prose > p { margin: 0 0 18px; }
-.mg-prose > h2 {
+.mg-prose :where(p, ul, ol, dl, pre, table, blockquote, figure, hr):where(:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 0 0 var(--mg-prose-gap);
+}
+.mg-prose__title {
   margin: 0 0 28px;
   color: var(--mg-ink);
   font: var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-title);
   text-wrap: balance;
 }
-.mg-prose > h3 {
+.mg-prose :where(h1, h2, h3, h4):where(:not([class^="mg-"], [class*=" mg-"])) { color: var(--mg-ink); text-wrap: balance; }
+.mg-prose :where(h1:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 44px 0 16px;
+  font: var(--mg-weight-regular) 28px / 34px var(--mg-font-sans);
+  letter-spacing: -0.026em;
+}
+.mg-prose :where(h2:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 40px 0 14px;
+  font: var(--mg-weight-regular) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-quote);
+}
+.mg-prose :where(h3:not([class^="mg-"], [class*=" mg-"])) {
   margin: 32px 0 14px;
-  color: var(--mg-ink);
   font: var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-heading);
 }
-.mg-prose > ul { margin: 0 0 28px; padding: 0; list-style: none; }
-.mg-prose > ul > li { position: relative; margin-bottom: 10px; padding-left: 26px; line-height: 26px; }
-/* ^ bullets */
-.mg-prose > ul > li::before {
+.mg-prose :where(h4:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 24px 0 8px;
+  font: var(--mg-weight-semibold) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+}
+.mg-prose :where(strong, b) { color: var(--mg-ink); font-weight: var(--mg-weight-semibold); }
+.mg-prose :where(img, video):where(:not([class^="mg-"], [class*=" mg-"])) { max-width: 100%; height: auto; }
+
+/* lists: ^ marks the first level (accent), deeper levels get a quiet dash */
+.mg-prose :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { padding-left: 26px; }
+.mg-prose :where(ul:not([class^="mg-"], [class*=" mg-"])) { list-style: none; }
+.mg-prose :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) > :where(li) { position: relative; margin: 0 0 10px; }
+.mg-prose :where(ol:not([class^="mg-"], [class*=" mg-"])) > :where(li) { padding-left: 4px; }
+.mg-prose :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before {
   content: "^";
   content: "^" / "";
   position: absolute;
   top: 1px;
-  left: 4px;
-  font: var(--mg-weight-medium) 14px / 26px var(--mg-font-mono);
+  left: -22px;
+  font-family: var(--mg-font-mono);
+  font-size: 14px;
+  font-weight: var(--mg-weight-medium);
   color: var(--mg-accent-text);
 }
-.mg-prose > ol { margin: 0 0 28px; padding-left: 26px; }
-.mg-prose > ol > li { margin-bottom: 10px; padding-left: 4px; }
-.mg-prose > ol > li::marker { font-family: var(--mg-font-mono); font-size: 13px; color: var(--mg-mute); }
+.mg-prose :where(ul, ol) :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before {
+  content: "–";
+  content: "–" / "";
+  top: 0;
+  left: -20px;
+  font-weight: var(--mg-weight-regular);
+  color: var(--mg-mute);
+}
+.mg-prose :where(ol:not([class^="mg-"], [class*=" mg-"])) > :where(li)::marker {
+  font-family: var(--mg-font-mono);
+  font-size: 0.8125em;
+  color: var(--mg-mute);
+}
+.mg-prose :where(li) > :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { margin: 10px 0 0; }
+.mg-prose :where(li) > :where(p:not([class^="mg-"], [class*=" mg-"])) { margin: 0 0 8px; }
+.mg-prose :where(li) > :where(input[type="checkbox"]) { margin: 0 6px 0 0; vertical-align: -1px; accent-color: var(--mg-ink); }
+
 .mg-prose a:not([class]) {
   color: var(--mg-ink);
   text-decoration: underline;
@@ -1754,25 +1999,119 @@
   transition: color var(--mg-dur-fast) var(--mg-ease), text-decoration-thickness var(--mg-dur-fast) var(--mg-ease);
 }
 .mg-prose a:not([class]):hover { color: var(--mg-accent-text); text-decoration-thickness: 2px; }
-.mg-prose :not(pre) > code:not([class]) {
+
+/* inline code and fenced code blocks */
+.mg-prose :where(:not(pre)) > :where(code:not([class^="mg-"], [class*=" mg-"])) {
   padding: 1px 5px;
   border: var(--mg-line-w) solid var(--mg-line);
   border-radius: var(--mg-radius-mark);
   background: var(--mg-surface);
   color: var(--mg-ink);
   font-family: var(--mg-font-mono);
-  font-size: 13.5px;
+  font-size: 0.85em;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
-.mg-prose > blockquote { margin: 32px 0; padding-left: 20px; border-left: 2px solid var(--mg-line-strong); }
-.mg-prose > blockquote > p {
+.mg-prose :where(pre:not([class^="mg-"], [class*=" mg-"])) {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border: var(--mg-line-w) solid var(--mg-line);
+  border-radius: var(--mg-radius-panel);
+  background: var(--mg-code-bg);
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) 13px / 20px var(--mg-font-mono);
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre;
+}
+.mg-prose :where(pre:not([class^="mg-"], [class*=" mg-"])) > :where(code) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* tables scroll sideways on their own instead of widening the text */
+.mg-prose :where(table:not([class^="mg-"], [class*=" mg-"])) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875em;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.mg-prose :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td) {
+  padding: 7px 18px 7px 0;
+  border-bottom: var(--mg-line-w) solid var(--mg-line);
+  text-align: left;
+  vertical-align: top;
+}
+.mg-prose :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th) {
+  border-bottom-color: var(--mg-line-strong);
+  color: var(--mg-ink);
+  font-weight: var(--mg-weight-medium);
+}
+.mg-prose :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td):last-child { padding-right: 0; }
+
+.mg-prose :where(hr:not([class^="mg-"], [class*=" mg-"])) {
+  height: 0;
+  margin: 28px 0;
+  border: 0;
+  border-top: var(--mg-line-w) solid var(--mg-line);
+}
+.mg-prose :where(blockquote:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 32px 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--mg-line-strong);
+}
+.mg-prose :where(blockquote:not([class^="mg-"], [class*=" mg-"])) > :where(p:not([class^="mg-"], [class*=" mg-"])) {
   margin: 0 0 10px;
   color: var(--mg-ink);
   font: var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-quote);
 }
-.mg-prose > blockquote > footer { color: var(--mg-mute); font-size: 13px; line-height: 20px; }
-.mg-prose > .mg-code { margin: 32px 0; }
+.mg-prose :where(blockquote) > :where(footer) { color: var(--mg-mute); font-size: 13px; line-height: 20px; }
+.mg-prose > :where(.mg-code) { margin: 32px 0; }
+
+/* dense: chat answers, tool output, panels */
+.mg-prose--dense {
+  --mg-prose-gap: 10px;
+  max-width: none;
+  font-size: var(--mg-text-ui);
+  line-height: 22px;
+}
+.mg-prose--dense .mg-prose__title { margin-bottom: 12px; font: var(--mg-weight-medium) 20px / 26px var(--mg-font-sans); letter-spacing: -0.02em; }
+.mg-prose--dense :where(h1:not([class^="mg-"], [class*=" mg-"])) { margin: 22px 0 8px; font: var(--mg-weight-semibold) 18px / 24px var(--mg-font-sans); letter-spacing: -0.015em; }
+.mg-prose--dense :where(h2:not([class^="mg-"], [class*=" mg-"])) { margin: 20px 0 6px; font: var(--mg-weight-semibold) 16px / 22px var(--mg-font-sans); letter-spacing: -0.01em; }
+.mg-prose--dense :where(h3:not([class^="mg-"], [class*=" mg-"])) { margin: 16px 0 4px; font: var(--mg-weight-semibold) 14px / 22px var(--mg-font-sans); letter-spacing: var(--mg-tracking-ui); }
+.mg-prose--dense :where(h4:not([class^="mg-"], [class*=" mg-"])) { margin: 14px 0 2px; color: var(--mg-ink-2); font: var(--mg-weight-semibold) 12.5px / 20px var(--mg-font-sans); letter-spacing: 0; }
+.mg-prose--dense :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { padding-left: 20px; }
+.mg-prose--dense :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) > :where(li) { margin-bottom: 4px; }
+.mg-prose--dense :where(li) > :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { margin-top: 4px; }
+.mg-prose--dense :where(li) > :where(p:not([class^="mg-"], [class*=" mg-"])) { margin-bottom: 4px; }
+/* in a stream of answers the accent would repeat on every list: dense carets are grey */
+.mg-prose--dense :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before { left: -17px; font-size: 13px; color: var(--mg-mute); }
+.mg-prose--dense :where(ul, ol) :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before { left: -16px; }
+.mg-prose--dense :where(pre:not([class^="mg-"], [class*=" mg-"])) { padding: 10px 12px; font-size: 12.5px; line-height: 19px; }
+.mg-prose--dense :where(table:not([class^="mg-"], [class*=" mg-"])) { font-size: 13px; }
+.mg-prose--dense :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td) { padding: 5px 14px 5px 0; }
+.mg-prose--dense :where(hr:not([class^="mg-"], [class*=" mg-"])) { margin: 16px 0; }
+.mg-prose--dense :where(blockquote:not([class^="mg-"], [class*=" mg-"])) { margin: 0 0 var(--mg-prose-gap); padding-left: 12px; }
+.mg-prose--dense :where(blockquote:not([class^="mg-"], [class*=" mg-"])) > :where(p:not([class^="mg-"], [class*=" mg-"])) {
+  margin: 0 0 6px;
+  color: var(--mg-ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.mg-prose--dense > :where(.mg-code) { margin: 0 0 var(--mg-prose-gap); }
+
+/* no outer margins: the container decides the spacing */
+.mg-prose > :where(:first-child) { margin-top: 0; }
+.mg-prose > :where(:last-child) { margin-bottom: 0; }
+.mg-prose :where(li, blockquote, td, th) > :where(:last-child) { margin-bottom: 0; }
 .mg-prose__meta { margin: 0 0 16px; color: var(--mg-mute); font: var(--mg-weight-regular) 13px / 20px var(--mg-font-sans); letter-spacing: var(--mg-tracking-ui); }
 .mg-fine {
   margin: 28px 0 0;
@@ -1783,7 +2122,7 @@
   letter-spacing: var(--mg-tracking-ui);
 }
 @media (max-width: 640px) {
-  .mg-prose > h2 { font-size: 28px; line-height: 33px; }
+  .mg-prose__title { font-size: 28px; line-height: 33px; }
 }
 
 /* Timeline: steps on one rule, each marked with a registration "+" */
@@ -1827,11 +2166,117 @@
   .mg-timeline__item::before { top: 2px; padding: 2px 0; transform: translate(-50%, 0); }
 }
 
+/* Card: a framed container for one item of content (an answer, a record, a file). Not a marketing
+   tile: no icon-and-blurb grids. Sits on the panel plane; --raised lifts it to the raised plane.
+   <article class="mg-card"><header class="mg-card__head"><h3 class="mg-card__title">…</h3>
+   <span class="mg-card__meta">…</span></header><div class="mg-card__body">…</div>
+   <footer class="mg-card__actions">…</footer></article> */
+.mg-card {
+  --mg-plate-bg: var(--mg-panel);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: var(--mg-line-w) solid var(--mg-line);
+  border-radius: var(--mg-radius-panel);
+  background: var(--mg-panel);
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+}
+.mg-card--raised { --mg-plate-bg: var(--mg-raised); border-color: var(--mg-line-strong); background: var(--mg-raised); }
+.mg-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 12px 16px 0;
+}
+.mg-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--mg-ink);
+  font: var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans);
+  letter-spacing: -0.01em;
+}
+.mg-card__meta { color: var(--mg-mute); font: var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans); }
+.mg-card__body { min-width: 0; padding: 14px 16px; }
+.mg-card__head + .mg-card__body { padding-top: 10px; }
+.mg-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 8px 10px;
+  border-top: var(--mg-line-w) solid var(--mg-line);
+}
+
+/* Disclosure: details/summary for collapsible logs and secondary detail; works without script.
+   <details class="mg-disclosure"><summary class="mg-disclosure__summary">Run log
+   <span class="mg-disclosure__meta">6 entries</span></summary>
+   <div class="mg-disclosure__body">…</div></details> */
+.mg-disclosure {
+  min-width: 0;
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+}
+.mg-disclosure__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-2);
+  min-height: var(--mg-control-sm);
+  padding: 4px 0;
+  border-radius: var(--mg-radius-mark);
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-medium) var(--mg-text-control) / 20px var(--mg-font-sans);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--mg-dur-fast) var(--mg-ease);
+}
+.mg-disclosure__summary::-webkit-details-marker { display: none; }
+.mg-disclosure__summary::marker { content: ""; }
+/* CSS chevron: points right, turns down when open */
+.mg-disclosure__summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--mg-dur-base) var(--mg-ease);
+}
+.mg-disclosure[open] > .mg-disclosure__summary::before { transform: translateY(-2px) rotate(45deg); }
+.mg-disclosure__summary:hover,
+.mg-disclosure__summary.is-hover,
+.mg-disclosure[open] > .mg-disclosure__summary { color: var(--mg-ink); }
+.mg-disclosure__summary:focus-visible,
+.mg-disclosure__summary.is-focus { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 2px; }
+.mg-disclosure__meta {
+  margin-left: auto;
+  color: var(--mg-mute);
+  font: var(--mg-weight-regular) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-mono);
+  letter-spacing: 0;
+}
+.mg-disclosure__body { min-width: 0; padding: 6px 0 8px 19px; }
+
 /* ==========================================================================
    Overlays: dialog, command palette, tooltip
    ========================================================================== */
 /* <dialog class="mg-dialog"> opened with showModal() (data-mg-open="#id" in js). Fades and scales
-   from .98 both ways. Never set display on it: the browser hides a closed dialog. */
+   from .98 both ways. Never set display on a closed dialog: the browser hides it.
+   The dialog itself does not clip (overflow: visible), so a menu in the footer can hang past its
+   edge. Tall content scrolls inside .mg-dialog__body, which, like any scroll area, clips what
+   sticks out of it. Put menus in a footer that sits outside the body:
+     <dialog class="mg-dialog"><form method="dialog">        (a wrapping form is display: contents)
+       <div class="mg-dialog__body">…</div><div class="mg-dialog__footer">…</div></form></dialog>
+   or, for a short dialog whose body holds menus or popovers, add .mg-dialog--overflow (no scroll).
+   Widths: default 460px, --md 560px, --lg 720px. */
 .mg-dialog {
   --mg-plate-bg: var(--mg-raised);
   position: fixed;
@@ -1842,7 +2287,7 @@
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
-  overflow: auto;
+  overflow: visible;
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-panel);
   background: var(--mg-raised);
@@ -1851,14 +2296,31 @@
   font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
 }
-.mg-dialog[open] { animation: mg-dialog-in var(--mg-dur-slow) var(--mg-ease-out); }
+.mg-dialog[open] { display: flex; flex-direction: column; animation: mg-dialog-in var(--mg-dur-slow) var(--mg-ease-out); }
+.mg-dialog--md { width: min(560px, calc(100vw - 32px)); }
+.mg-dialog--lg { width: min(720px, calc(100vw - 32px)); }
+.mg-dialog > form:not(.mg-dialog__body) { display: contents; }
 .mg-dialog::backdrop { background: var(--mg-scrim); }
 .mg-dialog[open]::backdrop { animation: mg-fade var(--mg-dur-slow) var(--mg-ease); }
 .mg-dialog[data-mg-closing] { animation: mg-dialog-out var(--mg-dur-base) var(--mg-ease) forwards; }
 .mg-dialog[data-mg-closing]::backdrop { animation: mg-fade-out var(--mg-dur-base) var(--mg-ease) forwards; }
 /* static preview for documentation */
-.mg-dialog--static { position: static; display: block; width: 100%; max-width: 460px; max-height: none; margin: 0; animation: none; }
-.mg-dialog__body { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 28px; }
+.mg-dialog--static { position: static; display: flex; flex-direction: column; width: 100%; max-width: 460px; max-height: none; margin: 0; animation: none; }
+.mg-dialog--static.mg-dialog--md { max-width: 560px; }
+.mg-dialog--static.mg-dialog--lg { max-width: 720px; }
+.mg-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* children keep their height so the body scrolls instead of squashing a scroll area (tabs, tables) */
+.mg-dialog__body > * { flex-shrink: 0; }
+.mg-dialog--overflow .mg-dialog__body { overflow: visible; }
 .mg-dialog__title {
   margin: 0;
   color: var(--mg-ink);
@@ -1869,6 +2331,9 @@
 .mg-dialog__figure { margin-top: 12px; padding: 20px 14px 12px; }
 .mg-dialog__figure .mg-ascii__art { font-size: 11.5px; line-height: 15px; }
 .mg-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+/* footer outside the scrolling body stays in view and may hold menus */
+.mg-dialog__body:has(+ .mg-dialog__footer) { padding-bottom: 18px; }
+.mg-dialog__body + .mg-dialog__footer { flex: none; margin: 0; padding: 0 28px 28px; }
 
 /* Command palette: a dialog with a search field and a listbox of options */
 .mg-palette {
@@ -2008,6 +2473,114 @@
 .mg-tooltip[data-mg-dismissed] > .mg-tooltip__bubble { opacity: 0; visibility: hidden; }
 
 /* ==========================================================================
+   Chat: message, composer
+   ========================================================================== */
+/* A message from a person: a square bubble on the raised plane; --user sits on the right with a
+   small caps label. The body keeps the user's line breaks (white-space: pre-wrap), so put the text
+   straight inside it. --system is a quiet notice across the thread. Answers from an agent are not
+   bubbles: use .mg-prose--dense, optionally inside an .mg-card.
+   <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:02</span>
+   <div class="mg-msg__body">…</div></div> */
+.mg-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: min(100%, 640px);
+  min-width: 0;
+  margin: 0;
+  color: var(--mg-ink);
+  font: var(--mg-weight-regular) var(--mg-text-ui) / 22px var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+}
+.mg-msg__label {
+  color: var(--mg-mute);
+  font: var(--mg-weight-medium) var(--mg-text-micro) / 16px var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-caps);
+  text-transform: uppercase;
+}
+.mg-msg__body {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 14px;
+  border: var(--mg-line-w) solid var(--mg-line-strong);
+  border-radius: var(--mg-radius-panel);
+  background: var(--mg-raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mg-msg--user { margin-left: auto; align-items: flex-end; }
+.mg-msg--system {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mg-space-3);
+  width: 100%;
+  max-width: none;
+  color: var(--mg-ink-2);
+}
+.mg-msg--system::before,
+.mg-msg--system::after { content: ""; flex: 1 1 24px; border-top: var(--mg-line-w) solid var(--mg-line); }
+.mg-msg--system .mg-msg__body {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mg-ink-2);
+  font-size: var(--mg-text-small);
+  line-height: var(--mg-leading-small);
+  text-align: center;
+}
+
+/* Composer: the prompt box. A textarea that grows with its text (field-sizing; fixed rows where
+   unsupported), an options row (chips, --xs selects, ghost buttons) and one primary send button.
+   <form class="mg-composer"><textarea class="mg-composer__input" rows="2" aria-label="Message">
+   </textarea><div class="mg-composer__bar"><div class="mg-composer__options">…</div>
+   <button class="mg-btn mg-btn--primary mg-btn--sm mg-composer__send" type="submit">Send</button>
+   </div></form> */
+.mg-composer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: var(--mg-line-w) solid var(--mg-line-strong);
+  border-radius: var(--mg-radius-panel);
+  background: var(--mg-field);
+  color: var(--mg-ink);
+  color-scheme: var(--mg-scheme);
+  font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+  transition: border-color var(--mg-dur-fast) var(--mg-ease);
+}
+.mg-composer:hover { border-color: var(--mg-mute); }
+.mg-composer:has(.mg-composer__input:focus-visible),
+.mg-composer.is-focus { border-color: var(--mg-mute); outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 1px; }
+@supports not selector(:has(*)) {
+  .mg-composer:focus-within { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 1px; }
+}
+.mg-composer__input {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  max-height: 40vh;
+  margin: 0;
+  padding: 12px 14px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mg-ink);
+  font: var(--mg-weight-regular) var(--mg-text-ui) / 22px var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+  resize: none;
+  field-sizing: content;
+  outline: none;
+}
+.mg-composer__input::placeholder { color: var(--mg-mute); opacity: 1; }
+.mg-composer__input:disabled { color: var(--mg-mute); cursor: not-allowed; }
+.mg-composer__bar { display: flex; align-items: center; gap: var(--mg-space-2); padding: 6px 8px 8px 10px; }
+.mg-composer__options { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.mg-composer__send { flex: none; margin-left: auto; }
+
+/* ==========================================================================
    Patterns: layers and the layered window
    ========================================================================== */
 /* Depth is surface tone + a 1px line. 0 = frame (window, sidebar), 1 = panel (list),
@@ -2132,6 +2705,7 @@
   .mg-window .mg-sidebar__workspace { flex: none; width: auto; }
   .mg-window .mg-sidebar__list { display: flex; gap: 2px; }
   .mg-window .mg-sidebar__nav { overflow-x: auto; scrollbar-width: none; }
+  .mg-window .mg-sidebar__nav::-webkit-scrollbar { display: none; }
   .mg-window .mg-sidebar__link { flex: none; grid-template-columns: 1ch auto auto; }
   .mg-window .mg-sidebar__user { display: none; }
   .mg-window > .mg-window__main { margin: 0 var(--mg-inset) var(--mg-inset); }
