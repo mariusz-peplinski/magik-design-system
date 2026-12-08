@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" class="mg" data-mg-remember>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gżegżółka · Magik site example</title>
+<link rel="stylesheet" href="../magik.css">
+<script src="../js/magik.js"></script>
+<script>/* demo only: ?theme=light&temp=warm */(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.get("theme"))r.setAttribute("data-theme",q.get("theme"));if(q.get("temp"))r.setAttribute("data-mg-temp",q.get("temp"));})()</script>
+<style>
+/* page layout for this example only (site-* classes); components come from ../magik.css */
+body { overflow-x: clip; }
+.site-demo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  padding: 6px 24px; border-bottom: 1px solid var(--mg-line);
+  color: var(--mg-mute); font-size: 12.5px; line-height: 20px;
+}
+.site-demo__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.site-demo__end { display: inline-flex; gap: 16px; margin-left: auto; }
+.site-wrap { max-width: calc(var(--mg-wrap) + 48px); margin-inline: auto; padding-inline: 24px; }
+.site-head { padding-top: 12px; }
+.site-hero { padding-block: 112px 0; }
+.site-hero .mg-kicker { margin-bottom: 36px; }
+.site-hero h1 { max-width: 11.5em; margin: 0; text-wrap: balance; }
+.site-hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 48px; margin-top: 40px; }
+.site-hero__row .mg-text-lead { max-width: 34em; margin: 0; color: var(--mg-ink-2); text-wrap: pretty; }
+.site-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* the field sits behind the window, full bleed, and starts above it */
+.site-stage { --site-field-top: 168px; position: relative; padding-top: var(--site-field-top); }
+.site-field {
+  position: absolute; top: 0; left: 50%; z-index: 0;
+  width: 100vw; height: calc(var(--site-field-top) + 360px);
+  transform: translateX(-50%);
+}
+.site-stage > .mg-window { z-index: 1; }
+.site-stage .mg-window__body { min-height: 520px; }
+.site-cap { margin: 18px 0 0; color: var(--mg-mute); font-size: 12.5px; line-height: 20px; }
+.site-share { display: grid; gap: 8px; margin-top: 4px; }
+
+.site-sec { padding-top: var(--mg-section); scroll-margin-top: 24px; }
+.site-sec-grid { display: grid; grid-template-columns: var(--mg-rail) minmax(0, 1fr); }
+.site-sec-side { padding-right: 32px; }
+.site-sec-side p { max-width: 28ch; margin: 0; color: var(--mg-ink-2); font-size: 14px; line-height: 22px; }
+.site-moment-art {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin-top: 14px; padding: 18px 14px 12px;
+  color: var(--mg-ink-2); font-size: 12.5px; line-height: 18px;
+}
+.site-moment-art .mg-mono { color: var(--mg-ink); }
+.site-sec .mg-prose { max-width: 680px; }
+
+.site-foot { margin-top: var(--mg-section); padding-bottom: 56px; }
+.site-foot__art { height: 28px; margin-bottom: 18px; }
+.site-foot__row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+  padding-top: 24px; border-top: 1px solid var(--mg-line);
+  color: var(--mg-mute); font-size: 13.5px;
+}
+.site-foot__row ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
+.site-foot__row .mg-spark { margin-left: 6px; }
+.site-foot__c { margin-left: auto; font-size: 12.5px; }
+
+@media (max-width: 860px) {
+  .site-sec-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .site-stage { --site-field-top: 112px; }
+}
+@media (max-width: 640px) {
+  .site-hero { padding-top: 72px; }
+  .site-sec { padding-top: 96px; }
+}
+</style>
+</head>
+<body>
+<a class="mg-skip-link" href="#main">Skip to content</a>
+
+<div class="site-demo">
+  <span>Magik example · marketing page</span>
+  <span class="site-demo__group" role="group" aria-label="Theme">
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="dark">Dark</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="light">Light</button>
+  </span>
+  <span class="site-demo__group" role="group" aria-label="Greys">
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="cool">Cool</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="warm">Warm</button>
+  </span>
+  <button class="mg-sr" type="button" tabindex="-1" data-mg-set-theme="toggle" data-mg-hotkey="mod+j">Toggle theme</button>
+  <span class="site-demo__end"><a class="mg-link mg-link--quiet" href="index.html">Components</a><a class="mg-link mg-link--quiet" href="app.html">App</a></span>
+</div>
+
+<header class="site-wrap site-head">
+  <nav class="mg-nav" aria-label="Main">
+    <a class="mg-wordmark" href="#main" aria-label="gżegżółka, home"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+    <ul class="mg-nav__links" id="site-nav-links">
+      <li><a class="mg-nav__link" href="#main" aria-current="page">Product</a></li>
+      <li><a class="mg-nav__link" href="#changelog">Changelog</a></li>
+      <li><a class="mg-nav__link" href="index.html">Docs</a></li>
+      <li><a class="mg-nav__link" href="#main">Pricing</a></li>
+    </ul>
+    <div class="mg-nav__end">
+      <button class="mg-btn mg-btn--ghost mg-btn--sm mg-nav__toggle" type="button" aria-controls="site-nav-links">Menu</button>
+      <a class="mg-btn mg-btn--primary mg-btn--sm" href="app.html">Start a log</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="site-wrap site-hero" aria-labelledby="hero-t">
+  <p class="mg-kicker"><span class="mg-caret" aria-hidden="true">^</span><a href="#changelog">Logbook · version 0.9</a></p>
+  <h1 class="mg-text-display" id="hero-t">Every run leaves a trace.</h1>
+  <div class="site-hero__row">
+    <p class="mg-text-lead">Gżegżółka records what people and agents did: tasks, runs and decisions in one log you can still read half a year later.</p>
+    <div class="site-hero__actions">
+      <a class="mg-btn mg-btn--primary" href="app.html">Start a log</a>
+      <a class="mg-btn mg-btn--secondary" href="#site-app">See a sample run →</a>
+    </div>
+  </div>
+</section>
+
+<section class="site-wrap site-stage" aria-labelledby="stage-t">
+  <h2 class="mg-sr" id="stage-t">App mock-up: the Runs screen</h2>
+  <div class="mg-ascii mg-ascii--field site-field" data-mg-ascii="field" data-mg-target="#site-app" aria-hidden="true"></div>
+
+  <div class="mg-window" id="site-app" data-mg-reg>
+    <aside class="mg-sidebar" aria-label="Workspace">
+      <button class="mg-sidebar__workspace" type="button"><span class="mg-avatar" aria-hidden="true">PŹ</span><span class="mg-sidebar__name">Pracownia Źdźbło</span><span class="mg-chevron" aria-hidden="true"></span></button>
+      <nav class="mg-sidebar__nav" aria-label="Workspace sections">
+        <ul class="mg-sidebar__list">
+          <li><a class="mg-sidebar__link" href="#site-app">Inbox <span class="mg-count">3<span class="mg-sr"> new</span></span></a></li>
+          <li><a class="mg-sidebar__link" href="#site-app">Tasks</a></li>
+          <li><a class="mg-sidebar__link" href="#site-app" aria-current="page">Runs</a></li>
+          <li><a class="mg-sidebar__link" href="#site-app">Agents</a></li>
+          <li><a class="mg-sidebar__link" href="#site-app">Log</a></li>
+          <li><a class="mg-sidebar__link" href="#site-app">Settings</a></li>
+        </ul>
+      </nav>
+      <div class="mg-sidebar__user"><span class="mg-avatar" aria-hidden="true">ZŻ</span><span>Zofia Żak</span></div>
+    </aside>
+
+    <div class="mg-window__main">
+      <header class="mg-window__top">
+        <nav class="mg-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="#site-app">Pracownia Źdźbło</a></li>
+            <li><span aria-current="page">Runs</span></li>
+          </ol>
+        </nav>
+        <a class="mg-btn mg-btn--primary mg-btn--sm" href="app.html"><span class="mg-btn__glyph" aria-hidden="true">+</span>New task</a>
+      </header>
+
+      <div class="mg-window__body">
+        <div class="mg-window__list">
+          <div class="mg-window__bar">
+            <div class="mg-tabs" role="tablist" aria-label="Run filter" id="s-tabs">
+              <button class="mg-tabs__tab" type="button" role="tab" id="st-all" aria-selected="true" aria-controls="s-panel" data-filter="all">All <span class="mg-count">4</span></button>
+              <button class="mg-tabs__tab" type="button" role="tab" id="st-run" aria-selected="false" aria-controls="s-panel" data-filter="run" tabindex="-1">Running <span class="mg-count">1</span></button>
+              <button class="mg-tabs__tab" type="button" role="tab" id="st-human" aria-selected="false" aria-controls="s-panel" data-filter="human" tabindex="-1">Need a human <span class="mg-count">2</span></button>
+              <button class="mg-tabs__tab" type="button" role="tab" id="st-done" aria-selected="false" aria-controls="s-panel" data-filter="done" tabindex="-1">Finished <span class="mg-count">1</span></button>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="s-panel" aria-labelledby="st-all">
+            <div class="mg-table-wrap">
+              <table class="mg-table mg-table--interactive mg-table--fixed mg-table--cards" id="s-runs" data-mg-select>
+                <caption class="mg-sr">Runs. Choose a row to see its details.</caption>
+                <colgroup><col style="width:92px"><col><col style="width:148px"><col style="width:136px"><col style="width:112px"></colgroup>
+                <thead>
+                  <tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Executor</th><th scope="col">Status</th><th scope="col">When</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-group="run" aria-current="true">
+                    <td class="mg-table__id">GŻ-412</td>
+                    <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td>
+                    <td class="mg-table__cell--meta">agent · sójka-2</td>
+                    <td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td>
+                    <td class="mg-table__meta mg-table__cell--meta">12 min ago</td>
+                  </tr>
+                  <tr data-group="human">
+                    <td class="mg-table__id">GŻ-411</td>
+                    <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Review PR: “diacritics in search”</button></td>
+                    <td class="mg-table__cell--meta">Zofia Żak</td>
+                    <td class="mg-table__cell--end"><span class="mg-status mg-status--review"><span class="mg-status__glyph" aria-hidden="true">?</span>In review</span></td>
+                    <td class="mg-table__meta mg-table__cell--meta">1 h ago</td>
+                  </tr>
+                  <tr data-group="human">
+                    <td class="mg-table__id">GŻ-409</td>
+                    <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Night invoice export</button></td>
+                    <td class="mg-table__cell--meta">agent · puchacz</td>
+                    <td class="mg-table__cell--end"><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span></td>
+                    <td class="mg-table__meta mg-table__cell--meta">today, 03:12</td>
+                  </tr>
+                  <tr data-group="done">
+                    <td class="mg-table__id">GŻ-408</td>
+                    <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Update dependencies (week 49)</button></td>
+                    <td class="mg-table__cell--meta">agent · sójka-1</td>
+                    <td class="mg-table__cell--end"><span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span></td>
+                    <td class="mg-table__meta mg-table__cell--meta">yesterday</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mg-window__foot">
+            <span id="s-count">4 runs</span>
+            <span class="mg-keys" aria-hidden="true"><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span>
+          </div>
+        </div>
+
+        <aside class="mg-detail" aria-labelledby="sd-title">
+          <div class="mg-detail__inner">
+            <div class="mg-detail__head"><span class="mg-detail__id" id="sd-id">GŻ-412</span></div>
+            <h3 class="mg-detail__title" id="sd-title">Migrate database to Postgres 17</h3>
+            <div class="mg-detail__badges" id="sd-badges"><span class="mg-status mg-status--run mg-status--lg"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span><span class="mg-tag mg-tag--cyan">database</span></div>
+
+            <div class="mg-detail__group">
+              <h4 class="mg-rule mg-rule--sub">Parameters</h4>
+              <dl class="mg-kv">
+                <div><dt>Executor</dt><dd id="sd-who">agent · sójka-2</dd></div>
+                <div><dt>Requested by</dt><dd>Łukasz Dąb</dd></div>
+                <div><dt>When</dt><dd id="sd-when">12 min ago</dd></div>
+              </dl>
+            </div>
+
+            <div class="mg-detail__group" id="sd-run">
+              <h4 class="mg-rule mg-rule--sub">Run</h4>
+              <div class="mg-detail__row">
+                <span>Pace, tables/min</span>
+                <span class="mg-spark" data-mg-spark="3,4,4,6,5,7,6,8,5,6,7,4" aria-hidden="true">▁▂▂▅▃▆▅▇▃▅▆▂</span>
+                <span class="mg-mono">4/min</span>
+              </div>
+              <div class="site-share">
+                <span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">▓██████████████████████▒▒▒▒▒</span></span>
+                <ul class="mg-legend">
+                  <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▓</span>backup <span class="mg-legend__value">0:29</span></li>
+                  <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">█</span>migration <span class="mg-legend__value">10:00</span></li>
+                  <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▒</span>manual index <span class="mg-legend__value">2:18</span></li>
+                </ul>
+              </div>
+              <ol class="mg-log">
+                <li><span class="mg-log__time">14:02:11</span><span class="mg-log__kind">start</span><span class="mg-log__msg">sójka-2 took the task</span></li>
+                <li><span class="mg-log__time">14:06:03</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">38/59 tables</span></li>
+                <li><span class="mg-log__time">14:09:55</span><span class="mg-log__kind mg-log__warn">note</span><span class="mg-log__msg">index “żądania_idx” rebuilt by hand</span></li>
+                <li><span class="mg-log__time"><span class="mg-spinner" aria-hidden="true">▖</span></span><span class="mg-log__kind"></span><span class="mg-log__msg"><span class="mg-bar" data-mg-bar="79.66" data-mg-cells="16" aria-hidden="true"><span class="mg-bar__fill">████████████▓</span><span class="mg-bar__empty">░░░</span></span> 47/59</span></li>
+              </ol>
+            </div>
+            <p class="mg-detail__note" id="sd-note" hidden>In this mock-up only GŻ-412 has a run log. The full screen is in <a class="mg-link" href="app.html">app.html</a>.</p>
+
+            <div class="mg-detail__actions">
+              <a class="mg-btn mg-btn--secondary mg-btn--sm" href="app.html">Open in app</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <p class="site-cap">A live mock-up: the tabs filter, rows select with a click or <kbd class="mg-kbd">↑</kbd> <kbd class="mg-kbd">↓</kbd>. The working screen is <a class="mg-link" href="app.html">app.html</a>.</p>
+</section>
+
+<section class="site-wrap site-sec" id="moments" aria-labelledby="mom-t">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="mom-t">Three moments of work</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">GŻ-412 · 6.12.2026 → 6.2027</span></header>
+  <div class="site-sec-grid">
+    <div class="site-sec-side">
+      <p>One task, from the request to coming back half a year later.</p>
+    </div>
+    <ol class="mg-timeline">
+      <li class="mg-timeline__item">
+        <p class="mg-timeline__when">6 Dec · 13:58</p>
+        <h3 class="mg-timeline__title">Assign.</h3>
+        <p class="mg-timeline__text">Describe the task once. Gżegżółka gives it a number, an owner and a place in the queue, whether Zofia takes it or the agent “sójka-2”.</p>
+        <div class="mg-plate site-moment-art"><span class="mg-plate__label" aria-hidden="true">entry</span><span class="mg-mono">GŻ-412</span><span>agent · sójka-2</span><span class="mg-mono">queue 1/3</span></div>
+      </li>
+      <li class="mg-timeline__item">
+        <p class="mg-timeline__when">14:02 – 14:14</p>
+        <h3 class="mg-timeline__title">Follow.</h3>
+        <p class="mg-timeline__text">Every run is an entry: who started it, what changed, how long it took and how it ended. Errors do not vanish into logs.</p>
+        <div class="mg-plate site-moment-art"><span class="mg-plate__label" aria-hidden="true">log</span><span class="mg-mono">14:09:55</span><span>note: index “żądania_idx” rebuilt by hand</span></div>
+      </li>
+      <li class="mg-timeline__item">
+        <p class="mg-timeline__when">June 2027</p>
+        <h3 class="mg-timeline__title">Come back half a year later.</h3>
+        <p class="mg-timeline__text">The log is text. Search it, quote it, and see why the night export was switched off in December.</p>
+        <div class="mg-plate site-moment-art"><span class="mg-plate__label" aria-hidden="true">search</span><span>“nocny eksport” →</span><span class="mg-mono">GŻ-409</span><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span><span class="mg-mono">6.12.2026, 03:12</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="site-wrap site-sec" id="changelog" aria-labelledby="chg-t">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="chg-t">Changelog</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">release 0.9 · 4 min</span></header>
+  <div class="site-sec-grid">
+    <div class="site-sec-side">
+      <p>A long-form sample: the entry for release 0.9.</p>
+    </div>
+    <article class="mg-prose" aria-labelledby="post-t">
+      <p class="mg-prose__meta">6 December 2026 · release 0.9 “Źdźbło” · 4 min read</p>
+      <h2 id="post-t">Search finally understands diacritics</h2>
+      <p>Until now the query “zolc” did not find “żółć”, and “Lodz” missed “Łódź”. From 0.9 the search compares text after folding characters to their base form, so both spellings find both.</p>
+      <p>The API filters changed too: <code>?q=</code> accepts either spelling. The details, with the list of exceptions, are in the <a href="index.html">search documentation</a>.</p>
+      <h3>What else changed</h3>
+      <ul>
+        <li>Runs longer than 10 minutes get a progress marker.</li>
+        <li>An agent can mark an entry as “needs a human”.</li>
+        <li>Exporting the log to a text file keeps the line numbers.</li>
+      </ul>
+      <blockquote>
+        <p>“Zażółć gęślą jaźń” now passes the whole pipeline without a single question mark.</p>
+        <footer>— from the release notes</footer>
+      </blockquote>
+      <figure class="mg-code">
+        <figcaption class="mg-code__caption"><span>JavaScript · query normalisation</span><button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-copy="#site-code-1">Copy</button></figcaption>
+<pre class="mg-code__pre"><code id="site-code-1"><span class="mg-code__line"><span class="mg-tk-com">// fold a query before comparing</span></span>
+<span class="mg-code__line"><span class="mg-tk-kw">const</span> <span class="mg-tk-fn">fold</span> = (<span class="mg-tk-var">text</span>) <span class="mg-tk-kw">=&gt;</span> <span class="mg-tk-var">text</span></span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">normalize</span>(<span class="mg-tk-str">"NFD"</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">replace</span>(<span class="mg-tk-str">/[\u0300-\u036f]/g</span>, <span class="mg-tk-str">""</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">replace</span>(<span class="mg-tk-str">/ł/g</span>, <span class="mg-tk-str">"l"</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">toLowerCase</span>();</span>
+<span class="mg-code__line"></span>
+<span class="mg-code__line"><span class="mg-tk-fn">fold</span>(<span class="mg-tk-str">"Zażółć gęślą jaźń"</span>); <span class="mg-tk-com">// → "zazolc gesla jazn"</span></span></code></pre>
+      </figure>
+      <p class="mg-fine">Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-wrap site-foot">
+  <pre class="mg-ascii__art site-foot__art" data-mg-ascii="trace" aria-hidden="true"></pre>
+  <div class="site-foot__row">
+    <a class="mg-wordmark" href="#main" aria-label="gżegżółka, home"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+    <span>Pracownia Źdźbło, Gdańsk</span>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a class="mg-link mg-link--quiet" href="index.html">Docs</a></li>
+        <li><a class="mg-link mg-link--quiet" href="#changelog">Changelog</a></li>
+        <li><a class="mg-link mg-link--quiet" href="app.html">Service status<span class="mg-spark mg-spark--sm" data-mg-spark="100,100,100,99,100,100,100,96,100,100,100,100,100,100,98,100,100,100,100,100,100,100,100,100,100,97,100,100,100,100" data-mg-min="90" data-mg-max="100" aria-hidden="true">▇▇▇▆▇▇▇▅▇▇▇▇▇▇▆▇▇▇▇▇▇▇▇▇▇▅▇▇▇▇</span><span class="mg-sr"> (last 30 days)</span></a></li>
+      </ul>
+    </nav>
+    <span class="site-foot__c mg-mono">© 2026</span>
+  </div>
+</footer>
+
+<script>
+/* example behaviour only: filter the mock-up rows by tab and mirror the selected row in the detail panel */
+(function () {
+  var table = document.getElementById('s-runs');
+  var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+  var count = document.getElementById('s-count');
+
+  document.getElementById('s-tabs').addEventListener('magik:tabchange', function (e) {
+    var f = e.detail.tab.getAttribute('data-filter');
+    var shown = rows.filter(function (r) {
+      var on = f === 'all' || r.getAttribute('data-group') === f;
+      r.hidden = !on;
+      return on;
+    });
+    count.textContent = shown.length + (shown.length === 1 ? ' run' : ' runs');
+    if (shown.length && shown.indexOf(table.querySelector('tbody tr[aria-current="true"]')) < 0) {
+      shown[0].querySelector('.mg-table__rowbtn').click();
+    }
+  });
+
+  var tags = { 'GŻ-412': ['cyan', 'database'], 'GŻ-411': ['violet', 'search'], 'GŻ-409': ['orange', 'invoices'], 'GŻ-408': ['', 'dependencies'] };
+  table.addEventListener('magik:select', function (e) {
+    var r = e.detail.row, id = r.cells[0].textContent;
+    document.getElementById('sd-id').textContent = id;
+    document.getElementById('sd-title').textContent = r.cells[1].textContent;
+    document.getElementById('sd-who').textContent = r.cells[2].textContent;
+    document.getElementById('sd-when').textContent = r.cells[4].textContent;
+    var badges = document.getElementById('sd-badges');
+    var st = r.cells[3].querySelector('.mg-status').cloneNode(true);
+    st.classList.add('mg-status--lg');
+    var t = tags[id] || ['', ''];
+    var tag = document.createElement('span');
+    tag.className = 'mg-tag' + (t[0] ? ' mg-tag--' + t[0] : '');
+    tag.textContent = t[1];
+    badges.replaceChildren(st, tag);
+    var full = id === 'GŻ-412';
+    document.getElementById('sd-run').hidden = !full;
+    document.getElementById('sd-note').hidden = full;
+    Magik.init(badges);
+  });
+})();
+</script>
+</body>
+</html>

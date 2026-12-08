@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" class="mg" data-mg-remember>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runs · Pracownia Źdźbło · Magik app example</title>
+<link rel="stylesheet" href="../magik.css">
+<script src="../js/magik.js"></script>
+<script>/* demo only: ?theme=light&temp=warm */(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.get("theme"))r.setAttribute("data-theme",q.get("theme"));if(q.get("temp"))r.setAttribute("data-mg-temp",q.get("temp"));})()</script>
+<style>
+/* page chrome for this example only */
+body { padding: 16px; }
+.app-page { display: grid; gap: 12px; }
+.app-page > .mg-window { min-height: calc(100vh - 76px); }
+.app-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; color: var(--mg-mute); font-size: 12.5px; line-height: 20px; }
+.app-cap__end { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: auto; }
+.app-bar-row { margin-top: 2px; }
+.app-share { display: grid; gap: 8px; }
+.app-chart { margin-top: 6px; }
+@media (max-width: 640px) { body { padding: 8px; } }
+</style>
+</head>
+<body>
+<a class="mg-skip-link" href="#runs">Skip to the run list</a>
+<h1 class="mg-sr">Runs in Pracownia Źdźbło</h1>
+
+<div class="app-page">
+<div class="mg-window" id="app">
+  <aside class="mg-sidebar" aria-label="Workspace">
+    <button class="mg-sidebar__workspace" type="button"><span class="mg-avatar" aria-hidden="true">PŹ</span><span class="mg-sidebar__name">Pracownia Źdźbło</span><span class="mg-chevron" aria-hidden="true"></span></button>
+    <nav class="mg-sidebar__nav" aria-label="Workspace sections">
+      <ul class="mg-sidebar__list">
+        <li><a class="mg-sidebar__link" href="#">Inbox <span class="mg-count">3<span class="mg-sr"> new</span></span></a></li>
+        <li><a class="mg-sidebar__link" href="#">Tasks</a></li>
+        <li><a class="mg-sidebar__link" href="#" aria-current="page">Runs</a></li>
+        <li><a class="mg-sidebar__link" href="#">Agents</a></li>
+        <li><a class="mg-sidebar__link" href="#">Log</a></li>
+        <li><a class="mg-sidebar__link" href="#">Settings</a></li>
+      </ul>
+    </nav>
+    <div class="mg-sidebar__user"><span class="mg-avatar" aria-hidden="true">ZŻ</span><span>Zofia Żak</span></div>
+  </aside>
+
+  <div class="mg-window__main">
+    <header class="mg-window__top">
+      <nav class="mg-crumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href="#">Pracownia Źdźbło</a></li>
+          <li><span aria-current="page">Runs</span></li>
+        </ol>
+      </nav>
+      <button class="mg-search-trigger" type="button" data-mg-open="#palette" aria-label="Search, shortcut Ctrl K"><span class="mg-search-trigger__text">Search…</span><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">K</kbd></button>
+      <button class="mg-btn mg-btn--primary mg-btn--sm" type="button" data-app-cmd="new" data-mg-hotkey="n"><span class="mg-btn__glyph" aria-hidden="true">+</span>New task</button>
+    </header>
+
+    <div class="mg-window__body">
+      <div class="mg-window__list">
+        <div class="mg-window__bar">
+          <div class="mg-tabs" role="tablist" aria-label="Run filter" id="run-tabs">
+            <button class="mg-tabs__tab" type="button" role="tab" id="rt-all" aria-selected="true" aria-controls="runs-panel" data-filter="all">All <span class="mg-count">6</span></button>
+            <button class="mg-tabs__tab" type="button" role="tab" id="rt-run" aria-selected="false" aria-controls="runs-panel" data-filter="run" tabindex="-1">Running <span class="mg-count">1</span></button>
+            <button class="mg-tabs__tab" type="button" role="tab" id="rt-human" aria-selected="false" aria-controls="runs-panel" data-filter="human" tabindex="-1">Need a human <span class="mg-count">2</span></button>
+            <button class="mg-tabs__tab" type="button" role="tab" id="rt-done" aria-selected="false" aria-controls="runs-panel" data-filter="done" tabindex="-1">Finished <span class="mg-count">2</span></button>
+          </div>
+          <label class="mg-sr" for="sort">Sort runs</label>
+          <div class="mg-select mg-select--sm">
+            <select class="mg-input mg-input--sm" id="sort">
+              <option value="new">Sort: newest</option>
+              <option value="old">Sort: oldest</option>
+              <option value="sev">Sort: by status</option>
+            </select>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="runs-panel" aria-labelledby="rt-all">
+          <div class="mg-table-wrap">
+            <table class="mg-table mg-table--interactive mg-table--fixed mg-table--cards" id="runs" data-mg-select>
+              <caption class="mg-sr">Runs in Pracownia Źdźbło. Choose a row to see its details.</caption>
+              <colgroup><col style="width:92px"><col><col style="width:148px"><col style="width:142px"><col style="width:136px"><col style="width:112px"></colgroup>
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Executor</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">When</th></tr>
+              </thead>
+              <tbody>
+                <tr data-id="GŻ-412" data-group="run" data-tag="database" data-tone="cyan" data-prog="64" data-age="0" data-sev="3" aria-current="true">
+                  <td class="mg-table__id">GŻ-412</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Migrate database to Postgres 17">Migrate database to Postgres 17</button></td>
+                  <td class="mg-table__cell--meta">agent · sójka-2</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td>
+                  <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="64" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">███▓</span><span class="mg-bar__empty">░░</span></span> <span class="mg-table__mono" data-app-prog>64%</span></td>
+                  <td class="mg-table__meta mg-table__cell--meta">12 min ago</td>
+                </tr>
+                <tr data-id="GŻ-411" data-group="human" data-tag="search" data-tone="violet" data-age="1" data-sev="2">
+                  <td class="mg-table__id">GŻ-411</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Review PR: “diacritics in search”">Review PR: “diacritics in search”</button></td>
+                  <td class="mg-table__cell--meta">Zofia Żak</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--review"><span class="mg-status__glyph" aria-hidden="true">?</span>In review</span></td>
+                  <td class="mg-table__cell--meta" data-app-prog>—</td>
+                  <td class="mg-table__meta mg-table__cell--meta">1 h ago</td>
+                </tr>
+                <tr data-id="GŻ-409" data-group="human" data-tag="invoices" data-tone="orange" data-age="2" data-sev="0">
+                  <td class="mg-table__id">GŻ-409</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Night invoice export">Night invoice export</button></td>
+                  <td class="mg-table__cell--meta">agent · puchacz</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span></td>
+                  <td class="mg-table__cell--meta" data-app-prog>—</td>
+                  <td class="mg-table__meta mg-table__cell--meta">today, 03:12</td>
+                </tr>
+                <tr data-id="GŻ-408" data-group="done" data-tag="dependencies" data-prog="100" data-age="3" data-sev="5">
+                  <td class="mg-table__id">GŻ-408</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Update dependencies (week 49)">Update dependencies (week 49)</button></td>
+                  <td class="mg-table__cell--meta">agent · sójka-1</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span></td>
+                  <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="100" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">██████</span><span class="mg-bar__empty"></span></span> <span class="mg-table__mono" data-app-prog>100%</span></td>
+                  <td class="mg-table__meta mg-table__cell--meta">yesterday</td>
+                </tr>
+                <tr data-id="GŻ-405" data-group="wait" data-age="4" data-sev="4">
+                  <td class="mg-table__id">GŻ-405</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Draft the maintenance notice">Draft the maintenance notice</button></td>
+                  <td class="mg-table__cell--meta">Łukasz Dąb</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--wait"><span class="mg-status__glyph" aria-hidden="true">…</span>Waiting</span></td>
+                  <td class="mg-table__cell--meta" data-app-prog>—</td>
+                  <td class="mg-table__meta mg-table__cell--meta">2 days ago</td>
+                </tr>
+                <tr data-id="GŻ-398" data-group="done" data-tag="search" data-tone="violet" data-prog="82" data-warn="1" data-age="5" data-sev="1">
+                  <td class="mg-table__id">GŻ-398</td>
+                  <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button" title="Rate limit on /api/szukaj">Rate limit on /api/szukaj</button></td>
+                  <td class="mg-table__cell--meta">agent · puchacz</td>
+                  <td class="mg-table__cell--end"><span class="mg-status mg-status--warn"><span class="mg-status__glyph" aria-hidden="true">!</span>Warning</span></td>
+                  <td class="mg-table__cell--meta" data-app-prog>82% of limit</td>
+                  <td class="mg-table__meta mg-table__cell--meta">3 days ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mg-table-empty" id="runs-empty" hidden>No runs in this view.</p>
+        </div>
+
+        <div class="mg-window__foot">
+          <span id="runs-count">6 runs</span>
+          <span class="mg-keys" aria-hidden="true"><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span>
+        </div>
+      </div>
+
+      <aside class="mg-detail" aria-labelledby="d-title" id="detail">
+        <div class="mg-detail__inner" id="d-in">
+          <div class="mg-detail__head">
+            <span class="mg-detail__id" id="d-id">GŻ-412</span>
+            <div class="mg-detail__tools" id="d-tools">
+              <span class="mg-tooltip" data-mg-align="end"><button class="mg-btn mg-btn--ghost mg-btn--icon mg-btn--sm" type="button" aria-label="Copy link" aria-describedby="tip-link" data-app-cmd="link"><span class="mg-btn__glyph" aria-hidden="true">#</span></button><span class="mg-tooltip__bubble" role="tooltip" id="tip-link">Copy link</span></span>
+              <div class="mg-menu">
+                <button class="mg-btn mg-btn--ghost mg-btn--icon mg-btn--sm" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="m-detail"><span class="mg-btn__glyph" aria-hidden="true">…</span></button>
+                <div class="mg-menu__list mg-menu__list--end" role="menu" id="m-detail" aria-label="Task actions" hidden>
+                  <button class="mg-menu__item" type="button" role="menuitem" data-app-cmd="pause" data-app-pause-label>Pause</button>
+                  <button class="mg-menu__item" type="button" role="menuitem" data-app-cmd="dup">Duplicate</button>
+                  <button class="mg-menu__item" type="button" role="menuitem" data-app-cmd="link">Copy link</button>
+                  <span class="mg-menu__sep" role="separator"></span>
+                  <button class="mg-menu__item mg-menu__item--danger" type="button" role="menuitem" data-app-cmd="del"><span><span aria-hidden="true">×</span> Delete task</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h2 class="mg-detail__title" id="d-title">Migrate database to Postgres 17</h2>
+          <div class="mg-detail__badges">
+            <span class="mg-status mg-status--run mg-status--lg" id="d-status"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span>
+            <span class="mg-tag mg-tag--cyan" id="d-tag">database</span>
+          </div>
+
+          <div class="mg-detail__group">
+            <h3 class="mg-rule mg-rule--sub">Parameters</h3>
+            <dl class="mg-kv">
+              <div><dt>Executor</dt><dd id="d-who">agent · sójka-2</dd></div>
+              <div id="d-by-row"><dt>Requested by</dt><dd>Łukasz Dąb</dd></div>
+              <div id="d-time-row"><dt>Time</dt><dd class="mg-mono" id="d-time">00:12:47</dd></div>
+              <div><dt>When</dt><dd id="d-when">12 min ago</dd></div>
+              <div><dt>Progress</dt><dd class="mg-mono" id="d-prog">64%</dd></div>
+            </dl>
+            <div class="app-bar-row" id="d-bar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+              <span class="mg-bar" data-mg-bar="64" data-mg-cells="32" aria-hidden="true"><span class="mg-bar__fill">████████████████████▒</span><span class="mg-bar__empty">░░░░░░░░░░░</span></span>
+            </div>
+          </div>
+
+          <div class="mg-detail__group" id="d-run">
+            <h3 class="mg-rule mg-rule--sub">Run</h3>
+            <div class="mg-detail__row">
+              <span>Pace, tables/min</span>
+              <span class="mg-spark" data-mg-spark="3,4,4,6,5,7,6,8,5,6,7,4" aria-hidden="true">▁▂▂▅▃▆▅▇▃▅▆▂</span>
+              <span class="mg-mono" style="color:var(--mg-ink);font-size:12.5px">4/min</span>
+            </div>
+            <figure class="mg-ascii mg-ascii--plate app-chart">
+              <figcaption class="mg-ascii__cap">Tables over time<span class="mg-plate__meta">&nbsp;0–59</span></figcaption>
+              <pre class="mg-ascii__art" data-mg-blockchart="0,4,9,15,21,26,31,38,41,43,45,47" data-mg-max="59" data-mg-rows="5" aria-hidden="true"></pre>
+              <p class="mg-ascii__axis" aria-hidden="true"><span>14:02</span><span>14:14</span></p>
+              <p class="mg-sr">From 14:02 to 14:14, 47 of 59 tables were migrated.</p>
+            </figure>
+            <div class="app-share">
+              <span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">▓██████████████████████▒▒▒▒▒</span></span>
+              <ul class="mg-legend">
+                <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▓</span>backup <span class="mg-legend__value">0:29</span></li>
+                <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">█</span>migration <span class="mg-legend__value">10:00</span></li>
+                <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▒</span>manual index <span class="mg-legend__value">2:18</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mg-detail__group" id="d-run-log">
+            <h3 class="mg-rule mg-rule--sub">Run log</h3>
+            <ol class="mg-log" id="d-log">
+              <li><span class="mg-log__time">14:02:11</span><span class="mg-log__kind">start</span><span class="mg-log__msg">sójka-2 took the task</span></li>
+              <li><span class="mg-log__time">14:02:40</span><span class="mg-log__kind">backup</span><span class="mg-log__msg">dump of “faktury” (2.1 GB) <span class="mg-log__ok">✓</span></span></li>
+              <li><span class="mg-log__time">14:06:03</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">38/59 tables</span></li>
+              <li><span class="mg-log__time">14:09:55</span><span class="mg-log__kind mg-log__warn">note</span><span class="mg-log__msg">index “żądania_idx” rebuilt by hand</span></li>
+              <li><span class="mg-log__time">14:14:58</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">47/59 tables …</span></li>
+              <li id="d-log-tail"><span class="mg-log__time"><span class="mg-spinner" id="d-spin" aria-hidden="true">▖</span></span><span class="mg-log__kind"></span><span class="mg-log__msg"><span class="mg-bar" data-mg-bar="79.66" data-mg-cells="16" aria-hidden="true"><span class="mg-bar__fill">████████████▓</span><span class="mg-bar__empty">░░░</span></span> 47/59</span></li>
+            </ol>
+          </div>
+          <p class="mg-detail__note" id="d-note" hidden>In this mock-up only GŻ-412 has a full run log.</p>
+
+          <div class="mg-detail__actions" id="d-actions">
+            <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-app-cmd="pause" data-app-pause-label>Pause</button>
+            <button class="mg-btn mg-btn--danger mg-btn--sm" type="button" id="d-abort" data-mg-open="#dlg-abort"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<p class="app-cap">
+  <span>Example screen “Runs”, sample data.</span>
+  <span>Select a row with a click or <kbd class="mg-kbd">↑</kbd> <kbd class="mg-kbd">↓</kbd>; <kbd class="mg-kbd">N</kbd> new task, <kbd class="mg-kbd">G</kbd> <kbd class="mg-kbd">P</kbd> back to the list, <kbd class="mg-kbd">Ctrl</kbd> <kbd class="mg-kbd">K</kbd> commands.</span>
+  <span class="app-cap__end">
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="dark">Dark</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="light">Light</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="cool">Cool</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="warm">Warm</button>
+    <button class="mg-sr" type="button" tabindex="-1" data-mg-set-theme="toggle" data-mg-hotkey="mod+j">Toggle theme</button>
+    <a class="mg-link mg-link--quiet" href="index.html">← Components</a>
+    <a class="mg-link mg-link--quiet" href="site.html">Site example →</a>
+  </span>
+</p>
+</div>
+
+<dialog class="mg-dialog" id="dlg-abort" aria-labelledby="dlg-abort-title" aria-describedby="dlg-abort-text">
+  <form class="mg-dialog__body" method="dialog">
+    <h2 class="mg-dialog__title" id="dlg-abort-title">Abort run GŻ-412?</h2>
+    <p class="mg-dialog__text" id="dlg-abort-text">The migration stops at 47 of 59 tables. The database backup is kept.</p>
+    <figure class="mg-ascii mg-ascii--plate mg-dialog__figure" aria-hidden="true">
+      <figcaption class="mg-ascii__cap">State after abort</figcaption>
+      <pre class="mg-ascii__art"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▒</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">░░░░</span><span class="mg-ascii__mid">  47/59</span>
+<span class="mg-ascii__mid">copy   </span><span class="mg-ascii__near">████████████████████████</span><span class="mg-ascii__mid">  2.1 GB ✓</span></pre>
+    </figure>
+    <div class="mg-dialog__footer">
+      <button class="mg-btn mg-btn--secondary" type="submit" value="cancel" autofocus>Cancel</button>
+      <button class="mg-btn mg-btn--danger" type="submit" value="confirm"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="mg-palette" id="palette" aria-label="Command palette" data-mg-hotkey="mod+k">
+  <div class="mg-palette__search">
+    <span class="mg-caret" aria-hidden="true">^</span>
+    <input class="mg-palette__input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Command" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+    <kbd class="mg-kbd" aria-hidden="true">Esc</kbd>
+  </div>
+  <ul class="mg-palette__list" id="palette-list" role="listbox" aria-label="Commands">
+    <li class="mg-palette__option" role="option" data-mg-command="new"><span class="mg-palette__label">New task</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">N</kbd></span></li>
+    <li class="mg-palette__option" role="option" data-mg-command="goto"><span class="mg-palette__label">Go to runs</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">G</kbd><kbd class="mg-kbd">P</kbd></span></li>
+    <li class="mg-palette__option" role="option" data-mg-command="pause" id="po-pause"><span class="mg-palette__label" data-app-pause-option>Pause GŻ-412</span></li>
+    <li class="mg-palette__option" role="option" data-mg-command="theme" data-mg-set-theme="toggle"><span class="mg-palette__label">Toggle theme</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">J</kbd></span></li>
+    <li class="mg-palette__option" role="option" data-mg-command="showall"><span class="mg-palette__label">Show all runs</span></li>
+    <li class="mg-palette__option" role="option" data-mg-command="export"><span class="mg-palette__label">Export log…</span></li>
+  </ul>
+  <p class="mg-palette__empty" hidden>No commands match.</p>
+  <div class="mg-palette__foot" aria-hidden="true">
+    <span><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span>
+    <span><kbd class="mg-kbd">Enter</kbd> run</span>
+    <span>“przelacz” would find “Przełącz”</span>
+  </div>
+</dialog>
+
+<script>
+/* example-only app logic: filtering, the detail panel, the run clock, pause and abort.
+   It talks to js/magik.js only through markup, events (magik:select, magik:tabchange,
+   magik:command, the dialog's close) and Magik.toast / Magik.init. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var table = $('#runs'), tbody = table.tBodies[0];
+  function rows() { return Array.prototype.slice.call(tbody.rows); }
+  var D = {
+    inner: $('#d-in'), id: $('#d-id'), title: $('#d-title'), status: $('#d-status'), tag: $('#d-tag'),
+    who: $('#d-who'), byRow: $('#d-by-row'), timeRow: $('#d-time-row'), time: $('#d-time'), when: $('#d-when'),
+    prog: $('#d-prog'), barWrap: $('#d-bar'), bar: $('#d-bar .mg-bar'), run: $('#d-run'), runLog: $('#d-run-log'),
+    log: $('#d-log'), spin: $('#d-spin'), note: $('#d-note'), actions: $('#d-actions'), tools: $('#d-tools')
+  };
+  var START = 14 * 3600 + 2 * 60 + 11;
+  var state = { paused: false, aborted: false, secs: 12 * 60 + 47 };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hms(s) { return pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
+  function row412() { return tbody.querySelector('tr[data-id="GŻ-412"]'); }
+  function current() { return tbody.querySelector('tr[aria-current="true"]'); }
+
+  function fill(tr) {
+    var is412 = tr === row412();
+    D.id.textContent = tr.getAttribute('data-id');
+    D.title.textContent = $('.mg-table__rowbtn', tr).textContent;
+    var st = $('.mg-status', tr);
+    D.status.className = st.className + ' mg-status--lg';
+    D.status.innerHTML = st.innerHTML;
+    Magik.init(D.status);
+    var tag = tr.getAttribute('data-tag'), tone = tr.getAttribute('data-tone');
+    D.tag.hidden = !tag;
+    if (tag) {
+      D.tag.textContent = tag;
+      D.tag.className = 'mg-tag' + (tone ? ' mg-tag--' + tone : '');
+    }
+    D.who.textContent = tr.cells[2].textContent;
+    D.when.textContent = tr.cells[5].textContent;
+    var pv = $('[data-app-prog]', tr);
+    D.prog.textContent = (pv ? pv.textContent : '').trim() || '—';
+    var p = tr.getAttribute('data-prog');
+    D.barWrap.hidden = !p;
+    if (p) {
+      var warn = tr.hasAttribute('data-warn');
+      D.bar.setAttribute('data-mg-bar', p);
+      D.bar.classList.toggle('mg-bar--warn', warn);
+      D.barWrap.setAttribute('aria-valuenow', p);
+      D.barWrap.setAttribute('aria-label', warn ? 'Rate limit used' : 'Run progress');
+    }
+    [D.byRow, D.timeRow, D.run, D.runLog, D.actions, D.tools].forEach(function (el) { el.hidden = !is412; });
+    D.note.hidden = is412;
+  }
+
+  /* row selection comes from data-mg-select on the table */
+  table.addEventListener('magik:select', function (e) {
+    fill(e.detail.row);
+    if (e.detail.previous && D.inner.animate && !reduced.matches) {
+      D.inner.animate([{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 200, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    }
+  });
+
+  /* the four tabs share one panel and filter its rows */
+  function applyFilter(f) {
+    var n = 0;
+    rows().forEach(function (r) {
+      var on = f === 'all' || r.getAttribute('data-group') === f;
+      r.hidden = !on;
+      if (on) n++;
+    });
+    $('#runs-empty').hidden = n > 0;
+    $('#runs-count').textContent = n + (n === 1 ? ' run' : ' runs');
+    var cur = current();
+    if (!cur || cur.hidden) {
+      var first = rows().filter(function (r) { return !r.hidden; })[0];
+      if (first) first.click();
+    }
+  }
+  $('#run-tabs').addEventListener('magik:tabchange', function (e) {
+    $('#runs-panel').setAttribute('aria-labelledby', e.detail.tab.id);
+    applyFilter(e.detail.tab.getAttribute('data-filter'));
+  });
+
+  $('#sort').addEventListener('change', function () {
+    var v = this.value, key = v === 'sev' ? 'data-sev' : 'data-age', dir = v === 'old' ? -1 : 1;
+    rows().sort(function (a, b) { return (Number(a.getAttribute(key)) - Number(b.getAttribute(key))) * dir; })
+      .forEach(function (r) { tbody.appendChild(r); });
+  });
+
+  /* run clock: ticks only while the window is on screen */
+  var visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe($('#app'));
+  }
+  setInterval(function () {
+    if (!visible || state.paused || state.aborted || document.hidden) return;
+    state.secs++;
+    D.time.textContent = hms(state.secs);
+  }, 1000);
+
+  function addLog(kind, msg, tone) {
+    var li = document.createElement('li');
+    li.className = 'mg-log__entry--new';
+    [['mg-log__time', hms(START + state.secs)], ['mg-log__kind' + (tone ? ' mg-log__' + tone : ''), kind], ['mg-log__msg', msg]]
+      .forEach(function (p) {
+        var s = document.createElement('span');
+        s.className = p[0];
+        s.textContent = p[1];
+        li.appendChild(s);
+      });
+    D.log.insertBefore(li, $('#d-log-tail'));
+  }
+  function setStatus(tr, kind, label, glyph, spin) {
+    var st = $('.mg-status', tr);
+    st.className = 'mg-status mg-status--' + kind;
+    st.textContent = '';
+    var g = document.createElement('span');
+    g.className = 'mg-status__glyph' + (spin ? ' mg-spinner' : '');
+    g.setAttribute('aria-hidden', 'true');
+    g.textContent = glyph;
+    st.appendChild(g);
+    st.appendChild(document.createTextNode(label));
+    Magik.init(st);
+    if (tr.getAttribute('aria-current') === 'true') fill(tr);
+  }
+  function togglePause() {
+    if (state.aborted) { Magik.toast('Run GŻ-412 has already been aborted.'); return; }
+    state.paused = !state.paused;
+    if (state.paused) setStatus(row412(), 'paused', 'Paused', '');
+    else setStatus(row412(), 'run', 'Running', '▖', true);
+    D.log.toggleAttribute('data-mg-paused', state.paused);
+    D.spin.textContent = state.paused ? '…' : '▖';
+    $$('[data-app-pause-label]').forEach(function (b) { b.textContent = state.paused ? 'Resume' : 'Pause'; });
+    var opt = $('[data-app-pause-option]');
+    opt.textContent = (state.paused ? 'Resume' : 'Pause') + ' GŻ-412';
+    addLog(state.paused ? 'pause' : 'resume', state.paused ? 'Zofia Żak paused the run' : 'Zofia Żak resumed the run');
+    Magik.toast(state.paused ? 'Paused run GŻ-412.' : 'Resumed run GŻ-412.');
+  }
+  function abort() {
+    if (state.aborted) return;
+    state.aborted = true;
+    state.paused = false;
+    setStatus(row412(), 'stopped', 'Aborted', '');
+    D.log.setAttribute('data-mg-paused', '');
+    D.spin.textContent = '–';
+    addLog('abort', 'backup kept, 47/59 tables', 'warn');
+    $$('[data-app-pause-label], #d-abort').forEach(function (b) { b.disabled = true; });
+    $('#po-pause').setAttribute('aria-disabled', 'true');
+    Magik.toast('Aborted run GŻ-412. The database backup is kept.', 'warn');
+  }
+  $('#dlg-abort').addEventListener('close', function () {
+    if (this.returnValue === 'confirm') abort();
+  });
+
+  var CMDS = {
+    'new': function () { Magik.toast('New task: draft GŻ-413 is waiting for a description.'); },
+    'goto': function () {
+      var b = $('#runs tr[aria-current="true"] .mg-table__rowbtn');
+      if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' }); }
+    },
+    'pause': togglePause,
+    'showall': function () { $('#rt-all').click(); CMDS.goto(); },
+    'export': function () { Magik.toast('Exported the log as a numbered text file.', 'ok'); },
+    'dup': function () { Magik.toast('Duplicated GŻ-412 as GŻ-413.'); },
+    'del': function () { Magik.toast('This is a mock-up: the task stays in the log.'); },
+    'link': function () {
+      var url = location.href.split('#')[0] + '#GŻ-412';
+      var done = function () { Magik.toast('Link to GŻ-412 copied.', 'ok'); };
+      var fail = function () { Magik.toast('Could not copy the link.', 'error'); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fail);
+      else fail();
+    }
+  };
+  function run(name) { if (CMDS[name]) CMDS[name](); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+    var b = e.target.closest('[data-app-cmd]');
+    if (b && !b.disabled) run(b.getAttribute('data-app-cmd'));
+  });
+  document.addEventListener('magik:command', function (e) { run(e.detail.command); });
+
+  /* G then P: back to the list (N and Ctrl K / Ctrl J are data-mg-hotkey in the markup) */
+  var gAt = 0;
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector('dialog[open]')) return;
+    var k = (e.key || '').toLowerCase();
+    if (k === 'g') { gAt = Date.now(); return; }
+    if (k === 'p' && Date.now() - gAt < 1000) { gAt = 0; e.preventDefault(); run('goto'); }
+  });
+})();
+</script>
+</body>
+</html>

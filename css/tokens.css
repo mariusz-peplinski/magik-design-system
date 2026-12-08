@@ -1,0 +1,272 @@
+/* Magik Design System · tokens
+   Custom properties only. Nothing here styles an element.
+
+   Theme model
+     no attributes                      dark + cool greys + Baba palette (the default)
+     [data-theme="light"]               light + cool greys, on any ancestor (normally <html>)
+     [data-mg-temp="warm"]              warm greys, for either theme
+     [data-theme="dark"]                explicit dark, e.g. a dark island inside a light page
+   Set the attributes on <html>. Nested data-theme islands work and inherit the temperature
+   of an ancestor. prefers-color-scheme is deliberately not used.
+
+   Values between "@derive" markers are written by scripts/derive-colors.mjs
+   (OKLCH, constant hue, checked against every surface). Change the script, not the values. */
+
+/* ---- constants: type, space, radii, sizes, motion, accent, palette fills ---- */
+:root {
+  /* type: IBM Plex Sans for everything, IBM Plex Mono only for measuring */
+  --mg-font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mg-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --mg-weight-light: 300;
+  --mg-weight-regular: 400;
+  --mg-weight-medium: 500;
+  --mg-weight-semibold: 600;
+
+  --mg-text-display: clamp(44px, 4.6vw + 22px, 88px);  /* hero h1, weight 300 */
+  --mg-leading-display: 0.98;
+  --mg-tracking-display: -0.042em;
+  --mg-text-title: 36px;                               /* article h2, weight 400 */
+  --mg-leading-title: 40px;
+  --mg-tracking-title: -0.03em;
+  --mg-text-quote: 23px;                               /* blockquote, weight 300 */
+  --mg-leading-quote: 32px;
+  --mg-tracking-quote: -0.022em;
+  --mg-text-heading: 19px;                             /* h3, weight 500 */
+  --mg-leading-heading: 26px;
+  --mg-tracking-heading: -0.018em;
+  --mg-text-lead: 18px;
+  --mg-leading-lead: 28px;
+  --mg-text-body: 16px;                                /* long text */
+  --mg-leading-body: 27px;
+  --mg-text-subhead: 15px;                             /* small headings in panels, h4 */
+  --mg-leading-subhead: 20px;
+  --mg-text-ui: 14px;                                  /* interface */
+  --mg-leading-ui: 20px;
+  --mg-tracking-ui: -0.01em;
+  --mg-text-control: 13.5px;                           /* buttons, tabs, menus */
+  --mg-text-small: 12.5px;                             /* hints, meta */
+  --mg-leading-small: 17px;
+  --mg-text-label: 12px;                               /* section rules, caps labels */
+  --mg-leading-label: 16px;
+  --mg-tracking-caps: 0.12em;
+  --mg-text-micro: 11px;                               /* kbd, counts, notches */
+  --mg-text-mono: 12.5px;                              /* IDs, times, numbers */
+  --mg-leading-mono: 20px;
+
+  /* space */
+  --mg-space-1: 4px;
+  --mg-space-2: 8px;
+  --mg-space-3: 12px;
+  --mg-space-4: 16px;
+  --mg-space-5: 24px;
+  --mg-space-6: 32px;
+  --mg-space-7: 48px;
+  --mg-space-8: 64px;
+  --mg-space-9: 128px;
+  --mg-section: 136px;        /* between page sections on a site */
+
+  /* radii: no pills, no circles */
+  --mg-radius-mark: 2px;      /* kbd, checkbox, status label */
+  --mg-radius-control: 3px;   /* buttons, fields, menus, segments */
+  --mg-radius-panel: 4px;     /* panels, window, dialog, palette */
+
+  /* sizes */
+  --mg-control-sm: 28px;
+  --mg-control-md: 34px;
+  --mg-input-h: 36px;
+  --mg-row: 44px;             /* table row */
+  --mg-row-head: 38px;        /* table header */
+  --mg-tab-h: 46px;
+  --mg-rail: 216px;           /* sidebar width */
+  --mg-detail: 360px;         /* detail panel width */
+  --mg-inset: 10px;           /* gap between a layer and its parent's edge */
+  --mg-wrap: 1232px;          /* page content width */
+  --mg-line-w: 1px;
+  --mg-focus-w: 2px;
+
+  /* motion: short, ease-in-out; the switch knob overshoots a little */
+  --mg-dur-fast: 140ms;
+  --mg-dur-base: 180ms;
+  --mg-dur-slow: 240ms;
+  --mg-ease: cubic-bezier(.45, 0, .25, 1);
+  --mg-ease-out: cubic-bezier(.2, .7, .3, 1);
+  --mg-ease-back: cubic-bezier(.3, 1.45, .55, 1);
+
+  /* stacking */
+  --mg-z-menu: 30;
+  --mg-z-toast: 60;
+
+  /* brand accent: "look here / this is active". Never a status, never a filled primary button. */
+  --mg-accent: #ff0066;
+  --mg-on-accent: #0a0a0a;    /* text on an accent fill is always dark */
+  --mg-accent-soft: color-mix(in oklab, var(--mg-accent) 16%, transparent);
+  /* @derive:accent-ramp */
+  --mg-accent-100: #ffeff1;
+  --mg-accent-200: #ffd7dc;
+  --mg-accent-300: #ffb8c1;
+  --mg-accent-400: #ff8399;
+  --mg-accent-500: #ff0066;
+  --mg-accent-600: #d40053;
+  --mg-accent-700: #a70040;
+  --mg-accent-800: #7c002e;
+  --mg-accent-900: #56001d;
+  /* @end */
+
+  /* extended palette, Baba Is Dark: saturated fills, used sparingly (status, category, syntax) */
+  --mg-c-red-fill: #e06479;
+  --mg-c-orange-fill: #e5974c;
+  --mg-c-yellow-fill: #e0b85c;
+  --mg-c-green-fill: #8db456;
+  --mg-c-cyan-fill: #6cc7d7;
+  --mg-c-blue-fill: #599fd8;
+  --mg-c-violet-fill: #d387c2;
+  --mg-on-fill: #0a0a0a;      /* text on any --mg-c-*-fill */
+  --mg-c-red-soft: color-mix(in oklab, var(--mg-c-red-fill) 16%, transparent);
+  --mg-c-orange-soft: color-mix(in oklab, var(--mg-c-orange-fill) 16%, transparent);
+  --mg-c-yellow-soft: color-mix(in oklab, var(--mg-c-yellow-fill) 16%, transparent);
+  --mg-c-green-soft: color-mix(in oklab, var(--mg-c-green-fill) 16%, transparent);
+  --mg-c-cyan-soft: color-mix(in oklab, var(--mg-c-cyan-fill) 16%, transparent);
+  --mg-c-blue-soft: color-mix(in oklab, var(--mg-c-blue-fill) 16%, transparent);
+  --mg-c-violet-soft: color-mix(in oklab, var(--mg-c-violet-fill) 16%, transparent);
+}
+
+/* ---- neutrals + theme text colours: dark, cool (default) ---- */
+:root,
+[data-theme="dark"] {
+  --mg-scheme: dark;
+  --mg-bg: #0f1012;
+  --mg-surface: #16181b;
+  --mg-surface-2: #1e2024;
+  --mg-paper: var(--mg-surface-2);   /* highest plane; only differs from surface-2 in light */
+  --mg-line: #282b30;
+  --mg-line-strong: #3d4148;
+  --mg-ink: #eceef1;
+  --mg-ink-2: #c5cad3;
+  --mg-mute: #8a8f98;
+  /* @derive:text-dark */
+  --mg-accent-text: #ff5f82;
+  --mg-c-red: #f17488;
+  --mg-c-orange: #e5974c;
+  --mg-c-yellow: #e0b85c;
+  --mg-c-green: #8db456;
+  --mg-c-cyan: #6cc7d7;
+  --mg-c-blue: #5fa5df;
+  --mg-c-violet: #d487c2;
+  /* @end */
+}
+
+/* ---- light, cool ---- */
+[data-theme="light"] {
+  --mg-scheme: light;
+  --mg-bg: #f6f7f9;
+  --mg-surface: #eef0f3;
+  --mg-surface-2: #e4e7eb;
+  --mg-paper: #ffffff;               /* raised panels, dialogs, menus: lighter than the page */
+  --mg-line: #d6d9de;
+  --mg-line-strong: #b4b9c1;
+  --mg-ink: #101114;
+  --mg-ink-2: #363a41;
+  --mg-mute: #5f646d;
+  /* @derive:text-light */
+  --mg-accent-text: #c1004b;
+  --mg-c-red: #a62f49;
+  --mg-c-orange: #8d5000;
+  --mg-c-yellow: #7b5c00;
+  --mg-c-green: #486900;
+  --mg-c-cyan: #006b79;
+  --mg-c-blue: #166297;
+  --mg-c-violet: #8c457d;
+  /* @end */
+}
+
+/* ---- dark, warm ---- */
+[data-mg-temp="warm"],
+[data-mg-temp="warm"] [data-theme="dark"] {
+  --mg-scheme: dark;
+  --mg-bg: #111110;
+  --mg-surface: #1a1a19;
+  --mg-surface-2: #232321;
+  --mg-paper: var(--mg-surface-2);
+  --mg-line: #2c2c2a;
+  --mg-line-strong: #45453f;
+  --mg-ink: #ededea;
+  --mg-ink-2: #c9c9c5;
+  --mg-mute: #8d8d89;
+  /* @derive:text-dark */
+  --mg-accent-text: #ff5f82;
+  --mg-c-red: #f17488;
+  --mg-c-orange: #e5974c;
+  --mg-c-yellow: #e0b85c;
+  --mg-c-green: #8db456;
+  --mg-c-cyan: #6cc7d7;
+  --mg-c-blue: #5fa5df;
+  --mg-c-violet: #d487c2;
+  /* @end */
+}
+
+/* ---- light, warm ---- */
+[data-theme="light"][data-mg-temp="warm"],
+[data-mg-temp="warm"] [data-theme="light"],
+[data-theme="light"] [data-mg-temp="warm"] {
+  --mg-scheme: light;
+  --mg-bg: #f7f7f5;
+  --mg-surface: #efefec;
+  --mg-surface-2: #e6e6e2;
+  --mg-paper: #fefefc;
+  --mg-line: #d5d5d2;
+  --mg-line-strong: #a9a9a4;
+  --mg-ink: #111111;
+  --mg-ink-2: #3a3a38;
+  --mg-mute: #666663;
+  /* @derive:text-light */
+  --mg-accent-text: #c1004b;
+  --mg-c-red: #a62f49;
+  --mg-c-orange: #8d5000;
+  --mg-c-yellow: #7b5c00;
+  --mg-c-green: #486900;
+  --mg-c-cyan: #006b79;
+  --mg-c-blue: #166297;
+  --mg-c-violet: #8c457d;
+  /* @end */
+}
+
+/* ---- roles, derived from the neutrals above ----
+   Re-declared on every element that sets a theme attribute, so islands recompute them.
+   Layers: frame (window, sidebar) -> panel (list) -> raised (detail, dialog, menu, palette).
+   Dark: each layer is one step lighter. */
+:root,
+[data-theme],
+[data-mg-temp] {
+  --mg-ok: var(--mg-c-green);
+  --mg-warn: var(--mg-c-yellow);
+  --mg-danger: var(--mg-c-red);
+  --mg-info: var(--mg-c-blue);
+
+  --mg-frame: var(--mg-bg);
+  --mg-panel: var(--mg-surface);
+  --mg-raised: var(--mg-surface-2);
+  --mg-selected: var(--mg-raised);   /* the selected row sits on the detail panel's plane */
+  --mg-surface-3: color-mix(in oklab, var(--mg-raised), var(--mg-ink) 7%);   /* highlight on a raised layer */
+  --mg-hover: color-mix(in oklab, var(--mg-ink) 5%, transparent);
+  --mg-press: color-mix(in oklab, var(--mg-ink) 9%, transparent);
+  --mg-field: var(--mg-surface);
+  --mg-code-bg: var(--mg-surface);
+  --mg-scrim: color-mix(in oklab, var(--mg-bg) 72%, transparent);
+  --mg-focus: var(--mg-accent);
+  --mg-selection: color-mix(in oklab, var(--mg-accent) 36%, transparent);
+}
+
+/* Light: the frame is the darkest plane and raised panels are paper, lighter than the page,
+   so the three layers read as clearly as in dark (L* steps 3.2 / 5.3 vs 3.5 / 4.0 in dark). */
+[data-theme="light"],
+[data-theme="light"] [data-mg-temp]:not([data-theme="dark"]) {
+  --mg-frame: var(--mg-surface-2);
+  --mg-panel: var(--mg-surface);
+  --mg-raised: var(--mg-paper);
+  --mg-selected: var(--mg-raised);
+  --mg-surface-3: color-mix(in oklab, var(--mg-raised), var(--mg-ink) 6%);
+  --mg-hover: color-mix(in oklab, var(--mg-ink) 4%, transparent);
+  --mg-press: color-mix(in oklab, var(--mg-ink) 8%, transparent);
+  --mg-field: var(--mg-paper);
+  --mg-scrim: color-mix(in oklab, var(--mg-ink) 24%, transparent);
+}

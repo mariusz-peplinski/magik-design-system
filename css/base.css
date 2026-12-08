@@ -1,0 +1,136 @@
+/* Magik Design System · base (opt-in)
+   Applies only inside an element with class "mg" (usually <html class="mg"> or <body class="mg">).
+   Everything is wrapped in :where(), so specificity is zero and any utility or component wins.
+   Components (.mg-*) do not depend on this file. */
+
+:where(.mg) {
+  color-scheme: var(--mg-scheme);
+  background-color: var(--mg-bg);
+  color: var(--mg-ink-2);
+  font-family: var(--mg-font-sans);
+  font-size: var(--mg-text-ui);
+  font-weight: var(--mg-weight-regular);
+  line-height: var(--mg-leading-ui);
+  letter-spacing: var(--mg-tracking-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--mg-line-strong) transparent;
+}
+:where(.mg),
+:where(.mg) *,
+:where(.mg) *::before,
+:where(.mg) *::after {
+  box-sizing: border-box;
+}
+:where(.mg) :where([hidden]) { display: none !important; }
+
+/* body inside html.mg, or body.mg itself */
+:where(.mg) :where(body),
+:where(body.mg) {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--mg-bg);
+}
+
+/* ---- text ---- */
+:where(.mg) :where(h1, h2, h3, h4, h5, h6, p, ol, ul, dl, dd, figure, blockquote, pre) { margin: 0; }
+:where(.mg) :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--mg-ink);
+  font-weight: var(--mg-weight-medium);
+  text-wrap: balance;
+}
+:where(.mg) :where(h1) {
+  font-size: var(--mg-text-title);
+  line-height: var(--mg-leading-title);
+  font-weight: var(--mg-weight-regular);
+  letter-spacing: var(--mg-tracking-title);
+}
+:where(.mg) :where(h2) {
+  font-size: var(--mg-text-quote);
+  line-height: var(--mg-leading-quote);
+  font-weight: var(--mg-weight-regular);
+  letter-spacing: var(--mg-tracking-quote);
+}
+:where(.mg) :where(h3) {
+  font-size: var(--mg-text-heading);
+  line-height: var(--mg-leading-heading);
+  letter-spacing: var(--mg-tracking-heading);
+}
+:where(.mg) :where(h4) {
+  font-size: var(--mg-text-subhead);
+  line-height: var(--mg-leading-subhead);
+  letter-spacing: var(--mg-tracking-ui);
+}
+:where(.mg) :where(h5, h6) {
+  font-size: var(--mg-text-label);
+  line-height: var(--mg-leading-label);
+  letter-spacing: var(--mg-tracking-caps);
+  text-transform: uppercase;
+  color: var(--mg-mute);
+}
+:where(.mg) :where(b, strong) { font-weight: var(--mg-weight-semibold); }
+:where(.mg) :where(small) { font-size: var(--mg-text-small); }
+:where(.mg) :where(th) { font-weight: var(--mg-weight-medium); }
+:where(.mg) :where(code, kbd, pre, samp) {
+  font-family: var(--mg-font-mono);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+:where(.mg) :where(hr) {
+  height: 0;
+  margin: var(--mg-space-6) 0;
+  border: 0;
+  border-top: var(--mg-line-w) solid var(--mg-line);
+}
+:where(.mg) :where(table) { border-collapse: collapse; }
+:where(.mg) :where(img, svg, video, canvas) { max-width: 100%; }
+
+/* ---- links: unclassed anchors get the accent underline; classed ones belong to their component ---- */
+:where(.mg) :where(a) { color: inherit; }
+:where(.mg) :where(a:not([class])) {
+  color: var(--mg-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mg-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: color var(--mg-dur-fast) var(--mg-ease), text-decoration-thickness var(--mg-dur-fast) var(--mg-ease);
+}
+:where(.mg) :where(a:not([class]):hover) {
+  color: var(--mg-accent-text);
+  text-decoration-thickness: 2px;
+}
+
+/* ---- form elements inherit the type ---- */
+:where(.mg) :where(button, input, select, textarea) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+:where(.mg) :where(fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+:where(.mg) :where(legend) { padding: 0; }
+
+/* ---- selection, focus, scrollbars ---- */
+:where(.mg) ::selection {
+  background-color: var(--mg-selection);
+  color: var(--mg-ink);
+}
+:where(.mg) :where(:focus-visible) {
+  outline: var(--mg-focus-w) solid var(--mg-focus);
+  outline-offset: 2px;
+}
+:where(.mg) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(.mg) ::-webkit-scrollbar-track { background: transparent; }
+:where(.mg) ::-webkit-scrollbar-thumb {
+  background-color: var(--mg-line-strong);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: var(--mg-radius-control);
+}
+:where(.mg) ::-webkit-scrollbar-corner { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.mg) { scroll-behavior: auto; }
+}

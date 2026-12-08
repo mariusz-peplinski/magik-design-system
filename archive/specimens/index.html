@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark" data-palette="baba">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magik Design System — runda 1: wybór kierunku</title>
+<link rel="stylesheet" href="shared/palette.css">
+<script src="shared/specimen.js"></script>
+<style>
+  :root, :root[data-theme="dark"] {
+    --bg: #0a0a0a; --surface: #121212; --line: #262626; --line-strong: #404040;
+    --ink: #f4f4f2; --ink-2: #c8c8c6; --mute: #8e8e8c;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --surface: #f5f5f3; --line: #e0e0de; --line-strong: #a8a8a6;
+    --ink: #0a0a0a; --ink-2: #333333; --mute: #5c5c5c;
+  }
+  :root {
+    --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, monospace;
+    --font-body: var(--font-mono);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 var(--font-mono); }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  header { padding: 56px 0 28px; }
+  .mark { color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; margin: 10px 0 18px; text-wrap: balance; }
+  h2 { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0; }
+  .lead { max-width: 74ch; color: var(--ink-2); margin: 0; }
+  .lead + .lead { margin-top: 10px; }
+  section { border-top: 1px solid var(--ink); padding: 18px 0 44px; }
+  .head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+  .head span { color: var(--mute); font-size: 12px; }
+
+  .variants { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .v { display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 2fr); gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line);
+       text-decoration: none; color: inherit; position: relative; }
+  .v:hover { color: inherit; background: var(--surface); }
+  .v:hover .v-name { color: var(--accent-text); }
+  .v-id { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; padding-left: 4px; }
+  .v-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .v-sum { color: var(--ink-2); margin: 0; max-width: 46ch; }
+  .v-ref { color: var(--mute); font-size: 12px; margin-top: 8px; }
+  dl { margin: 0; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 12px; font-size: 13px; align-content: start; }
+  dt { color: var(--mute); }
+  dd { margin: 0; color: var(--ink-2); }
+  .ascii { font-size: 12px; color: var(--mute); letter-spacing: 0; white-space: pre; overflow: hidden; }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; }
+  .rules p { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .rules b { color: var(--ink); font-weight: 700; }
+
+  .pal { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px 32px; }
+  .pal h3 { font-size: 14px; margin: 0 0 4px; }
+  .pal p { margin: 0 0 12px; color: var(--mute); font-size: 12.5px; max-width: 60ch; }
+  .row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line); }
+  .sw { aspect-ratio: 1 / 1.1; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px; font-size: 10.5px; line-height: 1.25; color: #0a0a0a; min-width: 0; overflow: hidden; }
+  .sw b { font-weight: 700; }
+  .sw + .sw { border-left: 1px solid var(--bg); }
+  .sw.brand { outline: 1px solid var(--ink); outline-offset: -1px; }
+  .note { margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+  .note .x { color: var(--danger); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--line); padding: 18px 0 40px; color: var(--mute); font-size: 12px; }
+  code { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .v { grid-template-columns: 40px minmax(0, 1fr); }
+    .v dl { grid-column: 2; margin-top: 8px; }
+    .v-id { font-size: 26px; }
+    dl { grid-template-columns: 8em minmax(0, 1fr); }
+    .sw { font-size: 9px; padding: 4px; }
+    .sw span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="mark">^</span> magik design system · specimen · runda 1</div>
+    <h1>Pięć kierunków, ta sama treść.</h1>
+    <p class="lead">Każdy wariant to jedna strona z tym samym zmyślonym produktem („Gżegżółka”), tą samą makietą aplikacji i tym samym arkuszem komponentów. Akcent marki i paleta rozszerzona są wspólne; różnią się tylko osie stylu opisane niżej.</p>
+    <p class="lead">Pasek na dole każdej strony przełącza wariant, motyw (ciemny / jasny) i paletę rozszerzoną (Baba Is Dark warm / Monokai). Wybór przenosi się między stronami.</p>
+  </header>
+
+  <section>
+    <div class="head"><h2>Warianty</h2><span>kliknij wiersz</span></div>
+    <div class="variants">
+      <a class="v" href="a-almanach.html">
+        <div class="v-id">A</div>
+        <div>
+          <p class="v-name">Almanach</p>
+          <p class="v-sum">Redakcyjny, najbliżej ovaar. Szeryf mówi, mono robi resztę; linie zamiast pudełek.</p>
+          <p class="v-ref">wzorzec: ovaar.github.io</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>Newsreader + IBM Plex Mono</dd>
+          <dt>geometria</dt><dd>radius 0, linie poziome, bez ramek</dd>
+          <dt>gęstość</dt><dd>luźna, redakcyjna</dd>
+          <dt>rola ASCII</dt><dd>ilustracja (rycina w hero)</dd>
+          <dt>szarości</dt><dd>ciepło-neutralne · <code>#111110</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="b-rama.html">
+        <div class="v-id">B</div>
+        <div>
+          <p class="v-name">Rama</p>
+          <p class="v-sum">Czerń i biel w cienkich ramkach, jak arkusz rysunku technicznego. Odwrócone panele jako kontrapunkt.</p>
+          <p class="v-ref">wzorzec: juo.com</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>Schibsted Grotesk + JetBrains Mono</dd>
+          <dt>geometria</dt><dd>radius 0, wszystko w ramkach 1px</dd>
+          <dt>gęstość</dt><dd>średnia</dd>
+          <dt>rola ASCII</dt><dd>faktura (pola rastra w komórkach)</dd>
+          <dt>szarości</dt><dd>czyste · <code>#000000</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="c-terminal.html">
+        <div class="v-id">C</div>
+        <div>
+          <p class="v-name">Terminal</p>
+          <p class="v-sum">Jeden krój mono i siatka znaków. Okna, przyciski i postęp narysowane tekstem; najbardziej ASCII.</p>
+          <p class="v-ref">wzorzec: dobre TUI (lazygit, btop, tmux)</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>JetBrains Mono (jedna rodzina)</dd>
+          <dt>geometria</dt><dd>siatka znaków, okna z tytułem w ramce</dd>
+          <dt>gęstość</dt><dd>wysoka</dd>
+          <dt>rola ASCII</dt><dd>konstrukcja całego interfejsu</dd>
+          <dt>szarości</dt><dd>ciepłe (Baba Is Dark) · <code>#161512</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="d-instrument.html">
+        <div class="v-id">D</div>
+        <div>
+          <p class="v-name">Instrument</p>
+          <p class="v-sum">Gęsty, precyzyjny interfejs aplikacji. Cichy marketing, mocne ekrany robocze; najmniej ASCII.</p>
+          <p class="v-ref">wzorzec: Linear</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>IBM Plex Sans + IBM Plex Mono</dd>
+          <dt>geometria</dt><dd>radius 4 / 6 / 10, włosowe linie</dd>
+          <dt>gęstość</dt><dd>kompaktowa</dd>
+          <dt>rola ASCII</dt><dd>mikrofaktura danych (▁▂▃▅▇)</dd>
+          <dt>szarości</dt><dd>chłodne · <code>#08090a</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="e-synteza.html">
+        <div class="v-id">E</div>
+        <div>
+          <p class="v-name">Synteza</p>
+          <p class="v-sum">Połączenie trzech wzorców z podziałem ról: szeryf mówi, grotesk pracuje, mono mierzy. Daszek <span class="mark">^</span> jako znak marki.</p>
+          <p class="v-ref">wzorzec: ovaar + juo + Linear, kroje z cyrkumfleks.pl</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>Newsreader + Schibsted Grotesk + IBM Plex Mono</dd>
+          <dt>geometria</dt><dd>ramki 0, kontrolki 2px, znaczniki narożne</dd>
+          <dt>gęstość</dt><dd>dwa tryby: strona luźno, aplikacja ciasno</dd>
+          <dt>rola ASCII</dt><dd>motyw konstrukcyjny + jedna rycina</dd>
+          <dt>szarości</dt><dd>neutralne (cyrkumfleks) · <code>#0a0a0a</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="f-warsztat.html">
+        <div class="v-id">F</div>
+        <div>
+          <p class="v-name">Warsztat</p>
+          <p class="v-sum">Runda 2, wiernie: struktura i pismo z D, kolory i kontrolki z A, znacznik <span class="mark">^</span> i ozdobniki z E. Spokojna realizacja listy uwag.</p>
+          <p class="v-ref">wzorzec: D + A + E · przełącznik ciepłe/zimne szarości</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>IBM Plex Sans + IBM Plex Mono (mono tylko mierzy)</dd>
+          <dt>geometria</dt><dd>kontrolki 2px, panele 3px</dd>
+          <dt>gęstość</dt><dd>narzędziowa z oddechem, wiersz ok. 40px</dd>
+          <dt>rola ASCII</dt><dd>plansza w hero, linie sekcji, paski i wykresy ze znaków</dd>
+          <dt>szarości</dt><dd>ciepłe <code>#111110</code> / zimne <code>#0f1012</code></dd>
+        </dl>
+      </a>
+      <a class="v" href="g-pracownia.html">
+        <div class="v-id">G</div>
+        <div>
+          <p class="v-name">Pracownia</p>
+          <p class="v-sum">Runda 2, odważniej: wyraźniejsze warstwy okna, ASCII jako żywa materia (pole w hero, spinnery, wykresy), płynniejszy ruch i więcej powietrza.</p>
+          <p class="v-ref">wzorzec: D + A + E · przełącznik ciepłe/zimne szarości</p>
+        </div>
+        <dl>
+          <dt>pismo</dt><dd>IBM Plex Sans + IBM Plex Mono (mono tylko mierzy)</dd>
+          <dt>geometria</dt><dd>kontrolki 3px, panele 4px, panel szczegółów odsunięty</dd>
+          <dt>gęstość</dt><dd>luźniejsza, wiersz ok. 44px</dd>
+          <dt>rola ASCII</dt><dd>tło hero, wskaźniki stanu, wykresy, puste stany</dd>
+          <dt>szarości</dt><dd>ciepłe <code>#111110</code> / zimne <code>#0f1012</code></dd>
+        </dl>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Wspólne dla wszystkich</h2><span>reguły koloru</span></div>
+    <div class="rules">
+      <p><b>Akcja główna jest monochromatyczna.</b> Przycisk primary to odwrócony atrament, nie róż.</p>
+      <p><b>Akcent <span class="mark">#ff0066</span> znaczy „tu patrz”.</b> Focus, aktywna pozycja, zaznaczenie, jedno wyróżnienie na ekran. Nigdy status.</p>
+      <p><b>Błąd to czerwień palety + glif.</b> Zawsze <span style="color:var(--danger)">✕</span> albo <span style="color:var(--danger)">!</span> i słowo; przycisk destrukcyjny obrysowany. Różnicę wobec akcentu niesie kształt i rola.</p>
+      <p><b>Kolory rozszerzone tylko dla znaczenia.</b> Statusy, kategorie, składnia kodu. W jasnym motywie tekst bierze przyciemnione stopnie.</p>
+      <p><b>Bez cieni, gradientów, szkła i poświat.</b> Powierzchnie rozdziela linia i kontrast.</p>
+      <p><b>Tekst na akcencie jest ciemny.</b> Biały na <code>#ff0066</code> ma 3,9:1; ciemny 5,1:1.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Paleta rozszerzona: dwie kandydatki</h2><span>pierwsza próbka w każdym rzędzie to akcent marki</span></div>
+    <div class="pal">
+      <div>
+        <h3>Baba Is Dark (warm)</h3>
+        <p>Nasycone, ale przełamane. Czerwień jest wyraźnie bledsza od akcentu, jest prawdziwy niebieski.</p>
+        <div class="row">
+          <div class="sw brand" style="background:#ff0066"><b>akcent</b><span>#ff0066</span></div>
+          <div class="sw" style="background:#e06479"><b>red</b><span>#e06479</span></div>
+          <div class="sw" style="background:#e5974c"><b>orange</b><span>#e5974c</span></div>
+          <div class="sw" style="background:#e0b85c"><b>yellow</b><span>#e0b85c</span></div>
+          <div class="sw" style="background:#8db456"><b>green</b><span>#8db456</span></div>
+          <div class="sw" style="background:#6cc7d7"><b>cyan</b><span>#6cc7d7</span></div>
+          <div class="sw" style="background:#599fd8"><b>blue</b><span>#599fd8</span></div>
+          <div class="sw" style="background:#d387c2"><b>violet</b><span>#d387c2</span></div>
+        </div>
+        <p class="note">Kontrast tekstu na <code>#161512</code>: od 5,5:1 (red) do 9,7:1 (yellow).</p>
+      </div>
+      <div>
+        <h3>Monokai (classic)</h3>
+        <p>Jaskrawsza, bardziej „neonowa”. Dwa zastrzeżenia widać od razu w rzędzie niżej.</p>
+        <div class="row">
+          <div class="sw brand" style="background:#ff0066"><b>akcent</b><span>#ff0066</span></div>
+          <div class="sw" style="background:#f92672"><b>red</b><span>#f92672</span></div>
+          <div class="sw" style="background:#fd971f"><b>orange</b><span>#fd971f</span></div>
+          <div class="sw" style="background:#e6db74"><b>yellow</b><span>#e6db74</span></div>
+          <div class="sw" style="background:#a6e22e"><b>green</b><span>#a6e22e</span></div>
+          <div class="sw" style="background:#66d9ef"><b>cyan</b><span>#66d9ef</span></div>
+          <div class="sw" style="background:#66d9ef"><b>blue</b><span>= cyan</span></div>
+          <div class="sw" style="background:#ae81ff"><b>violet</b><span>#ae81ff</span></div>
+        </div>
+        <p class="note"><span class="x">!</span> Róż Monokai <code>#f92672</code> prawie pokrywa się z akcentem, więc błąd i „aktywne” zlewają się. <span class="x">!</span> Monokai nie ma niebieskiego: „w toku” i cyjan to ten sam kolor.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Osie da się mieszać: wystarczy feedback w rodzaju „pismo z A, gęstość z D, ASCII z C”. Pliki: <code>magik-design-system/specimens/</code> · wspólne tokeny: <code>shared/palette.css</code> · brief: <code>BRIEF.md</code>
+  </footer>
+</div>
+</body>
+</html>

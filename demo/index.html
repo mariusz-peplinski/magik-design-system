@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en" class="mg" data-mg-remember>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magik Design System · components</title>
+<link rel="stylesheet" href="../magik.css">
+<!-- in <head> without defer: restores the remembered theme before first paint -->
+<script src="../js/magik.js"></script>
+<script>/* demo only: ?theme=light&temp=warm */(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.get("theme"))r.setAttribute("data-theme",q.get("theme"));if(q.get("temp"))r.setAttribute("data-mg-temp",q.get("temp"));})()</script>
+<style>
+/* demo chrome only (demo-* classes); the components themselves come from ../magik.css */
+.demo-top {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  min-height: 56px; padding: 8px 24px;
+  border-bottom: 1px solid var(--mg-line);
+  background: var(--mg-bg);
+}
+.demo-top__title { color: var(--mg-mute); font-size: 13px; }
+.demo-top__group { display: inline-flex; align-items: center; gap: 4px; }
+.demo-top__group > span { margin-right: 4px; color: var(--mg-mute); font-size: 12px; }
+.demo-top__end { display: flex; align-items: center; gap: 14px; margin-left: auto; font-size: 13.5px; }
+.demo-shell { display: grid; grid-template-columns: 228px minmax(0, 1fr); }
+.demo-nav {
+  position: sticky; top: 56px; align-self: start;
+  height: calc(100vh - 56px); overflow-y: auto;
+  padding: 20px 12px 64px 20px;
+  border-right: 1px solid var(--mg-line);
+  scrollbar-width: thin;
+}
+.demo-nav h2 { margin: 18px 0 4px 8px; font-size: 11px; line-height: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--mg-mute); font-weight: 500; }
+.demo-nav h2:first-child { margin-top: 0; }
+.demo-nav ul { margin: 0; padding: 0; list-style: none; }
+.demo-nav a { display: block; padding: 3px 8px; border-radius: 3px; color: var(--mg-ink-2); font-size: 13.5px; line-height: 20px; text-decoration: none; }
+.demo-nav a:hover { color: var(--mg-ink); background: var(--mg-hover); }
+.demo-main { min-width: 0; max-width: 1140px; padding: 48px 56px 136px; }
+.demo-intro { max-width: 720px; margin-bottom: 88px; }
+.demo-intro p { margin-top: 16px; }
+.demo-group { margin-bottom: 104px; scroll-margin-top: 72px; }
+.demo-comp { margin: 0 0 64px; scroll-margin-top: 72px; }
+.demo-comp > h3 { margin: 0; }
+.demo-comp > p { max-width: 720px; margin: 6px 0 16px; color: var(--mg-ink-2); font-size: 14px; line-height: 21px; }
+.demo-comp > p code { font-size: 12.5px; color: var(--mg-ink); }
+.demo-stage {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  min-width: 0; padding: 28px;
+  border: 1px solid var(--mg-line); border-radius: 4px 4px 0 0;
+  background: var(--mg-bg);
+}
+.demo-stage--col { display: grid; justify-items: start; gap: 18px; }
+.demo-stage--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); align-items: start; gap: 24px 28px; }
+.demo-stage--block { display: block; }
+.demo-stage--panel { background: var(--mg-panel); --mg-plate-bg: var(--mg-panel); }
+.demo-stage + .mg-code { margin-top: -1px; border-top-left-radius: 0; border-top-right-radius: 0; }
+.demo-stage + .mg-code .mg-code__pre { max-height: 300px; font-size: 12px; line-height: 19px; }
+.demo-stage + .mg-code .mg-code__caption { height: 36px; }
+.demo-cap { display: block; margin: 0 0 6px; color: var(--mg-mute); font-size: 11px; line-height: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.demo-states { display: grid; grid-template-columns: 96px repeat(5, auto); align-items: center; justify-content: start; gap: 12px 14px; }
+.demo-states > .demo-cap { margin: 0; }
+.demo-w { width: 100%; max-width: 340px; }
+/* foundations */
+.demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 14px 18px; width: 100%; }
+.demo-swatch { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; min-width: 0; }
+.demo-swatch__chip { grid-row: span 2; width: 40px; height: 40px; border: 1px solid var(--mg-line); border-radius: 3px; }
+.demo-swatch code { overflow: hidden; color: var(--mg-ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.demo-swatch span:last-child { overflow: hidden; color: var(--mg-mute); font: 400 11.5px/16px var(--mg-font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.demo-ramp { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; border: 1px solid var(--mg-line); border-radius: 3px; overflow: hidden; }
+.demo-ramp > div { display: grid; align-content: end; height: 76px; padding: 6px; font: 400 11px/14px var(--mg-font-mono); }
+.demo-contrast { width: 100%; }
+.demo-contrast td:not(:first-child), .demo-contrast th:not(:first-child) { text-align: right; }
+.demo-layers { width: 100%; padding: 14px; }
+.demo-layers .mg-layer-1 { margin-top: 10px; padding: 14px; }
+.demo-layers .mg-layer-2 { margin-top: 10px; padding: 14px 16px; }
+.demo-type { display: grid; gap: 22px; width: 100%; }
+.demo-type > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.demo-type code { color: var(--mg-mute); font-size: 11.5px; }
+.demo-space { display: grid; gap: 8px; width: 100%; }
+.demo-space > div { display: grid; grid-template-columns: 120px 56px minmax(0, 1fr); gap: 12px; align-items: center; font: 400 12px/16px var(--mg-font-mono); color: var(--mg-ink-2); }
+.demo-space i { display: block; height: 10px; background: var(--mg-line-strong); }
+.demo-radius { width: 112px; height: 72px; border: 1px solid var(--mg-line-strong); background: var(--mg-surface); display: grid; place-items: end start; padding: 8px; font: 400 11.5px/14px var(--mg-font-mono); color: var(--mg-ink-2); }
+.demo-motion { display: grid; gap: 14px; width: 100%; max-width: 520px; }
+.demo-motion > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; font: 400 12px/16px var(--mg-font-mono); color: var(--mg-ink-2); cursor: default; }
+.demo-motion__track { position: relative; height: 18px; border-bottom: 1px solid var(--mg-line-strong); }
+.demo-motion__dot { position: absolute; left: 0; bottom: -5px; width: 9px; height: 9px; background: var(--mg-ink-2); transition: transform var(--d) var(--e, var(--mg-ease)); }
+.demo-motion > div:hover .demo-motion__dot { transform: translateX(240px); }
+/* ascii + misc stages */
+.demo-fieldstage { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 3px; }
+.demo-fieldstage > .mg-ascii--field { position: absolute; inset: 0; }
+.demo-fieldstage__card { position: absolute; left: 50%; top: 50%; width: 260px; padding: 14px 16px; transform: translate(-50%, -50%); font-size: 13px; }
+.demo-freefield { width: 100%; height: 160px; }
+.demo-leaders { display: grid; gap: 4px; width: 100%; max-width: 380px; }
+.demo-leaders > div { display: flex; align-items: baseline; gap: 8px; color: var(--mg-ink-2); font-size: 14px; }
+.demo-box { width: 220px; padding: 22px; border: 1px solid var(--mg-line-strong); border-radius: 4px; color: var(--mg-ink-2); font-size: 13px; }
+.demo-sidebar-frame { width: 228px; height: 400px; display: flex; }
+.demo-sidebar-frame > .mg-sidebar { flex: 1; }
+.demo-toast-static { position: static; display: grid; justify-items: start; gap: 8px; }
+.demo-mini-window { width: 100%; }
+.demo-mini-window .mg-detail { min-height: 360px; }
+@media (max-width: 960px) {
+  .demo-shell { grid-template-columns: minmax(0, 1fr); }
+  .demo-nav { position: static; height: auto; padding: 16px 20px; border-right: 0; border-bottom: 1px solid var(--mg-line); }
+  .demo-nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .demo-main { padding: 32px 20px 96px; }
+  .demo-states { grid-template-columns: 80px repeat(3, auto); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-motion__dot { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="mg-skip-link" href="#main">Skip to content</a>
+
+<header class="demo-top">
+  <a class="mg-wordmark" href="#main"><span class="mg-caret" aria-hidden="true">^</span>magik</a>
+  <span class="demo-top__title">Design system 0.1 · components</span>
+  <div class="demo-top__group" role="group" aria-label="Theme">
+    <span>Theme</span>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="dark">Dark</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="light">Light</button>
+  </div>
+  <div class="demo-top__group" role="group" aria-label="Greys">
+    <span>Greys</span>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="cool">Cool</button>
+    <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-temp="warm">Warm</button>
+  </div>
+  <button class="mg-sr" type="button" tabindex="-1" data-mg-set-theme="toggle" data-mg-hotkey="mod+j">Toggle theme</button>
+  <nav class="demo-top__end" aria-label="Examples">
+    <a class="mg-link mg-link--quiet" href="app.html">App example →</a>
+    <a class="mg-link mg-link--quiet" href="site.html">Site example →</a>
+  </nav>
+</header>
+
+<div class="demo-shell">
+<nav class="demo-nav" aria-label="Components">
+  <h2>Foundations</h2>
+  <ul>
+    <li><a href="#colour">Colour</a></li>
+    <li><a href="#contrast">Contrast</a></li>
+    <li><a href="#layers">Layers</a></li>
+    <li><a href="#type">Type scale</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+    <li><a href="#radii">Radii</a></li>
+    <li><a href="#motion">Motion</a></li>
+  </ul>
+  <h2>Marks</h2>
+  <ul>
+    <li><a href="#caret">Caret ^</a></li>
+    <li><a href="#rule">Section rule</a></li>
+    <li><a href="#reg">Registration +</a></li>
+    <li><a href="#plate">Plate</a></li>
+  </ul>
+  <h2>ASCII</h2>
+  <ul>
+    <li><a href="#ramp">Ramp and glyphs</a></li>
+    <li><a href="#field">Field</a></li>
+    <li><a href="#figure">Figure</a></li>
+    <li><a href="#trace">Trace</a></li>
+    <li><a href="#bars">Character bars</a></li>
+    <li><a href="#spark">Sparklines</a></li>
+    <li><a href="#spinner">Spinner</a></li>
+    <li><a href="#blockchart">Block chart</a></li>
+    <li><a href="#leaders">Dotted leaders</a></li>
+    <li><a href="#legend">Legend</a></li>
+    <li><a href="#empty">Empty state</a></li>
+  </ul>
+  <h2>Actions</h2>
+  <ul>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#links">Links</a></li>
+    <li><a href="#kbd">Keys and code</a></li>
+  </ul>
+  <h2>Forms</h2>
+  <ul>
+    <li><a href="#inputs">Inputs</a></li>
+    <li><a href="#select">Select and textarea</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#check">Checkbox</a></li>
+    <li><a href="#radio">Radio</a></li>
+    <li><a href="#switch">Switch</a></li>
+  </ul>
+  <h2>Status</h2>
+  <ul>
+    <li><a href="#status">Status labels</a></li>
+    <li><a href="#tags">Tags and counts</a></li>
+    <li><a href="#alerts">Alerts</a></li>
+    <li><a href="#toast">Toast</a></li>
+    <li><a href="#progress">Progress</a></li>
+  </ul>
+  <h2>Navigation</h2>
+  <ul>
+    <li><a href="#nav">Site nav</a></li>
+    <li><a href="#sidebar">Sidebar</a></li>
+    <li><a href="#tabs">Tabs</a></li>
+    <li><a href="#seg">Segmented</a></li>
+    <li><a href="#crumbs">Breadcrumbs</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#pager">Pager</a></li>
+  </ul>
+  <h2>Data</h2>
+  <ul>
+    <li><a href="#table">Table</a></li>
+    <li><a href="#kv">Key–value list</a></li>
+    <li><a href="#log">Run log</a></li>
+    <li><a href="#code">Code block</a></li>
+    <li><a href="#prose">Prose</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+  <h2>Overlays</h2>
+  <ul>
+    <li><a href="#dialog">Dialog</a></li>
+    <li><a href="#palette">Command palette</a></li>
+    <li><a href="#tooltip">Tooltip</a></li>
+  </ul>
+  <h2>Patterns</h2>
+  <ul>
+    <li><a href="#window">Layered window</a></li>
+    <li><a href="#accent-danger">Accent vs danger</a></li>
+  </ul>
+</nav>
+
+<main class="demo-main" id="main">
+
+<div class="demo-intro">
+  <p class="mg-kicker"><span class="mg-caret" aria-hidden="true">^</span>Magik · variant G “Pracownia”</p>
+  <h1 class="mg-text-title" style="margin-top:12px">Components</h1>
+  <p class="mg-text-lead">Monochrome, dense, and quiet. Depth comes from surface tone and one-pixel lines; the accent marks what is current and nothing else. Every example below is live markup, and the HTML under it is generated from that markup.</p>
+  <p class="mg-text-small">Load <code class="mg-icode">magik.css</code> for everything and <code class="mg-icode">js/magik.js</code> for the optional behaviours. Add <code class="mg-icode">class="mg"</code> to the root for the base styles. Theme: <code class="mg-icode">data-theme="light"</code>, greys: <code class="mg-icode">data-mg-temp="warm"</code>, both on <code class="mg-icode">&lt;html&gt;</code>. <span class="mg-keys"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">J</kbd></span> switches the theme here.</p>
+</div>
+
+<!-- ================================================================ FOUNDATIONS -->
+<section class="demo-group" id="foundations" aria-labelledby="g-foundations">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-foundations">Foundations</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">tokens · live values</span></header>
+
+  <div class="demo-comp" id="colour">
+    <h3 class="mg-text-heading">Colour</h3>
+    <p>Every colour is a <code>--mg-*</code> custom property. The values below are read from the page right now, so they change with the theme and grey buttons above.</p>
+    <div class="demo-stage demo-stage--col">
+      <span class="demo-cap">Neutrals</span>
+      <div class="demo-swatches" data-demo-swatches="--mg-bg page|--mg-surface surface|--mg-surface-2 surface 2|--mg-surface-3 surface 3|--mg-paper light raised plane|--mg-line divider|--mg-line-strong frame, ASCII far|--mg-ink headings, values|--mg-ink-2 body text|--mg-mute meta, labels"></div>
+      <span class="demo-cap">Roles</span>
+      <div class="demo-swatches" data-demo-swatches="--mg-frame layer 0|--mg-panel layer 1|--mg-raised layer 2|--mg-selected current row|--mg-hover hover|--mg-press pressed|--mg-field input fill|--mg-code-bg code|--mg-scrim dialog backdrop|--mg-focus focus ring|--mg-selection text selection"></div>
+      <span class="demo-cap">Accent</span>
+      <div class="demo-swatches" data-demo-swatches="--mg-accent the mark|--mg-accent-text accent as text|--mg-on-accent text on accent|--mg-accent-soft tint"></div>
+      <div class="demo-ramp" data-demo-ramp></div>
+      <span class="demo-cap">Extended palette: text, fill, soft</span>
+      <div class="demo-swatches" data-demo-swatches="--mg-c-red|--mg-c-red-fill|--mg-c-red-soft|--mg-c-orange|--mg-c-orange-fill|--mg-c-orange-soft|--mg-c-yellow|--mg-c-yellow-fill|--mg-c-yellow-soft|--mg-c-green|--mg-c-green-fill|--mg-c-green-soft|--mg-c-cyan|--mg-c-cyan-fill|--mg-c-cyan-soft|--mg-c-blue|--mg-c-blue-fill|--mg-c-blue-soft|--mg-c-violet|--mg-c-violet-fill|--mg-c-violet-soft"></div>
+      <span class="demo-cap">Status (aliases of the palette; never the accent)</span>
+      <div class="demo-swatches" data-demo-swatches="--mg-ok done|--mg-warn warning|--mg-danger error, destructive|--mg-info running, info"></div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="contrast">
+    <h3 class="mg-text-heading">Contrast</h3>
+    <p>WCAG ratios of the text tokens on the surfaces they sit on, computed live for the current theme. Every pair is at least 4.5:1 in all four neutral sets (<code>node scripts/contrast.mjs</code> checks them, including hover and tinted rows).</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="mg-table-wrap"><table class="mg-table demo-contrast" data-demo-contrast="--mg-bg|--mg-frame|--mg-panel|--mg-raised|--mg-surface-2"></table></div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="layers">
+    <h3 class="mg-text-heading">Layers</h3>
+    <p>Three planes, never shadows: <code>.mg-layer-0</code> frame (window, sidebar), <code>.mg-layer-1</code> panel (lists), <code>.mg-layer-2</code> raised (detail, dialog, menu). In light themes the raised plane is paper, lighter than the page, so the three stay apart. Each layer also sets <code>--mg-plate-bg</code> for plate notches.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <div class="mg-layer-0 demo-layers">
+        <span class="mg-text-label">Layer 0 · frame</span>
+        <div class="mg-layer-1">
+          <span class="mg-text-label">Layer 1 · panel</span>
+          <div class="mg-layer-2">
+            <span class="mg-text-label">Layer 2 · raised</span>
+            <p class="mg-text-ui" style="margin:6px 0 0;color:var(--mg-ink-2)">Detail panel, dialog, menu, toast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="type">
+    <h3 class="mg-text-heading">Type scale</h3>
+    <p>IBM Plex Sans for words, IBM Plex Mono only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the <code>.mg-text-*</code> classes or the tokens.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="demo-type">
+        <div><code>.mg-text-display</code><span class="mg-text-display">Każdy ślad</span></div>
+        <div><code>.mg-text-title</code><span class="mg-text-title">Every run leaves a trace</span></div>
+        <div><code>.mg-text-quote</code><span class="mg-text-quote">“Zażółć gęślą jaźń” now passes the whole pipeline.</span></div>
+        <div><code>.mg-text-heading</code><span class="mg-text-heading">Migrate database to Postgres 17</span></div>
+        <div><code>.mg-text-subhead</code><span class="mg-text-subhead">Run parameters</span></div>
+        <div><code>.mg-text-lead</code><span class="mg-text-lead">Gżegżółka records what people and agents did, in one log you can still read half a year later.</span></div>
+        <div><code>.mg-text-body</code><span class="mg-text-body">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</span></div>
+        <div><code>.mg-text-ui</code><span class="mg-text-ui">Interface text: 14/20, the default for controls and tables.</span></div>
+        <div><code>.mg-text-small</code><span class="mg-text-small">Meta and hints: 12.5/17 in the mute tone.</span></div>
+        <div><code>.mg-text-label</code><span class="mg-text-label">Caps label</span></div>
+        <div><code>.mg-text-mono</code><span class="mg-text-mono">GŻ-412 · 14:02:11 · 47/59 · 0123456789</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="spacing">
+    <h3 class="mg-text-heading">Spacing</h3>
+    <p>A 4px base. Controls are 28/34/36px high, table rows 44px; sections are separated by <code>--mg-section</code> (136px).</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="demo-space" data-demo-space="--mg-space-1|--mg-space-2|--mg-space-3|--mg-space-4|--mg-space-5|--mg-space-6|--mg-space-7|--mg-space-8|--mg-space-9|--mg-control-sm|--mg-control-md|--mg-input-h|--mg-row|--mg-section"></div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="radii">
+    <h3 class="mg-text-heading">Radii</h3>
+    <p>Small and square. No pills anywhere.</p>
+    <div class="demo-stage">
+      <div class="demo-radius" style="border-radius:var(--mg-radius-mark)">--mg-radius-mark</div>
+      <div class="demo-radius" style="border-radius:var(--mg-radius-control)">--mg-radius-control</div>
+      <div class="demo-radius" style="border-radius:var(--mg-radius-panel)">--mg-radius-panel</div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="motion">
+    <h3 class="mg-text-heading">Motion</h3>
+    <p>140–240 ms, always on named properties (never <code>transition: all</code>). Everything stops under reduced motion. Hover a row to play it.</p>
+    <div class="demo-stage demo-stage--block">
+      <div class="demo-motion">
+        <div style="--d:var(--mg-dur-fast)">--mg-dur-fast<span class="demo-motion__track"><span class="demo-motion__dot"></span></span></div>
+        <div style="--d:var(--mg-dur-base)">--mg-dur-base<span class="demo-motion__track"><span class="demo-motion__dot"></span></span></div>
+        <div style="--d:var(--mg-dur-slow)">--mg-dur-slow<span class="demo-motion__track"><span class="demo-motion__dot"></span></span></div>
+        <div style="--d:var(--mg-dur-slow);--e:var(--mg-ease-out)">--mg-ease-out<span class="demo-motion__track"><span class="demo-motion__dot"></span></span></div>
+        <div style="--d:var(--mg-dur-slow);--e:var(--mg-ease-back)">--mg-ease-back<span class="demo-motion__track"><span class="demo-motion__dot"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ MARKS -->
+<section class="demo-group" id="marks" aria-labelledby="g-marks">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-marks">Marks</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">^ · ┤ ├ · +</span></header>
+
+  <div class="demo-comp" id="caret">
+    <h3 class="mg-text-heading">Caret ^</h3>
+    <p>The brand mark and the “current” marker: in the wordmark, before a kicker, before the current nav item, table row or palette option. It is decorative (<code>aria-hidden</code>). <code>.mg-caret--mute</code> is the hover form.</p>
+    <div class="demo-stage" data-demo-example>
+      <a class="mg-wordmark" href="#caret"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+      <p class="mg-kicker"><span class="mg-caret" aria-hidden="true">^</span><a href="#caret">Logbook · version 0.9</a></p>
+      <span class="mg-text-ui"><span class="mg-caret mg-caret--mute" aria-hidden="true">^</span> hover marker</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="rule">
+    <h3 class="mg-text-heading">Section rule</h3>
+    <p><code>.mg-rule</code> opens a page section: <code>──┤ LABEL ├──── meta ──</code>. The lines are CSS borders; the box-drawing glyphs only notch the label. <code>.mg-rule--sub</code> is the small group heading inside panels.</p>
+    <div class="demo-stage demo-stage--col" data-demo-example>
+      <header class="mg-rule demo-w" style="max-width:none;width:100%"><h2 class="mg-rule__label">Three moments of work</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">GŻ-412 · 6.12.2026 → 6.2027</span></header>
+      <header class="mg-rule" style="width:100%"><h2 class="mg-rule__label">Changelog</h2></header>
+      <h4 class="mg-rule mg-rule--sub" style="width:100%;max-width:340px">Parameters</h4>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="reg">
+    <h3 class="mg-text-heading">Registration marks +</h3>
+    <p>Four <code>+</code> marks on the corners of one important frame per screen. Add <code>data-mg-reg</code> and the script inserts them, or write the <code>.mg-reg__marks</code> yourself.</p>
+    <div class="demo-stage" style="padding:40px" data-demo-example>
+      <div class="demo-box" data-mg-reg>Marked by the script</div>
+      <div class="demo-box mg-reg">Marked in markup
+        <span class="mg-reg__marks" aria-hidden="true"><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="plate">
+    <h3 class="mg-text-heading">Plate</h3>
+    <p>A framed figure with a notched label on its top edge. The notch masks the border with <code>--mg-plate-bg</code>, which the layer classes set for you.</p>
+    <div class="demo-stage demo-stage--panel" data-demo-example>
+      <div class="mg-plate" style="display:grid;gap:4px;min-width:240px">
+        <span class="mg-plate__label">entry<span class="mg-plate__meta">&nbsp;GŻ-412</span></span>
+        <span class="mg-mono" style="color:var(--mg-ink)">GŻ-412</span>
+        <span style="color:var(--mg-ink-2);font-size:13px">agent · sójka-2</span>
+        <span class="mg-mono" style="color:var(--mg-mute);font-size:12px">queue 1/3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ASCII -->
+<section class="demo-group" id="ascii" aria-labelledby="g-ascii">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-ascii">ASCII</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">three tones · ≤10 fps · Plex Mono glyphs only</span></header>
+
+  <div class="demo-comp" id="ramp">
+    <h3 class="mg-text-heading">Ramp and glyphs</h3>
+    <p>ASCII art is drawn in three grey tones: <code>.mg-ascii__far</code> (line-strong), <code>.mg-ascii__mid</code> (mute) and <code>.mg-ascii__near</code> (ink-2). Use only glyphs that IBM Plex Mono contains: it has no braille patterns, no heavy X mark and no filled squares or diamonds, so use × and draw shapes in CSS.</p>
+    <div class="demo-stage" data-demo-example>
+      <pre class="mg-ascii__art" style="font-size:14px;line-height:22px"><span class="mg-ascii__far"> .:-</span><span class="mg-ascii__mid">=+*</span><span class="mg-ascii__near">#%@</span>      ramp, far → near
+<span class="mg-ascii__near">▁▂▃▄▅▆▇█</span>        blocks (sparks, charts)
+<span class="mg-ascii__near">█▓▒</span><span class="mg-ascii__far">░</span>            shades (character bars)
+<span class="mg-ascii__mid">─│┌┐└┘├┤┬┴┼</span>     box drawing
+<span class="mg-ascii__near">← ↑ → ↓ ✓ × » · …</span>  marks
+<span class="mg-ascii__near">▖▘▝▗</span>            spinner frames</pre>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="field">
+    <h3 class="mg-text-heading">Field</h3>
+    <p><code>data-mg-ascii="field"</code> fills a sized box with a living field whose density rises toward the frame named by <code>data-mg-target</code> (or the centre). At most about 6000 cells, 8 fps, one text write per tone; it pauses off screen, in hidden tabs and under reduced motion, where it keeps its first frame.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <div class="demo-fieldstage">
+        <div class="mg-ascii mg-ascii--field" data-mg-ascii="field" data-mg-target="#field-target" aria-hidden="true"></div>
+        <div class="mg-layer-2 demo-fieldstage__card" id="field-target">
+          <span class="mg-mono" style="color:var(--mg-mute);font-size:12px">GŻ-412</span>
+          <p style="margin:4px 0 0;color:var(--mg-ink)">Migrate database to Postgres 17</p>
+        </div>
+      </div>
+    </div>
+    <div class="demo-stage demo-stage--block" style="margin-top:16px" data-demo-example>
+      <div class="mg-ascii mg-ascii--field demo-freefield" data-mg-ascii="field" data-mg-fps="6" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="figure">
+    <h3 class="mg-text-heading">Figure</h3>
+    <p><code>figure.mg-ascii</code> holds a <code>pre.mg-ascii__art</code> and a caption; <code>.mg-ascii--plate</code> turns the caption into the notch. Static art is plain text with tone spans.</p>
+    <div class="demo-stage demo-stage--grid" data-demo-example>
+      <figure class="mg-ascii mg-ascii--plate">
+        <figcaption class="mg-ascii__cap">State after abort</figcaption>
+        <pre class="mg-ascii__art" aria-hidden="true"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▒</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">░░░░</span><span class="mg-ascii__mid">  47/59</span>
+<span class="mg-ascii__mid">copy   </span><span class="mg-ascii__near">████████████████████████</span><span class="mg-ascii__mid">  2.1 GB ✓</span></pre>
+        <p class="mg-sr">47 of 59 tables migrated; the 2.1 GB backup is complete.</p>
+      </figure>
+      <figure class="mg-ascii">
+        <pre class="mg-ascii__art" aria-hidden="true"><span class="mg-ascii__far">      .  .:.</span>
+<span class="mg-ascii__far">   .:-</span><span class="mg-ascii__mid">=+*+=</span><span class="mg-ascii__far">-:.</span>
+<span class="mg-ascii__far"> .:</span><span class="mg-ascii__mid">=*</span><span class="mg-ascii__near">#%@%#</span><span class="mg-ascii__mid">*=</span><span class="mg-ascii__far">:.</span>
+<span class="mg-ascii__far">   .:-</span><span class="mg-ascii__mid">=+*+=</span><span class="mg-ascii__far">-:.</span>
+<span class="mg-ascii__far">      .  .:.</span></pre>
+        <p class="mg-ascii__axis" aria-hidden="true"><span>0</span><span>t</span></p>
+        <figcaption class="mg-ascii__cap">Fig. 1 — density toward the source</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="trace">
+    <h3 class="mg-text-heading">Trace</h3>
+    <p><code>data-mg-ascii="trace"</code>: a noisy ridge, the footer signature. Static by default; <code>data-mg-live</code> lets it drift at 6 fps. <code>data-mg-peak</code> (0–1) and <code>data-mg-rows</code> shape it.</p>
+    <div class="demo-stage demo-stage--col" data-demo-example>
+      <pre class="mg-ascii__art" data-mg-ascii="trace" aria-hidden="true" style="width:100%;height:28px"></pre>
+      <pre class="mg-ascii__art" data-mg-ascii="trace" data-mg-live data-mg-peak="0.3" data-mg-rows="3" aria-hidden="true" style="width:100%;height:42px"></pre>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="bars">
+    <h3 class="mg-text-heading">Character bars</h3>
+    <p><code>.mg-bar</code>: full cells <code>█</code>, the fraction in <code>▓ ▒</code>, the rest <code>░</code> in the line tone. Write the characters yourself, or give <code>data-mg-bar="0–100"</code> (and <code>data-mg-cells</code>) and the script draws and redraws it when the value changes. <code>data-mg-bar="indeterminate"</code> scans.</p>
+    <div class="demo-stage demo-stage--col" data-demo-example>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="64" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████▒</span><span class="mg-bar__empty">░░░░░░░░</span></span><span>64%</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="100" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">████████████████████████</span><span class="mg-bar__empty"></span></span><span>100% ✓</span></p>
+      <p class="mg-bar-row"><span class="mg-bar mg-bar--warn" data-mg-bar="82" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████████▓</span><span class="mg-bar__empty">░░░░</span></span><span>82% of limit</span></p>
+      <p class="mg-bar-row"><span class="mg-bar mg-bar--danger" data-mg-bar="96" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████████████</span><span class="mg-bar__empty">░</span></span><span>96% of disk</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="indeterminate" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__empty">░░░░░░░░░</span><span class="mg-bar__fill">▒▓█▓▒</span><span class="mg-bar__empty">░░░░░░░░░░</span></span><span><span class="mg-spinner" aria-hidden="true">▖</span> loading</span></p>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="spark">
+    <h3 class="mg-text-heading">Sparklines</h3>
+    <p><code>.mg-spark</code> is text: write the blocks, or give <code>data-mg-spark="3,4,6"</code> (with optional <code>data-mg-min</code> / <code>data-mg-max</code>).</p>
+    <div class="demo-stage" data-demo-example>
+      <span class="mg-text-small">Pace, tables/min</span>
+      <span class="mg-spark" data-mg-spark="3,4,4,6,5,7,6,8,5,6,7,4" aria-hidden="true">▁▂▂▅▃▆▅▇▃▅▆▂</span>
+      <span class="mg-mono" style="font-size:12.5px;color:var(--mg-ink)">4/min</span>
+      <span class="mg-spark mg-spark--sm" data-mg-spark="100,100,100,99,100,100,100,96,100,100,100,100,100,100,98,100,100,100,100,100" data-mg-min="90" data-mg-max="100" aria-hidden="true">▇▇▇▆▇▇▇▅▇▇▇▇▇▇▆▇▇▇▇▇</span>
+      <span class="mg-text-small">uptime, 20 days</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="spinner">
+    <h3 class="mg-text-heading">Spinner</h3>
+    <p><code>.mg-spinner</code> ticks through <code>▖▘▝▗</code> at about 8 fps. The first frame is in the markup, so it is still a mark without the script or under reduced motion. <code>data-mg-frames</code> and <code>data-mg-interval</code> change it; <code>data-mg-paused</code> on any ancestor holds it.</p>
+    <div class="demo-stage" data-demo-example>
+      <span class="mg-spinner" aria-hidden="true">▖</span>
+      <span class="mg-spinner" data-mg-frames="|/-\" aria-hidden="true">|</span>
+      <span class="mg-spinner" data-mg-frames="░▒▓█▓▒" data-mg-interval="100" aria-hidden="true">░</span>
+      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span>
+      <span data-mg-paused><span class="mg-spinner" aria-hidden="true">▖</span> paused</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="blockchart">
+    <h3 class="mg-text-heading">Block chart</h3>
+    <p><code>data-mg-blockchart</code> on a <code>pre</code>: one column per value in eighth blocks, a dotted top where a column is empty. <code>data-mg-max</code>, <code>data-mg-rows</code>. Keep a text summary next to it.</p>
+    <div class="demo-stage demo-stage--panel" data-demo-example>
+      <figure class="mg-ascii mg-ascii--plate" style="width:100%;max-width:380px">
+        <figcaption class="mg-ascii__cap">Tables over time<span class="mg-plate__meta">&nbsp;0–59</span></figcaption>
+        <pre class="mg-ascii__art" data-mg-blockchart="0,4,9,15,21,26,31,38,41,43,45,47" data-mg-max="59" data-mg-rows="5" aria-hidden="true"></pre>
+        <p class="mg-ascii__axis" aria-hidden="true"><span>14:02</span><span>14:14</span></p>
+        <p class="mg-sr">From 14:02 to 14:14, 47 of 59 tables were migrated.</p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="leaders">
+    <h3 class="mg-text-heading">Dotted leaders</h3>
+    <p><code>.mg-leader</code> fills the space between a key and its value in a flex row (the key–value list uses the same dots).</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="demo-leaders">
+        <div><span>Executor</span><span class="mg-leader" aria-hidden="true"></span><span>agent · sójka-2</span></div>
+        <div><span>Requested by</span><span class="mg-leader" aria-hidden="true"></span><span>Łukasz Dąb</span></div>
+        <div><span>Time</span><span class="mg-leader" aria-hidden="true"></span><span class="mg-mono">00:12:47</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="legend">
+    <h3 class="mg-text-heading">Legend</h3>
+    <p>A stacked character bar and its key: the shade glyph is the swatch, never colour alone.</p>
+    <div class="demo-stage demo-stage--col" data-demo-example>
+      <span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">▓██████████████████████▒▒▒▒▒</span></span>
+      <ul class="mg-legend">
+        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▓</span>backup <span class="mg-legend__value">0:29</span></li>
+        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">█</span>migration <span class="mg-legend__value">10:00</span></li>
+        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▒</span>manual index <span class="mg-legend__value">2:18</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="empty">
+    <h3 class="mg-text-heading">Empty state</h3>
+    <p><code>.mg-empty</code>: a dashed plate, a quiet figure (<code>data-mg-ascii="plate"</code>: settling dust over a flat line), one sentence and one action.</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-empty" style="width:100%;max-width:520px">
+        <pre class="mg-ascii__art mg-empty__art" data-mg-ascii="plate" aria-hidden="true"></pre>
+        <p class="mg-empty__text">No runs in this view yet.</p>
+        <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button">Show all runs</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ACTIONS -->
+<section class="demo-group" id="actions" aria-labelledby="g-actions">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-actions">Actions</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">28 / 34 px · radius 3</span></header>
+
+  <div class="demo-comp" id="buttons">
+    <h3 class="mg-text-heading">Buttons</h3>
+    <p>Primary is inverse ink, never accent-filled; one per view. Secondary is outlined, ghost is bare. Destructive is outlined in palette red and always carries <code>×</code> and a verb. Disabled is dashed. <code>.mg-btn--sm</code> is 28px, the default 34px.</p>
+    <div class="demo-stage" data-demo-example>
+      <button class="mg-btn mg-btn--primary" type="button"><span class="mg-btn__glyph" aria-hidden="true">+</span>New task</button>
+      <button class="mg-btn mg-btn--secondary" type="button">Pause</button>
+      <button class="mg-btn mg-btn--ghost" type="button">Cancel</button>
+      <button class="mg-btn mg-btn--danger" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run</button>
+      <button class="mg-btn mg-btn--secondary" type="button">Actions<span class="mg-chevron" aria-hidden="true"></span></button>
+      <button class="mg-btn mg-btn--ghost mg-btn--icon" type="button" aria-label="Copy link"><span class="mg-btn__glyph" aria-hidden="true">#</span></button>
+      <button class="mg-btn mg-btn--primary mg-btn--sm" type="button">Save<kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">S</kbd></button>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" aria-pressed="true">Pressed</button>
+      <a class="mg-btn mg-btn--secondary mg-btn--sm" href="#buttons">Link as button →</a>
+    </div>
+    <div class="demo-stage" style="margin-top:16px;border-radius:4px">
+      <div class="demo-states">
+        <span class="demo-cap">&nbsp;</span><span class="demo-cap">Rest</span><span class="demo-cap">Hover</span><span class="demo-cap">Active</span><span class="demo-cap">Focus</span><span class="demo-cap">Disabled</span>
+        <span class="demo-cap">Primary</span>
+        <button class="mg-btn mg-btn--primary" type="button">Save</button>
+        <button class="mg-btn mg-btn--primary is-hover" type="button">Save</button>
+        <button class="mg-btn mg-btn--primary is-active" type="button">Save</button>
+        <button class="mg-btn mg-btn--primary is-focus" type="button">Save</button>
+        <button class="mg-btn mg-btn--primary" type="button" disabled>Save</button>
+        <span class="demo-cap">Secondary</span>
+        <button class="mg-btn mg-btn--secondary" type="button">Pause</button>
+        <button class="mg-btn mg-btn--secondary is-hover" type="button">Pause</button>
+        <button class="mg-btn mg-btn--secondary is-active" type="button">Pause</button>
+        <button class="mg-btn mg-btn--secondary is-focus" type="button">Pause</button>
+        <button class="mg-btn mg-btn--secondary" type="button" disabled>Pause</button>
+        <span class="demo-cap">Ghost</span>
+        <button class="mg-btn mg-btn--ghost" type="button">Cancel</button>
+        <button class="mg-btn mg-btn--ghost is-hover" type="button">Cancel</button>
+        <button class="mg-btn mg-btn--ghost is-active" type="button">Cancel</button>
+        <button class="mg-btn mg-btn--ghost is-focus" type="button">Cancel</button>
+        <button class="mg-btn mg-btn--ghost" type="button" disabled>Cancel</button>
+        <span class="demo-cap">Danger</span>
+        <button class="mg-btn mg-btn--danger" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort</button>
+        <button class="mg-btn mg-btn--danger is-hover" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort</button>
+        <button class="mg-btn mg-btn--danger is-active" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort</button>
+        <button class="mg-btn mg-btn--danger is-focus" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort</button>
+        <button class="mg-btn mg-btn--danger" type="button" disabled><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="links">
+    <h3 class="mg-text-heading">Links</h3>
+    <p><code>.mg-link</code>: ink with an accent underline that thickens on hover. <code>.mg-link--quiet</code> for footers and meta. Inside <code>.mg</code>, unclassed links in running text get the same look from the base.</p>
+    <div class="demo-stage" data-demo-example>
+      <a class="mg-link" href="#links">Search documentation</a>
+      <a class="mg-link is-hover" href="#links">Hovered link</a>
+      <a class="mg-link mg-link--quiet" href="#links">Changelog</a>
+      <span class="mg-text-ui">Text with a <a href="#links">plain link</a> inside.</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="kbd">
+    <h3 class="mg-text-heading">Keys and inline code</h3>
+    <p><code>.mg-kbd</code> for one key, <code>.mg-keys</code> to group a chord; <code>.mg-icode</code> for code in running text.</p>
+    <div class="demo-stage" data-demo-example>
+      <span class="mg-keys"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">K</kbd></span>
+      <span class="mg-keys"><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span>
+      <kbd class="mg-kbd">Esc</kbd>
+      <span class="mg-text-ui">The <code class="mg-icode">?q=</code> parameter accepts both spellings.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ FORMS -->
+<section class="demo-group" id="forms" aria-labelledby="g-forms">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-forms">Forms</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">36 px fields · CSS-drawn marks</span></header>
+
+  <div class="demo-comp" id="inputs">
+    <h3 class="mg-text-heading">Inputs and field states</h3>
+    <p><code>.mg-field</code> stacks <code>.mg-label</code>, the control and <code>.mg-hint</code>. Inputs are filled with a stronger bottom edge. Errors use <code>aria-invalid="true"</code> plus <code>.mg-hint--error</code> with a glyph and a word; disabled is dashed.</p>
+    <div class="demo-stage demo-stage--grid" data-demo-example>
+      <div class="mg-field">
+        <label class="mg-label" for="in-name">Task name</label>
+        <input class="mg-input" id="in-name" type="text" placeholder="Migrate database…" aria-describedby="in-name-h">
+        <p class="mg-hint" id="in-name-h">Shown in the log and in notifications.</p>
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-hover">Hover</label>
+        <input class="mg-input is-hover" id="in-hover" type="text" value="Zofia Żak">
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-focus">Focus</label>
+        <input class="mg-input is-focus" id="in-focus" type="text" value="sójka-2">
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-mail">E-mail</label>
+        <input class="mg-input" id="in-mail" type="email" value="zofia@zdzblo" aria-invalid="true" aria-describedby="in-mail-e">
+        <p class="mg-hint mg-hint--error" id="in-mail-e"><span class="mg-mono" aria-hidden="true">×</span> Error: the address needs a domain, e.g. zdzblo.pl</p>
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-off">Disabled</label>
+        <input class="mg-input" id="in-off" type="text" value="GŻ-412" disabled>
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-sm">Small</label>
+        <input class="mg-input mg-input--sm" id="in-sm" type="text" placeholder="Filter">
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="select">
+    <h3 class="mg-text-heading">Select and textarea</h3>
+    <p>Wrap a native <code>select.mg-input</code> in <code>.mg-select</code> for the CSS chevron. <code>.mg-input--textarea</code> on a textarea.</p>
+    <div class="demo-stage demo-stage--grid" data-demo-example>
+      <div class="mg-field">
+        <label class="mg-label" for="sel-agent">Executor</label>
+        <div class="mg-select">
+          <select class="mg-input" id="sel-agent">
+            <option>agent · sójka-2</option>
+            <option>agent · puchacz</option>
+            <option>Zofia Żak</option>
+          </select>
+        </div>
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="sel-sort">Small select</label>
+        <div class="mg-select mg-select--sm">
+          <select class="mg-input mg-input--sm" id="sel-sort">
+            <option>Sort: newest</option>
+            <option>Sort: oldest</option>
+          </select>
+        </div>
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="ta-note">Note</label>
+        <textarea class="mg-input mg-input--textarea" id="ta-note" placeholder="What should the next person know?"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="search">
+    <h3 class="mg-text-heading">Search</h3>
+    <p><code>.mg-search</code> is a field with a key hint. <code>.mg-search-trigger</code> is a button that looks like one and opens the command palette.</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-search" style="width:280px">
+        <input class="mg-input" type="search" placeholder="Search runs" aria-label="Search runs">
+        <kbd class="mg-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <button class="mg-search-trigger" type="button" data-mg-open="#demo-palette" aria-label="Search, shortcut Ctrl K"><span class="mg-search-trigger__text">Search…</span><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">K</kbd></button>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="check">
+    <h3 class="mg-text-heading">Checkbox</h3>
+    <p>A square drawn in CSS over a real, invisible checkbox; checked is inverse ink. Set <code>indeterminate</code> as a property.</p>
+    <div class="demo-stage" data-demo-example>
+      <label class="mg-check"><input type="checkbox"><span class="mg-check__box" aria-hidden="true"></span>Notify me</label>
+      <label class="mg-check"><input type="checkbox" checked><span class="mg-check__box" aria-hidden="true"></span>Keep backup</label>
+      <label class="mg-check"><input type="checkbox" data-demo-indeterminate><span class="mg-check__box" aria-hidden="true"></span>Some tables</label>
+      <label class="mg-check"><input type="checkbox" disabled><span class="mg-check__box" aria-hidden="true"></span>Disabled</label>
+      <label class="mg-check"><input type="checkbox" checked disabled><span class="mg-check__box" aria-hidden="true"></span>Disabled, on</label>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="radio">
+    <h3 class="mg-text-heading">Radio</h3>
+    <p>A diamond drawn in CSS (no glyph). Group radios in a <code>fieldset.mg-fieldset</code> with a legend.</p>
+    <div class="demo-stage" data-demo-example>
+      <fieldset class="mg-fieldset">
+        <legend class="mg-label">When the run fails</legend>
+        <label class="mg-radio"><input type="radio" name="demo-fail" checked><span class="mg-radio__box" aria-hidden="true"></span>Stop and keep the backup</label>
+        <label class="mg-radio"><input type="radio" name="demo-fail"><span class="mg-radio__box" aria-hidden="true"></span>Retry once</label>
+        <label class="mg-radio"><input type="radio" name="demo-fail" disabled><span class="mg-radio__box" aria-hidden="true"></span>Ask an agent (disabled)</label>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="switch">
+    <h3 class="mg-text-heading">Switch</h3>
+    <p>A rectangular track with a square knob. The checkbox form works with CSS alone; the button form (<code>role="switch"</code>) is toggled by the script and fires <code>magik:toggle</code>. The state word comes from <code>data-on</code> / <code>data-off</code>.</p>
+    <div class="demo-stage demo-stage--col" data-demo-example>
+      <label class="mg-switch"><input type="checkbox" role="switch" checked><span class="mg-switch__track" aria-hidden="true"></span>E-mail on failure<span class="mg-switch__state" data-on="on" data-off="off" aria-hidden="true"></span></label>
+      <label class="mg-switch"><button class="mg-switch__track" type="button" role="switch" aria-checked="false"></button>Night export<span class="mg-switch__state" data-on="on" data-off="off" aria-hidden="true"></span></label>
+      <label class="mg-switch"><input type="checkbox" role="switch" disabled><span class="mg-switch__track" aria-hidden="true"></span>Disabled<span class="mg-switch__state" data-on="on" data-off="off" aria-hidden="true"></span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ STATUS -->
+<section class="demo-group" id="statuses" aria-labelledby="g-status">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-status">Status</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">glyph + word · never the accent</span></header>
+
+  <div class="demo-comp" id="status">
+    <h3 class="mg-text-heading">Status labels</h3>
+    <p><code>.mg-status</code>: outline, glyph and word in the status colour, so it reads without colour. Glyphs: running <code>▖</code> (a spinner), review <code>?</code>, error <code>×</code>, done <code>✓</code>, waiting <code>…</code>, warning <code>!</code>; <code>--paused</code> and <code>--stopped</code> draw their bars and square in CSS (leave the glyph empty). <code>--plain</code> colours only the glyph, for running text.</p>
+    <div class="demo-stage" data-demo-example>
+      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span>
+      <span class="mg-status mg-status--review"><span class="mg-status__glyph" aria-hidden="true">?</span>In review</span>
+      <span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span>
+      <span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span>
+      <span class="mg-status mg-status--wait"><span class="mg-status__glyph" aria-hidden="true">…</span>Waiting</span>
+      <span class="mg-status mg-status--warn"><span class="mg-status__glyph" aria-hidden="true">!</span>Warning</span>
+      <span class="mg-status mg-status--paused"><span class="mg-status__glyph" aria-hidden="true"></span>Paused</span>
+      <span class="mg-status mg-status--stopped"><span class="mg-status__glyph" aria-hidden="true"></span>Aborted</span>
+      <span class="mg-status mg-status--done mg-status--lg"><span class="mg-status__glyph" aria-hidden="true">✓</span>Large</span>
+      <span class="mg-text-ui">Night export <span class="mg-status mg-status--error mg-status--plain"><span class="mg-status__glyph" aria-hidden="true">×</span>failed</span> at 03:12.</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="tags">
+    <h3 class="mg-text-heading">Tags and counts</h3>
+    <p><code>.mg-tag</code> marks a category with a small CSS square from the extended palette (never a pill). <code>.mg-count</code> sits next to tabs and nav items.</p>
+    <div class="demo-stage" data-demo-example>
+      <span class="mg-tag mg-tag--cyan">database</span>
+      <span class="mg-tag mg-tag--violet">search</span>
+      <span class="mg-tag mg-tag--orange">invoices</span>
+      <span class="mg-tag mg-tag--green">docs</span>
+      <span class="mg-tag mg-tag--yellow">billing</span>
+      <span class="mg-tag mg-tag--blue">api</span>
+      <span class="mg-tag mg-tag--red">incident</span>
+      <span class="mg-tag">dependencies</span>
+      <span class="mg-tag mg-tag--outline">draft</span>
+      <span class="mg-count">6</span>
+      <span class="mg-count mg-count--plain">12</span>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="alerts">
+    <h3 class="mg-text-heading">Alerts</h3>
+    <p>Rows divided by lines: a glyph in an outlined square, a key word, the message. Use <code>role="status"</code> for information and <code>role="alert"</code> only for errors that need attention now.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <div class="mg-alerts">
+        <div class="mg-alert mg-alert--info" role="status"><span class="mg-alert__glyph" aria-hidden="true">i</span><p class="mg-alert__body"><span class="mg-alert__key">Info</span>Version 0.9 is out: search now understands diacritics.</p></div>
+        <div class="mg-alert mg-alert--ok" role="status"><span class="mg-alert__glyph" aria-hidden="true">✓</span><p class="mg-alert__body"><span class="mg-alert__key">Done</span>Dependencies updated (week 49), 14 packages.</p></div>
+        <div class="mg-alert mg-alert--warn" role="status"><span class="mg-alert__glyph" aria-hidden="true">!</span><p class="mg-alert__body"><span class="mg-alert__key">Warning</span>/api/szukaj is at 82% of its rate limit.</p></div>
+        <div class="mg-alert mg-alert--error" role="alert"><span class="mg-alert__glyph" aria-hidden="true">×</span><p class="mg-alert__body"><span class="mg-alert__key">Error</span>Night invoice export failed at 03:12. The previous file is intact.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="toast">
+    <h3 class="mg-text-heading">Toast</h3>
+    <p>A raised line of text, bottom right, gone after 4 s. Call <code>Magik.toast('Saved.', 'ok')</code> or put <code>data-mg-toast</code> (and <code>data-mg-toast-tone</code>) on a button; the live region is created for you.</p>
+    <div class="demo-stage" data-demo-example>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-mg-toast="Paused run GŻ-412.">Plain toast</button>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-mg-toast="Link to GŻ-412 copied." data-mg-toast-tone="ok">OK</button>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-mg-toast="Rate limit at 82%." data-mg-toast-tone="warn">Warning</button>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-mg-toast="Could not copy the link." data-mg-toast-tone="error">Error</button>
+    </div>
+    <div class="demo-stage" style="margin-top:16px;border-radius:4px">
+      <div class="demo-toast-static">
+        <div class="mg-toast">Exported the log as a numbered text file.</div>
+        <div class="mg-toast mg-toast--ok"><span class="mg-toast__glyph" aria-hidden="true">✓</span><span>Link to GŻ-412 copied.</span></div>
+        <div class="mg-toast mg-toast--error"><span class="mg-toast__glyph" aria-hidden="true">×</span><span>Could not copy the link.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="progress">
+    <h3 class="mg-text-heading">Progress</h3>
+    <p><code>.mg-progress</code>: a 4px line with <code>role="progressbar"</code> on the track and the value in <code>--mg-progress</code>. For a textual bar see <a href="#bars">character bars</a>.</p>
+    <div class="demo-stage demo-stage--grid" data-demo-example>
+      <div class="mg-progress">
+        <div class="mg-progress__head"><span>Migration</span><span class="mg-progress__value">64%</span></div>
+        <div class="mg-progress__track" role="progressbar" aria-label="Migration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span class="mg-progress__fill" style="--mg-progress:64%"></span></div>
+      </div>
+      <div class="mg-progress mg-progress--warn">
+        <div class="mg-progress__head"><span>Rate limit</span><span class="mg-progress__value">82%</span></div>
+        <div class="mg-progress__track" role="progressbar" aria-label="Rate limit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span class="mg-progress__fill" style="--mg-progress:82%"></span></div>
+      </div>
+      <div class="mg-progress mg-progress--danger">
+        <div class="mg-progress__head"><span>Disk</span><span class="mg-progress__value">96%</span></div>
+        <div class="mg-progress__track" role="progressbar" aria-label="Disk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96"><span class="mg-progress__fill" style="--mg-progress:96%"></span></div>
+      </div>
+      <div class="mg-progress mg-progress--indeterminate">
+        <div class="mg-progress__head"><span>Loading log</span><span class="mg-progress__value">…</span></div>
+        <div class="mg-progress__track" role="progressbar" aria-label="Loading log"><span class="mg-progress__fill"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ NAVIGATION -->
+<section class="demo-group" id="navigation" aria-labelledby="g-navigation">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-navigation">Navigation</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">one sliding indicator</span></header>
+
+  <div class="demo-comp" id="nav">
+    <h3 class="mg-text-heading">Site nav</h3>
+    <p><code>.mg-nav</code>: wordmark, links, end actions. A muted <code>^</code> rises on hover; the current page (<code>aria-current="page"</code>) gets it in accent. Below 760px the script collapses the links behind <code>.mg-nav__toggle</code>; without the script they stay visible and scroll.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <nav class="mg-nav" aria-label="Main">
+        <a class="mg-wordmark" href="#nav"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+        <ul class="mg-nav__links" id="demo-nav-links">
+          <li><a class="mg-nav__link" href="#nav" aria-current="page">Product</a></li>
+          <li><a class="mg-nav__link" href="#nav">Changelog</a></li>
+          <li><a class="mg-nav__link" href="#nav">Docs</a></li>
+          <li><a class="mg-nav__link" href="#nav">Pricing</a></li>
+        </ul>
+        <div class="mg-nav__end">
+          <button class="mg-btn mg-btn--ghost mg-btn--sm mg-nav__toggle" type="button" aria-controls="demo-nav-links">Menu</button>
+          <a class="mg-btn mg-btn--primary mg-btn--sm" href="#nav">Start a log</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="sidebar">
+    <h3 class="mg-text-heading">Sidebar</h3>
+    <p>Sits on the frame layer. One shared box follows hover and focus and returns to the current item; without the script the current item simply gets the panel tone.</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-layer-0 demo-sidebar-frame">
+        <aside class="mg-sidebar" aria-label="Workspace">
+          <button class="mg-sidebar__workspace" type="button"><span class="mg-avatar" aria-hidden="true">PŹ</span><span class="mg-sidebar__name">Pracownia Źdźbło</span><span class="mg-chevron" aria-hidden="true"></span></button>
+          <nav class="mg-sidebar__nav" aria-label="Workspace sections">
+            <ul class="mg-sidebar__list">
+              <li><a class="mg-sidebar__link" href="#sidebar">Inbox <span class="mg-count">3<span class="mg-sr"> new</span></span></a></li>
+              <li><a class="mg-sidebar__link" href="#sidebar">Tasks</a></li>
+              <li><a class="mg-sidebar__link" href="#sidebar" aria-current="page">Runs</a></li>
+              <li><a class="mg-sidebar__link" href="#sidebar">Agents</a></li>
+              <li><a class="mg-sidebar__link" href="#sidebar">Log</a></li>
+              <li><a class="mg-sidebar__link" href="#sidebar">Settings</a></li>
+            </ul>
+          </nav>
+          <div class="mg-sidebar__user"><span class="mg-avatar" aria-hidden="true">ZŻ</span><span>Zofia Żak</span></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="tabs">
+    <h3 class="mg-text-heading">Tabs</h3>
+    <p>A 2px accent line under the selected tab; the script slides one shared line between tabs. ARIA tabs (<code>role="tablist"</code>, <code>aria-selected</code>, <code>aria-controls</code>) get arrows, Home/End and panel switching, and fire <code>magik:tabchange</code>. Link tabs use <code>aria-current</code> and need nothing else.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <div class="mg-tabs mg-tabs--rule" role="tablist" aria-label="Run filter">
+        <button class="mg-tabs__tab" type="button" role="tab" id="demo-tab-all" aria-selected="true" aria-controls="demo-panel-all">All <span class="mg-count">6</span></button>
+        <button class="mg-tabs__tab" type="button" role="tab" id="demo-tab-run" aria-selected="false" aria-controls="demo-panel-run" tabindex="-1">Running <span class="mg-count">1</span></button>
+        <button class="mg-tabs__tab" type="button" role="tab" id="demo-tab-human" aria-selected="false" aria-controls="demo-panel-human" tabindex="-1">Need a human <span class="mg-count">2</span></button>
+        <button class="mg-tabs__tab" type="button" role="tab" id="demo-tab-arch" aria-selected="false" tabindex="-1" disabled>Archived</button>
+      </div>
+      <div class="mg-tabpanel" role="tabpanel" id="demo-panel-all" aria-labelledby="demo-tab-all" tabindex="0">Six runs in Pracownia Źdźbło, newest first.</div>
+      <div class="mg-tabpanel" role="tabpanel" id="demo-panel-run" aria-labelledby="demo-tab-run" tabindex="0" hidden>GŻ-412 · Migrate database to Postgres 17 · 64%.</div>
+      <div class="mg-tabpanel" role="tabpanel" id="demo-panel-human" aria-labelledby="demo-tab-human" tabindex="0" hidden>GŻ-411 waits for review; GŻ-409 failed at 03:12.</div>
+    </div>
+    <div class="demo-stage demo-stage--block" style="margin-top:16px" data-demo-example>
+      <nav class="mg-tabs mg-tabs--sm" aria-label="Run sections">
+        <a class="mg-tabs__tab" href="#tabs" aria-current="page">Overview</a>
+        <a class="mg-tabs__tab" href="#tabs">Log</a>
+        <a class="mg-tabs__tab" href="#tabs">Files</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="seg">
+    <h3 class="mg-text-heading">Segmented control</h3>
+    <p>Radios in a frame. The script adds the sliding box; without it the checked segment is boxed in place.</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-seg" role="radiogroup" aria-label="Range">
+        <label class="mg-seg__item"><input type="radio" name="demo-range" checked><span class="mg-seg__label">Day</span></label>
+        <label class="mg-seg__item"><input type="radio" name="demo-range"><span class="mg-seg__label">Week</span></label>
+        <label class="mg-seg__item"><input type="radio" name="demo-range"><span class="mg-seg__label">Month</span></label>
+        <label class="mg-seg__item"><input type="radio" name="demo-range" disabled><span class="mg-seg__label">Year</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="crumbs">
+    <h3 class="mg-text-heading">Breadcrumbs</h3>
+    <p>An ordered list in a labelled <code>nav</code>; the last item carries <code>aria-current="page"</code>.</p>
+    <div class="demo-stage" data-demo-example>
+      <nav class="mg-crumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href="#crumbs">Pracownia Źdźbło</a></li>
+          <li><a href="#crumbs">Runs</a></li>
+          <li><span aria-current="page">GŻ-412</span></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="menu">
+    <h3 class="mg-text-heading">Menu</h3>
+    <p>A <code>details.mg-menu</code> opens without any script. Alternatively a button with <code>aria-controls</code> toggles a <code>[hidden]</code> list. The script adds one-open-at-a-time, outside click, Escape and arrow keys. The danger item is red with <code>×</code>.</p>
+    <div class="demo-stage" style="align-items:start;min-height:240px" data-demo-example>
+      <details class="mg-menu">
+        <summary class="mg-btn mg-btn--secondary mg-btn--sm">Actions<span class="mg-chevron" aria-hidden="true"></span></summary>
+        <div class="mg-menu__list" role="menu" aria-label="Task actions">
+          <button class="mg-menu__item" type="button" role="menuitem">Pause</button>
+          <button class="mg-menu__item" type="button" role="menuitem">Duplicate <kbd class="mg-kbd">D</kbd></button>
+          <button class="mg-menu__item" type="button" role="menuitem">Copy link</button>
+          <span class="mg-menu__sep" role="separator"></span>
+          <button class="mg-menu__item mg-menu__item--danger" type="button" role="menuitem"><span><span aria-hidden="true">×</span> Delete task</span></button>
+        </div>
+      </details>
+      <div class="mg-menu">
+        <button class="mg-btn mg-btn--ghost mg-btn--sm mg-btn--icon" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu-more"><span class="mg-btn__glyph" aria-hidden="true">…</span></button>
+        <div class="mg-menu__list" role="menu" id="demo-menu-more" aria-label="More actions" hidden>
+          <button class="mg-menu__item" type="button" role="menuitem">Export log</button>
+          <button class="mg-menu__item" type="button" role="menuitem" disabled>Move (no permission)</button>
+        </div>
+      </div>
+      <div class="mg-menu mg-menu--static">
+        <div class="mg-menu__list" role="menu" aria-label="Menu states">
+          <button class="mg-menu__item" type="button" role="menuitem">Rest</button>
+          <button class="mg-menu__item is-hover" type="button" role="menuitem">Hover <kbd class="mg-kbd">H</kbd></button>
+          <button class="mg-menu__item" type="button" role="menuitem" disabled>Disabled</button>
+          <span class="mg-menu__sep" role="separator"></span>
+          <button class="mg-menu__item mg-menu__item--danger" type="button" role="menuitem"><span><span aria-hidden="true">×</span> Delete</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="pager">
+    <h3 class="mg-text-heading">Pager</h3>
+    <p>Arrow buttons around a mono range.</p>
+    <div class="demo-stage" data-demo-example>
+      <div class="mg-pager">
+        <button class="mg-btn mg-btn--secondary mg-btn--sm mg-btn--icon" type="button" aria-label="Previous page" disabled><span class="mg-btn__glyph" aria-hidden="true">←</span></button>
+        <span class="mg-pager__label">1–6 of 48</span>
+        <button class="mg-btn mg-btn--secondary mg-btn--sm mg-btn--icon" type="button" aria-label="Next page"><span class="mg-btn__glyph" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DATA -->
+<section class="demo-group" id="data" aria-labelledby="g-data">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-data">Data</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">44 px rows · mono for measures</span></header>
+
+  <div class="demo-comp" id="table">
+    <h3 class="mg-text-heading">Table</h3>
+    <p>44px rows, 38px head, lines only between rows. <code>--interactive</code> adds row hover and the <code>^</code>; the current row (<code>aria-current="true"</code>) sits on the raised plane. With <code>data-mg-select</code> the script handles click and <kbd class="mg-kbd">↑</kbd> <kbd class="mg-kbd">↓</kbd> <kbd class="mg-kbd">j</kbd> <kbd class="mg-kbd">k</kbd> and fires <code>magik:select</code>. <code>--cards</code> turns rows into cards when the wrapper is narrower than 640px.</p>
+    <div class="demo-stage demo-stage--block demo-stage--panel" style="padding:0" data-demo-example>
+      <div class="mg-table-wrap">
+        <table class="mg-table mg-table--interactive mg-table--fixed mg-table--cards" data-mg-select>
+          <caption class="mg-sr">Runs in Pracownia Źdźbło. Choose a row to see its details.</caption>
+          <colgroup><col style="width:96px"><col><col style="width:150px"><col style="width:144px"><col style="width:132px"><col style="width:112px"></colgroup>
+          <thead>
+            <tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Executor</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr aria-current="true">
+              <td class="mg-table__id">GŻ-412</td>
+              <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td>
+              <td class="mg-table__cell--meta">agent · sójka-2</td>
+              <td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td>
+              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="64" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">███▓</span><span class="mg-bar__empty">░░</span></span> <span class="mg-table__mono">64%</span></td>
+              <td class="mg-table__meta mg-table__cell--meta">12 min ago</td>
+            </tr>
+            <tr>
+              <td class="mg-table__id">GŻ-411</td>
+              <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Review PR: “diacritics in search”</button></td>
+              <td class="mg-table__cell--meta">Zofia Żak</td>
+              <td class="mg-table__cell--end"><span class="mg-status mg-status--review"><span class="mg-status__glyph" aria-hidden="true">?</span>In review</span></td>
+              <td class="mg-table__cell--meta">—</td>
+              <td class="mg-table__meta mg-table__cell--meta">1 h ago</td>
+            </tr>
+            <tr>
+              <td class="mg-table__id">GŻ-409</td>
+              <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Night invoice export</button></td>
+              <td class="mg-table__cell--meta">agent · puchacz</td>
+              <td class="mg-table__cell--end"><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span></td>
+              <td class="mg-table__cell--meta">—</td>
+              <td class="mg-table__meta mg-table__cell--meta">today, 03:12</td>
+            </tr>
+            <tr>
+              <td class="mg-table__id">GŻ-408</td>
+              <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Update dependencies (week 49)</button></td>
+              <td class="mg-table__cell--meta">agent · sójka-1</td>
+              <td class="mg-table__cell--end"><span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span></td>
+              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="100" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">██████</span><span class="mg-bar__empty"></span></span> <span class="mg-table__mono">100%</span></td>
+              <td class="mg-table__meta mg-table__cell--meta">yesterday</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="kv">
+    <h3 class="mg-text-heading">Key–value list</h3>
+    <p><code>dl.mg-kv</code> with one <code>div</code> per pair; dotted leaders connect key and value. Values that are measured get <code>.mg-mono</code>.</p>
+    <div class="demo-stage" data-demo-example>
+      <dl class="mg-kv" style="width:100%;max-width:340px">
+        <div><dt>Executor</dt><dd>agent · sójka-2</dd></div>
+        <div><dt>Requested by</dt><dd>Łukasz Dąb</dd></div>
+        <div><dt>Time</dt><dd class="mg-mono">00:12:47</dd></div>
+        <div><dt>When</dt><dd>12 min ago</dd></div>
+        <div><dt>Progress</dt><dd class="mg-mono">64%</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="log">
+    <h3 class="mg-text-heading">Run log</h3>
+    <p><code>ol.mg-log</code>: time, kind, message, all mono in a fixed grid. Kinds take <code>__ok / __warn / __error / __info</code>; a new entry can rise in with <code>.mg-log__entry--new</code>.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <ol class="mg-log">
+        <li><span class="mg-log__time">14:02:11</span><span class="mg-log__kind">start</span><span class="mg-log__msg">sójka-2 took the task</span></li>
+        <li><span class="mg-log__time">14:02:40</span><span class="mg-log__kind">backup</span><span class="mg-log__msg">dump of “faktury” (2.1 GB) <span class="mg-log__ok">✓</span></span></li>
+        <li><span class="mg-log__time">14:06:03</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">38/59 tables</span></li>
+        <li><span class="mg-log__time">14:09:55</span><span class="mg-log__kind mg-log__warn">note</span><span class="mg-log__msg">index “żądania_idx” rebuilt by hand</span></li>
+        <li><span class="mg-log__time">14:14:58</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">47/59 tables …</span></li>
+        <li><span class="mg-log__time"><span class="mg-spinner" aria-hidden="true">▖</span></span><span class="mg-log__kind"></span><span class="mg-log__msg"><span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">████████████▓</span><span class="mg-bar__empty">░░░</span></span> 47/59</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="code">
+    <h3 class="mg-text-heading">Code block</h3>
+    <p><code>figure.mg-code</code> with a caption and copy button (<code>data-mg-copy="#id"</code>). Wrap each line in <code>.mg-code__line</code> for numbers; syntax colours come from the extended palette.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <figure class="mg-code">
+        <figcaption class="mg-code__caption"><span>JavaScript · query normalisation</span><button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-copy="#demo-code-1">Copy</button></figcaption>
+<pre class="mg-code__pre"><code id="demo-code-1"><span class="mg-code__line"><span class="mg-tk-com">// fold a query before comparing</span></span>
+<span class="mg-code__line"><span class="mg-tk-kw">const</span> <span class="mg-tk-fn">fold</span> = (<span class="mg-tk-var">text</span>) <span class="mg-tk-kw">=&gt;</span> <span class="mg-tk-var">text</span></span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">normalize</span>(<span class="mg-tk-str">"NFD"</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">replace</span>(<span class="mg-tk-str">/[\u0300-\u036f]/g</span>, <span class="mg-tk-str">""</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">replace</span>(<span class="mg-tk-str">/ł/g</span>, <span class="mg-tk-str">"l"</span>)</span>
+<span class="mg-code__line">  .<span class="mg-tk-fn">toLowerCase</span>();</span>
+<span class="mg-code__line"></span>
+<span class="mg-code__line"><span class="mg-tk-fn">fold</span>(<span class="mg-tk-str">"Zażółć gęślą jaźń"</span>); <span class="mg-tk-com">// → "zazolc gesla jazn"</span></span></code></pre>
+      </figure>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="prose">
+    <h3 class="mg-text-heading">Prose</h3>
+    <p><code>.mg-prose</code> styles its direct children for articles and changelogs: <code>^</code> bullets, a light quote, links with the accent underline. <code>.mg-fine</code> for the small print.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <article class="mg-prose">
+        <p class="mg-prose__meta">6 December 2026 · release 0.9 “Źdźbło” · 4 min read</p>
+        <h2>Search finally understands diacritics</h2>
+        <p>Until now the query “zolc” did not find “żółć”, and “Lodz” missed “Łódź”. From 0.9 the search compares text after folding characters to their base form, so both spellings find both.</p>
+        <p>The API filters changed too: <code>?q=</code> accepts either spelling. The details, with the list of exceptions, are in the <a href="#prose">search documentation</a>.</p>
+        <h3>What else changed</h3>
+        <ul>
+          <li>Runs longer than 10 minutes get a progress marker.</li>
+          <li>An agent can mark an entry as “needs a human”.</li>
+          <li>Exporting the log to a text file keeps the line numbers.</li>
+        </ul>
+        <blockquote>
+          <p>“Zażółć gęślą jaźń” now passes the whole pipeline without a single question mark.</p>
+          <footer>— from the release notes</footer>
+        </blockquote>
+        <p class="mg-fine">Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="timeline">
+    <h3 class="mg-text-heading">Timeline</h3>
+    <p>Steps on one rule, each marked with a registration <code>+</code>; it stacks vertically below 860px.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <ol class="mg-timeline">
+        <li class="mg-timeline__item"><p class="mg-timeline__when">6 Dec · 13:58</p><h4 class="mg-timeline__title">Assign.</h4><p class="mg-timeline__text">Describe the task once. It gets a number, an owner and a place in the queue.</p></li>
+        <li class="mg-timeline__item"><p class="mg-timeline__when">14:02 – 14:14</p><h4 class="mg-timeline__title">Follow.</h4><p class="mg-timeline__text">Every run is an entry: who started it, what changed, how long it took.</p></li>
+        <li class="mg-timeline__item"><p class="mg-timeline__when">June 2027</p><h4 class="mg-timeline__title">Come back.</h4><p class="mg-timeline__text">The log is text. Search it, quote it, and see why the night export was switched off.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ OVERLAYS -->
+<section class="demo-group" id="overlays" aria-labelledby="g-overlays">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-overlays">Overlays</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">fade + scale from .98 · both ways</span></header>
+
+  <div class="demo-comp" id="dialog">
+    <h3 class="mg-text-heading">Dialog</h3>
+    <p>A native <code>&lt;dialog class="mg-dialog"&gt;</code>. <code>data-mg-open="#id"</code> opens it as a modal; Escape, the backdrop, <code>data-mg-close</code> and <code>form method="dialog"</code> all close it with the same fade, and the native <code>close</code> event reports <code>returnValue</code>. Focus starts on <code>[autofocus]</code>, the safe choice. Opening a modal is the one thing that needs the script.</p>
+    <div class="demo-stage" data-demo-example>
+      <button class="mg-btn mg-btn--danger" type="button" data-mg-open="#demo-dialog"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run…</button>
+      <dialog class="mg-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-text">
+        <form class="mg-dialog__body" method="dialog">
+          <h2 class="mg-dialog__title" id="demo-dialog-title">Abort run GŻ-412?</h2>
+          <p class="mg-dialog__text" id="demo-dialog-text">The migration stops at 47 of 59 tables. The database backup is kept.</p>
+          <figure class="mg-ascii mg-ascii--plate mg-dialog__figure" aria-hidden="true">
+            <figcaption class="mg-ascii__cap">State after abort</figcaption>
+            <pre class="mg-ascii__art"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▒</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">░░░░</span><span class="mg-ascii__mid">  47/59</span>
+<span class="mg-ascii__mid">copy   </span><span class="mg-ascii__near">████████████████████████</span><span class="mg-ascii__mid">  2.1 GB ✓</span></pre>
+          </figure>
+          <div class="mg-dialog__footer">
+            <button class="mg-btn mg-btn--secondary" type="submit" value="cancel" autofocus>Cancel</button>
+            <button class="mg-btn mg-btn--danger" type="submit" value="confirm"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+    <div class="demo-stage" style="margin-top:16px;border-radius:4px">
+      <div class="mg-dialog mg-dialog--static" role="presentation">
+        <div class="mg-dialog__body">
+          <p class="mg-dialog__title">Static preview</p>
+          <p class="mg-dialog__text">The same panel drawn in place with <code class="mg-icode">.mg-dialog--static</code>, for documentation.</p>
+          <div class="mg-dialog__footer">
+            <button class="mg-btn mg-btn--secondary" type="button">Cancel</button>
+            <button class="mg-btn mg-btn--primary" type="button">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="palette">
+    <h3 class="mg-text-heading">Command palette</h3>
+    <p>A dialog with a search field and a listbox. Filtering ignores case and diacritics (“laka” finds “Łąka”), arrows move, Enter runs. An option fires <code>magik:command</code> with its <code>data-mg-command</code> and also runs any <code>data-mg-*</code> action it carries. <code>data-mg-hotkey="mod+k"</code> on the dialog toggles it with <kbd class="mg-kbd">Ctrl</kbd> <kbd class="mg-kbd">K</kbd> (Cmd K on a Mac).</p>
+    <div class="demo-stage" data-demo-example>
+      <button class="mg-btn mg-btn--secondary" type="button" data-mg-open="#demo-palette">Open palette <span class="mg-keys"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">K</kbd></span></button>
+      <dialog class="mg-palette" id="demo-palette" aria-label="Command palette" data-mg-hotkey="mod+k">
+        <div class="mg-palette__search">
+          <span class="mg-caret" aria-hidden="true">^</span>
+          <input class="mg-palette__input" type="text" role="combobox" aria-expanded="true" aria-controls="demo-palette-list" aria-autocomplete="list" aria-label="Command" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+          <kbd class="mg-kbd" aria-hidden="true">Esc</kbd>
+        </div>
+        <ul class="mg-palette__list" id="demo-palette-list" role="listbox" aria-label="Commands">
+          <li class="mg-palette__option" role="option" data-mg-command="new" data-mg-toast="Draft GŻ-413 is waiting for a description."><span class="mg-palette__label">New task</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">N</kbd></span></li>
+          <li class="mg-palette__option" role="option" data-mg-command="goto-runs" data-mg-toast="This would open Runs."><span class="mg-palette__label">Go to runs</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">G</kbd><kbd class="mg-kbd">P</kbd></span></li>
+          <li class="mg-palette__option" role="option" data-mg-command="workspace" data-mg-toast="Switched to Pracownia Łąka."><span class="mg-palette__label">Switch to Pracownia Łąka</span></li>
+          <li class="mg-palette__option" role="option" data-mg-command="theme" data-mg-set-theme="toggle"><span class="mg-palette__label">Toggle theme</span><span class="mg-palette__keys" aria-hidden="true"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">J</kbd></span></li>
+          <li class="mg-palette__option" role="option" data-mg-command="export" data-mg-toast="Exported the log as a numbered text file." data-mg-toast-tone="ok"><span class="mg-palette__label">Export log…</span></li>
+        </ul>
+        <p class="mg-palette__empty" hidden>No commands match.</p>
+        <div class="mg-palette__foot" aria-hidden="true">
+          <span><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span>
+          <span><kbd class="mg-kbd">Enter</kbd> run</span>
+          <span>“laka” finds “Łąka”</span>
+        </div>
+      </dialog>
+    </div>
+    <div class="demo-stage" style="margin-top:16px;border-radius:4px">
+      <div class="mg-palette mg-palette--static" role="presentation">
+        <div class="mg-palette__search"><span class="mg-caret" aria-hidden="true">^</span><span class="mg-palette__placeholder">Static preview</span><kbd class="mg-kbd">Esc</kbd></div>
+        <ul class="mg-palette__list">
+          <li class="mg-palette__option"><span class="mg-palette__label">New task</span><span class="mg-palette__keys"><kbd class="mg-kbd">N</kbd></span></li>
+          <li class="mg-palette__option"><span class="mg-palette__label">Go to runs</span><span class="mg-palette__keys"><kbd class="mg-kbd">G</kbd><kbd class="mg-kbd">P</kbd></span></li>
+          <li class="mg-palette__option"><span class="mg-palette__label">Export log…</span></li>
+        </ul>
+        <div class="mg-palette__foot"><span><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span><span><kbd class="mg-kbd">Enter</kbd> run</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="tooltip">
+    <h3 class="mg-text-heading">Tooltip</h3>
+    <p>Inverse ink, shown by CSS on hover and focus. The trigger points at it with <code>aria-describedby</code>. The script hides it on Escape and flips it when it would leave the viewport; <code>data-mg-align="end"</code> and <code>data-mg-side="bottom"</code> set the side by hand.</p>
+    <div class="demo-stage" style="padding-top:56px" data-demo-example>
+      <span class="mg-tooltip"><button class="mg-btn mg-btn--ghost mg-btn--icon mg-btn--sm" type="button" aria-label="Copy link" aria-describedby="demo-tip-1"><span class="mg-btn__glyph" aria-hidden="true">#</span></button><span class="mg-tooltip__bubble" role="tooltip" id="demo-tip-1">Copy link <kbd class="mg-kbd">L</kbd></span></span>
+      <span class="mg-tooltip" data-mg-side="bottom"><button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" aria-describedby="demo-tip-2">Below</button><span class="mg-tooltip__bubble" role="tooltip" id="demo-tip-2">Opens below the trigger</span></span>
+      <span class="mg-tooltip" data-mg-align="end"><button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" aria-describedby="demo-tip-3">End-aligned</button><span class="mg-tooltip__bubble" role="tooltip" id="demo-tip-3">Aligned to the right edge</span></span>
+      <span class="mg-tooltip"><span class="mg-text-small">Static (open)</span><span class="mg-tooltip__bubble is-open" role="tooltip">Always visible here</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PATTERNS -->
+<section class="demo-group" id="patterns" aria-labelledby="g-patterns">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-patterns">Patterns</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">frame → panel → raised</span></header>
+
+  <div class="demo-comp" id="window">
+    <h3 class="mg-text-heading">Layered window</h3>
+    <p><code>.mg-window</code>: a frame with the sidebar, an inset panel with the list, and an inset raised detail panel. It answers to its own width through container queries (detail below the list under 1150px, sidebar on top under 980px, cards under 680px). The full screen is in <a class="mg-link" href="app.html">app.html</a>.</p>
+    <div class="demo-stage demo-stage--block" style="padding:16px" data-demo-example>
+      <div class="mg-window demo-mini-window">
+        <aside class="mg-sidebar" aria-label="Workspace">
+          <button class="mg-sidebar__workspace" type="button"><span class="mg-avatar" aria-hidden="true">PŹ</span><span class="mg-sidebar__name">Pracownia Źdźbło</span></button>
+          <nav class="mg-sidebar__nav" aria-label="Workspace sections">
+            <ul class="mg-sidebar__list">
+              <li><a class="mg-sidebar__link" href="#window">Tasks</a></li>
+              <li><a class="mg-sidebar__link" href="#window" aria-current="page">Runs</a></li>
+              <li><a class="mg-sidebar__link" href="#window">Agents</a></li>
+            </ul>
+          </nav>
+          <div class="mg-sidebar__user"><span class="mg-avatar" aria-hidden="true">ZŻ</span><span>Zofia Żak</span></div>
+        </aside>
+        <div class="mg-window__main">
+          <header class="mg-window__top">
+            <nav class="mg-crumbs" aria-label="Breadcrumbs"><ol><li><a href="#window">Pracownia Źdźbło</a></li><li><span aria-current="page">Runs</span></li></ol></nav>
+            <button class="mg-btn mg-btn--primary mg-btn--sm" type="button"><span class="mg-btn__glyph" aria-hidden="true">+</span>New task</button>
+          </header>
+          <div class="mg-window__body">
+            <div class="mg-window__list">
+              <div class="mg-table-wrap">
+                <table class="mg-table mg-table--interactive mg-table--cards" data-mg-select>
+                  <caption class="mg-sr">Runs</caption>
+                  <thead><tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr aria-current="true"><td class="mg-table__id">GŻ-412</td><td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td><td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td></tr>
+                    <tr><td class="mg-table__id">GŻ-409</td><td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Night invoice export</button></td><td class="mg-table__cell--end"><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="mg-window__foot"><span>2 runs</span><span class="mg-keys" aria-hidden="true"><kbd class="mg-kbd">↑</kbd><kbd class="mg-kbd">↓</kbd> select</span></div>
+            </div>
+            <aside class="mg-detail" aria-label="Run details">
+              <div class="mg-detail__inner">
+                <div class="mg-detail__head"><span class="mg-detail__id">GŻ-412</span></div>
+                <h4 class="mg-detail__title">Migrate database to Postgres 17</h4>
+                <div class="mg-detail__badges"><span class="mg-status mg-status--run mg-status--lg"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span><span class="mg-tag mg-tag--cyan">database</span></div>
+                <div class="mg-detail__group">
+                  <h5 class="mg-rule mg-rule--sub">Parameters</h5>
+                  <dl class="mg-kv"><div><dt>Executor</dt><dd>agent · sójka-2</dd></div><div><dt>Progress</dt><dd class="mg-mono">64%</dd></div></dl>
+                </div>
+                <div class="mg-detail__actions">
+                  <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button">Pause</button>
+                  <button class="mg-btn mg-btn--danger mg-btn--sm" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-comp" id="accent-danger">
+    <h3 class="mg-text-heading">Accent vs danger</h3>
+    <p>The accent <code>#ff0066</code> means “look here / this is current” and is rare: the caret, the selected tab line, link underlines, the focus ring. It is never a status, never a fill behind text, never a button. Danger is the palette red, always with a glyph and a word, and destructive buttons are outlined.</p>
+    <div class="demo-stage demo-stage--grid">
+      <div style="display:grid;gap:14px;justify-items:start">
+        <span class="demo-cap">Accent · current</span>
+        <a class="mg-wordmark" href="#accent-danger"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+        <nav class="mg-tabs mg-tabs--rule" aria-label="Accent example" data-mg-indicator="off"><a class="mg-tabs__tab" href="#accent-danger" aria-current="page">Runs</a><a class="mg-tabs__tab" href="#accent-danger">Log</a></nav>
+        <a class="mg-link" href="#accent-danger">A link in running text</a>
+        <button class="mg-btn mg-btn--secondary is-focus" type="button">Focused control</button>
+      </div>
+      <div style="display:grid;gap:14px;justify-items:start">
+        <span class="demo-cap">Danger · palette red + glyph + word</span>
+        <span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span>
+        <button class="mg-btn mg-btn--danger" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete task</button>
+        <p class="mg-hint mg-hint--error"><span class="mg-mono" aria-hidden="true">×</span> Error: the address needs a domain.</p>
+        <span class="mg-tag mg-tag--red">incident</span>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <span class="demo-cap">Never</span>
+        <p class="mg-text-small" style="margin:0;color:var(--mg-ink-2)">× an accent-filled primary button<br>× the accent as an error or a warning<br>× red without a glyph and a word<br>× shadows, gradients, blur, glow, pills<br>× mono for prose</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* demo only: HTML snippets from the live examples, live token values, contrast table.
+   Runs at the end of <body>, before Magik.init (DOMContentLoaded), so snippets show the markup
+   as written, without what the script inserts. */
+(function () {
+  'use strict';
+  var doc = document, seq = 0;
+
+  /* 1. snippets */
+  function clean(node) {
+    var c = node.cloneNode(true);
+    c.querySelectorAll('[data-demo-skip]').forEach(function (n) { n.remove(); });
+    var h = c.innerHTML.replace(/\s+data-demo-[a-z-]+(="[^"]*")?/g, '').replace(/=""/g, '');
+    var lines = h.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+    var first = lines.filter(function (l) { return l.trim(); })[0] || '';
+    var ind = first.match(/^ */)[0].length;
+    var re = new RegExp('^ {0,' + ind + '}');
+    return lines.map(function (l) { return l.replace(re, ''); }).join('\n');
+  }
+  doc.querySelectorAll('[data-demo-example]').forEach(function (ex) {
+    var id = 'demo-src-' + (++seq);
+    var fig = doc.createElement('figure');
+    fig.className = 'mg-code';
+    fig.innerHTML = '<figcaption class="mg-code__caption"><span>HTML</span>' +
+      '<button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-copy="#' + id + '">Copy</button></figcaption>' +
+      '<pre class="mg-code__pre"><code id="' + id + '"></code></pre>';
+    fig.querySelector('code').textContent = clean(ex);
+    ex.after(fig);
+  });
+  doc.querySelectorAll('[data-demo-indeterminate]').forEach(function (i) { i.indeterminate = true; });
+
+  /* 2. live token values: resolve any CSS colour (incl. color-mix) through a 1×1 canvas */
+  var cv = doc.createElement('canvas');
+  cv.width = cv.height = 1;
+  var ctx = cv.getContext('2d', { willReadFrequently: true });
+  function rgba(el, name) {
+    var p = doc.createElement('i');
+    p.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;color:var(' + name + ')';
+    el.appendChild(p);
+    var c = getComputedStyle(p).color;
+    p.remove();
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = '#000';
+    ctx.fillStyle = c;
+    ctx.fillRect(0, 0, 1, 1);
+    var d = ctx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  }
+  function hex(c) {
+    return '#' + c.slice(0, 3).map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('') +
+      (c[3] < 0.995 ? ' · ' + Math.round(c[3] * 100) + '%' : '');
+  }
+  function over(fg, bg) {
+    var a = fg[3];
+    return [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1];
+  }
+  function lum(c) {
+    var f = function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+  }
+  function ratio(a, b) {
+    var x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  doc.querySelectorAll('[data-demo-swatches]').forEach(function (box) {
+    box.getAttribute('data-demo-swatches').split('|').forEach(function (item) {
+      var name = item.split(' ')[0], note = item.slice(name.length + 1);
+      var d = doc.createElement('div');
+      d.className = 'demo-swatch';
+      d.innerHTML = '<span class="demo-swatch__chip" style="background:var(' + name + ')"></span><code></code><span data-demo-hex="' + name + '"></span>';
+      d.querySelector('code').textContent = name;
+      d.querySelector('[data-demo-hex]').setAttribute('data-demo-note', note);
+      box.appendChild(d);
+    });
+  });
+  var ramp = doc.querySelector('[data-demo-ramp]');
+  if (ramp) [100, 200, 300, 400, 500, 600, 700, 800, 900].forEach(function (n) {
+    var d = doc.createElement('div');
+    d.style.background = 'var(--mg-accent-' + n + ')';
+    d.style.color = n <= 500 ? 'var(--mg-on-accent)' : 'var(--mg-accent-100)';
+    d.innerHTML = '<span>' + n + '</span><span data-demo-hex="--mg-accent-' + n + '"></span>';
+    ramp.appendChild(d);
+  });
+
+  var TEXT = ['--mg-ink', '--mg-ink-2', '--mg-mute', '--mg-accent-text', '--mg-danger', '--mg-c-red', '--mg-c-orange',
+    '--mg-c-yellow', '--mg-c-green', '--mg-c-cyan', '--mg-c-blue', '--mg-c-violet'];
+  function refresh() {
+    doc.querySelectorAll('[data-demo-hex]').forEach(function (el) {
+      var note = el.getAttribute('data-demo-note');
+      el.textContent = hex(rgba(el, el.getAttribute('data-demo-hex'))) + (note ? ' · ' + note : '');
+    });
+    doc.querySelectorAll('[data-demo-space]').forEach(function (box) {
+      if (!box.children.length) {
+        box.getAttribute('data-demo-space').split('|').forEach(function (name) {
+          var d = doc.createElement('div');
+          d.innerHTML = '<span></span><span data-demo-px></span><i></i>';
+          d.firstChild.textContent = name;
+          d.lastChild.style.width = 'min(var(' + name + '), 100%)';
+          d.setAttribute('data-name', name);
+          box.appendChild(d);
+        });
+      }
+      box.querySelectorAll('[data-name]').forEach(function (d) {
+        d.querySelector('[data-demo-px]').textContent = getComputedStyle(doc.documentElement).getPropertyValue(d.getAttribute('data-name')).trim();
+      });
+    });
+    doc.querySelectorAll('[data-demo-contrast]').forEach(function (table) {
+      var surfaces = table.getAttribute('data-demo-contrast').split('|');
+      var bgs = surfaces.map(function (s) { return over(rgba(table, s), rgba(table, '--mg-bg')); });
+      var head = '<thead><tr><th scope="col">Text on</th>' + surfaces.map(function (s) { return '<th scope="col">' + s.replace('--mg-', '') + '</th>'; }).join('') + '</tr></thead>';
+      var body = TEXT.map(function (t) {
+        var fg = rgba(table, t);
+        return '<tr><td><span style="color:var(' + t + ')">' + t + '</span></td>' + bgs.map(function (bg) {
+          var r = ratio(over(fg, bg), bg);
+          return '<td class="mg-table__num">' + r.toFixed(2) + (r >= 4.5 ? ' ✓' : ' ×') + '</td>';
+        }).join('') + '</tr>';
+      }).join('');
+      table.innerHTML = head + '<tbody>' + body + '</tbody>';
+    });
+  }
+  refresh();
+  doc.addEventListener('magik:theme', refresh);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(refresh);
+
+  /* 3. the dialog example reports its returnValue */
+  var dlg = doc.getElementById('demo-dialog');
+  if (dlg) dlg.addEventListener('close', function () {
+    if (window.Magik && dlg.returnValue === 'confirm') Magik.toast('Aborted run GŻ-412. The backup is kept.', 'warn');
+  });
+})();
+</script>
+</body>
+</html>

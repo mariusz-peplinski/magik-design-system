@@ -1,0 +1,1324 @@
+/* Magik Design System · magik.js (optional behaviours)
+   Plain script, no dependencies, no build step. The only global is window.Magik.
+
+   - Runs on DOMContentLoaded (or at once if the document is already parsed).
+   - Clicks, keys and dialogs are delegated from document, so markup rendered later (React, Vue,
+     innerHTML) works without any call. Things that need to touch the DOM once (sliding indicators,
+     ASCII renderers, spinners, character bars, registration marks) are set up by Magik.init(root):
+     call it after rendering new markup, for example in a React effect. It is idempotent.
+   - Without this file every component still works with CSS alone, except opening <dialog> modals
+     and filtering the command palette.
+   - All motion stops under prefers-reduced-motion: ASCII and spinners stay on their first frame,
+     dialogs close without the fade.
+
+   Data attributes:  data-mg-set-theme="light|dark|toggle"  data-mg-set-temp="cool|warm|toggle"
+   data-mg-remember (on <html>)  data-mg-open="#id"  data-mg-close[="value"]  data-mg-hotkey="mod+k"
+   data-mg-toast="message" (+ data-mg-toast-tone)  data-mg-copy="#id|text"  data-mg-select (table)
+   data-mg-indicator="off"  data-mg-ascii="field|plate|trace"  data-mg-target  data-mg-live
+   data-mg-bar="0..100|indeterminate"  data-mg-cells  data-mg-spark="1,2,3"  data-mg-blockchart
+   data-mg-reg  data-mg-frames  data-mg-interval  data-mg-paused  data-mg-backdrop="static"
+
+   Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
+   magik:toggle  magik:open                                                                         */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.Magik) return;
+
+  var doc = document;
+  var html = doc.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(mq && mq.matches); }
+
+  /* ---------------------------------------------------------------- utilities */
+  function $$(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+  function safe(name, fn) {
+    try { return fn(); } catch (e) { if (window.console) console.error('[magik:' + name + ']', e); }
+  }
+  function num(el, attr, def) {
+    var v = parseFloat(el.getAttribute(attr));
+    return isFinite(v) ? v : def;
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function rep(ch, n) { return n > 0 ? new Array(n + 1).join(ch) : ''; }
+  function emit(el, name, detail) {
+    el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail || {} }));
+  }
+  function isDisabled(el) {
+    return !!el && (el.disabled === true || el.getAttribute('aria-disabled') === 'true');
+  }
+  function isEditable(el) {
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  }
+  /* "#id", ".class", "[attr]" or a bare id */
+  function resolve(ref) {
+    if (!ref) return null;
+    if (ref.nodeType === 1) return ref;
+    ref = String(ref).trim();
+    try {
+      return doc.querySelector(/^[#.\[]/.test(ref) ? ref : '#' + (window.CSS && CSS.escape ? CSS.escape(ref) : ref));
+    } catch (e) { return null; }
+  }
+  /* deterministic random numbers, so ASCII art is the same on every load */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* advance width and line height of the monospace text inside el (transform-proof) */
+  function metrics(el) {
+    var s = doc.createElement('span');
+    s.textContent = rep('0', 100);
+    s.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit';
+    el.appendChild(s);
+    var w = s.offsetWidth / 100;
+    s.remove();
+    var lh = parseFloat(getComputedStyle(el).lineHeight);
+    return { cw: w > 0 ? w : 7.2, lh: lh > 0 ? lh : 14 };
+  }
+
+  /* per-feature "already initialised" sets: Magik.init can run any number of times */
+  var seen = {};
+  function each(root, sel, key, fn) {
+    var set = seen[key] || (seen[key] = new WeakSet());
+    var list = $$(sel, root);
+    if (root.nodeType === 1 && root.matches(sel)) list.unshift(root);
+    list.forEach(function (el) {
+      if (set.has(el)) return;
+      set.add(el);
+      safe(key, function () { fn(el); });
+    });
+  }
+
+  /* ---------------------------------------------------------------- size + fonts */
+  /* run fn (once per frame at most) when el changes size, and once the web fonts have loaded */
+  var sizeFns = new Map();
+  var ro = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      var fns = sizeFns.get(e.target);
+      if (fns) fns.forEach(function (f) { f(); });
+    });
+  }) : null;
+  function onSize(el, fn) {
+    var queued = false;
+    function run() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (el.isConnected) safe('resize', fn);
+      });
+    }
+    if (ro) {
+      var fns = sizeFns.get(el);
+      if (!fns) { fns = []; sizeFns.set(el, fns); ro.observe(el); }
+      fns.push(run);
+    } else {
+      window.addEventListener('resize', run);
+    }
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(run, function () {});
+    return run;
+  }
+  function prune() {
+    sizeFns.forEach(function (fns, el) {
+      if (!el.isConnected) { if (ro) ro.unobserve(el); sizeFns.delete(el); }
+    });
+  }
+
+  /* ---------------------------------------------------------------- live clock */
+  /* One scheduler for everything that moves. An item ticks only while its element is on screen,
+     the tab is visible and reduced motion is off. It sleeps between ticks (setTimeout), so a page
+     with a spinner at 8 fps does not run a 60 fps loop. Disconnected elements drop out. */
+  var Live = (function () {
+    var items = [];
+    var timer = 0, frame = 0;
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        items.forEach(function (it) { if (it.el === e.target) it.vis = e.isIntersecting; });
+      });
+      schedule();
+    }, { rootMargin: '64px' }) : null;
+
+    function running() { return !reduced() && !doc.hidden; }
+    function schedule() {
+      if (frame) return;
+      clearTimeout(timer);
+      timer = 0;
+      if (!running()) return;
+      var now = performance.now(), wait = Infinity;
+      items.forEach(function (it) { if (it.vis) wait = Math.min(wait, it.last + it.ms - now); });
+      if (wait === Infinity) return;
+      timer = setTimeout(function () {
+        timer = 0;
+        frame = requestAnimationFrame(tick);
+      }, Math.max(0, wait));
+    }
+    function tick(t) {
+      frame = 0;
+      if (!running()) return;
+      items.slice().forEach(function (it) {
+        if (!it.el.isConnected) { remove(it); return; }
+        if (it.vis && t - it.last >= it.ms - 8) {
+          var dt = Math.min(it.ms * 3, t - it.last);
+          it.last = t;
+          safe('live', function () { it.fn(t, dt); });
+        }
+      });
+      schedule();
+    }
+    function remove(it) {
+      var i = items.indexOf(it);
+      if (i >= 0) items.splice(i, 1);
+      if (io && !items.some(function (o) { return o.el === it.el; })) io.unobserve(it.el);
+    }
+    doc.addEventListener('visibilitychange', schedule);
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', schedule);
+      else if (mq.addListener) mq.addListener(schedule);
+    }
+    return {
+      /* fn(t, dt) runs every ms milliseconds while el is visible */
+      add: function (el, ms, fn) {
+        var it = { el: el, ms: Math.max(50, ms), fn: fn, last: performance.now(), vis: !io };
+        items.push(it);
+        if (io) io.observe(el);
+        schedule();
+        return it;
+      }
+    };
+  })();
+
+  /* ---------------------------------------------------------------- theme */
+  /* Default (no attributes) is dark + cool. data-theme="light" and data-mg-temp="warm" go on <html>.
+     With data-mg-remember on <html> the choice is kept in localStorage and restored here, before
+     first paint if this script is loaded in <head> without defer. */
+  var KEY_THEME = 'magik.theme', KEY_TEMP = 'magik.temp';
+  function store(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage off */ } }
+  function load(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  var theme = {
+    get: function () {
+      return {
+        theme: html.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        temp: html.getAttribute('data-mg-temp') === 'warm' ? 'warm' : 'cool'
+      };
+    },
+    /* Magik.theme.set({ theme: 'light' | 'dark' | 'toggle', temp: 'cool' | 'warm' | 'toggle' }) */
+    set: function (o) {
+      o = o || {};
+      var cur = theme.get(), keep = html.hasAttribute('data-mg-remember');
+      if (o.theme) {
+        var t = o.theme === 'toggle' ? (cur.theme === 'light' ? 'dark' : 'light') : (o.theme === 'light' ? 'light' : 'dark');
+        html.setAttribute('data-theme', t);
+        if (keep) store(KEY_THEME, t);
+      }
+      if (o.temp) {
+        var w = o.temp === 'toggle' ? (cur.temp === 'warm' ? 'cool' : 'warm') : (o.temp === 'warm' ? 'warm' : 'cool');
+        if (w === 'warm') html.setAttribute('data-mg-temp', 'warm');
+        else html.removeAttribute('data-mg-temp');
+        if (keep) store(KEY_TEMP, w);
+      }
+      return theme.get();
+    },
+    toggle: function () { return theme.set({ theme: 'toggle' }); }
+  };
+  if (html.hasAttribute('data-mg-remember')) {
+    var savedTheme = load(KEY_THEME), savedTemp = load(KEY_TEMP);
+    if (savedTheme === 'light' || savedTheme === 'dark') html.setAttribute('data-theme', savedTheme);
+    if (savedTemp === 'warm') html.setAttribute('data-mg-temp', 'warm');
+    else if (savedTemp === 'cool') html.removeAttribute('data-mg-temp');
+  }
+  function syncThemeButtons() {
+    var s = theme.get();
+    $$('[data-mg-set-theme]').forEach(function (b) {
+      var v = b.getAttribute('data-mg-set-theme');
+      if (v === 'light' || v === 'dark') b.setAttribute('aria-pressed', String(v === s.theme));
+    });
+    $$('[data-mg-set-temp]').forEach(function (b) {
+      var v = b.getAttribute('data-mg-set-temp');
+      if (v === 'cool' || v === 'warm') b.setAttribute('aria-pressed', String(v === s.temp));
+    });
+  }
+
+  /* ---------------------------------------------------------------- toast */
+  /* Magik.toast('Saved.', { tone: 'ok' | 'warn' | 'error' | 'info', timeout: 4000 }) */
+  var TOAST_GLYPH = { ok: '✓', warn: '!', error: '×', info: 'i' };
+  function toastRegion() {
+    var region = doc.querySelector('.mg-toasts');
+    if (!region && doc.body) {
+      region = doc.createElement('div');
+      region.className = 'mg-toasts';
+      region.setAttribute('role', 'status');
+      region.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(region);
+    }
+    return region;
+  }
+  function dismissToast(t) {
+    if (!t.isConnected || t.classList.contains('is-leaving')) return;
+    if (reduced()) { t.remove(); return; }
+    t.classList.add('is-leaving');
+    t.addEventListener('animationend', function () { t.remove(); }, { once: true });
+    setTimeout(function () { t.remove(); }, 400);
+  }
+  function toast(message, opts) {
+    opts = typeof opts === 'string' ? { tone: opts } : (opts || {});
+    var region = toastRegion();
+    if (!region) return null;
+    var tone = TOAST_GLYPH[opts.tone] ? opts.tone : '';
+    var t = doc.createElement('div');
+    t.className = 'mg-toast' + (tone ? ' mg-toast--' + tone : '');
+    if (tone) {
+      var g = doc.createElement('span');
+      g.className = 'mg-toast__glyph';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = TOAST_GLYPH[tone];
+      t.appendChild(g);
+    }
+    var m = doc.createElement('span');
+    m.textContent = String(message);
+    t.appendChild(m);
+    region.appendChild(t);
+    var max = opts.max || 3;
+    while (region.children.length > max) region.firstElementChild.remove();
+    var ms = opts.timeout == null ? 4000 : opts.timeout;
+    if (ms > 0) setTimeout(function () { dismissToast(t); }, ms);
+    return { el: t, dismiss: function () { dismissToast(t); } };
+  }
+
+  /* ---------------------------------------------------------------- sliding indicator */
+  /* One element per group slides between positions: the accent line under tabs, the selected box
+     in a segmented control, the hover/current box in the sidebar. CSS styles each group without it;
+     :has(> .mg-indicator) switches the CSS over once it is inserted. Opt out: data-mg-indicator="off". */
+  function offsetWithin(el, box) {
+    var x = 0, y = 0, n = el;
+    while (n && n !== box) {
+      x += n.offsetLeft;
+      y += n.offsetTop;
+      var p = n.offsetParent;
+      if (!p || (p !== box && !box.contains(p))) {
+        var a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+        return { x: a.left - b.left - box.clientLeft + box.scrollLeft, y: a.top - b.top - box.clientTop + box.scrollTop };
+      }
+      if (p !== box) { x += p.clientLeft; y += p.clientTop; }
+      n = p;
+    }
+    return { x: x, y: y };
+  }
+  var KINDS = {
+    tabs: {
+      inset: function (el) { return parseFloat(getComputedStyle(el).paddingLeft) || 0; },
+      current: function (box) {
+        return box.querySelector('[role="tab"][aria-selected="true"], .mg-tabs__tab[aria-current="page"], .mg-tabs__tab[aria-current="true"], .mg-tabs__tab.is-selected');
+      }
+    },
+    seg: {
+      box: true,
+      current: function (box) {
+        var i = box.querySelector('.mg-seg__item > input:checked');
+        return i ? i.parentNode : null;
+      }
+    },
+    side: {
+      box: true,
+      current: function (box) {
+        return box.querySelector('.mg-sidebar__link[aria-current="page"], .mg-sidebar__link[aria-current="true"]');
+      }
+    }
+  };
+  function initIndicator(box, kind) {
+    if (box.getAttribute('data-mg-indicator') === 'off') return;
+    var cfg = KINDS[kind];
+    var ind = box.querySelector(':scope > .mg-indicator');
+    if (!ind) {
+      ind = doc.createElement('span');
+      ind.className = 'mg-indicator';
+      ind.setAttribute('aria-hidden', 'true');
+      box.appendChild(ind);
+    }
+    var first = true, hover = null;
+    function place(el, instant) {
+      if (!el || !el.getClientRects().length) { ind.style.opacity = '0'; return; }
+      var jump = instant || first || reduced();
+      if (jump) ind.setAttribute('data-mg-instant', '');
+      var o = offsetWithin(el, box), inset = cfg.inset ? cfg.inset(el) : 0;
+      ind.style.width = Math.max(0, el.offsetWidth - 2 * inset) + 'px';
+      if (cfg.box) ind.style.height = el.offsetHeight + 'px';
+      ind.style.transform = 'translate(' + (o.x + inset) + 'px,' + (cfg.box ? o.y : 0) + 'px)';
+      ind.style.opacity = '1';
+      if (jump) {
+        void ind.offsetWidth;
+        ind.removeAttribute('data-mg-instant');
+        first = false;
+      }
+    }
+    function sync(instant) { place(hover && hover.isConnected ? hover : cfg.current(box), instant); }
+    sync(true);
+    onSize(box, function () { sync(true); });
+    new MutationObserver(function () { sync(false); }).observe(box, {
+      subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current', 'class', 'hidden']
+    });
+    if (kind === 'seg') box.addEventListener('change', function () { sync(false); });
+    if (kind === 'side') {
+      box.addEventListener('mouseover', function (e) {
+        var a = e.target.closest('.mg-sidebar__link');
+        if (a && a !== hover) { hover = a; sync(false); }
+      });
+      box.addEventListener('mouseleave', function () { hover = null; sync(false); });
+      box.addEventListener('focusin', function (e) {
+        var a = e.target.closest('.mg-sidebar__link');
+        if (a) { hover = a; sync(false); }
+      });
+      box.addEventListener('focusout', function (e) {
+        if (!box.contains(e.relatedTarget)) { hover = null; sync(false); }
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------- tabs */
+  /* role="tablist" > role="tab" with aria-selected and aria-controls. Click or arrow keys select a
+     tab, show its panel and hide the others (tabs may share one panel). Links with aria-current
+     need no script beyond the indicator. */
+  function tabsOf(list) {
+    return $$('[role="tab"]', list).filter(function (t) { return t.closest('[role="tablist"]') === list; });
+  }
+  function initTablist(list) {
+    var tabs = tabsOf(list);
+    if (!tabs.length) return;
+    var sel = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t === sel));
+      t.tabIndex = t === sel ? 0 : -1;
+    });
+  }
+  function selectTab(tab, focus) {
+    var list = tab.closest('[role="tablist"]');
+    if (!list || isDisabled(tab)) return;
+    var tabs = tabsOf(list), changed = tab.getAttribute('aria-selected') !== 'true', panel = null;
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      var p = doc.getElementById(t.getAttribute('aria-controls') || '');
+      if (p && !on) p.hidden = true;
+      if (on) panel = p;
+    });
+    if (panel) panel.hidden = false;
+    if (focus) tab.focus();
+    if (changed) emit(list, 'magik:tabchange', { tab: tab, index: tabs.indexOf(tab), panel: panel });
+  }
+  function tabKey(e, tab) {
+    var list = tab.closest('[role="tablist"]');
+    var tabs = tabsOf(list).filter(function (t) { return !isDisabled(t); });
+    var vertical = list.getAttribute('aria-orientation') === 'vertical';
+    var i = tabs.indexOf(tab), j = -1;
+    if (e.key === (vertical ? 'ArrowDown' : 'ArrowRight')) j = (i + 1) % tabs.length;
+    else if (e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = tabs.length - 1;
+    if (j < 0 || !tabs[j]) return false;
+    selectTab(tabs[j], true);
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- dialog + palette */
+  /* <dialog class="mg-dialog|mg-palette">: data-mg-open="#id" opens it with showModal(). Every close
+     (data-mg-close, form method="dialog", Escape, backdrop click, Magik.dialog.close) fades and
+     scales to .98 first via data-mg-closing, then calls dialog.close(), so the native "close" event
+     and returnValue work as usual. Reduced motion closes at once. */
+  var closing = new WeakMap(), openers = new WeakMap();
+  function isOverlay(el) {
+    return !!el && el.nodeType === 1 && el.tagName === 'DIALOG' &&
+      (el.classList.contains('mg-dialog') || el.classList.contains('mg-palette'));
+  }
+  function topModal() {
+    var open = $$('dialog[open]').filter(function (d) {
+      try { return d.matches(':modal'); } catch (e) { return true; }
+    });
+    return open[open.length - 1] || null;
+  }
+  function openDialog(ref, opener) {
+    var d = resolve(ref);
+    if (!d) return null;
+    var c = closing.get(d);
+    if (c) c.cancel();
+    if (d.open) return d;
+    var from = opener && opener.nodeType === 1 ? opener : doc.activeElement;
+    if (from && from !== doc.body) openers.set(d, from);
+    if ('returnValue' in d) d.returnValue = '';
+    if (d.classList.contains('mg-palette')) palReset(d);
+    if (typeof d.showModal === 'function') d.showModal();
+    else d.setAttribute('open', '');
+    if (d.classList.contains('mg-palette')) {
+      var input = d.querySelector('.mg-palette__input');
+      if (input) input.focus();
+    }
+    emit(d, 'magik:open');
+    return d;
+  }
+  function closeDialog(ref, value) {
+    var d = resolve(ref);
+    if (!d || !d.open || closing.has(d)) return;
+    if (value != null && 'returnValue' in d) d.returnValue = String(value);
+    var finished = false, timer = 0;
+    function stop() {
+      finished = true;
+      clearTimeout(timer);
+      d.removeEventListener('animationend', onEnd);
+      closing.delete(d);
+      d.removeAttribute('data-mg-closing');
+    }
+    function finish() {
+      if (finished) return;
+      stop();
+      if (d.open) {
+        if (typeof d.close === 'function') d.close();
+        else d.removeAttribute('open');
+      }
+      var o = openers.get(d);
+      openers.delete(d);
+      var a = doc.activeElement;
+      if (o && o.isConnected && typeof o.focus === 'function' && (!a || a === doc.body || d.contains(a))) {
+        o.focus({ preventScroll: true });
+      }
+    }
+    function onEnd(e) { if (e.target === d) finish(); }
+    if (reduced() || !isOverlay(d)) { finish(); return; }
+    closing.set(d, { cancel: stop });
+    d.addEventListener('animationend', onEnd);
+    timer = setTimeout(finish, 320);
+    d.setAttribute('data-mg-closing', '');
+  }
+
+  var optionSeq = 0;
+  /* case- and diacritic-insensitive: "zolw" finds "Żółw" */
+  function fold(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+  }
+  function palOptions(p) { return $$('.mg-palette__option', p); }
+  function palLabel(o) {
+    var l = o.getAttribute('data-mg-label');
+    if (l) return l;
+    var e = o.querySelector('.mg-palette__label');
+    return (e || o).textContent;
+  }
+  function palCurrent(p) {
+    return palOptions(p).filter(function (o) { return o.getAttribute('aria-selected') === 'true' && !o.hidden; })[0] || null;
+  }
+  function palSetActive(p, o) {
+    var input = p.querySelector('.mg-palette__input');
+    palOptions(p).forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
+    if (!input) return;
+    if (o) {
+      if (!o.id) o.id = 'mg-option-' + (++optionSeq);
+      input.setAttribute('aria-activedescendant', o.id);
+      if (p.open && o.scrollIntoView) o.scrollIntoView({ block: 'nearest' });
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  }
+  function palFilter(p) {
+    var input = p.querySelector('.mg-palette__input'), empty = p.querySelector('.mg-palette__empty');
+    var q = fold(input ? input.value.trim() : '');
+    var first = null, n = 0;
+    palOptions(p).forEach(function (o) {
+      var hit = !q || fold(palLabel(o)).indexOf(q) >= 0;
+      o.hidden = !hit;
+      if (hit) { n++; if (!first && !isDisabled(o)) first = o; }
+    });
+    if (empty) empty.hidden = n > 0;
+    palSetActive(p, first);
+  }
+  function palReset(p) {
+    var input = p.querySelector('.mg-palette__input');
+    if (input) input.value = '';
+    palFilter(p);
+  }
+  /* run an option: close the palette, then fire magik:command (detail.command = data-mg-command)
+     and any data-mg-* action the option carries (data-mg-open, data-mg-set-theme, ...) */
+  function palRun(p, o) {
+    if (!o || o.hidden || isDisabled(o)) return;
+    var cmd = o.getAttribute('data-mg-command') || '';
+    closeDialog(p, cmd || null);
+    setTimeout(function () {
+      emit(o, 'magik:command', { command: cmd, option: o, palette: p });
+      actions(o, null);
+    }, 0);
+  }
+  function palKey(e, input) {
+    var p = input.closest('.mg-palette');
+    if (!p) return false;
+    var vis = palOptions(p).filter(function (o) { return !o.hidden && !isDisabled(o); });
+    var i = vis.indexOf(palCurrent(p));
+    if (e.key === 'ArrowDown') { if (vis.length) palSetActive(p, vis[(i + 1) % vis.length]); }
+    else if (e.key === 'ArrowUp') { if (vis.length) palSetActive(p, vis[(i - 1 + vis.length) % vis.length]); }
+    else if (e.key === 'Enter' && !e.isComposing) palRun(p, palCurrent(p));
+    else return false;
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- menus */
+  /* <details class="mg-menu"> works without script; a .mg-menu whose first child is a button with
+     aria-controls toggles that [hidden] list. Script adds: one menu open at a time, outside click,
+     Escape, arrow keys, Home/End, and closing after an item is chosen. */
+  function menuButton(m) {
+    return m.tagName === 'DETAILS' ? m.querySelector(':scope > summary') : m.querySelector(':scope > [aria-controls]');
+  }
+  function menuList(m) {
+    if (m.tagName !== 'DETAILS') {
+      var b = menuButton(m);
+      var l = b && doc.getElementById(b.getAttribute('aria-controls'));
+      if (l) return l;
+    }
+    return m.querySelector('.mg-menu__list');
+  }
+  function menuIsOpen(m) {
+    if (m.tagName === 'DETAILS') return m.open;
+    var b = menuButton(m), l = menuList(m);
+    return !!b && !!l && !l.hidden;
+  }
+  function menuItems(m) {
+    var l = menuList(m);
+    return l ? $$('.mg-menu__item', l).filter(function (i) { return !isDisabled(i) && !i.hidden; }) : [];
+  }
+  function menuSet(m, open, focus) {
+    var b = menuButton(m), l = menuList(m);
+    if (m.tagName === 'DETAILS') m.open = open;
+    else if (b && l) { l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
+    if (open) {
+      closeMenus(m, null);
+      var it = menuItems(m);
+      if (focus === 'first' && it.length) it[0].focus();
+      else if (focus === 'last' && it.length) it[it.length - 1].focus();
+    } else if (focus === 'button' && b) {
+      b.focus();
+    }
+  }
+  function closeMenus(except, target) {
+    $$('.mg-menu').forEach(function (m) {
+      if (m === except || m.classList.contains('mg-menu--static')) return;
+      if (except && (m.contains(except) || except.contains(m))) return;
+      if (target && m.contains(target)) return;
+      if (menuIsOpen(m)) menuSet(m, false, null);
+    });
+  }
+  function menuKey(e) {
+    var m = e.target.closest('.mg-menu');
+    if (!m || m.classList.contains('mg-menu--static')) return false;
+    var b = menuButton(m), l = menuList(m);
+    if (b && e.target === b) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { menuSet(m, true, e.key === 'ArrowDown' ? 'first' : 'last'); return true; }
+      if (e.key === 'Escape' && menuIsOpen(m)) { menuSet(m, false, 'button'); return true; }
+      return false;
+    }
+    if (!l || !l.contains(e.target)) return false;
+    var it = menuItems(m), i = it.indexOf(doc.activeElement);
+    if (e.key === 'Escape') { menuSet(m, false, 'button'); return true; }
+    if (e.key === 'Tab') { menuSet(m, false, null); return false; }
+    if (!it.length) return false;
+    if (e.key === 'ArrowDown') it[(i + 1) % it.length].focus();
+    else if (e.key === 'ArrowUp') it[(i - 1 + it.length) % it.length].focus();
+    else if (e.key === 'Home') it[0].focus();
+    else if (e.key === 'End') it[it.length - 1].focus();
+    else return false;
+    return true;
+  }
+
+  /* ---------------------------------------------------------------- tooltip */
+  /* CSS shows the bubble on hover and focus. Script hides it on Escape (data-mg-dismissed) and flips
+     it to the other edge when it would leave the viewport (data-mg-align / data-mg-side). */
+  var flipped = new WeakMap();
+  function tipEnter(tip) {
+    var b = tip.querySelector(':scope > .mg-tooltip__bubble');
+    if (!b) return;
+    tip.removeAttribute('data-mg-dismissed');
+    var was = flipped.get(tip);
+    if (was) { was.forEach(function (a) { tip.removeAttribute(a); }); flipped.delete(tip); }
+    var r = b.getBoundingClientRect(), set = [];
+    if (r.right > window.innerWidth - 8 && !tip.hasAttribute('data-mg-align')) {
+      tip.setAttribute('data-mg-align', 'end');
+      set.push('data-mg-align');
+    }
+    if (r.top < 8 && !tip.hasAttribute('data-mg-side')) {
+      tip.setAttribute('data-mg-side', 'bottom');
+      set.push('data-mg-side');
+    }
+    if (set.length) flipped.set(tip, set);
+  }
+  function tipLeave(tip) {
+    requestAnimationFrame(function () {
+      if (!tip.matches(':hover') && !tip.contains(doc.activeElement)) tip.removeAttribute('data-mg-dismissed');
+    });
+  }
+  function dismissTips() {
+    var any = false;
+    $$('.mg-tooltip').forEach(function (tip) {
+      if (tip.hasAttribute('data-mg-dismissed')) return;
+      if (tip.matches(':hover') || tip.contains(doc.activeElement)) {
+        tip.setAttribute('data-mg-dismissed', '');
+        any = true;
+      }
+    });
+    return any;
+  }
+
+  /* ---------------------------------------------------------------- switch, table, copy */
+  /* <button class="mg-switch__track" role="switch" aria-checked> toggles; the checkbox form needs no script */
+  function toggleSwitch(b) {
+    if (isDisabled(b)) return;
+    var on = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', String(on));
+    emit(b, 'magik:toggle', { checked: on });
+  }
+
+  /* <table class="mg-table" data-mg-select>: click a row or press ↑ ↓ j k to move aria-current */
+  function tableRows(table) {
+    var rows = [];
+    Array.prototype.forEach.call(table.tBodies, function (tb) {
+      Array.prototype.forEach.call(tb.rows, function (r) { rows.push(r); });
+    });
+    return rows;
+  }
+  function selectRow(table, tr, focus) {
+    var prev = table.querySelector(':scope > tbody > tr[aria-current="true"]');
+    tableRows(table).forEach(function (r) {
+      if (r === tr) r.setAttribute('aria-current', 'true');
+      else r.removeAttribute('aria-current');
+    });
+    if (focus) {
+      var f = tr.querySelector('.mg-table__rowbtn') || tr.querySelector('a[href], button, [tabindex]');
+      if (f) f.focus();
+      else if (tr.tabIndex >= 0) tr.focus();
+    }
+    if (prev !== tr) emit(table, 'magik:select', { row: tr, previous: prev });
+  }
+  function tableKey(e, tr) {
+    var dir = e.key === 'ArrowDown' || e.key === 'j' ? 1 : (e.key === 'ArrowUp' || e.key === 'k' ? -1 : 0);
+    if (!dir) return false;
+    var table = tr.closest('table');
+    var rows = tableRows(table).filter(function (r) { return !r.hidden; });
+    var i = rows.indexOf(tr);
+    var next = rows[clamp(i + dir, 0, rows.length - 1)];
+    if (next) selectRow(table, next, true);
+    return true;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      doc.body.appendChild(ta);
+      ta.select();
+      var done = false;
+      try { done = doc.execCommand('copy'); } catch (e) { done = false; }
+      ta.remove();
+      if (done) ok(); else fail(new Error('copy'));
+    });
+  }
+  /* data-mg-copy="#id" copies that element's text (or value); any other value is copied as is.
+     A text-only button reads data-mg-copied (default "Copied") for 1.6 s; otherwise a toast says so. */
+  var copyLabels = new WeakMap();
+  function copyFrom(b) {
+    var ref = b.getAttribute('data-mg-copy') || '';
+    var el = /^[#.\[]/.test(ref) ? resolve(ref) : null;
+    var text = el ? (/^(INPUT|TEXTAREA)$/.test(el.tagName) ? el.value : el.textContent) : ref;
+    var said = b.getAttribute('data-mg-copied') || 'Copied';
+    copyText(text).then(function () {
+      if (b.children.length) { toast(said, 'ok'); return; }
+      if (!copyLabels.has(b)) copyLabels.set(b, b.textContent);
+      b.textContent = said;
+      clearTimeout(b._mgCopyTimer);
+      b._mgCopyTimer = setTimeout(function () {
+        b.textContent = copyLabels.get(b);
+        copyLabels.delete(b);
+      }, 1600);
+    }, function () { toast('Could not copy. Select the text by hand.', 'error'); });
+  }
+
+  /* ---------------------------------------------------------------- actions + hotkeys */
+  var ACTIONS = '[data-mg-open], [data-mg-close], [data-mg-set-theme], [data-mg-set-temp], [data-mg-toast], [data-mg-copy]';
+  function actions(el, e) {
+    if (!el || isDisabled(el)) return;
+    var v;
+    if ((v = el.getAttribute('data-mg-set-theme'))) theme.set({ theme: v });
+    if ((v = el.getAttribute('data-mg-set-temp'))) theme.set({ temp: v });
+    if (el.hasAttribute('data-mg-toast')) toast(el.getAttribute('data-mg-toast'), { tone: el.getAttribute('data-mg-toast-tone') });
+    if (el.hasAttribute('data-mg-copy')) copyFrom(el);
+    if (el.hasAttribute('data-mg-close')) {
+      var d = el.closest('dialog');
+      if (d) closeDialog(d, el.getAttribute('data-mg-close') || null);
+    }
+    if ((v = el.getAttribute('data-mg-open'))) {
+      if (e && el.tagName === 'A') e.preventDefault();
+      openDialog(v, el);
+    }
+  }
+  /* data-mg-hotkey="mod+k" (mod = Ctrl or ⌘), "ctrl+j", "shift+?", "n"; several: "mod+k, /".
+     On a dialog or on a data-mg-open button it toggles the dialog; on anything else it clicks it.
+     Keys without a modifier are ignored while typing; nothing outside an open modal reacts. */
+  function hotkeyMatches(spec, e) {
+    var k = (e.key || '').toLowerCase();
+    return spec.toLowerCase().split(/\s*,\s*/).some(function (one) {
+      var parts = one.split('+'), key = parts.pop(), want = {};
+      if (key === '' && parts.length) key = '+';
+      parts.forEach(function (p) { want[p] = true; });
+      if (key === 'space') key = ' ';
+      if (key === 'esc') key = 'escape';
+      if (!key || k !== key) return false;
+      if (want.mod) { if (!(e.ctrlKey || e.metaKey)) return false; }
+      else if (e.ctrlKey !== !!want.ctrl || e.metaKey !== !!(want.meta || want.cmd)) return false;
+      if (e.altKey !== !!want.alt) return false;
+      if (want.shift ? !e.shiftKey : (e.shiftKey && /^[a-z0-9]$/.test(key))) return false;
+      return true;
+    });
+  }
+  function hotkey(e) {
+    var list = $$('[data-mg-hotkey]');
+    if (!list.length) return false;
+    var plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (plain && isEditable(e.target)) return false;
+    var modal = topModal();
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (isDisabled(el) || !hotkeyMatches(el.getAttribute('data-mg-hotkey'), e)) continue;
+      var dlg = el.tagName === 'DIALOG' ? el : (el.hasAttribute('data-mg-open') ? resolve(el.getAttribute('data-mg-open')) : null);
+      if (dlg && dlg.tagName === 'DIALOG') {
+        if (dlg.open) { closeDialog(dlg, 'cancel'); return true; }
+        if (modal) continue;
+        openDialog(dlg, null);
+        return true;
+      }
+      if (modal && !modal.contains(el)) continue;
+      el.click();
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------------------------------------------------------------- ASCII */
+  /* Only glyphs that IBM Plex Mono contains. Three tones come from CSS classes bound to tokens
+     (.mg-ascii__far / __mid / __near), so a theme change recolours everything with no redraw. */
+  var RAMP = ' .:-=+*#%@';
+  var BLOCKS = '▁▂▃▄▅▆▇█';
+  var EIGHTHS = ' ▁▂▃▄▅▆▇█';
+  var SPIN = '▖▘▝▗';
+  var INDET = '▒▓█▓▒';
+  var TONES = ['mg-ascii__far', 'mg-ascii__mid', 'mg-ascii__near'];
+
+  function artOf(el) {
+    if (el.tagName === 'PRE') return el;
+    var p = el.querySelector(':scope > pre.mg-ascii__art');
+    if (!p) {
+      p = doc.createElement('pre');
+      p.className = 'mg-ascii__art';
+      p.setAttribute('aria-hidden', 'true');
+      el.appendChild(p);
+    }
+    return p;
+  }
+  function line(cls, text) { return '<span class="' + cls + '">' + text + '</span>'; }
+
+  /* Field: density rises toward the frame of data-mg-target (or the centre), ripples run outward.
+     Cheap by construction: at most data-mg-cells cells (default 6000; the font grows to 14px first,
+     then the field narrows around the target with soft edges), every per-cell constant is computed
+     once per layout, ≤10 fps (data-mg-fps, default 8), each cell eases one ramp step per frame,
+     unchanged frames are skipped, and a frame is at most one text write per tone <pre>.
+     data-mg-speed (default 0.4) scales time; at the default about 3–5% of cells change per frame. */
+  function fieldBuild(o) {
+    var cols = o.cols, rows = o.rows, box = o.box, n = cols, c0 = 0;
+    if (cols * rows > o.cap) {
+      n = Math.max(10, Math.floor(o.cap / rows));
+      var cx = box ? (box.x0 + box.x1) / 2 : cols / 2;
+      c0 = Math.round(clamp(cx - n / 2, 0, cols - n));
+    }
+    var free = !box;
+    if (free) box = { x0: cols / 2, x1: cols / 2, y0: rows / 2, y1: rows / 2 };
+    var N = n * rows, asp = o.lh / o.cw, r = rng(o.seed);
+    var g = {
+      n: n, rows: rows, c0: c0,
+      near: new Float32Array(N), dk: new Float32Array(N), ph: new Float32Array(N), gr: new Float32Array(N),
+      wv: new Float32Array(N), hole: new Uint8Array(N), cur: new Uint8Array(N),
+      sx: new Float32Array(n), sy: new Float32Array(rows)
+    };
+    var fadeRows = Math.max(4, rows - box.y0);
+    var edge = n < cols ? Math.max(4, Math.min(14, n / 6)) : 0;
+    for (var y = 0, idx = 0; y < rows; y++) {
+      var ry = y + 0.5;
+      var dy = (ry < box.y0 ? box.y0 - ry : (ry > box.y1 ? ry - box.y1 : 0)) * asp;
+      var vf = !free && ry > box.y0 ? Math.max(0, 1 - (ry - box.y0) / fadeRows) : 1;
+      for (var i = 0; i < n; i++, idx++) {
+        var x = c0 + i;
+        var dx = x < box.x0 ? box.x0 - x : (x > box.x1 ? x - box.x1 : 0);
+        var d = Math.sqrt(dx * dx + dy * dy);
+        g.gr[idx] = (r() - 0.5) * 0.14;
+        if (d <= 2.2) { g.hole[idx] = 1; continue; }
+        g.near[idx] = Math.exp(-(d - 2.2) / 15);
+        g.dk[idx] = d * 0.52;
+        g.ph[idx] = x * 0.06 + y * 0.21;
+        g.wv[idx] = vf * (edge ? Math.min(1, (i + 0.5) / edge, (n - i - 0.5) / edge) : 1);
+      }
+    }
+    return g;
+  }
+  /* advance to time T; ease = move each cell at most one ramp step. Returns the number of changed cells. */
+  function fieldStep(g, T, ease) {
+    var n = g.n, rows = g.rows, i, y, idx, changed = 0;
+    for (i = 0; i < n; i++) g.sx[i] = Math.sin((g.c0 + i) * 0.035 + T * 0.35);
+    for (y = 0; y < rows; y++) g.sy[y] = Math.sin(y * 0.4 - T * 0.5);
+    var a = T * 1.5, b = T * 0.25;
+    for (y = 0, idx = 0; y < rows; y++) {
+      var sy = g.sy[y];
+      for (i = 0; i < n; i++, idx++) {
+        if (g.hole[idx]) continue;
+        var nr = g.near[idx];
+        var rip = 0.5 + 0.5 * Math.sin(g.dk[idx] - a + 1.4 * Math.sin(g.ph[idx] + b));
+        var v = (nr * (0.3 + 0.7 * rip) + (1 - nr) * 0.1 * (1 + g.sx[i] * sy)) * g.wv[idx] + g.gr[idx];
+        var k = v <= 0 ? 0 : (v >= 0.999 ? 9 : (v * 10) | 0);
+        var c = g.cur[idx];
+        if (k !== c) {
+          if (ease) k = k > c ? c + 1 : c - 1;
+          g.cur[idx] = k;
+          changed++;
+        }
+      }
+    }
+    return changed;
+  }
+  /* three strings, one per tone: ramp 1–3 far, 4–6 mid, 7–9 near */
+  function fieldText(g) {
+    var out = ['', '', ''], idx = 0;
+    for (var y = 0; y < g.rows; y++) {
+      var s0 = '', s1 = '', s2 = '';
+      for (var i = 0; i < g.n; i++, idx++) {
+        var k = g.cur[idx], ch = RAMP.charAt(k);
+        if (!k) { s0 += ' '; s1 += ' '; s2 += ' '; }
+        else if (k <= 3) { s0 += ch; s1 += ' '; s2 += ' '; }
+        else if (k <= 6) { s0 += ' '; s1 += ch; s2 += ' '; }
+        else { s0 += ' '; s1 += ' '; s2 += ch; }
+      }
+      out[0] += s0.replace(/ +$/, '') + '\n';
+      out[1] += s1.replace(/ +$/, '') + '\n';
+      out[2] += s2.replace(/ +$/, '') + '\n';
+    }
+    return out;
+  }
+  function initField(host) {
+    if (!host.hasAttribute('aria-hidden')) host.setAttribute('aria-hidden', 'true');
+    var L = TONES.map(function (tone) {
+      var p = host.querySelector(':scope > pre.' + tone);
+      if (!p) {
+        p = doc.createElement('pre');
+        p.className = 'mg-ascii__art ' + tone;
+        host.appendChild(p);
+      }
+      return p;
+    });
+    var cap = Math.max(500, num(host, 'data-mg-cells', 6000));
+    var fps = clamp(num(host, 'data-mg-fps', 8), 1, 10);
+    var speed = clamp(num(host, 'data-mg-speed', 0.4), 0.05, 4);
+    var seed = num(host, 'data-mg-seed', 412);
+    var target = resolve(host.getAttribute('data-mg-target'));
+    var g = null, T = 0, prev = ['', '', ''];
+
+    function write() {
+      var out = fieldText(g);
+      for (var j = 0; j < 3; j++) {
+        if (out[j] !== prev[j]) { L[j].textContent = out[j]; prev[j] = out[j]; }
+      }
+    }
+    function layout() {
+      var W = host.clientWidth, H = host.clientHeight;
+      if (!W || !H) return null;
+      L.forEach(function (p) { p.style.fontSize = ''; p.style.lineHeight = ''; p.style.left = ''; p.style.right = ''; });
+      var m = metrics(L[0]);
+      var cols = Math.ceil(W / m.cw), rows = Math.floor(H / m.lh);
+      if (cols * rows > cap) {
+        var fs = parseFloat(getComputedStyle(L[0]).fontSize) || 12;
+        var k = Math.min(Math.max(1, 14 / fs), Math.sqrt(cols * rows / cap));
+        if (k > 1.01) {
+          L.forEach(function (p) {
+            p.style.fontSize = (fs * k).toFixed(2) + 'px';
+            p.style.lineHeight = (m.lh * k).toFixed(2) + 'px';
+          });
+          m = metrics(L[0]);
+          cols = Math.ceil(W / m.cw);
+          rows = Math.floor(H / m.lh);
+        }
+      }
+      rows = clamp(rows, 1, 72);
+      var box = null;
+      if (target && target.getClientRects().length) {
+        var hr = host.getBoundingClientRect(), wr = target.getBoundingClientRect();
+        box = {
+          x0: (wr.left - hr.left) / m.cw, x1: (wr.right - hr.left) / m.cw - 1,
+          y0: (wr.top - hr.top) / m.lh, y1: (wr.bottom - hr.top) / m.lh
+        };
+      }
+      var geo = fieldBuild({ cols: cols, rows: rows, cw: m.cw, lh: m.lh, box: box, cap: cap, seed: seed });
+      if (geo.n < cols) {
+        L.forEach(function (p) { p.style.left = (geo.c0 * m.cw).toFixed(2) + 'px'; p.style.right = 'auto'; });
+      }
+      prev = ['', '', ''];
+      return geo;
+    }
+    function redraw() {
+      g = layout();
+      if (!g) return;
+      fieldStep(g, T, false);
+      write();
+    }
+    redraw();
+    onSize(host, redraw);
+    if (target) onSize(target, redraw);
+    Live.add(host, 1000 / fps, function (t, dt) {
+      if (!g) return;
+      T += dt / 1000 * speed;
+      if (fieldStep(g, T, true)) write();
+    });
+  }
+
+  /* Plate: the quiet "nothing here" figure: settling dust, a ▁ baseline, · ticks. Static. */
+  function initPlate(el) {
+    var pre = artOf(el);
+    var cols = 0;
+    function draw() {
+      if (!pre.clientWidth) return;
+      var c = Math.max(12, Math.floor(pre.clientWidth / metrics(pre).cw));
+      if (c === cols) return;
+      cols = c;
+      var rows = Math.max(3, Math.round(num(el, 'data-mg-rows', 6)));
+      var r = rng(num(el, 'data-mg-seed', 405)), out = [];
+      for (var y = 0; y < rows; y++) {
+        var s = '', x;
+        if (y === rows - 2) s = rep('▁', cols);
+        else if (y === rows - 1) for (x = 0; x < cols; x++) s += x % 6 === 0 ? '·' : ' ';
+        else {
+          var p = 0.02 + 0.15 * y / Math.max(1, rows - 3);
+          for (x = 0; x < cols; x++) s += r() < p ? (r() < 0.25 ? ':' : '.') : ' ';
+        }
+        out.push(line(y === rows - 2 ? 'mg-ascii__mid' : 'mg-ascii__far', s));
+      }
+      pre.innerHTML = out.join('\n');
+    }
+    draw();
+    onSize(pre, draw);
+  }
+
+  /* Trace: a noisy ridge (a footer signature, an uptime echo). data-mg-peak (0–1), data-mg-rows.
+     Static unless data-mg-live, then the ridge drifts slowly at 6 fps. */
+  function initTrace(el) {
+    var pre = artOf(el), live = el.hasAttribute('data-mg-live');
+    var cols = 0, T = 0, last = '';
+    function draw() {
+      if (!cols) return;
+      var rows = Math.max(1, Math.round(num(el, 'data-mg-rows', 2)));
+      var peak = num(el, 'data-mg-peak', 0.62) + (live ? 0.06 * Math.sin(T * 0.45) : 0);
+      var r = rng(num(el, 'data-mg-seed', 2026)), out = [];
+      for (var y = 0; y < rows; y++) {
+        var amp = rows === 1 ? 0.95 : 0.55 + 0.4 * y / (rows - 1), s = '';
+        for (var x = 0; x < cols; x++) {
+          var u = (x - cols * peak) / (cols * 0.16);
+          var v = Math.exp(-u * u) * amp + (r() - 0.5) * 0.18;
+          s += RAMP.charAt(Math.floor(clamp(v, 0, 0.999) * RAMP.length));
+        }
+        out.push(line(y === rows - 1 ? 'mg-ascii__mid' : 'mg-ascii__far', s));
+      }
+      var markup = out.join('\n');
+      if (markup !== last) { pre.innerHTML = markup; last = markup; }
+    }
+    function layout() {
+      if (!pre.clientWidth) return;
+      cols = Math.max(16, Math.floor(pre.clientWidth / metrics(pre).cw));
+      draw();
+    }
+    layout();
+    onSize(pre, layout);
+    if (live) Live.add(el, 1000 / 6, function (t, dt) { T += dt / 1000; draw(); });
+  }
+
+  function initAscii(el) {
+    var kind = el.getAttribute('data-mg-ascii');
+    if (kind === 'field') initField(el);
+    else if (kind === 'plate') initPlate(el);
+    else if (kind === 'trace') initTrace(el);
+  }
+
+  /* ---------------------------------------------------------------- character bars, sparks, charts */
+  /* █ full cells, ▓ ▒ for the fraction, ░ for the rest */
+  function barChars(v, n) {
+    var x = clamp(v, 0, 1) * n, full = Math.floor(x + 1e-9), fr = x - full, f = rep('█', full), e = '';
+    if (full < n) {
+      if (fr >= 0.66) f += '▓';
+      else if (fr >= 0.33) f += '▒';
+      else e += '░';
+      e += rep('░', n - full - 1);
+    }
+    return [f, e];
+  }
+  var barState = new WeakMap();
+  function drawBar(el) {
+    var st = barState.get(el);
+    if (!st) { st = { frame: -1, markup: '', live: null }; barState.set(el, st); }
+    var v = (el.getAttribute('data-mg-bar') || '').trim();
+    var n = Math.max(1, Math.round(num(el, 'data-mg-cells', 24))), markup;
+    if (v === 'indeterminate') {
+      var W = INDET.length;
+      if (st.frame < 0) st.frame = Math.floor((n - W) / 2) + W - 1;
+      var pos = st.frame % (n + W) - (W - 1);
+      var s = Math.max(0, pos), end = Math.min(n, pos + W);
+      markup = line('mg-bar__empty', rep('░', s)) + line('mg-bar__fill', INDET.substring(s - pos, end - pos)) +
+        line('mg-bar__empty', rep('░', n - end));
+      if (!st.live) {
+        st.live = Live.add(el, 100, function () {
+          if (el.getAttribute('data-mg-bar') !== 'indeterminate') return;
+          st.frame++;
+          drawBar(el);
+        });
+      }
+    } else {
+      var p = barChars((parseFloat(v) || 0) / 100, n);
+      markup = line('mg-bar__fill', p[0]) + line('mg-bar__empty', p[1]);
+    }
+    if (markup !== st.markup) { el.innerHTML = markup; st.markup = markup; }
+  }
+  /* ▁▂▃▄▅▆▇ from data-mg-spark="3,4,6,5"; data-mg-min / data-mg-max fix the scale */
+  function drawSpark(el) {
+    var v = (el.getAttribute('data-mg-spark') || '').split(',').map(Number).filter(isFinite);
+    if (!v.length) return;
+    var mn = num(el, 'data-mg-min', Math.min.apply(null, v)), mx = num(el, 'data-mg-max', Math.max.apply(null, v));
+    el.textContent = v.map(function (x) {
+      return BLOCKS.charAt(Math.round(clamp((x - mn) / ((mx - mn) || 1), 0, 1) * 6));
+    }).join('');
+  }
+  /* block chart in a <pre>: one column per value, eighth blocks, a dotted top where a column is empty */
+  function drawBlockchart(pre) {
+    var v = (pre.getAttribute('data-mg-blockchart') || '').split(',').map(Number).filter(isFinite);
+    if (!v.length || !pre.clientWidth) return;
+    var max = num(pre, 'data-mg-max', Math.max.apply(null, v)) || 1;
+    var R = Math.max(1, Math.round(num(pre, 'data-mg-rows', 5)));
+    var chars = Math.max(v.length * 2, Math.floor(pre.clientWidth / metrics(pre).cw));
+    var barW = Math.max(2, Math.floor(chars / v.length)) - 1, out = [];
+    for (var r = 0; r < R; r++) {
+      var s = '';
+      v.forEach(function (x) {
+        var cell = clamp(Math.round(x / max * R * 8) - (R - 1 - r) * 8, 0, 8);
+        s += (cell > 0 ? rep(EIGHTHS.charAt(cell), barW) : line('mg-ascii__far', rep(r === 0 ? '·' : ' ', barW))) + ' ';
+      });
+      out.push(s);
+    }
+    pre.innerHTML = out.join('\n');
+  }
+
+  /* ---------------------------------------------------------------- spinner, registration marks */
+  /* .mg-spinner ticks through data-mg-frames (default ▖▘▝▗) every data-mg-interval ms (default 120).
+     It edits its own text node, so a framework that rendered the first frame keeps its node.
+     Stops inside [data-mg-paused] and when the element loses the class. */
+  function initSpinner(el) {
+    var frames = Array.from(el.getAttribute('data-mg-frames') || SPIN);
+    if (!el.firstChild) el.appendChild(doc.createTextNode(frames[0]));
+    var i = Math.max(0, frames.indexOf(el.textContent.trim()));
+    Live.add(el, num(el, 'data-mg-interval', 120), function () {
+      if (!el.classList.contains('mg-spinner') || el.closest('[data-mg-paused]')) return;
+      i = (i + 1) % frames.length;
+      var t = el.firstChild;
+      if (t && t.nodeType === 3 && !t.nextSibling) t.data = frames[i];
+      else el.textContent = frames[i];
+    });
+  }
+  function initReg(el) {
+    if (el.querySelector(':scope > .mg-reg__marks')) return;
+    var s = doc.createElement('span');
+    s.className = 'mg-reg__marks';
+    s.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 4; i++) {
+      var m = doc.createElement('span');
+      m.className = 'mg-reg__mark';
+      m.textContent = '+';
+      s.appendChild(m);
+    }
+    el.appendChild(s);
+  }
+
+  /* ---------------------------------------------------------------- delegated listeners */
+  var downTarget = null;
+  doc.addEventListener('pointerdown', function (e) {
+    downTarget = e.target;
+    safe('menus', function () { closeMenus(null, e.target); });
+  }, true);
+
+  doc.addEventListener('click', function (e) {
+    var t = e.target && e.target.nodeType === 1 ? e.target : null;
+    if (!t) return;
+    safe('click', function () {
+      /* backdrop: the press and the release both on the dialog box itself, outside its rectangle */
+      if (isOverlay(t) && t.open) {
+        if (t.getAttribute('data-mg-backdrop') !== 'static' && downTarget === t) {
+          var r = t.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(t, 'cancel');
+        }
+        return;
+      }
+      var opt = t.closest('.mg-palette__option');
+      if (opt) {
+        var p = opt.closest('.mg-palette');
+        if (p && p.open) { e.preventDefault(); palRun(p, opt); return; }
+        if (p) palSetActive(p, opt);
+      }
+      actions(t.closest(ACTIONS), e);
+      var tab = t.closest('[role="tab"]');
+      if (tab && tab.closest('.mg-tabs')) selectTab(tab, false);
+      var sw = t.closest('button.mg-switch__track[role="switch"]');
+      if (sw) toggleSwitch(sw);
+      var nt = t.closest('.mg-nav__toggle');
+      if (nt) nt.setAttribute('aria-expanded', String(nt.getAttribute('aria-expanded') !== 'true'));
+      var mb = t.closest('.mg-menu > [aria-controls]');
+      if (mb && !isDisabled(mb)) {
+        var m = mb.parentNode;
+        menuSet(m, !menuIsOpen(m), null);
+      }
+      var item = t.closest('.mg-menu__item');
+      if (item && !isDisabled(item)) {
+        var mm = item.closest('.mg-menu');
+        if (mm && !mm.classList.contains('mg-menu--static') && menuIsOpen(mm)) menuSet(mm, false, 'button');
+      }
+      var tr = t.closest('table[data-mg-select] > tbody > tr');
+      if (tr && !tr.hidden) selectRow(tr.closest('table'), tr, false);
+    });
+  });
+
+  doc.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+    var t = e.target && e.target.nodeType === 1 ? e.target : null;
+    if (!t) return;
+    var handled = safe('keys', function () {
+      if (t.classList.contains('mg-palette__input') && palKey(e, t)) return true;
+      if (e.key === 'Escape' && dismissTips()) return true;
+      if (t.closest('.mg-menu') && menuKey(e)) return true;
+      var mods = e.ctrlKey || e.metaKey || e.altKey;
+      var tab = !mods ? t.closest('[role="tab"]') : null;
+      if (tab && tab.closest('.mg-tabs') && tabKey(e, tab)) return true;
+      var tr = !mods && !isEditable(t) ? t.closest('table[data-mg-select] > tbody > tr') : null;
+      if (tr && tableKey(e, tr)) return true;
+      return hotkey(e);
+    });
+    if (handled) e.preventDefault();
+  });
+
+  doc.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('mg-palette__input')) {
+      var p = t.closest('.mg-palette');
+      if (p) safe('palette', function () { palFilter(p); });
+    }
+  });
+
+  doc.addEventListener('mousemove', function (e) {
+    var o = e.target && e.target.closest ? e.target.closest('.mg-palette__option') : null;
+    if (!o || o.getAttribute('aria-selected') === 'true' || o.hidden || isDisabled(o)) return;
+    var p = o.closest('.mg-palette');
+    if (p && p.open) palSetActive(p, o);
+  });
+
+  function tipFrom(e) {
+    var tip = e.target && e.target.closest ? e.target.closest('.mg-tooltip') : null;
+    return tip && !tip.contains(e.relatedTarget) ? tip : null;
+  }
+  doc.addEventListener('mouseover', function (e) { var tip = tipFrom(e); if (tip) safe('tooltip', function () { tipEnter(tip); }); });
+  doc.addEventListener('focusin', function (e) { var tip = tipFrom(e); if (tip) safe('tooltip', function () { tipEnter(tip); }); });
+  doc.addEventListener('mouseout', function (e) { var tip = tipFrom(e); if (tip) tipLeave(tip); });
+  doc.addEventListener('focusout', function (e) { var tip = tipFrom(e); if (tip) tipLeave(tip); });
+
+  /* Escape on a modal: animate the close instead of the instant native one */
+  doc.addEventListener('cancel', function (e) {
+    var d = e.target;
+    if (!isOverlay(d)) return;
+    e.preventDefault();
+    closeDialog(d, 'cancel');
+  }, true);
+  /* closed natively while fading (or by dialog.close() elsewhere): drop the fade state */
+  doc.addEventListener('close', function (e) {
+    var c = closing.get(e.target);
+    if (c) c.cancel();
+  }, true);
+  /* <form method="dialog"> inside a Magik dialog: keep the submitter's value as returnValue, fade out */
+  doc.addEventListener('submit', function (e) {
+    var form = e.target, s = e.submitter;
+    var method = (s && s.getAttribute('formmethod')) || form.getAttribute('method') || '';
+    if (method.toLowerCase() !== 'dialog') return;
+    var d = form.closest('dialog');
+    if (!isOverlay(d)) return;
+    e.preventDefault();
+    closeDialog(d, s && s.hasAttribute('value') ? s.value : null);
+  }, true);
+
+  /* one menu open at a time (details menus) */
+  doc.addEventListener('toggle', function (e) {
+    var m = e.target;
+    if (m && m.tagName === 'DETAILS' && m.classList.contains('mg-menu') && m.open) closeMenus(m, null);
+  }, true);
+
+  /* theme attributes on <html>, and data-driven ASCII whose data changes after render */
+  new MutationObserver(function (recs) {
+    var themeChanged = false;
+    recs.forEach(function (r) {
+      var el = r.target, a = r.attributeName;
+      if (el === html && (a === 'data-theme' || a === 'data-mg-temp')) { themeChanged = true; return; }
+      if (a === 'data-mg-bar' && seen.bar && seen.bar.has(el)) safe('bar', function () { drawBar(el); });
+      else if (a === 'data-mg-spark' && seen.spark && seen.spark.has(el)) safe('spark', function () { drawSpark(el); });
+      else if ((a === 'data-mg-blockchart' || a === 'data-mg-max') && seen.chart && seen.chart.has(el)) safe('chart', function () { drawBlockchart(el); });
+    });
+    if (themeChanged) {
+      syncThemeButtons();
+      emit(doc, 'magik:theme', theme.get());
+    }
+  }).observe(html, {
+    subtree: true, attributes: true,
+    attributeFilter: ['data-theme', 'data-mg-temp', 'data-mg-bar', 'data-mg-spark', 'data-mg-blockchart', 'data-mg-max']
+  });
+
+  /* ---------------------------------------------------------------- init */
+  function init(root) {
+    root = typeof root === 'string' ? resolve(root) : (root || doc);
+    if (!root) return api;
+    prune();
+    each(root, '.mg-tabs', 'indicator', function (el) { initIndicator(el, 'tabs'); });
+    each(root, '.mg-seg', 'indicator', function (el) { initIndicator(el, 'seg'); });
+    each(root, '.mg-sidebar__nav', 'indicator', function (el) { initIndicator(el, 'side'); });
+    each(root, '.mg-tabs[role="tablist"]', 'tablist', initTablist);
+    each(root, '.mg-nav__toggle', 'navtoggle', function (b) {
+      if (!b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false');
+    });
+    each(root, '.mg-palette', 'palette', palFilter);
+    each(root, '[data-mg-reg]', 'reg', initReg);
+    each(root, '[data-mg-spark]', 'spark', drawSpark);
+    each(root, '[data-mg-bar]', 'bar', drawBar);
+    each(root, '[data-mg-blockchart]', 'chart', function (pre) {
+      drawBlockchart(pre);
+      onSize(pre, function () { drawBlockchart(pre); });
+    });
+    each(root, '.mg-spinner', 'spinner', initSpinner);
+    each(root, '[data-mg-ascii]', 'ascii', initAscii);
+    syncThemeButtons();
+    return api;
+  }
+
+  var api = {
+    version: '0.1.0',
+    init: init,
+    toast: toast,
+    theme: theme,
+    dialog: { open: openDialog, close: closeDialog },
+    reducedMotion: reduced
+  };
+  window.Magik = api;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { init(doc); }, { once: true });
+  else init(doc);
+})();

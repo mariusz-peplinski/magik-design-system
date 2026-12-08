@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark" data-palette="baba">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gżegżółka · wariant C: Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap">
+<!-- znaki ramek, bloków, strzałek i glify statusów: Google nie ma ich w podzbiorach latin/latin-ext, więc dociągamy je osobno (unicode-range w odpowiedzi) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap&amp;text=%E2%94%80%E2%94%82%E2%94%8C%E2%94%90%E2%94%94%E2%94%98%E2%94%9C%E2%94%A4%E2%94%AC%E2%94%B4%E2%94%BC%E2%96%88%E2%96%93%E2%96%92%E2%96%91%E2%96%81%E2%96%82%E2%96%83%E2%96%84%E2%96%85%E2%96%86%E2%96%87%E2%96%8F%E2%96%8E%E2%96%8D%E2%96%8C%E2%96%8B%E2%96%8A%E2%96%89%E2%97%8F%E2%97%8B%E2%97%86%E2%97%87%E2%96%A0%E2%96%A1%E2%96%B8%E2%96%BE%E2%96%B4%E2%97%82%E2%9C%93%E2%9C%95%E2%86%92%E2%86%90%E2%86%91%E2%86%93%E2%86%B5%E2%86%BB">
+<link rel="stylesheet" href="shared/palette.css">
+<script src="shared/specimen.js"></script>
+<style>
+/* =====================================================================
+   Wariant C — Terminal
+   Jeden krój (JetBrains Mono), siatka znaków: poziomo w ch, pionowo w wierszach 20px.
+   Okna TUI: ramka 1px z tytułem wciętym w krawędź. Zaznaczenie = negatyw. Akcent = „tu patrz”.
+   ===================================================================== */
+:root,
+:root[data-theme="dark"] {
+  --bg: #161512;
+  --surface: #1d1b18;
+  --surface-2: #0f0d0b;
+  --line: #45423e;
+  --line-strong: #6e6b67;
+  --ink: #e0ddda;
+  --ink-2: #b3b1ae;
+  --mute: #918e8a;
+  --hover: #1d1b18;              /* tło wiersza pod kursorem: kolory --c-* zachowują AA */
+  --focus: var(--accent);         /* obwódka fokusu */
+  --focus-inv: var(--accent-700); /* fokus na negatywie (jasne tło wiersza) */
+  --mark: var(--accent-text);     /* znacznik > bieżącego wiersza */
+  --mark-inv: var(--accent-700);
+  --fill-neutral: #a8a49e;        /* wypełnienie statusu „Czeka” */
+  --font-display: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
+  --fs: 14px;
+  --row: 20px;
+}
+:root[data-theme="light"] {
+  --bg: #f3f0ea;
+  --surface: #e9e5dd;
+  --surface-2: #dfdad1;
+  --line: #c9c3b8;
+  --line-strong: #8c867c;
+  --ink: #1c1a17;
+  --ink-2: #3b3833;
+  --mute: #68635b;
+  --hover: #eeebe4;
+  --focus: var(--accent-600);
+  --focus-inv: var(--accent);
+  --mark-inv: var(--accent);
+}
+
+/* ---------- podstawa ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 40px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs);
+  line-height: var(--row);
+  font-weight: 400;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  font-synthesis: none;
+}
+::selection { background: var(--accent); color: var(--on-accent); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+pre, code, kbd { font-family: var(--font-mono); font-size: var(--fs); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: fixed; top: 0; left: 0; z-index: 100; width: auto; height: auto; margin: 0; padding: 4px 1ch; clip: auto; clip-path: none; white-space: nowrap; background: var(--ink); color: var(--bg); font-weight: 700; }
+.mute { color: var(--mute); }
+.ink2 { color: var(--ink-2); }
+.b { font-weight: 700; }
+.nowrap { white-space: nowrap; }
+.sunken { --mute: var(--ink-2); } /* na zagłębionych paskach wyciszony tekst nie spada poniżej AA */
+:root[data-theme="light"] .sunken { --mark: var(--accent-700); }
+
+.wrap { width: 100%; max-width: 152ch; margin-inline: auto; padding-inline: 2ch; }
+@media (min-width: 700px) { .wrap { padding-inline: 4ch; } }
+.sec { margin-top: calc(var(--row) * 4); }
+@media (max-width: 699px) { .sec { margin-top: calc(var(--row) * 3); } }
+
+/* ---------- nagłówek sekcji: reguła podwójna z etykietą ---------- */
+.rule {
+  display: flex; align-items: center; gap: 1ch;
+  font-size: var(--fs); line-height: var(--row); font-weight: 800;
+  text-transform: uppercase; color: var(--ink);
+  margin-bottom: calc(var(--row) * 2);
+}
+.rule::before, .rule::after { content: ""; border-top: 3px double var(--line-strong); }
+.rule::before { flex: 0 0 2ch; }
+.rule::after { flex: 1 1 0; min-width: 2ch; }
+.rule .rule-r { order: 1; font-weight: 400; text-transform: none; color: var(--mute); white-space: nowrap; }
+@media (max-width: 559px) { .rule .rule-r { display: none; } }
+
+/* mała reguła wewnątrz okna */
+.sub { display: flex; align-items: center; gap: 1ch; color: var(--mute); margin-bottom: 6px; }
+.sub::after { content: ""; flex: 1 1 0; border-top: 1px solid var(--line); }
+* + .sub { margin-top: var(--row); }
+
+/* ---------- okno TUI ---------- */
+.win {
+  position: relative; min-width: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  padding: calc(var(--row) - 1px) 2ch;
+}
+.win-t, .win-r, .win-b {
+  position: absolute; z-index: 1; margin: 0;
+  font-size: var(--fs); line-height: var(--row); font-weight: 700;
+  background: var(--bg); color: var(--ink); white-space: nowrap;
+}
+.win-t { top: -11px; left: 1ch; max-width: calc(100% - 2ch); overflow: hidden; text-overflow: ellipsis; }
+.win-r { top: -11px; right: 1ch; font-weight: 400; color: var(--ink-2); }
+.win-b { bottom: -11px; right: 1ch; font-weight: 400; color: var(--ink-2); }
+.win-t::before, .win-r::before, .win-b::before { content: "┤ "; content: "┤ " / ""; color: var(--line-strong); font-weight: 400; }
+.win-t::after, .win-r::after, .win-b::after { content: " ├"; content: " ├" / ""; color: var(--line-strong); font-weight: 400; }
+@media (max-width: 459px) { .win-r.opt { display: none; } }
+.stack > * + * { margin-top: var(--row); }
+
+/* ---------- przyciski: kształt z nawiasów ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1ch;
+  padding: 4px 0; margin: 0;
+  border: 1px solid transparent; border-radius: 0;
+  background: transparent; color: var(--ink);
+  font-weight: 500; line-height: var(--row); white-space: nowrap;
+  text-decoration: none; cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .08s linear, color .08s linear, border-color .08s linear;
+}
+.btn::before { content: "["; content: "[" / ""; color: var(--mute); }
+.btn::after { content: "]"; content: "]" / ""; color: var(--mute); }
+.btn:hover, .btn.is-hover { background: var(--hover); }
+.btn:hover::before, .btn:hover::after, .btn.is-hover::before, .btn.is-hover::after { color: var(--ink); }
+.btn:active, .btn.is-active { background: var(--surface); }
+.btn.is-focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.btn:disabled, .btn[aria-disabled="true"] { color: var(--mute); background: transparent; cursor: not-allowed; }
+.btn:disabled::before, .btn:disabled::after { color: var(--line-strong); }
+
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; padding-inline: 1ch; }
+.btn-primary::before, .btn-primary::after { color: color-mix(in oklab, var(--bg) 55%, var(--ink)); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn-primary:hover::before, .btn-primary:hover::after, .btn-primary.is-hover::before, .btn-primary.is-hover::after { color: var(--bg); }
+.btn-primary:active, .btn-primary.is-active { background: var(--mute); border-color: var(--mute); }
+.btn-primary:disabled { background: transparent; border-color: var(--line); color: var(--mute); }
+.btn-primary kbd { background: transparent; color: inherit; border-color: currentColor; }
+
+.btn-ghost { color: var(--ink-2); padding-inline: 1ch; }
+.btn-ghost::before, .btn-ghost::after { content: none; }
+.btn-ghost:hover, .btn-ghost.is-hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.btn-danger { color: var(--danger); border-color: var(--danger); padding-inline: 1ch; }
+.btn-danger::before, .btn-danger::after { content: none; }
+.btn-danger:hover, .btn-danger.is-hover { background: var(--c-red-soft); color: var(--ink); }
+.btn-danger .g { color: var(--danger); font-weight: 800; }
+.btn-danger:active, .btn-danger.is-active { background: var(--c-red-soft); color: var(--ink); outline: 1px solid var(--danger); outline-offset: -4px; }
+.btn-danger:disabled { border-style: dashed; border-color: var(--line-strong); color: var(--mute); background: transparent; }
+.btn-danger:disabled .g { color: var(--mute); }
+
+.btn-sm { padding-block: 0; }
+@media (pointer: coarse) { .btn-sm { padding-block: 2px; } }
+.btn-icon { gap: 0; }
+.btn-ghost.btn-icon { padding-inline: 1ch; }
+
+kbd {
+  display: inline-block; min-width: 3ch; padding: 0 .5ch;
+  font-weight: 700; line-height: 18px; text-align: center;
+  color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line-strong); border-radius: 0;
+}
+kbd + kbd { margin-left: .5ch; }
+
+/* ---------- pola ---------- */
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field > label, .lbl { font-weight: 700; margin-bottom: 4px; }
+.inp {
+  display: block; width: 100%; min-width: 0;
+  padding: 4px 1ch; border: 1px solid var(--line-strong); border-radius: 0;
+  background: var(--bg); color: var(--ink); line-height: var(--row);
+}
+.inp::placeholder { color: var(--mute); opacity: 1; }
+.inp:hover { border-color: var(--ink-2); }
+.inp:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--ink-2); }
+.inp[aria-invalid="true"] { border-color: var(--danger); }
+.inp:disabled { border-style: dashed; color: var(--mute); background: transparent; cursor: not-allowed; }
+textarea.inp { resize: vertical; min-height: calc(var(--row) * 4 + 10px); }
+.hint { color: var(--mute); margin-top: 2px; }
+.err { color: var(--danger); margin-top: 2px; }
+.sel { position: relative; display: block; min-width: 0; }
+.sel select { appearance: none; -webkit-appearance: none; padding-right: 4ch; cursor: pointer; }
+.sel::after { content: "▾"; content: "▾" / ""; position: absolute; right: 1ch; top: 5px; pointer-events: none; color: var(--ink-2); }
+select option { background: var(--bg); color: var(--ink); }
+.search {
+  display: flex; align-items: center; gap: 1ch; min-width: 0;
+  padding: 0 4px 0 1ch; border: 1px solid var(--line-strong); background: var(--bg);
+}
+.search:hover { border-color: var(--ink-2); }
+.search:focus-within { outline: 2px solid var(--focus); outline-offset: 0; }
+.search .g { color: var(--mute); }
+.search input { flex: 1 1 auto; min-width: 0; padding: 4px 0; border: 0; background: transparent; outline: none; color: var(--ink); }
+.search input::placeholder { color: var(--mute); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+
+/* ---------- wybór ---------- */
+.check, .radio { position: relative; display: inline-flex; align-items: baseline; gap: 1ch; padding: 2px 0; cursor: pointer; }
+.check input, .radio input, .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check .box::before { content: "[ ]"; white-space: pre; font-weight: 700; color: var(--ink-2); }
+.check input:checked + .box::before { content: "[x]"; color: var(--ink); }
+.check input:indeterminate + .box::before { content: "[-]"; color: var(--ink); }
+.radio .box::before { content: "( )"; white-space: pre; font-weight: 700; color: var(--ink-2); }
+.radio input:checked + .box::before { content: "(•)"; color: var(--ink); }
+.check input:focus-visible + .box, .radio input:focus-visible + .box { outline: 2px solid var(--focus); outline-offset: 1px; }
+.check:hover .box::before, .radio:hover .box::before { color: var(--ink); }
+.check input:disabled + .box::before, .radio input:disabled + .box::before, .check input:disabled ~ span, .radio input:disabled ~ span { color: var(--mute); }
+.check:has(input:disabled), .radio:has(input:disabled) { cursor: not-allowed; }
+.choices { display: flex; flex-direction: column; align-items: flex-start; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font-weight: 700; margin-bottom: 4px; }
+
+.switch { display: inline-flex; align-items: center; padding: 2px 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.sw { white-space: pre; font-weight: 700; }
+.sw::before { content: "["; color: var(--ink-2); }
+.sw::after { content: "]"; color: var(--ink-2); }
+.sw-v::before { content: "OFF"; color: var(--mute); }
+.switch[aria-checked="true"] .sw-v { background: var(--ink); color: var(--bg); }
+.switch[aria-checked="true"] .sw-v::before { content: "ON\00a0"; color: inherit; }
+.switch:hover .sw::before, .switch:hover .sw::after { color: var(--ink); }
+.switch:disabled { cursor: not-allowed; }
+.switch:disabled .sw-v::before, .switch:disabled .sw::before, .switch:disabled .sw::after { color: var(--line-strong); }
+.sw-row { display: flex; align-items: baseline; gap: 1ch; }
+.sw-row label { cursor: pointer; }
+
+.seg-in { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.seg-in::before { content: "["; content: "[" / ""; color: var(--mute); }
+.seg-in::after { content: "]"; content: "]" / ""; color: var(--mute); }
+.seg label { position: relative; cursor: pointer; }
+.seg label + label::before { content: "│"; content: "│" / ""; color: var(--line-strong); }
+.seg label span { display: inline-block; padding: 0 1ch; }
+.seg label:hover span { background: var(--hover); }
+.seg input:checked + span { background: var(--ink); color: var(--bg); font-weight: 700; }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* ---------- zakładki, okruszki ---------- */
+.tabs { display: flex; flex-wrap: wrap; align-items: stretch; min-width: 0; border-bottom: 1px solid var(--line); }
+.tab {
+  padding: 4px 1ch 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: none; color: var(--ink-2); line-height: var(--row); white-space: nowrap; cursor: pointer;
+}
+.tab + .tab { border-left: 1px solid var(--line); }
+.tab .n { margin-left: 1ch; color: var(--mute); }
+.tab:hover { color: var(--ink); background: var(--hover); }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.tab[aria-selected="true"] .n { color: var(--ink-2); }
+.tab:disabled { color: var(--mute); cursor: not-allowed; background: none; }
+.tab:focus-visible { outline-offset: -2px; }
+.tabpanel { padding-top: 8px; }
+
+.crumbs { display: flex; flex-wrap: wrap; color: var(--ink-2); min-width: 0; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: "/"; content: "/" / ""; padding: 0 1ch; color: var(--mute); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 700; }
+
+/* ---------- statusy, tagi ---------- */
+.st { display: inline-flex; gap: 1ch; white-space: nowrap; color: var(--st); }
+.st .g { font-weight: 800; }
+.st-run  { --st: var(--info);    --st-fill: var(--c-blue-fill); }
+.st-rev  { --st: var(--c-violet); --st-fill: var(--c-violet-fill); }
+.st-err  { --st: var(--danger);  --st-fill: var(--c-red-fill); }
+.st-ok   { --st: var(--ok);      --st-fill: var(--c-green-fill); }
+.st-wait { --st: var(--mute);    --st-fill: var(--fill-neutral); }
+.st-warn { --st: var(--warn);    --st-fill: var(--c-yellow-fill); }
+.st.fill { background: var(--st-fill); color: var(--on-fill); padding: 0 1ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px 1ch; }
+.tag { color: var(--tg, var(--ink-2)); border: 1px solid var(--line); padding: 0 1ch; line-height: 18px; white-space: nowrap; }
+.tag::before { content: "#"; content: "#" / ""; opacity: .75; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px 3ch; }
+
+/* ---------- komunikaty ---------- */
+.alerts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.alert { display: flex; align-items: flex-start; gap: 1ch; padding: 4px 4px 4px 1ch; border: 1px solid var(--al); background: var(--bg); }
+.alert .g { flex: 0 0 auto; color: var(--al); font-weight: 800; }
+.alert p { flex: 1 1 auto; min-width: 0; }
+.alert .btn { margin-block: -4px; }
+.al-info { --al: var(--info); }
+.al-ok   { --al: var(--ok); }
+.al-warn { --al: var(--warn); }
+.al-err  { --al: var(--danger); }
+
+/* ---------- postęp ---------- */
+.cbar { white-space: pre; font-variant-numeric: tabular-nums; }
+.cbar .f { color: var(--ink); }
+.cbar .e { color: var(--line-strong); }
+.cbar.warn .f { color: var(--warn); }
+.cbar .p { color: var(--ink-2); }
+.spark { white-space: pre; color: var(--ink-2); letter-spacing: 0; }
+
+/* ---------- tooltip, menu, paginacja ---------- */
+.tipw { position: relative; display: inline-block; }
+.tip {
+  position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30;
+  padding: 0 1ch; background: var(--ink); color: var(--bg); white-space: nowrap;
+  pointer-events: none; visibility: hidden;
+}
+.tipw:hover .tip, .tipw:focus-within .tip { visibility: visible; }
+.tipw.esc .tip { visibility: hidden; }
+.tip.static { position: static; display: inline-block; visibility: visible; }
+.menu-wrap { position: relative; display: inline-block; }
+.menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;
+  min-width: 26ch; padding: 4px 0; background: var(--bg); border: 1px solid var(--line-strong);
+}
+.menu.static { position: static; display: inline-block; }
+.menu [role="menuitem"], .menu .mi {
+  display: flex; justify-content: space-between; gap: 2ch; width: 100%;
+  padding: 0 1ch; border: 0; background: none; color: var(--ink);
+  line-height: var(--row); text-align: left; white-space: nowrap; cursor: pointer;
+}
+.menu [role="menuitem"]:hover, .menu [role="menuitem"]:focus, .menu .mi.is-hover { background: var(--ink); color: var(--bg); outline: none; }
+.menu [role="menuitem"]:focus-visible { outline: 2px solid var(--focus-inv); outline-offset: -2px; }
+.menu .danger { color: var(--danger); }
+.menu .danger:hover, .menu .danger:focus { background: var(--c-red-fill); color: var(--on-fill); }
+.menu .sep { border-top: 1px solid var(--line); margin: 4px 0; }
+.menu kbd { background: transparent; border-color: currentColor; color: inherit; }
+.pager { display: inline-flex; align-items: center; gap: 2ch; white-space: nowrap; }
+.pager .cnt { font-variant-numeric: tabular-nums; }
+
+/* ---------- dialog ---------- */
+dialog.dlg {
+  width: 100%; max-width: min(64ch, calc(100vw - 4ch));
+  padding: calc(var(--row) - 1px) 2ch; overflow: visible;
+  border: 1px solid var(--line-strong); border-radius: 0;
+  background: var(--bg); color: var(--ink);
+}
+dialog.dlg::backdrop { background: rgba(10, 10, 10, .6); background: color-mix(in oklab, var(--bg) 72%, transparent); }
+.dlg-h { font-size: var(--fs); line-height: var(--row); font-weight: 800; }
+.dlg-p { margin-top: 6px; color: var(--ink-2); }
+.dlg-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 2ch; margin-top: var(--row); }
+.dlg-card { position: relative; border: 1px solid var(--line-strong); background: var(--bg); padding: calc(var(--row) - 1px) 2ch; max-width: 60ch; }
+
+/* paleta poleceń */
+dialog.pal { max-width: min(64ch, calc(100vw - 2ch)); padding: 0; margin: 12vh auto auto; }
+.pal-q { display: flex; align-items: center; gap: 1ch; padding: 6px 2ch; border-bottom: 1px solid var(--line); }
+.pal-q:focus-within { outline: 2px solid var(--focus); outline-offset: -2px; }
+.pal-q .g { color: var(--mark); font-weight: 800; }
+.pal-q input { flex: 1 1 auto; min-width: 0; padding: 4px 0; border: 0; background: transparent; outline: none; color: var(--ink); }
+.pal-q input::placeholder { color: var(--mute); opacity: 1; }
+.pal-list { padding: 6px 0; max-height: 50vh; overflow: auto; }
+.pal-list li { display: grid; grid-template-columns: 2ch minmax(0, 1fr); padding-right: 1ch; cursor: pointer; }
+.pal-list li::before { content: ""; text-align: center; }
+.pal-list li[aria-selected="true"]::before { content: ">"; content: ">" / ""; color: var(--mark); font-weight: 800; }
+.pal-list .opt { display: flex; justify-content: space-between; gap: 2ch; padding: 2px 1ch; min-width: 0; }
+.pal-list .opt > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-list li:hover .opt { background: var(--hover); }
+.pal-list li[aria-selected="true"] .opt { background: var(--ink); color: var(--bg); }
+.pal-list li[aria-selected="true"] kbd { background: transparent; color: inherit; border-color: currentColor; }
+.pal-list .none { display: block; padding: 2px 2ch; color: var(--mute); cursor: default; }
+.pal-list .none::before { content: none; }
+.pal-foot { padding: 2px 2ch; border-top: 1px solid var(--line); color: var(--mute); }
+
+/* statyczne podglądy dialogu i palety: pustynia ░ jak pulpit Turbo Vision */
+.preview { position: relative; overflow: hidden; padding: calc(var(--row) * 1.5) 2ch; border: 1px solid var(--line); }
+.shade { position: absolute; inset: 0; white-space: pre; color: var(--line); line-height: normal; overflow: hidden; user-select: none; }
+.preview > .dlg-card, .preview > .pal-card { position: relative; }
+.pal-card { border: 1px solid var(--line-strong); background: var(--bg); max-width: 60ch; }
+
+/* ---------- nawigacja strony (pasek tmux) ---------- */
+.top { background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 3ch; min-height: 40px; padding-block: 6px; }
+.mark-w {
+  background: var(--ink); color: var(--bg); font-weight: 800; padding: 0 1ch;
+  text-decoration: none; white-space: nowrap;
+}
+.top-nav { display: flex; flex-wrap: wrap; gap: 4px 3ch; order: 3; flex: 1 0 100%; }
+.top-nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; padding: 2px 0; }
+.top-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.top-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.top-nav a[aria-current="page"]::after { content: "*"; content: "*" / ""; color: var(--mark); }
+.top-cta { margin-left: auto; }
+@media (min-width: 760px) {
+  .top-nav { order: 0; flex: 0 1 auto; }
+}
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--row) * 2) 5ch; padding-top: calc(var(--row) * 3); align-items: end; }
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } }
+.over { color: var(--ink-2); font-weight: 500; }
+.over .v { color: var(--ink); }
+.h1 {
+  margin: var(--row) 0;
+  font-size: 42px; line-height: 42px; font-weight: 800; letter-spacing: -.02em;
+  max-width: 14.5ch; text-wrap: balance;
+}
+@media (min-width: 700px) { .h1 { font-size: 56px; line-height: 56px; } }
+@media (min-width: 1180px) { .h1 { font-size: 70px; line-height: 70px; margin-block: calc(var(--row) * 1.5); } }
+.lead { max-width: 58ch; color: var(--ink-2); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--row) 3ch; margin-top: calc(var(--row) * 1.5); }
+.trace { padding-bottom: calc(var(--row) / 2); }
+.field-a {
+  display: block; overflow: hidden; white-space: pre;
+  line-height: var(--row); color: var(--mute); user-select: none;
+  min-height: calc(var(--row) * 10);
+}
+.field-a .h { color: var(--accent); font-weight: 800; }
+.field-a .a { color: var(--ink); font-weight: 700; }
+.field-a .w { color: var(--ink); }
+.field-a .c { color: var(--ink-2); }
+.field-a .d { color: var(--mute); }
+.field-a .o { color: var(--line-strong); }
+.trace-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3ch;
+  margin-top: calc(var(--row) / 2); padding-top: calc(var(--row) / 2);
+  border-top: 1px solid var(--line); color: var(--ink-2);
+}
+.trace-foot .lg { display: flex; flex-wrap: wrap; gap: 0 2ch; }
+.trace-foot .lg b { font-weight: 800; color: var(--ink); }
+.trace-foot .lg b.h { color: var(--accent); }
+.trace-foot .num { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* ---------- trzy momenty ---------- */
+.mo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 3ch; padding: var(--row) 0; border-top: 1px solid var(--line); }
+.mo:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .mo { grid-template-columns: 22ch minmax(0, 1fr); } .mo .mo-x { grid-column: 2; } }
+@media (min-width: 1180px) { .mo { grid-template-columns: 22ch minmax(0, 58ch) minmax(0, 1fr); } .mo .mo-x { grid-column: 3; } }
+.mo dt { font-size: 28px; line-height: 30px; font-weight: 800; letter-spacing: -.01em; }
+.mo dd { max-width: 58ch; }
+.mo-x { border: 1px solid var(--line); padding: 4px 1ch; white-space: pre-wrap; color: var(--ink-2); align-self: start; overflow-wrap: anywhere; }
+.mo-x .p { color: var(--mute); }
+.mo-x .o { color: var(--ink); }
+
+/* ---------- artykuł (strona man / README) ---------- */
+.manhead {
+  display: flex; justify-content: space-between; gap: 2ch;
+  padding: 4px 0; border-top: 3px double var(--line-strong); border-bottom: 1px solid var(--line);
+  color: var(--ink-2); font-weight: 700; margin-bottom: calc(var(--row) * 2);
+}
+.manhead span:last-child { display: none; }
+@media (min-width: 700px) { .manhead span:last-child { display: inline; } }
+.art { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--row) * 2) 5ch; }
+@media (min-width: 1180px) {
+  .art { grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); align-items: start; }
+  .art-side { position: sticky; top: var(--row); }
+}
+.prose { max-width: 72ch; min-width: 0; }
+.art-side { min-width: 0; }
+.prose > * + * { margin-top: var(--row); }
+.prose .meta { color: var(--mute); }
+.prose h2 { margin-top: 10px; font-size: 28px; line-height: 30px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.prose h3 { margin-top: calc(var(--row) * 2); font-size: var(--fs); font-weight: 800; text-transform: uppercase; }
+.prose code { background: var(--surface); color: var(--ink); padding: 0 .5ch; }
+.prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose a:hover { background: var(--accent-soft); }
+.prose ul li { position: relative; padding-left: 3ch; }
+.prose ul li::before { content: "-"; content: "-" / ""; position: absolute; left: 1ch; color: var(--mute); }
+.prose blockquote { position: relative; padding-left: 4ch; font-weight: 700; }
+.prose blockquote::before { content: ">"; content: ">" / ""; position: absolute; left: 1ch; top: 0; color: var(--mute); font-weight: 400; }
+.prose blockquote footer { margin-top: 4px; font-weight: 400; color: var(--mute); }
+.fine { color: var(--mute); }
+.fine::before { content: ""; display: block; width: 12ch; border-top: 1px solid var(--line-strong); margin-bottom: 10px; }
+
+.code { position: relative; border: 1px solid var(--line-strong); padding: calc(var(--row) - 1px) 0; min-width: 0; }
+.code pre { overflow-x: auto; padding: 0 2ch 2px 0; counter-reset: ln; line-height: var(--row); }
+.code .ln::before {
+  counter-increment: ln; content: counter(ln); content: counter(ln) / "";
+  display: inline-block; width: 5ch; padding-right: 2ch; text-align: right; color: var(--mute);
+}
+.code .tk-k { color: var(--c-violet); }
+.code .tk-s { color: var(--c-orange); }
+.code .tk-m { color: var(--c-cyan); }
+.code .tk-c { color: var(--mute); }
+.code .tk-f { font-weight: 700; }
+.code .tk-p { color: var(--ink-2); }
+.code-note { margin-top: 10px; color: var(--mute); }
+.code-note code { background: var(--surface); color: var(--ink); padding: 0 .5ch; }
+
+/* ---------- makieta aplikacji: powłoka TUI ---------- */
+.app { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border: 1px solid var(--line-strong); background: var(--bg); }
+@media (min-width: 900px) {
+  .app { grid-template-columns: 24ch minmax(0, 1fr); grid-template-areas: "top top" "side main" "status status"; }
+  .app-top { grid-area: top; } .app-side { grid-area: side; } .app-main { grid-area: main; } .app-status { grid-area: status; }
+}
+.app-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 2ch;
+  padding: 6px 1ch; background: var(--surface-2); border-bottom: 1px solid var(--line-strong);
+}
+.app-top > nav { flex: 1 1 24ch; min-width: 0; }
+.app-top .search { flex: 1 1 26ch; max-width: 40ch; }
+.app-top .search kbd { line-height: 16px; }
+.app-side { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); min-width: 0; }
+@media (min-width: 900px) { .app-side { border-bottom: 0; border-right: 1px solid var(--line); } }
+.ws {
+  display: flex; justify-content: space-between; align-items: center; gap: 1ch; width: 100%;
+  padding: 6px 1ch; border: 0; border-bottom: 1px solid var(--line); background: none;
+  color: var(--ink); font-weight: 800; text-align: left; cursor: pointer;
+}
+.ws:hover { background: var(--hover); }
+.ws .g { color: var(--ink-2); font-weight: 400; }
+.side-nav { display: flex; overflow-x: auto; scrollbar-width: thin; padding: 4px 0; }
+@media (min-width: 900px) { .side-nav { flex-direction: column; overflow: visible; padding: 6px 0; } }
+.side-nav a {
+  display: flex; align-items: baseline; flex: 0 0 auto;
+  padding: 2px 1ch 2px 0; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.side-nav a::before { content: ""; flex: 0 0 2ch; text-align: center; }
+@media (min-width: 900px) { .side-nav .n { margin-left: auto; } }
+.side-nav a:hover { color: var(--ink); background: var(--hover); }
+.side-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; background: var(--hover); }
+.side-nav a[aria-current="page"]::before { content: ">"; content: ">" / ""; color: var(--mark); font-weight: 800; }
+.side-nav .n { margin-left: 1ch; color: var(--ink); font-weight: 700; }
+.side-user { display: flex; align-items: center; gap: 1ch; padding: 6px 1ch; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .side-user { margin-top: auto; } }
+@media (max-width: 899px) { .side-user { display: none; } }
+.ava { background: var(--ink); color: var(--bg); font-weight: 800; padding: 0 .5ch; }
+
+.app-main { min-width: 0; display: flex; flex-direction: column; }
+.main-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 2ch; padding: 6px 1ch 0; border-bottom: 1px solid var(--line); }
+.main-bar .tabs { border-bottom: 0; }
+.sort { display: inline-flex; align-items: center; gap: 1ch; padding-bottom: 4px; color: var(--ink-2); }
+.sort select { padding: 0 3ch 0 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); font-weight: 700; }
+.sort select:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sort .sel::after { top: 0; right: 0; }
+.tbl { overflow-x: auto; min-width: 0; }
+.runs { width: 100%; border-collapse: collapse; }
+.runs th { padding: 4px 1ch; border-bottom: 1px solid var(--line); color: var(--ink-2); font-weight: 700; text-align: left; white-space: nowrap; }
+.runs td { padding: 4px 1ch; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.runs .c-task { white-space: normal; min-width: 22ch; }
+.runs .gut { width: 3ch; padding-inline: 1ch 0; color: var(--mark); font-weight: 800; }
+.runs .c-id { font-weight: 700; }
+.runs .c-when { color: var(--ink-2); }
+.runs tbody tr { cursor: pointer; }
+.runs tbody tr:hover td { background: var(--hover); }
+.runs tbody tr[aria-selected="true"] td:not(.gut) { background: var(--ink); color: var(--bg); }
+.runs tbody tr[aria-selected="true"] .gut::before { content: ">"; content: ">" / ""; }
+.runs tbody tr[aria-selected="true"] .st { background: var(--st-fill); color: var(--on-fill); padding: 0 1ch; margin-left: -1ch; }
+.runs tbody tr[aria-selected="true"] .mute { color: inherit; }
+.runs tbody tr[aria-selected="true"] .cbar .f, .runs tbody tr[aria-selected="true"] .cbar .p { color: inherit; }
+.runs tbody tr[aria-selected="true"] .cbar .e { color: color-mix(in oklab, var(--bg) 55%, var(--ink)); }
+.runs tbody tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.runs tbody tr[aria-selected="true"]:focus-visible { outline-color: var(--focus-inv); }
+.runs .empty td { padding: var(--row) 2ch; color: var(--mute); white-space: normal; cursor: default; }
+@media (max-width: 759px) {
+  .runs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .runs, .runs tbody { display: block; }
+  .runs tbody tr {
+    display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto;
+    grid-template-areas: "gut id st" "gut task task" "gut who when" "gut prog prog";
+    padding: 6px 1ch 6px 0; border-bottom: 1px solid var(--line);
+  }
+  .runs td { display: block; padding: 0 0 0 1ch; border: 0; white-space: normal; }
+  .runs tbody tr:hover td { background: transparent; }
+  .runs tbody tr:hover { background: var(--hover); }
+  .runs tbody tr[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .runs tbody tr[aria-selected="true"] td:not(.gut) { background: transparent; }
+  .runs tbody tr[aria-selected="true"] .gut { color: var(--mark-inv); }
+  .runs .gut { grid-area: gut; width: auto; }
+  .runs .c-id { grid-area: id; }
+  .runs .c-st { grid-area: st; text-align: right; }
+  .runs .c-task { grid-area: task; min-width: 0; }
+  .runs .c-who { grid-area: who; }
+  .runs .c-when { grid-area: when; text-align: right; }
+  .runs .c-prog { grid-area: prog; }
+  .runs .c-prog.nil { display: none; }
+  .runs .empty { display: block; padding: 0; }
+}
+.tbl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 2ch; padding: 4px 1ch; color: var(--ink-2); }
+
+.detail { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--row) 4ch; padding: calc(var(--row) + 4px) 2ch var(--row); border-top: 1px solid var(--line-strong); margin-top: auto; }
+@media (min-width: 1100px) { .detail { grid-template-columns: minmax(0, 42ch) minmax(0, 1fr); } }
+.d-title { font-weight: 800; }
+.d-title .id { color: var(--ink-2); font-weight: 700; margin-right: 1ch; }
+.kv { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 0 1ch; margin-top: 10px; }
+.kv dt { color: var(--mute); }
+.kv dd { min-width: 0; }
+.d-acts { display: flex; flex-wrap: wrap; gap: 10px 2ch; margin-top: var(--row); }
+.log { font-variant-numeric: tabular-nums; }
+.log li { display: grid; grid-template-columns: 9ch 10ch minmax(0, 1fr); gap: 0 1ch; }
+.log time { color: var(--mute); }
+.log .k { color: var(--ink-2); }
+.log .k.warn { color: var(--warn); }
+.log .k.bad { color: var(--danger); }
+.log .ok { color: var(--ok); }
+@media (max-width: 479px) {
+  .log li { grid-template-columns: 9ch minmax(0, 1fr); }
+  .log .m { grid-column: 2; }
+}
+
+.app-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 2ch;
+  min-height: 24px; padding-right: 1ch; background: var(--surface-2);
+  border-top: 1px solid var(--line-strong); color: var(--ink-2);
+}
+.mode { padding: 2px 1ch; background: var(--ink); color: var(--bg); font-weight: 800; }
+.hint { display: inline-flex; align-items: baseline; gap: 1ch; padding: 2px 0; border: 0; background: none; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+span.hint { cursor: default; }
+.hint kbd { min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); line-height: var(--row); }
+button.hint:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.app-status .right { margin-left: auto; white-space: nowrap; }
+
+/* ---------- arkusz komponentów ---------- */
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--row) * 2) 3ch; align-items: stretch; }
+@media (min-width: 760px) { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheet .w-6, .sheet .w-4 { grid-column: 1 / -1; } }
+@media (min-width: 1180px) {
+  .sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sheet .w-2 { grid-column: span 2; } .sheet .w-3 { grid-column: span 3; } .sheet .w-4 { grid-column: span 4; }
+}
+.cbar.smooth .t { background: var(--surface); }
+.cbar.smooth .f { color: var(--ink); }
+.vim .tl { margin: 0; overflow: hidden; }
+.vim .ct { align-self: center; padding: 10px 0; }
+.menu.static { margin-top: 10px; }
+.row-g { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 2ch; }
+.scroll-x { overflow-x: auto; min-width: 0; }
+.matrix { border-collapse: collapse; }
+.matrix th { padding: 0 2ch 6px 0; color: var(--mute); font-weight: 400; text-align: left; white-space: nowrap; }
+.matrix td { padding: 4px 2ch 4px 0; white-space: nowrap; }
+.matrix th[scope="row"] { color: var(--ink-2); padding-top: 4px; }
+.form-g { display: grid; gap: var(--row) 3ch; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .form-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form-g .full { grid-column: 1 / -1; } }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 3ch; color: var(--mute); }
+.legend b { color: var(--ink-2); font-weight: 700; margin-right: 1ch; }
+.vs { display: grid; gap: var(--row) 4ch; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .vs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vs h4 { font-weight: 800; margin-bottom: 10px; }
+.vs h4 .sw-a { color: var(--mark); }
+.vs h4 .sw-d { color: var(--danger); }
+.vs ul li { display: grid; grid-template-columns: 14ch minmax(0, 1fr); gap: 1ch; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line); }
+.vs ul li > span:first-child { color: var(--mute); }
+.vs .cap { margin-top: 10px; color: var(--ink-2); }
+.vs-cap { margin-top: var(--row); padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 90ch; }
+.vs-cap b { color: var(--ink); }
+.sel-demo { background: var(--accent); color: var(--on-accent); }
+.mark-demo { color: var(--mark); font-weight: 800; }
+.tab-demo { font-weight: 700; border-bottom: 2px solid var(--accent); padding: 0 1ch 1px; }
+.focus-demo { outline: 2px solid var(--focus); outline-offset: 1px; padding: 0 1ch; }
+.link-demo { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.inp-demo { display: inline-block; border: 1px solid var(--danger); padding: 0 1ch; }
+.bars > * + * { margin-top: 10px; }
+.bars .lbl { font-weight: 400; color: var(--mute); margin-bottom: 2px; }
+.vim { display: grid; grid-template-columns: 3ch minmax(0, 1fr); }
+.vim .tl { color: var(--line-strong); }
+.vim .ct { padding-block: 0; }
+.vim .ct .btn { margin-top: 10px; }
+
+/* ---------- tokeny ---------- */
+.tok { display: grid; gap: calc(var(--row) * 2) 3ch; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .tok { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tok .w-6 { grid-column: 1 / -1; } }
+.swl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr)); gap: 6px 3ch; }
+.swc { display: grid; grid-template-columns: 5ch minmax(0, 1fr) auto; gap: 1ch; align-items: center; }
+.chip { display: block; height: var(--row); border: 1px solid var(--line); }
+.hex { color: var(--mute); font-variant-numeric: tabular-nums; }
+.ramp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 1ch; }
+@media (min-width: 560px) { .ramp { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+.ramp .chip { height: calc(var(--row) * 2); border: 0; }
+.ramp span { display: block; }
+.ramp .hex { overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.xc { display: grid; grid-template-columns: 8ch repeat(3, minmax(0, 1fr)); gap: 6px 1ch; align-items: center; }
+.xc .h { color: var(--mute); }
+.xc .t { color: var(--x); font-weight: 700; }
+.xc .f { background: var(--x-fill); color: var(--on-fill); padding: 0 1ch; }
+.xc .s { background: var(--x-soft); color: var(--ink); padding: 0 1ch; }
+@media (max-width: 559px) { .xc { grid-template-columns: 7ch repeat(3, minmax(0, 1fr)); } .xc .f, .xc .s { padding: 0 .5ch; } }
+.ts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 3ch; padding: 10px 0; border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .ts { grid-template-columns: 24ch minmax(0, 1fr); align-items: baseline; } }
+.ts .spec { color: var(--mute); }
+.ts .spec b { color: var(--ink); }
+.ts .smp { overflow-wrap: anywhere; }
+.sp { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 4px 2ch; align-items: center; }
+.sp .bar { display: inline-block; vertical-align: middle; width: 8ch; height: 10px; margin-right: 1ch; background: var(--ink-2); }
+.sp .d { color: var(--mute); }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2ch; }
+@media (min-width: 560px) { .card { grid-template-columns: 18ch minmax(0, 1fr); } }
+.card dt { color: var(--mute); padding-top: 6px; }
+.card dd { padding: 6px 0 6px; border-bottom: 1px solid var(--line); }
+@media (min-width: 560px) { .card dt { border-bottom: 1px solid var(--line); padding-bottom: 6px; } }
+
+/* ---------- stopka ---------- */
+.foot { margin-top: calc(var(--row) * 5); border-top: 3px double var(--line-strong); padding: var(--row) 0 calc(var(--row) * 2); }
+.foot-trail { display: block; overflow: hidden; white-space: pre; color: var(--mute); margin-bottom: 10px; user-select: none; }
+.foot-trail .o { color: var(--line-strong); }
+.foot-trail .w { color: var(--ink-2); }
+.foot-trail .a { color: var(--ink); font-weight: 700; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 3ch; color: var(--ink-2); }
+.foot-row .mk { color: var(--ink); font-weight: 800; }
+.foot-row nav { display: flex; flex-wrap: wrap; gap: 4px 3ch; }
+.foot-row a { text-decoration: none; }
+.foot-row a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- linia komunikatów (jak w vimie) ---------- */
+.msgline {
+  position: fixed; left: 0; right: 0; bottom: 38px; z-index: 60;
+  padding: 2px 2ch; background: var(--surface-2); color: var(--ink);
+  border-top: 1px solid var(--line-strong);
+}
+.msgline::before { content: "-- "; content: "-- " / ""; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<a class="sr-only skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top sunken">
+  <div class="wrap top-in">
+    <a class="mark-w" href="#">gżegżółka</a>
+    <nav class="top-nav" aria-label="Główna">
+      <a href="#" aria-current="page">Produkt</a>
+      <a href="#dziennik">Dziennik zmian</a>
+      <a href="#">Dokumentacja</a>
+      <a href="#">Cennik</a>
+    </nav>
+    <a class="btn btn-sm top-cta" href="#">Załóż dziennik</a>
+  </div>
+</header>
+
+<main id="tresc" class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div>
+      <p class="over">Dziennik pokładowy · wersja <span class="v">0.9</span></p>
+      <h1 class="h1" id="h-hero">Każdy przebieg zostawia ślad.</h1>
+      <p class="lead">Gżegżółka zapisuje, co zrobili ludzie, a co agenci: zadania, przebiegi i decyzje w jednym dzienniku, który da się przeczytać po pół roku.</p>
+      <div class="acts">
+        <a class="btn btn-primary" href="#">Załóż dziennik</a>
+        <a class="btn" href="#przebiegi">Zobacz przykładowy przebieg →</a>
+      </div>
+    </div>
+
+    <figure class="win trace" aria-label="Ślad przebiegu GŻ-412: ilustracja">
+      <figcaption class="win-t">ślad · GŻ-412</figcaption>
+      <span class="win-r opt" id="trace-t" aria-hidden="true">t+00:00:00</span>
+      <pre class="field-a" id="trace" aria-hidden="true"></pre>
+      <div class="trace-foot" aria-hidden="true">
+        <span class="lg"><span><b class="h">@</b> teraz</span><span><b>%#*+</b> świeże</span><span><b>=-:</b> przebieg</span><span><b>.</b> poprzednie zostają</span></span>
+        <span>krok <span class="num" id="trace-k">0000</span> · przebieg <span class="num" id="trace-r">1</span></span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ============ TRZY MOMENTY ============ -->
+  <section class="sec" aria-labelledby="h-mom">
+    <h2 class="rule" id="h-mom"><span>Trzy momenty pracy</span><span class="rule-r">zleć → śledź → wróć</span></h2>
+    <dl>
+      <div class="mo">
+        <dt>Zleć.</dt>
+        <dd>Opisz zadanie raz. Gżegżółka nada mu numer, właściciela i miejsce w kolejce, obojętnie, czy bierze je Zofia, czy agent „sójka-2”.</dd>
+        <dd class="mo-x"><span class="o">GŻ-412</span>  zlecone
+<span class="p">właściciel</span>  agent · sójka-2
+<span class="p">kolejka   </span>  1 z 3</dd>
+      </div>
+      <div class="mo">
+        <dt>Śledź.</dt>
+        <dd>Każdy przebieg to wpis: kto zaczął, co zmienił, ile to trwało i czym się skończyło. Błędy nie znikają w logach.</dd>
+        <dd class="mo-x"><span class="p">14:06:03</span>  migracja  <span class="o">38/59 tabel</span>
+<span class="p">14:09:55</span>  <span style="color:var(--warn)">uwaga</span>     indeks przebudowany ręcznie
+<span class="p">tempo   </span>  <span class="spark">▂▃▅▆▅▇▆▅</span></dd>
+      </div>
+      <div class="mo">
+        <dt>Wróć po pół roku.</dt>
+        <dd>Dziennik jest tekstem. Przeszukasz go, zacytujesz i zrozumiesz, dlaczego w grudniu wyłączono nocny eksport.</dd>
+        <dd class="mo-x"><span class="p">/</span><span class="o">eksport</span>
+<span class="o">GŻ-409</span>  Nocny eksport faktur
+<span class="p">        </span>  <span class="st st-err"><span class="g" aria-hidden="true">✕</span>Błąd</span>  dziś, 03:12</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ ARTYKUŁ ============ -->
+  <section class="sec" id="dziennik" aria-labelledby="h-art">
+    <div class="manhead" aria-hidden="true"><span>GŻEGŻÓŁKA(7)</span><span>Dziennik zmian</span><span>GŻEGŻÓŁKA(7)</span></div>
+    <article class="art">
+      <div class="prose">
+        <p class="meta">6 grudnia 2026 · wydanie 0.9 „Źdźbło” · 4 min czytania</p>
+        <h2 id="h-art">Wyszukiwarka wreszcie rozumie ogonki</h2>
+        <p>Do tej pory zapytanie „zolc” nie znajdowało wpisu „żółć”, a „Lodz” omijało „Łódź”. Od wydania 0.9 wyszukiwarka porównuje teksty po sprowadzeniu znaków do postaci podstawowej, więc znajdziesz jedno i drugie, niezależnie od tego, jak piszesz.</p>
+        <p>Zmiana dotyczy także filtrów w API: parametr <code>?q=</code> przyjmuje teraz oba zapisy. Szczegóły opisaliśmy w <a href="#">dokumentacji wyszukiwania</a>, razem z listą wyjątków.</p>
+        <h3>Co jeszcze się zmieniło</h3>
+        <ul>
+          <li>Przebiegi dłuższe niż 10 minut dostają znacznik postępu.</li>
+          <li>Agent może oznaczyć wpis jako „wymaga człowieka”.</li>
+          <li>Eksport dziennika do pliku tekstowego zachowuje numerację wierszy.</li>
+        </ul>
+        <blockquote>
+          <p>„Zażółć gęślą jaźń” przechodzi teraz przez cały potok bez jednego znaku zapytania.</p>
+          <footer>— z notatek wydania</footer>
+        </blockquote>
+        <p class="fine">Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</p>
+      </div>
+      <div class="art-side">
+        <figure class="code">
+          <figcaption class="win-t">normalizacja.js</figcaption>
+          <span class="win-r" aria-hidden="true">js</span>
+<pre><code><span class="ln"><span class="tk-c">// normalizacja zapytania przed porównaniem</span></span>
+<span class="ln"><span class="tk-k">const</span> <span class="tk-f">złóż</span> <span class="tk-p">=</span> <span class="tk-p">(</span>tekst<span class="tk-p">)</span> <span class="tk-p">=&gt;</span> tekst</span>
+<span class="ln">  <span class="tk-p">.</span><span class="tk-m">normalize</span><span class="tk-p">(</span><span class="tk-s">"NFD"</span><span class="tk-p">)</span></span>
+<span class="ln">  <span class="tk-p">.</span><span class="tk-m">replace</span><span class="tk-p">(</span><span class="tk-s">/[&#92;u0300-&#92;u036f]/g</span><span class="tk-p">,</span> <span class="tk-s">""</span><span class="tk-p">)</span></span>
+<span class="ln">  <span class="tk-p">.</span><span class="tk-m">replace</span><span class="tk-p">(</span><span class="tk-s">/ł/g</span><span class="tk-p">,</span> <span class="tk-s">"l"</span><span class="tk-p">)</span></span>
+<span class="ln">  <span class="tk-p">.</span><span class="tk-m">toLowerCase</span><span class="tk-p">();</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tk-f">złóż</span><span class="tk-p">(</span><span class="tk-s">"Zażółć gęślą jaźń"</span><span class="tk-p">);</span> <span class="tk-c">// → "zazolc gesla jazn"</span></span></code></pre>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ MAKIETA: PRZEBIEGI ============ -->
+  <section class="sec" id="przebiegi" aria-labelledby="h-app">
+    <h2 class="rule" id="h-app"><span>Makieta: Przebiegi</span><span class="rule-r">dane przykładowe</span></h2>
+
+    <div class="app">
+      <div class="app-top sunken">
+        <nav aria-label="Okruszki"><ol class="crumbs"><li><a href="#">Pracownia Źdźbło</a></li><li aria-current="page">Przebiegi</li></ol></nav>
+        <div class="search" role="search">
+          <span class="g" aria-hidden="true">/</span>
+          <label class="sr-only" for="app-q">Szukaj przebiegów</label>
+          <input id="app-q" type="search" placeholder="Szukaj…" autocomplete="off" spellcheck="false">
+          <span class="nowrap" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-cmd="new">Nowe zadanie <kbd>N</kbd></button>
+      </div>
+
+      <aside class="app-side" aria-label="Pracownia">
+        <button class="ws" type="button" data-cmd="ws">Pracownia Źdźbło <span class="g" aria-hidden="true">▾</span></button>
+        <nav class="side-nav" aria-label="Sekcje pracowni">
+          <a href="#">Skrzynka<span class="n">3<span class="sr-only"> nowe</span></span></a>
+          <a href="#">Zadania</a>
+          <a href="#" aria-current="page">Przebiegi</a>
+          <a href="#">Agenci</a>
+          <a href="#">Dziennik</a>
+          <a href="#">Ustawienia</a>
+        </nav>
+        <div class="side-user"><span class="ava" aria-hidden="true">ZŻ</span>Zofia Żak</div>
+      </aside>
+
+      <div class="app-main">
+        <div class="main-bar">
+          <div class="tabs" role="tablist" aria-label="Filtr przebiegów" id="run-tabs">
+            <button class="tab" role="tab" id="rt-all" aria-selected="true" aria-controls="runs-panel" data-f="all">Wszystkie<span class="n">6</span></button>
+            <button class="tab" role="tab" id="rt-run" aria-selected="false" aria-controls="runs-panel" data-f="run" tabindex="-1">W toku<span class="n">1</span></button>
+            <button class="tab" role="tab" id="rt-human" aria-selected="false" aria-controls="runs-panel" data-f="human" tabindex="-1">Wymagają człowieka<span class="n">2</span></button>
+            <button class="tab" role="tab" id="rt-done" aria-selected="false" aria-controls="runs-panel" data-f="done" tabindex="-1">Zakończone<span class="n">2</span></button>
+          </div>
+          <label class="sort"><span>Sortuj:</span><span class="sel"><select id="run-sort"><option value="new">najnowsze</option><option value="old">najstarsze</option><option value="id">wg ID</option></select></span></label>
+        </div>
+
+        <div class="tbl" id="runs-panel" role="tabpanel" aria-labelledby="rt-all">
+          <table class="runs" role="grid" aria-label="Przebiegi" aria-readonly="true">
+            <thead>
+              <tr><th class="gut"></th><th>ID</th><th>Zadanie</th><th>Wykonawca</th><th>Status</th><th>Postęp</th><th>Kiedy</th></tr>
+            </thead>
+            <tbody id="runs-body">
+              <tr data-id="GŻ-412" data-f="run" aria-selected="true" tabindex="0">
+                <td class="gut"></td><td class="c-id">GŻ-412</td><td class="c-task">Migracja bazy do Postgresa 17</td>
+                <td class="c-who"><span class="mute">agent ·</span> sójka-2</td>
+                <td class="c-st"><span class="st st-run"><span class="g" aria-hidden="true">●</span>W toku</span></td>
+                <td class="c-prog"><span class="cbar"><span aria-hidden="true">[<span class="f">██████</span><span class="e">▒▒▒▒</span>]</span> <span class="p">64%</span></span></td>
+                <td class="c-when">12 min temu</td>
+              </tr>
+              <tr data-id="GŻ-411" data-f="human" aria-selected="false" tabindex="-1">
+                <td class="gut"></td><td class="c-id">GŻ-411</td><td class="c-task">Przegląd PR: „obsługa ogonków w wyszukiwarce”</td>
+                <td class="c-who">Zofia Żak</td>
+                <td class="c-st"><span class="st st-rev"><span class="g" aria-hidden="true">◆</span>Do przeglądu</span></td>
+                <td class="c-prog nil"><span class="mute">—</span></td>
+                <td class="c-when">1 godz. temu</td>
+              </tr>
+              <tr data-id="GŻ-409" data-f="human" aria-selected="false" tabindex="-1">
+                <td class="gut"></td><td class="c-id">GŻ-409</td><td class="c-task">Nocny eksport faktur</td>
+                <td class="c-who"><span class="mute">agent ·</span> puchacz</td>
+                <td class="c-st"><span class="st st-err"><span class="g" aria-hidden="true">✕</span>Błąd</span></td>
+                <td class="c-prog nil"><span class="mute">—</span></td>
+                <td class="c-when">dziś, 03:12</td>
+              </tr>
+              <tr data-id="GŻ-408" data-f="done" aria-selected="false" tabindex="-1">
+                <td class="gut"></td><td class="c-id">GŻ-408</td><td class="c-task">Aktualizacja zależności (tydz. 49)</td>
+                <td class="c-who"><span class="mute">agent ·</span> sójka-1</td>
+                <td class="c-st"><span class="st st-ok"><span class="g" aria-hidden="true">✓</span>Gotowe</span></td>
+                <td class="c-prog"><span class="cbar"><span aria-hidden="true">[<span class="f">██████████</span>]</span> <span class="p">100%</span></span></td>
+                <td class="c-when">wczoraj</td>
+              </tr>
+              <tr data-id="GŻ-405" data-f="wait" aria-selected="false" tabindex="-1">
+                <td class="gut"></td><td class="c-id">GŻ-405</td><td class="c-task">Szkic ogłoszenia o przerwie technicznej</td>
+                <td class="c-who">Łukasz Dąb</td>
+                <td class="c-st"><span class="st st-wait"><span class="g" aria-hidden="true">○</span>Czeka</span></td>
+                <td class="c-prog nil"><span class="mute">—</span></td>
+                <td class="c-when">2 dni temu</td>
+              </tr>
+              <tr data-id="GŻ-398" data-f="done" aria-selected="false" tabindex="-1">
+                <td class="gut"></td><td class="c-id">GŻ-398</td><td class="c-task">Limit zapytań na /api/szukaj</td>
+                <td class="c-who"><span class="mute">agent ·</span> puchacz</td>
+                <td class="c-st"><span class="st st-warn"><span class="g" aria-hidden="true">!</span>Ostrzeżenie</span></td>
+                <td class="c-prog"><span class="cbar warn"><span aria-hidden="true">[<span class="f">████████</span><span class="e">▒▒</span>]</span> <span class="p">82% limitu</span></span></td>
+                <td class="c-when">3 dni temu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span id="runs-count">widoczne: 6</span>
+          <nav class="pager" aria-label="Strony przebiegów">
+            <button class="btn btn-icon btn-sm" type="button" data-page="-1" aria-label="Poprzednia strona" disabled>‹</button>
+            <span class="cnt" data-pager>1–6 z 48</span>
+            <button class="btn btn-icon btn-sm" type="button" data-page="1" aria-label="Następna strona">›</button>
+          </nav>
+        </div>
+
+        <section class="detail" aria-labelledby="d-head">
+          <h3 class="win-t" id="d-head">szczegóły · GŻ-412</h3>
+          <div>
+            <p class="d-title" id="d-name">Migracja bazy do Postgresa 17</p>
+            <dl class="kv">
+              <dt>status</dt><dd id="d-st"><span class="st st-run"><span class="g" aria-hidden="true">●</span>W toku</span></dd>
+              <dt>wykonawca</dt><dd id="d-who">agent · sójka-2</dd>
+              <dt>zlecił</dt><dd id="d-by">Łukasz Dąb</dd>
+              <dt>czas</dt><dd id="d-time" class="nowrap">00:12:47</dd>
+              <dt>postęp</dt><dd id="d-prog"><span class="cbar" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Postęp"><span aria-hidden="true">[<span class="f">██████</span><span class="e">▒▒▒▒</span>]</span> <span class="p">64%</span></span></dd>
+              <dt>tempo</dt><dd id="d-spark"><span class="spark" aria-hidden="true">▂▃▅▆▅▇▆▅</span> <span class="mute">tabel/min</span></dd>
+            </dl>
+            <div class="d-acts">
+              <button class="btn" type="button" id="b-pause">Wstrzymaj</button>
+              <button class="btn btn-danger" type="button" id="b-abort"><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+            </div>
+          </div>
+          <div>
+            <p class="sub">dziennik przebiegu</p>
+            <ol class="log" id="d-log">
+              <li><time>14:02:11</time><span class="k">start</span><span class="m">sójka-2 przejęła zadanie</span></li>
+              <li><time>14:02:40</time><span class="k">kopia</span><span class="m">zrzut bazy „faktury” (2,1 GB) <span class="ok">✓</span></span></li>
+              <li><time>14:06:03</time><span class="k">migracja</span><span class="m">38/59 tabel</span></li>
+              <li><time>14:09:55</time><span class="k warn">uwaga</span><span class="m">indeks „żądania_idx” przebudowany ręcznie</span></li>
+              <li><time>14:14:58</time><span class="k">migracja</span><span class="m">47/59 tabel …</span></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-status sunken">
+        <span class="mode">PRZEBIEGI</span>
+        <button class="hint" type="button" data-cmd="palette"><kbd>^K</kbd>polecenia</button>
+        <button class="hint" type="button" data-cmd="new"><kbd>N</kbd>nowe</button>
+        <span class="hint"><kbd>j/k</kbd>wiersz</span>
+        <button class="hint" type="button" data-cmd="search"><kbd>/</kbd>szukaj</button>
+        <button class="hint" type="button" data-cmd="palette"><kbd>?</kbd>pomoc</button>
+        <span class="right">sójka-2 ● w toku · 14:15</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARKUSZ KOMPONENTÓW ============ -->
+  <section class="sec" id="arkusz" aria-labelledby="h-sheet">
+    <h2 class="rule" id="h-sheet"><span>Arkusz komponentów</span><span class="rule-r">stany: spoczynek · hover · focus · wciśnięty · wyłączony</span></h2>
+    <div class="sheet">
+
+      <!-- 1. przyciski -->
+      <div class="win w-4">
+        <h3 class="win-t">przyciski</h3>
+        <div class="scroll-x">
+          <table class="matrix">
+            <thead><tr><th scope="col"><span class="sr-only">Rodzaj</span></th><th scope="col">spoczynek</th><th scope="col">hover</th><th scope="col">focus</th><th scope="col">wciśnięty</th><th scope="col">wyłączony</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">główny</th>
+                <td><button class="btn btn-primary" type="button">Zapisz</button></td>
+                <td><button class="btn btn-primary is-hover" type="button" tabindex="-1" aria-hidden="true">Zapisz</button></td>
+                <td><button class="btn btn-primary is-focus" type="button" tabindex="-1" aria-hidden="true">Zapisz</button></td>
+                <td><button class="btn btn-primary is-active" type="button" tabindex="-1" aria-hidden="true">Zapisz</button></td>
+                <td><button class="btn btn-primary" type="button" disabled>Zapisz</button></td></tr>
+              <tr><th scope="row">drugorzędny</th>
+                <td><button class="btn" type="button">Anuluj</button></td>
+                <td><button class="btn is-hover" type="button" tabindex="-1" aria-hidden="true">Anuluj</button></td>
+                <td><button class="btn is-focus" type="button" tabindex="-1" aria-hidden="true">Anuluj</button></td>
+                <td><button class="btn is-active" type="button" tabindex="-1" aria-hidden="true">Anuluj</button></td>
+                <td><button class="btn" type="button" disabled>Anuluj</button></td></tr>
+              <tr><th scope="row">ghost</th>
+                <td><button class="btn btn-ghost" type="button">Więcej</button></td>
+                <td><button class="btn btn-ghost is-hover" type="button" tabindex="-1" aria-hidden="true">Więcej</button></td>
+                <td><button class="btn btn-ghost is-focus" type="button" tabindex="-1" aria-hidden="true">Więcej</button></td>
+                <td><button class="btn btn-ghost is-active" type="button" tabindex="-1" aria-hidden="true">Więcej</button></td>
+                <td><button class="btn btn-ghost" type="button" disabled>Więcej</button></td></tr>
+              <tr><th scope="row">destrukcyjny</th>
+                <td><button class="btn btn-danger" type="button"><span class="g" aria-hidden="true">✕</span>Usuń</button></td>
+                <td><button class="btn btn-danger is-hover" type="button" tabindex="-1" aria-hidden="true"><span class="g">✕</span>Usuń</button></td>
+                <td><button class="btn btn-danger is-focus" type="button" tabindex="-1" aria-hidden="true"><span class="g">✕</span>Usuń</button></td>
+                <td><button class="btn btn-danger is-active" type="button" tabindex="-1" aria-hidden="true"><span class="g">✕</span>Usuń</button></td>
+                <td><button class="btn btn-danger" type="button" disabled><span class="g" aria-hidden="true">✕</span>Usuń</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub">rozmiary, kbd, glif</p>
+        <div class="row-g">
+          <button class="btn btn-primary" type="button">Załóż dziennik</button>
+          <button class="btn btn-primary btn-sm" type="button">Załóż dziennik</button>
+          <button class="btn" type="button" data-cmd="new">Nowe zadanie <kbd>N</kbd></button>
+          <button class="btn btn-icon" type="button" aria-label="Więcej akcji">…</button>
+          <button class="btn btn-icon btn-sm" type="button" aria-label="Odśwież">↻</button>
+          <button class="btn btn-ghost btn-icon" type="button" aria-label="Zamknij">×</button>
+        </div>
+      </div>
+
+      <!-- 4. zakładki i okruszki -->
+      <div class="win w-2">
+        <h3 class="win-t">zakładki · okruszki</h3>
+        <div class="tabs" role="tablist" aria-label="Widok zadania" id="demo-tabs">
+          <button class="tab" role="tab" id="dt-1" aria-selected="true" aria-controls="dp-1">Szczegóły</button>
+          <button class="tab" role="tab" id="dt-2" aria-selected="false" aria-controls="dp-2" tabindex="-1">Dziennik<span class="n">5</span></button>
+          <button class="tab" role="tab" id="dt-3" aria-selected="false" aria-controls="dp-3" tabindex="-1">Decyzje</button>
+          <button class="tab" role="tab" id="dt-4" aria-selected="false" tabindex="-1" disabled>Pliki</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="dp-1" aria-labelledby="dt-1" tabindex="0">GŻ-412 · agent · sójka-2 · 64%</div>
+        <div class="tabpanel" role="tabpanel" id="dp-2" aria-labelledby="dt-2" tabindex="0" hidden>5 wpisów, ostatni o 14:14:58.</div>
+        <div class="tabpanel" role="tabpanel" id="dp-3" aria-labelledby="dt-3" tabindex="0" hidden>Brak decyzji ludzi w tym przebiegu.</div>
+        <p class="sub">okruszki</p>
+        <nav aria-label="Okruszki, przykład"><ol class="crumbs"><li><a href="#">Pracownia Źdźbło</a></li><li><a href="#przebiegi">Przebiegi</a></li><li aria-current="page">GŻ-412</li></ol></nav>
+        <p class="sub">segmenty tekstowe</p>
+        <p class="legend"><span>aktywna: podkreślenie akcentem</span><span>wyłączona: wyciszona</span></p>
+      </div>
+
+      <!-- 2. pola -->
+      <div class="win w-3">
+        <h3 class="win-t">pola</h3>
+        <div class="form-g">
+          <div class="field">
+            <label for="f-name">Nazwa dziennika</label>
+            <input class="inp" id="f-name" type="text" placeholder="np. Pracownia Źdźbło" aria-describedby="f-name-h">
+            <p class="hint" id="f-name-h">Widoczna dla całej pracowni.</p>
+          </div>
+          <div class="field">
+            <label for="f-mail">Adres e-mail</label>
+            <input class="inp" id="f-mail" type="email" value="zofia@zdzblo" aria-invalid="true" aria-describedby="f-mail-e" autocomplete="off">
+            <p class="err" id="f-mail-e"><span aria-hidden="true">✕</span><span class="sr-only">Błąd:</span> To nie wygląda na pełny adres.</p>
+          </div>
+          <div class="field">
+            <label for="f-id">Identyfikator</label>
+            <input class="inp" id="f-id" type="text" value="GŻ-412" disabled aria-describedby="f-id-h">
+            <p class="hint" id="f-id-h">Nadawany automatycznie.</p>
+          </div>
+          <div class="field">
+            <label for="f-who">Wykonawca</label>
+            <span class="sel"><select class="inp" id="f-who"><option>Zofia Żak</option><option>Łukasz Dąb</option><option selected>agent · sójka-2</option><option>agent · puchacz</option></select></span>
+          </div>
+          <div class="field full">
+            <label for="f-desc">Opis zadania</label>
+            <textarea class="inp" id="f-desc" rows="3">Przenieś bazę „faktury” na Postgresa 17. Zrób kopię przed migracją.</textarea>
+          </div>
+          <div class="field full">
+            <label for="f-q">Szukaj w dzienniku</label>
+            <div class="search"><span class="g" aria-hidden="true">/</span><input id="f-q" type="search" placeholder="zolc, Lodz, GŻ-409…" autocomplete="off" spellcheck="false"><span class="nowrap" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. wybór -->
+      <div class="win w-3">
+        <h3 class="win-t">wybór</h3>
+        <div class="stack">
+          <div>
+            <label class="check"><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span>Powiadom mnie o błędach</span></label>
+            <p class="legend" aria-hidden="true"><span><b>[ ]</b>pusty</span><span><b>[x]</b>zaznaczony</span><span><b>[-]</b>częściowy</span></p>
+          </div>
+          <fieldset>
+            <legend>Kto może zlecać</legend>
+            <div class="choices">
+              <label class="radio"><input type="radio" name="kto" value="wszyscy" checked><span class="box" aria-hidden="true"></span><span>Wszyscy</span></label>
+              <label class="radio"><input type="radio" name="kto" value="ludzie"><span class="box" aria-hidden="true"></span><span>Tylko ludzie</span></label>
+              <label class="radio"><input type="radio" name="kto" value="wlasciciele"><span class="box" aria-hidden="true"></span><span>Tylko właściciele</span></label>
+            </div>
+          </fieldset>
+          <div>
+            <div class="sw-row"><button class="switch" type="button" role="switch" aria-checked="true" id="sw-agents"><span class="sw" aria-hidden="true"><span class="sw-v"></span></span></button><label for="sw-agents">Agenci mogą zamykać zadania</label></div>
+            <p class="legend" aria-hidden="true"><span><b>[ON ]</b>włączony</span><span><b>[OFF]</b>wyłączony</span></p>
+          </div>
+          <fieldset class="seg">
+            <legend>Zakres</legend>
+            <div class="seg-in">
+              <label><input type="radio" name="zakres" value="dzien"><span>Dzień</span></label>
+              <label><input type="radio" name="zakres" value="tydzien" checked><span>Tydzień</span></label>
+              <label><input type="radio" name="zakres" value="miesiac"><span>Miesiąc</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- 5. statusy i tagi -->
+      <div class="win w-2">
+        <h3 class="win-t">statusy · tagi</h3>
+        <p class="sub">tekstowe</p>
+        <div class="badges">
+          <span class="st st-run"><span class="g" aria-hidden="true">●</span>W toku</span>
+          <span class="st st-rev"><span class="g" aria-hidden="true">◆</span>Do przeglądu</span>
+          <span class="st st-err"><span class="g" aria-hidden="true">✕</span>Błąd</span>
+          <span class="st st-ok"><span class="g" aria-hidden="true">✓</span>Gotowe</span>
+          <span class="st st-wait"><span class="g" aria-hidden="true">○</span>Czeka</span>
+          <span class="st st-warn"><span class="g" aria-hidden="true">!</span>Ostrzeżenie</span>
+        </div>
+        <p class="sub">na negatywie zaznaczenia</p>
+        <div class="badges">
+          <span class="st st-run fill"><span class="g" aria-hidden="true">●</span>W toku</span>
+          <span class="st st-rev fill"><span class="g" aria-hidden="true">◆</span>Do przeglądu</span>
+          <span class="st st-err fill"><span class="g" aria-hidden="true">✕</span>Błąd</span>
+          <span class="st st-ok fill"><span class="g" aria-hidden="true">✓</span>Gotowe</span>
+          <span class="st st-wait fill"><span class="g" aria-hidden="true">○</span>Czeka</span>
+          <span class="st st-warn fill"><span class="g" aria-hidden="true">!</span>Ostrzeżenie</span>
+        </div>
+        <p class="sub">kategorie</p>
+        <div class="tags">
+          <span class="tag" style="--tg: var(--c-cyan)">baza</span>
+          <span class="tag" style="--tg: var(--c-violet)">wyszukiwarka</span>
+          <span class="tag" style="--tg: var(--c-orange)">faktury</span>
+          <span class="tag">zależności</span>
+        </div>
+      </div>
+
+      <!-- 6. komunikaty -->
+      <div class="win w-4">
+        <h3 class="win-t">komunikaty</h3>
+        <div class="alerts" id="alerts">
+          <div class="alert al-info"><span class="g" aria-hidden="true">i</span><p><span class="sr-only">Informacja: </span>Przebieg GŻ-412 trwa dłużej niż zwykle.</p><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Zamknij komunikat" data-dismiss>×</button></div>
+          <div class="alert al-ok"><span class="g" aria-hidden="true">✓</span><p><span class="sr-only">Sukces: </span>Zapisano zmiany w dzienniku.</p><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Zamknij komunikat" data-dismiss>×</button></div>
+          <div class="alert al-warn"><span class="g" aria-hidden="true">!</span><p><span class="sr-only">Ostrzeżenie: </span>Zostało 18% limitu zapytań.</p><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Zamknij komunikat" data-dismiss>×</button></div>
+          <div class="alert al-err"><span class="g" aria-hidden="true">✕</span><p><span class="sr-only">Błąd: </span>Nocny eksport faktur nie powiódł się: brak dostępu do katalogu.</p><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Zamknij komunikat" data-dismiss>×</button></div>
+        </div>
+        <p class="row-g" style="margin-top:10px" hidden id="alerts-back"><button class="btn btn-sm" type="button">Przywróć komunikaty</button></p>
+      </div>
+
+      <!-- 7. akcent vs błąd -->
+      <div class="win w-6">
+        <h3 class="win-t">akcent vs błąd</h3>
+        <div class="vs">
+          <div>
+            <h4><span class="sw-a" aria-hidden="true">&gt;</span> akcent: tu patrz, to jest aktywne</h4>
+            <ul>
+              <li><span>bieżący wiersz</span><span><span class="mark-demo" aria-hidden="true">&gt;</span> GŻ-412 Migracja bazy do Postgresa 17</span></li>
+              <li><span>aktywna zakładka</span><span><span class="tab-demo">W toku</span></span></li>
+              <li><span>fokus</span><span><span class="btn is-focus" aria-hidden="true">Wstrzymaj</span></span></li>
+              <li><span>odnośnik</span><span><a class="link-demo" href="#dziennik">dokumentacji wyszukiwania</a></span></li>
+              <li><span>zaznaczenie</span><span><span class="sel-demo">zaznaczony tekst</span></span></li>
+            </ul>
+            <p class="cap">Kolor bez glifu i bez słowa. Rysuje na zewnątrz albo pod spodem: obwódka 2px z odstępem, podkreślenie, znacznik &gt;. Tekst na wypełnieniu akcentem jest ciemny.</p>
+          </div>
+          <div>
+            <h4><span class="sw-d" aria-hidden="true">✕</span> błąd: coś trzeba naprawić</h4>
+            <ul>
+              <li><span>status</span><span><span class="st st-err"><span class="g" aria-hidden="true">✕</span>Błąd</span></span></li>
+              <li><span>pole</span><span><span class="inp-demo">zofia@zdzblo</span></span></li>
+              <li><span>komunikat</span><span class="err" style="margin:0"><span aria-hidden="true">✕</span> To nie wygląda na pełny adres.</span></li>
+              <li><span>akcja</span><span><button class="btn btn-danger btn-sm" type="button" data-open="dlg-abort"><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button></span></li>
+              <li><span>alert</span><span>ramka 1px w kolorze błędu, glif i słowo</span></li>
+            </ul>
+            <p class="cap">Czerwień palety, nigdy akcent. Zawsze z glifem ✕ albo ! i ze słowem. Rysuje wewnątrz: ramka 1px, przycisk tylko obrysowany, nigdy wypełniony.</p>
+          </div>
+        </div>
+        <p class="vs-cap"><b>Różnica:</b> akcent i błąd są blisko barwą, więc rozdziela je kształt. Akcent nie ma glifu, leży na zewnątrz elementu i znaczy „tu jesteś”. Błąd ma glif i słowo, siedzi w ramce elementu i znaczy „to wymaga naprawy”. Na palecie Monokai czerwień niemal zlewa się z akcentem; rozróżnienie nadal działa, bo nie opiera się na kolorze.</p>
+      </div>
+
+      <!-- 8. dialog -->
+      <div class="win w-3">
+        <h3 class="win-t">dialog</h3>
+        <div class="preview" inert aria-hidden="true">
+          <pre class="shade" data-shade></pre>
+          <div class="dlg-card">
+            <p class="win-t">potwierdź</p>
+            <p class="dlg-h">Przerwać przebieg GŻ-412?</p>
+            <p class="dlg-p">Migracja zatrzyma się na 47 z 59 tabel. Kopia bazy zostanie zachowana.</p>
+            <div class="dlg-act"><span class="btn">Anuluj</span><span class="btn btn-danger"><span class="g">✕</span>Przerwij przebieg</span></div>
+          </div>
+        </div>
+        <div class="row-g" style="margin-top:var(--row)">
+          <button class="btn" type="button" data-open="dlg-abort">Otwórz dialog</button>
+          <span class="mute">Esc zamyka, fokus wraca na przycisk.</span>
+        </div>
+      </div>
+
+      <!-- 9. paleta poleceń -->
+      <div class="win w-3">
+        <h3 class="win-t">paleta poleceń</h3>
+        <div class="preview" inert aria-hidden="true">
+          <pre class="shade" data-shade></pre>
+          <div class="pal-card">
+            <div class="pal-q"><span class="g">&gt;</span><span class="mute">Wpisz polecenie albo szukaj…</span></div>
+            <ul class="pal-list">
+              <li aria-selected="true"><span class="opt"><span>Nowe zadanie</span><span><kbd>N</kbd></span></span></li>
+              <li><span class="opt"><span>Przejdź do przebiegów</span><span><kbd>G</kbd><kbd>P</kbd></span></span></li>
+              <li><span class="opt"><span>Wstrzymaj GŻ-412</span><span></span></span></li>
+              <li><span class="opt"><span>Przełącz motyw</span><span><kbd>Ctrl</kbd><kbd>J</kbd></span></span></li>
+              <li><span class="opt"><span>Eksportuj dziennik…</span><span></span></span></li>
+            </ul>
+            <p class="pal-foot">↑↓ wybierz · ↵ wykonaj · Esc zamknij</p>
+          </div>
+        </div>
+        <div class="row-g" style="margin-top:var(--row)">
+          <button class="btn" type="button" data-cmd="palette">Otwórz paletę <kbd>Ctrl</kbd><kbd>K</kbd></button>
+          <span class="mute">Szuka bez ogonków: „wstrzymaj gz”.</span>
+        </div>
+      </div>
+
+      <!-- 10. postęp -->
+      <div class="win w-2">
+        <h3 class="win-t">postęp</h3>
+        <div class="bars">
+          <div>
+            <p class="lbl">pasek, 64%</p>
+            <span class="cbar smooth" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Migracja GŻ-412" data-smooth="64" data-cells="22"><span aria-hidden="true"><span class="p"> 64%</span>|<span class="t"><span class="f">██████████████▏</span>       </span>|<span class="p"> 38/59</span></span></span>
+          </div>
+          <div>
+            <p class="lbl">nieokreślony</p>
+            <span class="cbar" role="progressbar" aria-label="Wczytywanie dziennika"><span aria-hidden="true" id="indet">[<span class="f">▒▓██▓▒</span>                ]</span></span>
+          </div>
+          <div>
+            <p class="lbl">znakowy, w tabeli</p>
+            <div><span class="cbar"><span aria-hidden="true">[<span class="f">██████</span><span class="e">▒▒▒▒</span>]</span> <span class="p">64%</span></span></div>
+            <div><span class="cbar warn"><span aria-hidden="true">[<span class="f">████████</span><span class="e">▒▒</span>]</span> <span class="p">82% limitu</span></span></div>
+          </div>
+          <div>
+            <p class="lbl">wykres w wierszu</p>
+            <span class="spark" aria-hidden="true">▁▂▃▅▆▅▇▆▅▃</span> <span class="mute">tempo GŻ-412</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. pusty stan -->
+      <div class="win w-2">
+        <h3 class="win-t">pusty stan</h3>
+        <div class="vim">
+          <pre class="tl" aria-hidden="true">~
+~
+~
+~
+~
+~</pre>
+          <div class="ct">
+            <p>Żaden przebieg nie wymaga teraz człowieka.</p>
+            <button class="btn btn-sm" type="button" data-cmd="showall">Pokaż wszystkie</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. tooltip, kbd, menu, paginacja -->
+      <div class="win w-2">
+        <h3 class="win-t">tooltip · kbd · menu · strony</h3>
+        <p class="sub">tooltip</p>
+        <div class="row-g">
+          <span class="tipw"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="tip-1">12 min temu</button><span class="tip" role="tooltip" id="tip-1">6 grudnia 2026, 14:02:11</span></span>
+          <span class="tip static" aria-hidden="true">6 grudnia 2026, 14:02:11</span>
+        </div>
+        <p class="sub">kbd</p>
+        <p class="row-g"><span><kbd>Ctrl</kbd><kbd>K</kbd> paleta</span><span><kbd>G</kbd><kbd>P</kbd> przebiegi</span><span><kbd>Esc</kbd> zamknij</span></p>
+        <p class="sub">menu rozwijane</p>
+        <div class="menu-wrap">
+          <button class="btn btn-sm" type="button" id="m-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="m-list">Akcje <span aria-hidden="true">▾</span></button>
+          <ul class="menu" role="menu" id="m-list" aria-labelledby="m-btn" hidden>
+            <li role="none"><button role="menuitem" type="button" tabindex="-1" data-cmd="pause">Wstrzymaj</button></li>
+            <li role="none"><button role="menuitem" type="button" tabindex="-1" data-cmd="dup">Powiel</button></li>
+            <li role="none"><button role="menuitem" type="button" tabindex="-1" data-cmd="copy">Kopiuj odnośnik</button></li>
+            <li role="separator" class="sep"></li>
+            <li role="none"><button role="menuitem" type="button" tabindex="-1" class="danger" data-cmd="del"><span><span aria-hidden="true">✕</span> Usuń zadanie</span></button></li>
+          </ul>
+        </div>
+        <div class="menu static" aria-hidden="true" inert>
+          <span class="mi">Wstrzymaj</span>
+          <span class="mi is-hover">Powiel</span>
+          <span class="mi">Kopiuj odnośnik</span>
+          <span class="sep" style="display:block"></span>
+          <span class="mi danger">✕ Usuń zadanie</span>
+        </div>
+        <p class="sub">paginacja</p>
+        <nav class="pager" aria-label="Strony, przykład">
+          <button class="btn btn-icon btn-sm" type="button" data-page="-1" aria-label="Poprzednia strona" disabled>‹</button>
+          <span class="cnt" data-pager aria-live="polite">1–6 z 48</span>
+          <button class="btn btn-icon btn-sm" type="button" data-page="1" aria-label="Następna strona">›</button>
+        </nav>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TOKENY ============ -->
+  <section class="sec" id="tokeny" aria-labelledby="h-tok">
+    <h2 class="rule" id="h-tok"><span>Tokeny wariantu</span><span class="rule-r">motyw: <span data-theme-name>ciemny</span> · paleta: <span data-pal-name>baba</span></span></h2>
+    <div class="tok">
+
+      <div class="win w-6">
+        <h3 class="win-t">neutralne</h3>
+        <span class="win-r opt" aria-hidden="true">ciepła szarość · Baba Is Dark (Warm)</span>
+        <div class="swl">
+          <div class="swc"><span class="chip" style="background:var(--surface-2)"></span><code>--surface-2</code><span class="hex" data-var="--surface-2"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--bg)"></span><code>--bg</code><span class="hex" data-var="--bg"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--surface)"></span><code>--surface</code><span class="hex" data-var="--surface"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--hover)"></span><code>--hover</code><span class="hex" data-var="--hover"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--line)"></span><code>--line</code><span class="hex" data-var="--line"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--line-strong)"></span><code>--line-strong</code><span class="hex" data-var="--line-strong"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--mute)"></span><code>--mute</code><span class="hex" data-var="--mute"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--ink-2)"></span><code>--ink-2</code><span class="hex" data-var="--ink-2"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--ink)"></span><code>--ink</code><span class="hex" data-var="--ink"></span></div>
+        </div>
+        <p class="sub">kontrast tekstu: AA, min. 4,5:1</p>
+        <p class="legend"><span><b>--mute</b>na --bg 5,6 / 5,2 (ciemny / jasny)</span><span><b>--c-*</b>tylko na --bg i --hover; na paskach --surface-2 tekst to --ink-2</span></p>
+      </div>
+
+      <div class="win w-6">
+        <h3 class="win-t">akcent</h3>
+        <div class="ramp">
+          <div><span class="chip" style="background:var(--accent-100)"></span><span>100</span><span class="hex" data-var="--accent-100"></span></div>
+          <div><span class="chip" style="background:var(--accent-200)"></span><span>200</span><span class="hex" data-var="--accent-200"></span></div>
+          <div><span class="chip" style="background:var(--accent-300)"></span><span>300</span><span class="hex" data-var="--accent-300"></span></div>
+          <div><span class="chip" style="background:var(--accent-400)"></span><span>400</span><span class="hex" data-var="--accent-400"></span></div>
+          <div><span class="chip" style="background:var(--accent-500)"></span><span class="b">500</span><span class="hex" data-var="--accent-500"></span></div>
+          <div><span class="chip" style="background:var(--accent-600)"></span><span>600</span><span class="hex" data-var="--accent-600"></span></div>
+          <div><span class="chip" style="background:var(--accent-700)"></span><span>700</span><span class="hex" data-var="--accent-700"></span></div>
+          <div><span class="chip" style="background:var(--accent-800)"></span><span>800</span><span class="hex" data-var="--accent-800"></span></div>
+          <div><span class="chip" style="background:var(--accent-900)"></span><span>900</span><span class="hex" data-var="--accent-900"></span></div>
+        </div>
+        <p class="sub">role akcentu</p>
+        <div class="swl">
+          <div class="swc"><span class="chip" style="background:var(--accent)"></span><code>--accent</code><span class="hex" data-var="--accent"></span></div>
+          <div class="swc"><span class="chip" style="background:var(--focus)"></span><code>--focus</code><span class="hex" data-var="--focus"></span></div>
+          <div class="swc"><span class="b" style="color:var(--accent-text)">&gt; Aa</span><code>--accent-text</code><span class="hex" data-var="--accent-text"></span></div>
+          <div class="swc"><span class="b" style="background:var(--accent);color:var(--on-accent);padding:0 .5ch">Aa</span><code>--on-accent</code><span class="hex" data-var="--on-accent"></span></div>
+        </div>
+      </div>
+
+      <div class="win w-6">
+        <h3 class="win-t">kolory rozszerzone</h3>
+        <span class="win-r opt" aria-hidden="true">tekst · wypełnienie · soft</span>
+        <div class="xc">
+          <span class="h">kolor</span><span class="h">tekst --c-*</span><span class="h">-fill + --on-fill</span><span class="h">-soft + --ink</span>
+          <div style="display:contents;--x:var(--c-red);--x-fill:var(--c-red-fill);--x-soft:var(--c-red-soft)"><span>red</span><span class="t">✕ żółć</span><span class="f">✕ żółć</span><span class="s">✕ żółć</span></div>
+          <div style="display:contents;--x:var(--c-orange);--x-fill:var(--c-orange-fill);--x-soft:var(--c-orange-soft)"><span>orange</span><span class="t">żółć</span><span class="f">żółć</span><span class="s">żółć</span></div>
+          <div style="display:contents;--x:var(--c-yellow);--x-fill:var(--c-yellow-fill);--x-soft:var(--c-yellow-soft)"><span>yellow</span><span class="t">! żółć</span><span class="f">! żółć</span><span class="s">! żółć</span></div>
+          <div style="display:contents;--x:var(--c-green);--x-fill:var(--c-green-fill);--x-soft:var(--c-green-soft)"><span>green</span><span class="t">✓ żółć</span><span class="f">✓ żółć</span><span class="s">✓ żółć</span></div>
+          <div style="display:contents;--x:var(--c-cyan);--x-fill:var(--c-cyan-fill);--x-soft:var(--c-cyan-soft)"><span>cyan</span><span class="t">żółć</span><span class="f">żółć</span><span class="s">żółć</span></div>
+          <div style="display:contents;--x:var(--c-blue);--x-fill:var(--c-blue-fill);--x-soft:var(--c-blue-soft)"><span>blue</span><span class="t">● żółć</span><span class="f">● żółć</span><span class="s">● żółć</span></div>
+          <div style="display:contents;--x:var(--c-violet);--x-fill:var(--c-violet-fill);--x-soft:var(--c-violet-soft)"><span>violet</span><span class="t">◆ żółć</span><span class="f">◆ żółć</span><span class="s">◆ żółć</span></div>
+        </div>
+        <p class="sub">role</p>
+        <p class="legend"><span><b>--ok</b>green</span><span><b>--warn</b>yellow</span><span><b>--danger</b>red</span><span><b>--info</b>blue</span><span><b>kategorie, składnia</b>orange · cyan · violet</span></p>
+      </div>
+
+      <div class="win">
+        <h3 class="win-t">skala pisma</h3>
+        <span class="win-r opt" aria-hidden="true">JetBrains Mono</span>
+        <div class="ts"><p class="spec"><b>D70</b> 70/70 · 800</p><p class="smp" style="font-size:70px;line-height:70px;font-weight:800;letter-spacing:-.02em">Źdźbło.</p></div>
+        <div class="ts"><p class="spec"><b>D56</b> 56/56 · 800</p><p class="smp" style="font-size:56px;line-height:56px;font-weight:800;letter-spacing:-.02em">Gżegżółka</p></div>
+        <div class="ts"><p class="spec"><b>D42</b> 42/42 · 800 · h1 tel.</p><p class="smp" style="font-size:42px;line-height:42px;font-weight:800;letter-spacing:-.02em">Łódź, żółć</p></div>
+        <div class="ts"><p class="spec"><b>T28</b> 28/30 · 800</p><p class="smp" style="font-size:28px;line-height:30px;font-weight:800;letter-spacing:-.01em">Zażółć gęślą jaźń</p></div>
+        <div class="ts"><p class="spec"><b>S14</b> 14/20 · 800 · wersaliki</p><p class="smp" style="font-weight:800;text-transform:uppercase">Co jeszcze się zmieniło</p></div>
+        <div class="ts"><p class="spec"><b>L14</b> 14/20 · 700 · etykieta</p><p class="smp b">Nazwa dziennika · sójka-2</p></div>
+        <div class="ts"><p class="spec"><b>B14</b> 14/20 · 400 · tekst</p><p class="smp">Pchnąć w tę łódź jeża lub ośm skrzyń fig.</p></div>
+        <div class="ts"><p class="spec"><b>M14</b> 14/20 · wyciszony</p><p class="smp mute">6 grudnia 2026 · 4 min czytania</p></div>
+        <div class="ts"><p class="spec"><b>N14</b> 14/20 · negatyw</p><p class="smp"><span class="mode">PRZEBIEGI</span></p></div>
+      </div>
+
+      <div class="win">
+        <h3 class="win-t">odstępy · radius · linie</h3>
+        <div class="sp">
+          <span>1ch</span><span><span class="bar" style="width:1ch"></span></span>
+          <span>2ch</span><span><span class="bar" style="width:2ch"></span></span>
+          <span>4ch</span><span><span class="bar" style="width:4ch"></span></span>
+          <span>1 wiersz</span><span><span class="bar" style="width:20px"></span></span>
+          <span>2 wiersze</span><span><span class="bar" style="width:40px"></span></span>
+          <span>3 wiersze</span><span><span class="bar" style="width:60px"></span></span>
+        </div>
+        <p class="legend" style="margin-top:6px"><span>poziomo w ch (8,4 px przy 14 px), pionowo w wierszach 20 px</span></p>
+        <p class="sub">radius</p>
+        <p><span class="b">0</span> <span class="mute">wszędzie; kształt niosą nawiasy i ramki</span></p>
+        <p class="sub">linie</p>
+        <div class="sp">
+          <span>1px</span><span><span class="bar" style="height:1px;background:var(--line)"></span> <span class="d">--line · podział wierszy</span></span>
+          <span>1px</span><span><span class="bar" style="height:1px;background:var(--line-strong)"></span> <span class="d">--line-strong · ramka okna, pole</span></span>
+          <span>3px</span><span><span class="bar" style="height:0;border-top:3px double var(--line-strong);background:none"></span> <span class="d">sekcja strony</span></span>
+          <span>2px</span><span><span class="bar" style="height:2px;background:var(--accent)"></span> <span class="d">akcent · fokus, aktywna zakładka</span></span>
+        </div>
+        <p class="sub">kontrolki</p>
+        <p class="legend"><span><b>30px</b>przycisk, pole</span><span><b>22px</b>mały przycisk, wiersz menu</span></p>
+      </div>
+
+      <div class="win w-6">
+        <h3 class="win-t">karta wariantu · C · Terminal</h3>
+        <dl class="card">
+          <dt>krój</dt><dd>JetBrains Mono 400 / 500 / 700 / 800. Jeden krój do wszystkiego; hierarchię niesie waga, wersaliki, negatyw i wielokrotności stopnia 14 px.</dd>
+          <dt>geometria</dt><dd>Siatka znaków: poziomo ch, pionowo wiersz 20 px. Radius 0. Okna z tytułem wciętym w ramkę, sekcje pod podwójną linią.</dd>
+          <dt>gęstość</dt><dd>Wysoka: wiersze 20 px, kontrolki 22–30 px, dużo informacji na ekranie, oddech między oknami.</dd>
+          <dt>rola ASCII</dt><dd>Struktura: ramki, nawiasy przycisków, [x] (•) [ON ], paski █▒, tyldy pustego bufora. Do tego jeden ślad proceduralny w hero.</dd>
+          <dt>temp. szarości</dt><dd>Ciepła (Baba Is Dark, Warm): grafit z brązem w ciemnym, papier w jasnym.</dd>
+          <dt>dobre do…</dt><dd>Aplikacji Gżegżółki, narzędzi dla programistów, dzienników zmian i dokumentacji.</dd>
+          <dt>ryzyko…</dt><dd>Mono zajmuje ok. 20% więcej miejsca i męczy w długim marketingu; łatwo zjechać w kliszę „hakera”; ramki zależą od fontu ze znakami rysunkowymi.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <pre class="foot-trail" id="foot-trail" aria-hidden="true"></pre>
+    <div class="foot-row">
+      <span class="mk">gżegżółka</span>
+      <span>Pracownia Źdźbło, Gdańsk</span>
+      <nav aria-label="Stopka"><a href="#">Dokumentacja</a><a href="#dziennik">Dziennik zmian</a><a href="#">Stan usług</a></nav>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- dialog potwierdzenia -->
+<dialog class="dlg" id="dlg-abort" aria-labelledby="dlg-abort-h" aria-describedby="dlg-abort-p">
+  <form method="dialog">
+    <p class="win-t" aria-hidden="true">potwierdź</p>
+    <h2 class="dlg-h" id="dlg-abort-h">Przerwać przebieg GŻ-412?</h2>
+    <p class="dlg-p" id="dlg-abort-p">Migracja zatrzyma się na 47 z 59 tabel. Kopia bazy zostanie zachowana.</p>
+    <div class="dlg-act">
+      <button class="btn" value="cancel" autofocus>Anuluj</button>
+      <button class="btn btn-danger" value="confirm"><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- paleta poleceń -->
+<dialog class="dlg pal" id="palette" aria-label="Paleta poleceń">
+  <div class="pal-q">
+    <span class="g" aria-hidden="true">&gt;</span>
+    <label class="sr-only" for="pal-q">Polecenie</label>
+    <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" placeholder="Wpisz polecenie albo szukaj…" autocomplete="off" spellcheck="false">
+  </div>
+  <ul class="pal-list" id="pal-list" role="listbox" aria-label="Polecenia"></ul>
+  <p class="pal-foot" aria-hidden="true">↑↓ wybierz · ↵ wykonaj · Esc zamknij</p>
+</dialog>
+
+<p class="msgline" id="msgline" aria-hidden="true" hidden></p>
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ta sama normalizacja co w artykule: wyszukiwanie bez ogonków */
+  var COMB = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+  function fold(s) { return s.normalize('NFD').replace(COMB, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase(); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function charW(el) {
+    var p = document.createElement('span');
+    p.textContent = '0000000000';
+    p.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0';
+    el.appendChild(p);
+    var w = p.getBoundingClientRect().width / 10;
+    el.removeChild(p);
+    return w || 8.4;
+  }
+  /* animacja: tylko na ekranie, w widocznej karcie i bez prefers-reduced-motion */
+  function animator(el, tick, ms) {
+    var timer = 0, visible = false;
+    function sync() {
+      var go = visible && !reduceMQ.matches && !document.hidden;
+      if (go && !timer) timer = setInterval(tick, ms);
+      else if (!go && timer) { clearInterval(timer); timer = 0; }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; sync(); }).observe(el);
+    }
+    document.addEventListener('visibilitychange', sync);
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', sync);
+    return sync;
+  }
+
+  /* ---------- linia komunikatów ---------- */
+  var msgEl = $('#msgline'), liveEl = $('#live'), msgT = 0;
+  function say(text) {
+    msgEl.textContent = text;
+    msgEl.hidden = false;
+    liveEl.textContent = '';
+    setTimeout(function () { liveEl.textContent = text; }, 40);
+    clearTimeout(msgT);
+    msgT = setTimeout(function () { msgEl.hidden = true; }, 4200);
+  }
+
+  /* ---------- hero: ślad przebiegu ----------
+     Wędrowiec idzie w prawo (czas), skręca w pionie. Świeży ślad ma gęste znaki,
+     starszy rzednie do „:”, a ślady poprzednich przebiegów zostają jako „.”. */
+  var resizers = [];
+  (function () {
+    var pre = $('#trace');
+    if (!pre) return;
+    var tEl = $('#trace-t'), kEl = $('#trace-k'), rEl = $('#trace-r');
+    var RAMP = [['@', 'h'], ['%', 'a'], ['#', 'a'], ['#', 'a'], ['*', 'w'], ['*', 'w'], ['+', 'w'], ['+', 'c'], ['=', 'c'], ['=', 'c'], ['=', 'c'], ['-', 'c'], ['-', 'd'], ['-', 'd'], ['-', 'd']];
+    var KEEP = 4;
+    var cols = 0, rows = 0, last, run, step, runId, x, y, vy, rng;
+
+    function mark() { var i = y * cols + x; last[i] = step; run[i] = runId; }
+    function advance() {
+      step++;
+      var r = rng();
+      if (vy !== 0 && r < 0.42) { y += vy; }
+      else if (r < 0.66) { x++; vy = 0; }
+      else { vy = rng() < 0.5 ? -1 : 1; y += vy; }
+      if (y < 0) { y = 1; vy = 1; } else if (y >= rows) { y = rows - 2; vy = -1; }
+      if (x >= cols) { runId++; x = 0; y = Math.floor(rng() * rows); vy = 0; }
+      mark();
+    }
+    function cell(i) {
+      if (last[i] < 0) return null;
+      var rid = run[i];
+      if (rid === runId) { var age = step - last[i]; return age < RAMP.length ? RAMP[age] : [':', 'd']; }
+      if (rid === runId - 1) return ['.', 'd'];
+      if (rid >= runId - KEEP) return ['.', 'o'];
+      return null;
+    }
+    function flush(buf, cls) { return !buf ? '' : (cls ? '<span class="' + cls + '">' + buf + '</span>' : buf); }
+    function render() {
+      var out = '';
+      for (var r = 0; r < rows; r++) {
+        var cls = '', buf = '';
+        for (var c = 0; c < cols; c++) {
+          var v = cell(r * cols + c), ch = v ? v[0] : ' ', k = v ? v[1] : '';
+          if (k !== cls) { out += flush(buf, cls); buf = ''; cls = k; }
+          buf += ch;
+        }
+        out += flush(buf, cls) + (r < rows - 1 ? '\n' : '');
+      }
+      pre.innerHTML = out;
+      var s = step * 2;
+      tEl.textContent = 't+' + pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+      kEl.textContent = ('000' + (step % 10000)).slice(-4);
+      rEl.textContent = String(runId + 1);
+    }
+    function reset(force) {
+      var nc = Math.max(16, Math.floor(pre.clientWidth / charW(pre)));
+      var nr = window.innerWidth < 700 ? 10 : 12;
+      if (!force && nc === cols && nr === rows) return;
+      cols = nc; rows = nr;
+      last = new Int32Array(cols * rows).fill(-1);
+      run = new Int32Array(cols * rows).fill(-1);
+      rng = mulberry(412);
+      step = 0; runId = 0; x = 0; y = Math.floor(rows / 2); vy = 0;
+      mark();
+      /* statyczna pierwsza klatka: kilka przebiegów już za nami */
+      var target = Math.floor(cols * 0.62);
+      while (!(runId >= 3 && x >= target) && step < 20000) advance();
+      render();
+    }
+    reset(true);
+    resizers.push(function () { reset(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reset(true); });
+    animator(pre, function () { advance(); render(); }, 140)();
+  })();
+
+  /* ---------- pasek nieokreślony ---------- */
+  (function () {
+    var el = $('#indet');
+    if (!el) return;
+    var W = 22, SEG = '▒▓██▓▒', pos = 0, dir = 1;
+    function draw() { el.innerHTML = '[' + ' '.repeat(pos) + '<span class="f">' + SEG + '</span>' + ' '.repeat(W - SEG.length - pos) + ']'; }
+    function tick() { pos += dir; if (pos <= 0 || pos >= W - SEG.length) dir = -dir; draw(); }
+    draw();
+    animator(el, tick, 70)();
+  })();
+
+  /* ---------- tło podglądów: ░ ---------- */
+  function fillShade() {
+    $$('[data-shade]').forEach(function (pre) {
+      var box = pre.parentNode.getBoundingClientRect();
+      var c = Math.ceil(box.width / charW(pre)) + 1, r = Math.ceil(box.height / 14) + 1;
+      var line = '░'.repeat(c), out = [];
+      for (var i = 0; i < r; i++) out.push(line);
+      pre.textContent = out.join('\n');
+    });
+  }
+  fillShade();
+  resizers.push(fillShade);
+
+  /* ---------- stopka: ślad z rampy znaków ---------- */
+  (function () {
+    var pre = $('#foot-trail');
+    if (!pre) return;
+    function draw() {
+      var cols = Math.max(10, Math.floor(pre.clientWidth / charW(pre)));
+      var rng = mulberry(2026), ramp = ' .:-=+*#%@', out = '';
+      for (var i = 0; i < cols; i++) {
+        var t = i / (cols - 1), ch, k;
+        if (i === cols - 1) { ch = '@'; k = 'a'; }
+        else if (rng() > 0.18 + 0.75 * t) { ch = ' '; k = ''; }
+        else {
+          var idx = Math.min(8, Math.max(1, Math.round(Math.pow(t, 1.8) * 8 + (rng() - 0.5) * 1.6)));
+          ch = ramp[idx]; k = idx <= 2 ? 'o' : idx <= 5 ? '' : 'w';
+        }
+        out += k ? '<span class="' + k + '">' + ch + '</span>' : ch;
+      }
+      pre.innerHTML = out;
+    }
+    draw();
+    resizers.push(draw);
+  })();
+
+  if ('ResizeObserver' in window) {
+    var rq = 0, lastW = 0;
+    new ResizeObserver(function () {
+      var w = root.clientWidth;
+      if (w === lastW) return;
+      lastW = w;
+      cancelAnimationFrame(rq);
+      rq = requestAnimationFrame(function () { resizers.forEach(function (f) { f(); }); });
+    }).observe(document.body);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fillShade);
+
+  /* ---------- zakładki ---------- */
+  function initTabs(list, onChange) {
+    var tabs = $$('[role="tab"]', list);
+    function activate(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        if (!onChange) { var p = x.getAttribute('aria-controls'), pe = p && document.getElementById(p); if (pe) pe.hidden = !on; }
+      });
+      if (focus) t.focus();
+      if (onChange) onChange(t);
+    }
+    list.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t && !t.disabled) activate(t); });
+    list.addEventListener('keydown', function (e) {
+      var en = tabs.filter(function (x) { return !x.disabled; }), i = en.indexOf(document.activeElement), n;
+      if (i < 0) return;
+      if (e.key === 'ArrowRight') n = en[(i + 1) % en.length];
+      else if (e.key === 'ArrowLeft') n = en[(i - 1 + en.length) % en.length];
+      else if (e.key === 'Home') n = en[0];
+      else if (e.key === 'End') n = en[en.length - 1];
+      else return;
+      e.preventDefault();
+      activate(n, true);
+    });
+    return activate;
+  }
+  initTabs($('#demo-tabs'));
+
+  /* ---------- makieta: przebiegi ---------- */
+  var DATA = {
+    'GŻ-412': { st: 'run', who: 'agent · sójka-2', by: 'Łukasz Dąb', time: '00:12:47', pct: 64, spark: '▂▃▅▆▅▇▆▅',
+      log: [['14:02:11', 'start', 'sójka-2 przejęła zadanie'], ['14:02:40', 'kopia', 'zrzut bazy „faktury” (2,1 GB) ✓'], ['14:06:03', 'migracja', '38/59 tabel'], ['14:09:55', 'uwaga', 'indeks „żądania_idx” przebudowany ręcznie'], ['14:14:58', 'migracja', '47/59 tabel …']] },
+    'GŻ-411': { st: 'rev', who: 'Zofia Żak', by: 'agent · sójka-1', time: '—', pct: null,
+      log: [['13:20:04', 'zgłoszenie', 'sójka-1 otworzyła PR'], ['13:21:10', 'przegląd', 'czeka na Zofię Żak']] },
+    'GŻ-409': { st: 'err', who: 'agent · puchacz', by: 'Zofia Żak', time: '00:00:41', pct: null,
+      log: [['03:11:31', 'start', 'puchacz przejął zadanie'], ['03:12:12', 'błąd', 'brak dostępu do katalogu']] },
+    'GŻ-408': { st: 'ok', who: 'agent · sójka-1', by: 'Łukasz Dąb', time: '00:06:05', pct: 100,
+      log: [['16:40:09', 'start', 'sójka-1 przejęła zadanie'], ['16:46:14', 'gotowe', 'zależności zaktualizowane ✓']] },
+    'GŻ-405': { st: 'wait', who: 'Łukasz Dąb', by: 'Zofia Żak', time: '—', pct: null,
+      log: [['10:02:00', 'zlecone', 'czeka w kolejce']] },
+    'GŻ-398': { st: 'warn', who: 'agent · puchacz', by: 'Zofia Żak', time: '00:03:22', pct: 82, unit: 'limitu',
+      log: [['09:30:00', 'pomiar', '82% limitu zapytań'], ['09:30:02', 'uwaga', 'przekroczony próg 80%']] }
+  };
+  var body = $('#runs-body'), rows = $$('tr[data-id]', body);
+  var pauseBtn = $('#b-pause'), abortBtn = $('#b-abort'), paused = false;
+  var filter = 'all', query = '';
+  var emptyRow = document.createElement('tr');
+  emptyRow.className = 'empty';
+  emptyRow.hidden = true;
+  emptyRow.innerHTML = '<td colspan="7"></td>';
+  body.appendChild(emptyRow);
+
+  function barHTML(p, unit, warn, role) {
+    var f = Math.round(p / 10);
+    return '<span class="cbar' + (warn ? ' warn' : '') + '"' +
+      (role ? ' role="progressbar" aria-valuenow="' + p + '" aria-valuemin="0" aria-valuemax="100" aria-label="Postęp"' : '') + '>' +
+      '<span aria-hidden="true">[<span class="f">' + '█'.repeat(f) + '</span><span class="e">' + '▒'.repeat(10 - f) + '</span>]</span> ' +
+      '<span class="p">' + p + '%' + (unit ? ' ' + unit : '') + '</span></span>';
+  }
+  function current() { return rows.filter(function (r) { return r.getAttribute('aria-selected') === 'true'; })[0]; }
+  function visibleRows() { return $('tr[data-id]', body).filter(function (r) { return !r.hidden; }); }
+  function renderDetail(tr) {
+    var id = tr.dataset.id, d = DATA[id];
+    if (!d) return;
+    $('#d-head').textContent = 'szczegóły · ' + id;
+    $('#d-name').textContent = $('.c-task', tr).textContent;
+    $('#d-st').innerHTML = $('.c-st', tr).innerHTML;
+    $('#d-who').textContent = d.who;
+    $('#d-by').textContent = d.by;
+    $('#d-time').textContent = d.time;
+    $('#d-prog').innerHTML = d.pct == null ? '<span class="mute">—</span>' : barHTML(d.pct, d.unit, d.st === 'warn', true);
+    $('#d-spark').innerHTML = d.spark ? '<span class="spark" aria-hidden="true">' + d.spark + '</span> <span class="mute">tabel/min</span>' : '<span class="mute">—</span>';
+    $('#d-log').innerHTML = d.log.map(function (l) {
+      var k = l[1] === 'uwaga' ? ' warn' : l[1] === 'błąd' ? ' bad' : '';
+      return '<li><time>' + l[0] + '</time><span class="k' + k + '">' + l[1] + '</span><span class="m">' + l[2].replace(' ✓', ' <span class="ok">✓</span>') + '</span></li>';
+    }).join('');
+    var running = d.st === 'run';
+    pauseBtn.disabled = !running;
+    abortBtn.disabled = !running;
+    pauseBtn.textContent = running && paused ? 'Wznów' : 'Wstrzymaj';
+  }
+  function select(tr, focus) {
+    rows.forEach(function (r) { var on = r === tr; r.setAttribute('aria-selected', on ? 'true' : 'false'); r.tabIndex = on ? 0 : -1; });
+    renderDetail(tr);
+    if (focus) tr.focus();
+  }
+  function applyFilter() {
+    var q = fold(query.trim()), shown = 0;
+    rows.forEach(function (r) {
+      var okF = filter === 'all' || r.dataset.f === filter;
+      var okQ = !q || fold(r.textContent).indexOf(q) >= 0;
+      r.hidden = !(okF && okQ);
+      if (!r.hidden) shown++;
+    });
+    emptyRow.hidden = shown > 0;
+    if (!shown) emptyRow.firstChild.textContent = q ? 'Brak wyników dla „' + query.trim() + '”.' : 'Żaden przebieg nie wymaga teraz człowieka.';
+    $('#runs-count').textContent = 'widoczne: ' + shown;
+    var sel = current(), target = sel && !sel.hidden ? sel : visibleRows()[0];
+    rows.forEach(function (r) { r.tabIndex = r === target ? 0 : -1; });
+  }
+  body.addEventListener('click', function (e) { var tr = e.target.closest('tr[data-id]'); if (tr) select(tr, false); });
+  body.addEventListener('keydown', function (e) {
+    var tr = e.target.closest('tr[data-id]');
+    if (!tr || e.ctrlKey || e.metaKey || e.altKey) return;
+    var vis = visibleRows(), i = vis.indexOf(tr), n = null;
+    switch (e.key) {
+      case 'ArrowDown': case 'j': n = vis[Math.min(vis.length - 1, i + 1)]; break;
+      case 'ArrowUp': case 'k': n = vis[Math.max(0, i - 1)]; break;
+      case 'Home': n = vis[0]; break;
+      case 'End': n = vis[vis.length - 1]; break;
+      case 'Enter': case ' ': n = tr; break;
+      default: return;
+    }
+    e.preventDefault();
+    if (n) select(n, true);
+  });
+  var runPanel = $('#runs-panel');
+  var activateRunTab = initTabs($('#run-tabs'), function (t) {
+    filter = t.dataset.f;
+    runPanel.setAttribute('aria-labelledby', t.id);
+    applyFilter();
+  });
+  $('#run-sort').addEventListener('change', function () {
+    var v = this.value, list = rows.slice();
+    if (v === 'old') list.reverse();
+    else if (v === 'id') list.sort(function (a, b) { return parseInt(a.dataset.id.slice(3), 10) - parseInt(b.dataset.id.slice(3), 10); });
+    list.forEach(function (r) { body.appendChild(r); });
+    body.appendChild(emptyRow);
+  });
+  var appQ = $('#app-q');
+  appQ.addEventListener('input', function () { query = appQ.value; applyFilter(); });
+  $$('.side-nav a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      $$('.side-nav a').forEach(function (x) { x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'page');
+      var name = a.firstChild.textContent.trim();
+      if (name !== 'Przebiegi') say(name + ': w makiecie jest tylko ekran Przebiegi.');
+    });
+  });
+
+  function togglePause() {
+    paused = !paused;
+    var sel = current();
+    if (sel && sel.dataset.id === 'GŻ-412') pauseBtn.textContent = paused ? 'Wznów' : 'Wstrzymaj';
+    say(paused ? 'Wstrzymano przebieg GŻ-412.' : 'Wznowiono przebieg GŻ-412.');
+  }
+  pauseBtn.addEventListener('click', togglePause);
+
+  /* ---------- dialog potwierdzenia ---------- */
+  var dlg = $('#dlg-abort'), dlgOpener = null;
+  function openAbort(from) {
+    dlgOpener = from || document.activeElement;
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+  }
+  dlg.addEventListener('close', function () {
+    if (dlg.returnValue === 'confirm') say('Przerwano przebieg GŻ-412. Kopia bazy zostaje zachowana.');
+    dlg.returnValue = '';
+    if (dlgOpener && dlgOpener.focus) dlgOpener.focus();
+  });
+  abortBtn.addEventListener('click', function () { openAbort(abortBtn); });
+  function outsideClose(d) {
+    d.addEventListener('click', function (e) {
+      if (e.target !== d) return;
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close('cancel');
+    });
+  }
+  outsideClose(dlg);
+
+  /* ---------- paleta poleceń ---------- */
+  var pal = $('#palette'), palQ = $('#pal-q'), palList = $('#pal-list'), palIdx = 0, palItems = [], palOpener = null, palMoved = false;
+  var CMDS = [
+    { id: 'new', label: 'Nowe zadanie', keys: ['N'] },
+    { id: 'go', label: 'Przejdź do przebiegów', keys: ['G', 'P'] },
+    { id: 'pause', label: function () { return (paused ? 'Wznów' : 'Wstrzymaj') + ' GŻ-412'; } },
+    { id: 'theme', label: 'Przełącz motyw', keys: ['Ctrl', 'J'] },
+    { id: 'export', label: 'Eksportuj dziennik…' }
+  ];
+  function labelOf(c) { return typeof c.label === 'function' ? c.label() : c.label; }
+  function markPal() {
+    $$('[role="option"]', palList).forEach(function (li, i) { li.setAttribute('aria-selected', i === palIdx ? 'true' : 'false'); });
+    if (palItems[palIdx]) {
+      palQ.setAttribute('aria-activedescendant', 'pal-o-' + palItems[palIdx].id);
+      var li = document.getElementById('pal-o-' + palItems[palIdx].id);
+      if (li && li.scrollIntoView) li.scrollIntoView({ block: 'nearest' });
+    } else palQ.removeAttribute('aria-activedescendant');
+  }
+  function renderPal() {
+    var q = fold(palQ.value.trim());
+    palItems = CMDS.filter(function (c) { return !q || fold(labelOf(c)).indexOf(q) >= 0; });
+    if (palIdx >= palItems.length) palIdx = 0;
+    if (!palItems.length) {
+      palList.innerHTML = '<li class="none" role="presentation">Brak poleceń dla „' + esc(palQ.value.trim()) + '”.</li>';
+      palQ.removeAttribute('aria-activedescendant');
+      return;
+    }
+    palList.innerHTML = palItems.map(function (c, i) {
+      var keys = (c.keys || []).map(function (k) { return '<kbd>' + k + '</kbd>'; }).join('');
+      return '<li role="option" id="pal-o-' + c.id + '" data-i="' + i + '" aria-selected="false"><span class="opt"><span>' + labelOf(c) + '</span><span>' + keys + '</span></span></li>';
+    }).join('');
+    markPal();
+  }
+  function openPalette() {
+    if (pal.open) { palQ.focus(); return; }
+    if (dlg.open) return;
+    closeMenu(false);
+    palOpener = document.activeElement;
+    palMoved = false;
+    palQ.value = '';
+    palIdx = 0;
+    renderPal();
+    if (typeof pal.showModal === 'function') pal.showModal();
+    palQ.focus();
+  }
+  function runPal(i) {
+    var c = palItems[i];
+    if (!c) return;
+    palMoved = c.id === 'go';
+    pal.close();
+    runCmd(c.id);
+  }
+  palQ.addEventListener('input', function () { palIdx = 0; renderPal(); });
+  palQ.addEventListener('keydown', function (e) {
+    if (!palItems.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = (palIdx + 1) % palItems.length; markPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = (palIdx - 1 + palItems.length) % palItems.length; markPal(); }
+    else if (e.key === 'Home') { e.preventDefault(); palIdx = 0; markPal(); }
+    else if (e.key === 'End') { e.preventDefault(); palIdx = palItems.length - 1; markPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runPal(palIdx); }
+  });
+  palList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('[role="option"]');
+    if (li && +li.dataset.i !== palIdx) { palIdx = +li.dataset.i; markPal(); }
+  });
+  palList.addEventListener('click', function (e) { var li = e.target.closest('[role="option"]'); if (li) runPal(+li.dataset.i); });
+  pal.addEventListener('close', function () { if (!palMoved && palOpener && palOpener.focus) palOpener.focus(); });
+  outsideClose(pal);
+
+  /* ---------- polecenia ---------- */
+  function goRuns() {
+    var sec = $('#przebiegi');
+    sec.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+    var t = current();
+    if (!t || t.hidden) t = visibleRows()[0];
+    if (t) t.focus({ preventScroll: true });
+  }
+  function toggleTheme() {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    var b = document.querySelector('[data-set-theme="' + next + '"]');
+    if (b) b.click(); else { root.setAttribute('data-theme', next); root.style.colorScheme = next; }
+    say(next === 'light' ? 'Motyw: jasny.' : 'Motyw: ciemny.');
+  }
+  function exportLog() {
+    var d = DATA['GŻ-412'];
+    var lines = d.log.map(function (l, i) { return ('  ' + (i + 1)).slice(-3) + '  ' + l[0] + '  ' + (l[1] + '            ').slice(0, 12) + l[2]; });
+    var text = 'GŻ-412 · Migracja bazy do Postgresa 17\n\n' + lines.join('\n') + '\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'gz-412-dziennik.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    say('Wyeksportowano dziennik GŻ-412: ' + lines.length + ' wierszy z numeracją.');
+  }
+  function copyLink() {
+    var url = location.href.split('#')[0] + '#przebiegi';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { say('Skopiowano odnośnik do GŻ-412.'); }, function () { say('Przeglądarka nie pozwoliła skopiować odnośnika.'); });
+    } else say('Schowek jest tu niedostępny.');
+  }
+  function runCmd(id) {
+    switch (id) {
+      case 'palette': openPalette(); break;
+      case 'new': say('Nowe zadanie: ta makieta nie ma formularza.'); break;
+      case 'go': goRuns(); break;
+      case 'pause': togglePause(); break;
+      case 'theme': toggleTheme(); break;
+      case 'export': exportLog(); break;
+      case 'search': appQ.scrollIntoView({ block: 'center', behavior: reduceMQ.matches ? 'auto' : 'smooth' }); appQ.focus({ preventScroll: true }); break;
+      case 'showall': appQ.value = ''; query = ''; activateRunTab($('#rt-all')); goRuns(); break;
+      case 'ws': say('W tej makiecie jest jedna pracownia: Źdźbło.'); break;
+      case 'dup': say('Powiel: w makiecie bez skutku.'); break;
+      case 'copy': copyLink(); break;
+      case 'del': say('Usuwanie zadań jest w makiecie wyłączone.'); break;
+    }
+  }
+
+  /* ---------- menu rozwijane ---------- */
+  var mBtn = $('#m-btn'), mList = $('#m-list');
+  function menuItems() { return $$('[role="menuitem"]', mList); }
+  function openMenu(toLast) {
+    mList.hidden = false;
+    mBtn.setAttribute('aria-expanded', 'true');
+    var it = menuItems();
+    (toLast ? it[it.length - 1] : it[0]).focus();
+  }
+  function closeMenu(refocus) {
+    if (!mList || mList.hidden) return;
+    mList.hidden = true;
+    mBtn.setAttribute('aria-expanded', 'false');
+    if (refocus) mBtn.focus();
+  }
+  mBtn.addEventListener('click', function () { if (mList.hidden) openMenu(false); else closeMenu(true); });
+  mBtn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(false); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(true); }
+  });
+  mList.addEventListener('keydown', function (e) {
+    var it = menuItems(), i = it.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); it[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === 'Tab') closeMenu(false);
+  });
+
+  /* kliknięcia: polecenia, dialog, zamykanie menu */
+  document.addEventListener('click', function (e) {
+    if (mList && !mList.hidden && !e.target.closest('.menu-wrap')) closeMenu(false);
+    var o = e.target.closest('[data-open]');
+    if (o && o.dataset.open === 'dlg-abort') { openAbort(o); return; }
+    var b = e.target.closest('[data-cmd]');
+    if (!b || b.disabled) return;
+    if (b.closest('#m-list')) closeMenu(true);
+    runCmd(b.dataset.cmd);
+  });
+
+  /* ---------- przełączniki, komunikaty, pole e-mail, strony ---------- */
+  $$('[role="switch"]').forEach(function (s) {
+    s.addEventListener('click', function () { s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); });
+  });
+  var alertsBox = $('#alerts'), back = $('#alerts-back');
+  $$('[data-dismiss]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.closest('.alert').hidden = true;
+      back.hidden = false;
+      var next = $$('.alert', alertsBox).filter(function (a) { return !a.hidden; })[0];
+      (next ? $('[data-dismiss]', next) : $('button', back)).focus();
+    });
+  });
+  $('button', back).addEventListener('click', function () {
+    $$('.alert', alertsBox).forEach(function (a) { a.hidden = false; });
+    back.hidden = true;
+    $('[data-dismiss]', alertsBox).focus();
+  });
+  var mail = $('#f-mail'), mailErr = $('#f-mail-e');
+  mail.addEventListener('input', function () {
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value);
+    mail.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    mailErr.hidden = ok;
+  });
+  $$('.pager').forEach(function (p) {
+    var page = 0, total = 48, per = 6, cnt = $('[data-pager]', p), prev = $('[data-page="-1"]', p), next = $('[data-page="1"]', p);
+    function draw() {
+      var a = page * per + 1, z = Math.min(total, a + per - 1);
+      cnt.textContent = a + '–' + z + ' z ' + total;
+      prev.disabled = page === 0;
+      next.disabled = z >= total;
+    }
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-page]');
+      if (!b || b.disabled) return;
+      page += +b.dataset.page;
+      draw();
+      if (b.disabled) (b === prev ? next : prev).focus();
+    });
+  });
+  $$('.tipw').forEach(function (w) {
+    w.addEventListener('mouseleave', function () { w.classList.remove('esc'); });
+    w.addEventListener('focusout', function () { w.classList.remove('esc'); });
+  });
+
+  /* ---------- skróty globalne ---------- */
+  var gAt = 0;
+  document.addEventListener('keydown', function (e) {
+    var k = e.key || '';
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && k.toLowerCase() === 'k') { e.preventDefault(); openPalette(); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && k.toLowerCase() === 'j') { e.preventDefault(); toggleTheme(); return; }
+    if (k === 'Escape') {
+      $$('.tipw').forEach(function (w) { if (w.matches(':hover') || w.matches(':focus-within')) w.classList.add('esc'); });
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (k === '/') { e.preventDefault(); runCmd('search'); }
+    else if (k === '?') { e.preventDefault(); openPalette(); }
+    else if (k === 'n' || k === 'N') { if (!(t.closest && t.closest('[role="menu"]'))) runCmd('new'); }
+    else if (k === 'g') { gAt = Date.now(); }
+    else if (k === 'p' && Date.now() - gAt < 1200) { gAt = 0; goRuns(); }
+  });
+
+  /* ---------- tokeny: odczyt z bieżącego motywu ---------- */
+  function readTokens() {
+    var cs = getComputedStyle(root);
+    $$('[data-var]').forEach(function (el) { el.textContent = cs.getPropertyValue(el.dataset.var).trim(); });
+    var th = $('[data-theme-name]'), pa = $('[data-pal-name]');
+    if (th) th.textContent = root.getAttribute('data-theme') === 'light' ? 'jasny' : 'ciemny';
+    if (pa) pa.textContent = root.getAttribute('data-palette') || 'baba';
+  }
+  document.addEventListener('magik:change', readTokens);
+  readTokens();
+})();
+</script>
+</body>
+</html>

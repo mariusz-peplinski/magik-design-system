@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark" data-palette="baba">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gżegżółka · wariant D „Instrument” · Magik Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shared/palette.css">
+<script src="shared/specimen.js"></script>
+<style>
+/* ==========================================================================
+   Wariant D · „Instrument”
+   Gęsty, precyzyjny interfejs aplikacji. IBM Plex Sans + IBM Plex Mono,
+   chłodne neutralne (Linear), promienie 4/6/10, linie 1px zamiast cieni,
+   ASCII tylko jako mikrotekstura i atrament danych.
+   ========================================================================== */
+
+/* ---- neutralne: ciemny (domyślny) ---- */
+:root,
+:root[data-theme="dark"] {
+  --bg: #08090a;
+  --surface: #0f1011;
+  --surface-2: #161718;
+  --line: #23252a;
+  --line-strong: #383b3f;
+  --ink: #f4f5f7;
+  --ink-2: #d0d6e0;
+  --mute: #8a8f98;           /* 6,1:1 na --bg, 5,6:1 na --surface-2 */
+
+  /* role powierzchni (wyprowadzone z neutralnych) */
+  --frame: #08090a;          /* rama aplikacji i pasek boczny */
+  --panel: #0f1011;          /* główny panel aplikacji */
+  --raised: #161718;         /* dialog, menu, paleta: o stopień jaśniej + linia */
+  --inset: #08090a;          /* pole wpisane w panel */
+  --code-bg: #0f1011;
+  --hover: #151618;
+  --selected: #1b1c1f;
+  --side-hover: #121315;
+  --side-selected: #18191c;
+  --ctl: #161718;
+  --ctl-hover: #1e1f22;
+  --ctl-active: #27292d;
+  --scrim: rgba(0, 0, 0, .62);
+}
+
+/* ---- neutralne: jasny ---- */
+:root[data-theme="light"] {
+  --bg: #fbfbfc;
+  --surface: #f3f4f6;
+  --surface-2: #e9ebee;
+  --line: #e2e4e8;
+  --line-strong: #c5c9d0;
+  --ink: #0d0e10;
+  --ink-2: #33373d;
+  --mute: #636872;           /* 5,4:1 na --bg, 4,6:1 na --surface-2 */
+
+  --frame: #f3f4f6;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --inset: #f3f4f6;
+  --code-bg: #f3f4f6;
+  --hover: #f3f4f6;
+  --selected: #eceef1;
+  --side-hover: #e9ebee;
+  --side-selected: #e4e6ea;
+  --ctl: #ffffff;
+  --ctl-hover: #f3f4f6;
+  --ctl-active: #e9ebee;
+  --scrim: rgba(13, 14, 16, .28);
+}
+
+:root {
+  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --r-1: 4px;   /* plakietki, kbd, checkbox, przełącznik */
+  --r-2: 6px;   /* przyciski, pola, menu */
+  --r-3: 10px;  /* panele, dialog, paleta */
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 48px; --s-7: 96px;
+
+  --rail: 200px;
+  --wrap: 1232px;
+  --detail: 328px;
+}
+
+/* ---- podstawa ---- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 400 14px/20px var(--font-body);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 500; color: var(--ink); }
+p, ol, ul, dl, dd, figure, blockquote, pre { margin: 0; }
+b, strong { font-weight: 600; }
+th { font-weight: 500; }
+em, i, cite, var, dfn { font-style: normal; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; }
+code, kbd, pre, samp { font-family: var(--font-mono); letter-spacing: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+::selection { background: color-mix(in oklab, var(--accent) 36%, transparent); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mono { font-family: var(--font-mono); letter-spacing: 0; }
+.sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.wrap { max-width: calc(var(--wrap) + 48px); margin-inline: auto; padding-inline: 24px; }
+.skip {
+  position: absolute; left: 16px; top: 8px; z-index: 100; transform: translateY(-200%);
+  padding: 4px 8px; background: var(--ink); color: var(--bg); border-radius: var(--r-1);
+  font-size: 13px; text-decoration: none;
+}
+.skip:focus { transform: none; }
+
+/* ---- kbd ---- */
+kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-1);
+  background: var(--surface-2); color: var(--ink-2);
+  font: 500 11px/1 var(--font-mono); white-space: nowrap;
+}
+.keys { display: inline-flex; gap: 4px; align-items: center; }
+
+/* ---- przyciski ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 32px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: var(--r-2);
+  background: transparent; color: var(--ink);
+  font: 500 13px/1 var(--font-body); letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.btn-sm { height: 28px; padding: 0 8px; gap: 6px; font-size: 12px; }
+.btn .g { display: inline-block; min-width: 1em; text-align: center; font-family: var(--font-body); line-height: 1; }
+.btn kbd { height: 16px; min-width: 16px; font-size: 10px; }
+
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-primary:hover, .btn-primary.is-hover { background: color-mix(in oklab, var(--ink) 86%, var(--bg)); border-color: color-mix(in oklab, var(--ink) 86%, var(--bg)); }
+.btn-primary:active, .btn-primary.is-active { background: color-mix(in oklab, var(--ink) 72%, var(--bg)); border-color: color-mix(in oklab, var(--ink) 72%, var(--bg)); }
+.btn-primary kbd { background: transparent; color: var(--bg); border-color: color-mix(in oklab, var(--bg) 45%, var(--ink)); }
+
+.btn-secondary { background: var(--ctl); border-color: var(--line-strong); color: var(--ink); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--ctl-hover); }
+.btn-secondary:active, .btn-secondary.is-active, .btn-toggle[aria-pressed="true"] { background: var(--ctl-active); }
+
+.btn-ghost { color: var(--ink-2); }
+.btn-ghost:hover, .btn-ghost.is-hover { background: var(--hover); color: var(--ink); }
+.btn-ghost:active, .btn-ghost.is-active { background: var(--ctl-active); color: var(--ink); }
+
+.btn-danger { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 55%, transparent); }
+.btn-danger:hover, .btn-danger.is-hover { background: var(--c-red-soft); border-color: var(--danger); }
+.btn-danger:active, .btn-danger.is-active { background: color-mix(in oklab, var(--c-red-fill) 28%, transparent); border-color: var(--danger); }
+
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled, .btn.is-disabled {
+  background: var(--surface); border-color: var(--line); color: var(--mute); cursor: not-allowed;
+}
+.btn-icon { width: 32px; padding: 0; }
+.btn-icon.btn-sm { width: 28px; }
+.btn-icon .g { font-size: 15px; }
+
+.chev {
+  flex: none; width: 6px; height: 6px; margin-left: 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); opacity: .7;
+}
+
+/* ---- statusy, plakietki, tagi ---- */
+.st { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; }
+.st-i {
+  position: relative; flex: none; display: inline-grid; place-items: center;
+  width: 10px; height: 10px; border-radius: 50%; overflow: hidden;
+  font: 600 10px/10px var(--font-body); font-style: normal;
+}
+.st-wait .st-i { border: 1.5px solid var(--mute); }
+.st-run .st-i { border: 1.5px solid var(--info); }
+.st-run .st-i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--info); }
+.st-review .st-i { border: 1.5px solid var(--c-violet); }
+.st-review .st-i::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--c-violet); }
+.st-done .st-i { background: var(--ok); }
+.st-err .st-i { border-radius: 0; overflow: visible; color: var(--danger); font-size: 11px; }
+.st-warn .st-i { border-radius: 0; overflow: visible; color: var(--warn); font-size: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 6px;
+  border-radius: var(--r-1); background: var(--surface-2); color: var(--ink-2);
+  font: 500 12px/1 var(--font-body); white-space: nowrap;
+}
+.badge.st-run { background: var(--c-blue-soft); }
+.badge.st-review { background: var(--c-violet-soft); }
+.badge.st-err { background: var(--c-red-soft); }
+.badge.st-done { background: var(--c-green-soft); }
+.badge.st-warn { background: var(--c-yellow-soft); }
+.badge.st-wait { background: var(--surface-2); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 6px;
+  border: 1px solid var(--line); border-radius: var(--r-1);
+  color: var(--ink-2); font: 400 12px/1 var(--font-body); white-space: nowrap;
+}
+.tag::before { content: ""; width: 6px; height: 6px; background: var(--tag, var(--mute)); }
+
+/* ---- nawigacja strony ---- */
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; min-height: 56px; }
+.wordmark {
+  color: var(--ink); text-decoration: none;
+  font: 600 16px/1 var(--font-display); letter-spacing: -0.03em;
+}
+.nav-links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav-links a {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 8px;
+  border-radius: var(--r-2); color: var(--ink-2); text-decoration: none; font-size: 13px;
+}
+.nav-links a:hover { background: var(--hover); color: var(--ink); }
+.nav-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.nav-menu-btn { display: none; }
+
+/* ---- hero ---- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px 48px; align-items: end; padding-block: 48px;
+}
+.eyebrow { margin-bottom: 16px; font-size: 13px; color: var(--mute); }
+.eyebrow a { color: var(--ink-2); text-decoration: none; }
+.eyebrow a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hero h1 {
+  max-width: 12em; font: 500 48px/52px var(--font-display); letter-spacing: -0.022em; color: var(--ink);
+}
+.lead { max-width: 34em; margin-top: 16px; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.trace {
+  height: 208px; overflow: hidden; white-space: pre; user-select: none;
+  font: 400 12px/16px var(--font-mono); color: var(--line-strong);
+}
+.trace .t0 { color: var(--line-strong); }
+.trace .t1 { color: var(--mute); }
+.trace .t2 { color: var(--ink-2); }
+.trace .t3 { color: var(--ink); }
+.trace .t4 { color: var(--accent); }
+
+/* ---- makieta aplikacji ---- */
+.app-sec { padding-bottom: 0; }
+.app {
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr);
+  background: var(--frame); border: 1px solid var(--line); border-radius: var(--r-3);
+  font-size: 13px; line-height: 20px; color: var(--ink-2);
+}
+.app-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 12px 8px; }
+.ws {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px;
+  border: 0; border-radius: var(--r-2); background: none; color: var(--ink);
+  font-weight: 500; text-align: left; cursor: pointer;
+}
+.ws:hover { background: var(--side-hover); }
+.ws-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.av {
+  flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-1);
+  background: var(--surface-2); color: var(--ink);
+  font: 600 9px/1 var(--font-body); letter-spacing: 0;
+}
+.av-agent { background: transparent; border-style: dashed; font-family: var(--font-mono); font-weight: 500; }
+.side-nav ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.side-nav a {
+  position: relative; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px;
+  border-radius: var(--r-2); color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.side-nav a:hover { background: var(--side-hover); color: var(--ink); }
+.side-nav a[aria-current="page"] { background: var(--side-selected); color: var(--ink); }
+.side-nav a[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--accent);
+}
+.side-nav .count { margin-left: auto; font: 500 11px/1 var(--font-mono); color: var(--mute); }
+.side-user {
+  display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 12px 8px 0;
+  border-top: 1px solid var(--line); color: var(--ink-2);
+}
+
+.app-main {
+  display: flex; flex-direction: column; min-width: 0;
+  margin: 8px 8px 8px 0; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--r-2);
+}
+.app-top {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+  min-height: 48px; padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--line);
+}
+.app-top .crumbs { flex: 1 1 auto; min-width: 0; }
+.searchbtn {
+  display: inline-flex; align-items: center; gap: 4px; width: 232px; height: 28px; padding: 0 4px 0 8px;
+  border: 1px solid var(--line); border-radius: var(--r-2); background: var(--inset);
+  color: var(--mute); font-size: 13px; cursor: pointer; text-align: left;
+}
+.searchbtn:hover { border-color: var(--line-strong); color: var(--ink-2); }
+.searchbtn span { flex: 1; }
+
+.app-body { display: grid; grid-template-columns: minmax(0, 1fr) var(--detail); flex: 1; min-height: 0; }
+.app-list { display: flex; flex-direction: column; min-width: 0; }
+.list-bar {
+  display: flex; align-items: center; gap: 8px 12px; padding: 0 12px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.list-bar .tabs { flex: 1 1 auto; min-width: 0; }
+.runs-panel { margin-bottom: -1px; }
+
+/* zakładki (wspólne) */
+.tabs-row { border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 8px; border: 0; background: none;
+  color: var(--mute); font: 500 13px/1 var(--font-body); white-space: nowrap; cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"], .tab.is-sel { color: var(--ink); }
+.tab[aria-selected="true"]::after, .tab.is-sel::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: var(--accent);
+}
+.tab:focus-visible { outline-offset: -2px; }
+.tab .count {
+  padding: 2px 4px; border-radius: var(--r-1); background: var(--surface-2);
+  color: var(--ink-2); font: 500 11px/1 var(--font-mono);
+}
+
+/* tabela przebiegów */
+.runs { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.runs col.w-id { width: 68px; }
+.runs col.w-who { width: 116px; }
+.runs col.w-st { width: 112px; }
+.runs col.w-prog { width: 88px; }
+.runs col.w-when { width: 88px; }
+.runs th {
+  height: 32px; padding: 0 8px; text-align: left; white-space: nowrap;
+  font: 500 12px/16px var(--font-body); color: var(--mute); border-bottom: 1px solid var(--line);
+}
+.runs th:first-child, .runs td:first-child { padding-left: 16px; }
+.runs td {
+  height: 36px; padding: 0 8px; border-bottom: 1px solid var(--line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2);
+}
+.runs tbody tr { cursor: pointer; }
+.runs tbody tr:hover { background: var(--hover); }
+.runs tbody tr[aria-current="true"] { background: var(--selected); }
+.runs tbody tr:has(.rowbtn:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.runs td.c-id { position: relative; font: 400 12px/1 var(--font-mono); color: var(--mute); }
+.runs tr[aria-current="true"] td.c-id::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--accent);
+}
+.runs tr[aria-current="true"] td.c-id { color: var(--ink-2); }
+.rowbtn {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--ink); text-align: left; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rowbtn:focus-visible { outline: none; }
+.runs td.c-when { font-size: 12px; color: var(--mute); }
+.c-prog { font: 400 12px/1 var(--font-mono); }
+.minibar {
+  display: inline-block; position: relative; width: 32px; height: 4px; margin-right: 8px;
+  vertical-align: middle; background: var(--line);
+}
+.minibar > span { position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); background: var(--ink-2); }
+.runs-empty { padding: 24px 16px; color: var(--mute); }
+.list-foot {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; margin-top: auto; padding: 0 16px;
+  border-top: 1px solid var(--line); color: var(--mute); font-size: 12px;
+}
+.list-foot .keys { margin-left: auto; color: var(--mute); }
+
+/* panel szczegółów */
+.detail {
+  display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 12px 16px 16px;
+  border-left: 1px solid var(--line);
+}
+.d-head { display: flex; align-items: center; gap: 4px; }
+.d-id { margin-right: auto; font: 500 12px/1 var(--font-mono); color: var(--mute); }
+.d-title { margin-top: -8px; font: 500 16px/22px var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+.d-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+.kv { display: grid; gap: 4px; }
+.kv > div { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.kv dt {
+  display: flex; flex: 1 1 auto; min-width: 0; gap: 8px;
+  color: var(--mute); white-space: nowrap; overflow: hidden;
+}
+.kv dt::after {
+  content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";
+  flex: 1 1 0; min-width: 0; overflow: hidden;
+  font: 400 12px/20px var(--font-mono); color: var(--line-strong);
+}
+.kv dd { flex: none; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); text-align: right; }
+.kv dd.mono { font-size: 12px; }
+.bar { position: relative; height: 4px; overflow: hidden; background: var(--line); }
+.bar > span { position: absolute; inset: 0 auto 0 0; width: var(--v, 0%); background: var(--ink-2); }
+.bar.bar-warn > span { background: var(--warn); }
+.bar-ind > span { width: 30%; animation: indet 1.4s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes indet { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.spark-row { display: flex; align-items: baseline; gap: 8px; color: var(--mute); }
+.spark-row .spark { margin-left: auto; font: 400 13px/16px var(--font-mono); color: var(--ink-2); }
+.spark-row .spark-v { font: 400 12px/16px var(--font-mono); color: var(--ink-2); }
+.d-sec { font: 500 12px/16px var(--font-body); color: var(--mute); }
+.log { display: grid; margin: 0; padding: 0; list-style: none; font: 400 12px/20px var(--font-mono); }
+.log li { display: grid; grid-template-columns: 8ch 9ch minmax(0, 1fr); column-gap: 1ch; }
+.log .t { color: var(--mute); }
+.log .k { color: var(--ink); }
+.log .k-warn { color: var(--warn); }
+.log .k-ok { color: var(--ok); }
+.log .m { color: var(--ink-2); overflow-wrap: anywhere; }
+.log .cb { color: var(--ink-2); white-space: nowrap; }
+.d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.d-note { color: var(--mute); font-size: 12px; line-height: 18px; }
+.d-run { display: grid; gap: 8px; }
+.d-tools { display: inline-flex; gap: 4px; }
+.code .btn-ghost:hover { background: var(--surface-2); }
+.sec-grid > .sec-d { max-width: 72ch; margin-top: 4px; }
+.app-cap { margin-top: 12px; font-size: 12px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+
+/* okruszki */
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
+.crumbs li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.crumbs li + li::before { content: "/"; color: var(--mute); }
+.crumbs a { color: var(--mute); text-decoration: none; border-radius: var(--r-1); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs [aria-current="page"] { color: var(--ink); font-weight: 500; }
+
+/* menu rozwijane */
+.menu-wrap { position: relative; display: inline-flex; }
+.menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 200px; padding: 4px;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--r-2);
+}
+.menu-end { left: auto; right: 0; }
+.menu-static { position: static; z-index: auto; width: 220px; max-width: 100%; }
+.mi {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px;
+  border: 0; border-radius: var(--r-1); background: none; color: var(--ink-2);
+  font: 400 13px/1 var(--font-body); text-align: left; cursor: pointer;
+}
+.mi:hover, .mi.is-hover { background: var(--ctl-hover); color: var(--ink); }
+.mi:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--ctl-hover); color: var(--ink); }
+.mi:disabled { color: var(--mute); cursor: not-allowed; background: none; }
+.mi kbd { margin-left: auto; }
+.mi-danger, .mi-danger:hover { color: var(--danger); }
+.mi-sep { display: block; height: 1px; margin: 4px 0; background: var(--line); }
+
+/* tooltip */
+.tip-wrap { position: relative; display: inline-flex; }
+.tip {
+  position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+  background: var(--ink); color: var(--bg); border-radius: var(--r-1);
+  font: 500 12px/16px var(--font-body); white-space: nowrap; pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility .12s ease;
+}
+.tip kbd { background: transparent; color: var(--bg); border-color: color-mix(in oklab, var(--bg) 45%, var(--ink)); height: 16px; }
+.tip-end { left: auto; right: 0; }
+.tip-wrap:hover .tip, .tip-wrap:focus-within .tip, .tip.is-open { opacity: 1; visibility: visible; }
+
+/* ---- pola ---- */
+.field { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.label { font: 500 13px/16px var(--font-body); color: var(--ink); }
+.input {
+  display: block; width: 100%; height: 32px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-2);
+  background: var(--ctl); color: var(--ink); font-size: 13px; line-height: 20px;
+  transition: border-color .12s ease;
+}
+.input::placeholder { color: var(--mute); opacity: 1; }
+.input:hover:not(:disabled), .input.is-hover { border-color: var(--mute); }
+.input:focus-visible, .input.is-focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.input[aria-invalid="true"], .input.is-error { border-color: var(--danger); }
+.input:disabled, .input.is-disabled { background: var(--surface); border-color: var(--line); color: var(--mute); cursor: not-allowed; }
+.input.fake { display: inline-flex; align-items: center; width: 148px; white-space: nowrap; overflow: hidden; }
+.textarea { height: auto; min-height: 88px; padding: 8px 12px; resize: vertical; }
+.input-sm { height: 28px; padding: 0 28px 0 8px; font-size: 12px; }
+.select { appearance: none; -webkit-appearance: none; padding-right: 32px; cursor: pointer; }
+.select option { background: var(--raised); color: var(--ink); }
+.select-wrap { position: relative; min-width: 0; }
+.select-wrap::after {
+  content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; pointer-events: none;
+  border-right: 1.5px solid var(--mute); border-bottom: 1.5px solid var(--mute);
+  transform: translateY(-75%) rotate(45deg);
+}
+.select-wrap-sm { flex: none; }
+.select-wrap-sm .input { width: auto; }
+.select-wrap-sm::after { right: 10px; }
+.search { position: relative; }
+.search .input { padding-right: 40px; }
+.search kbd { position: absolute; right: 8px; top: 7px; }
+.input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.hint { font-size: 12px; line-height: 16px; color: var(--mute); }
+.err { font-size: 12px; line-height: 16px; color: var(--danger); }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px; }
+.fields .field-tall { grid-row: span 2; }
+.field-states { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.fs { display: grid; gap: 4px; }
+
+/* ---- wybór ---- */
+.check {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 24px; font-size: 13px; color: var(--ink); cursor: pointer;
+}
+.check input { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; margin: 0; opacity: 0; cursor: pointer; }
+.box {
+  flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-1); background: var(--ctl);
+}
+.check:hover .box { border-color: var(--mute); }
+.check input:checked + .box { background: var(--ink); border-color: var(--ink); }
+.check input:checked + .box::after {
+  content: ""; width: 8px; height: 4px; margin-top: -2px;
+  border-left: 1.5px solid var(--bg); border-bottom: 1.5px solid var(--bg); transform: rotate(-45deg);
+}
+.check input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check input:disabled + .box { background: var(--surface); border-color: var(--line); }
+.check input:disabled:checked + .box { background: var(--line-strong); border-color: var(--line-strong); }
+.check:has(input:disabled) { color: var(--mute); cursor: not-allowed; }
+.radio .box { border-radius: 50%; }
+.radio input:checked + .box { background: var(--ctl); border-color: var(--ink); }
+.radio input:checked + .box::after { width: 6px; height: 6px; margin: 0; border: 0; border-radius: 50%; background: var(--ink); transform: none; }
+.radios { display: grid; gap: 4px; }
+.radios legend { margin-bottom: 8px; }
+.switch-row { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink); }
+.switch {
+  position: relative; flex: none; width: 28px; height: 16px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--r-1); background: var(--surface-2); cursor: pointer;
+}
+.switch::after {
+  content: ""; position: absolute; top: 1px; left: 1px; width: 12px; height: 12px;
+  border-radius: var(--r-1); background: var(--mute); transition: transform .14s ease, background-color .14s ease;
+}
+.switch[aria-checked="true"] { background: var(--ink); border-color: var(--ink); }
+.switch[aria-checked="true"]::after { transform: translateX(12px); background: var(--bg); }
+.seg-f legend { margin-bottom: 8px; }
+.seg {
+  display: inline-flex; gap: 2px; padding: 2px; max-width: 100%;
+  border: 1px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface);
+}
+.seg label { position: relative; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: var(--r-1);
+  color: var(--mute); font: 500 12px/1 var(--font-body); white-space: nowrap;
+}
+.seg label:hover span { color: var(--ink); }
+.seg input:checked + span { background: var(--ctl); border-color: var(--line-strong); color: var(--ink); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---- sekcje strony ---- */
+.sec { padding-top: 96px; }
+.sec-grid { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); border-top: 1px solid var(--line); padding-top: 24px; }
+.sec-side { padding-right: 24px; }
+.sec-t { font: 500 20px/28px var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.sec-d { max-width: 30ch; margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--mute); }
+.sec-wide { margin-top: 24px; }
+
+/* trzy momenty: oś czasu */
+.moments {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong);
+}
+.moments > li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 24px 0 0; }
+.moments > li::before { content: ""; position: absolute; left: 0; top: -5px; width: 1px; height: 9px; background: var(--ink-2); }
+.m-when { font: 400 12px/16px var(--font-mono); color: var(--mute); }
+.moments h3 { font: 600 15px/20px var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.moments p.m-txt { max-width: 38ch; font-size: 14px; line-height: 22px; color: var(--ink-2); }
+.m-art {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface);
+  font-size: 12px; line-height: 16px; color: var(--ink-2);
+}
+.m-art .mono { color: var(--ink); }
+
+/* artykuł */
+.post { max-width: 680px; min-width: 0; }
+.post .post-meta { margin-bottom: 12px; font-size: 13px; line-height: 20px; color: var(--mute); }
+.post h2 { margin-bottom: 24px; font: 500 30px/36px var(--font-display); letter-spacing: -0.022em; color: var(--ink); }
+.post p { margin-bottom: 16px; font-size: 15px; line-height: 26px; color: var(--ink-2); }
+.post h3 { margin: 24px 0 12px; font: 600 17px/24px var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+.post ul { margin: 0 0 24px; padding: 0; list-style: none; }
+.post li { position: relative; margin-bottom: 8px; padding-left: 24px; font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.post li::before { content: "–"; position: absolute; left: 4px; color: var(--mute); }
+.link, .post a {
+  color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent-text) 45%, transparent);
+}
+.link:hover, .post a:hover { text-decoration-color: currentColor; }
+.post :not(pre) > code, .icode {
+  padding: 1px 4px; border: 1px solid var(--line); border-radius: var(--r-1);
+  background: var(--surface); color: var(--ink); font-size: 13px;
+}
+.post blockquote { margin: 24px 0; padding-left: 16px; border-left: 1px solid var(--line-strong); }
+.post blockquote p { margin-bottom: 8px; font-size: 19px; line-height: 28px; letter-spacing: -0.015em; color: var(--ink); }
+.post blockquote footer { font-size: 13px; color: var(--mute); }
+.fine { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 18px; color: var(--mute); }
+.post .fine { font-size: 12px; line-height: 18px; color: var(--mute); }
+
+/* blok kodu */
+.code { margin: 24px 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--code-bg); }
+.code figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--line); font-size: 12px; color: var(--mute);
+}
+.code pre {
+  padding: 12px 16px 12px 0; overflow-x: auto; counter-reset: ln; tab-size: 2;
+  font: 400 13px/20px var(--font-mono); color: var(--ink-2); scrollbar-color: var(--line-strong) transparent;
+}
+.code .l::before {
+  counter-increment: ln; content: counter(ln); display: inline-block; width: 40px; padding-right: 16px;
+  text-align: right; color: var(--mute);
+}
+.tk-k { color: var(--c-violet); }
+.tk-f { color: var(--c-cyan); }
+.tk-s { color: var(--c-orange); }
+.tk-c { color: var(--mute); }
+.tk-v { color: var(--ink); }
+
+/* ---- arkusz komponentów ---- */
+.sheet {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 24px;
+  background: var(--line); border-block: 1px solid var(--line);
+}
+.cell { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; background: var(--bg); }
+.cell-wide { grid-column: 1 / -1; }
+.cell-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.cell-h h3 { font: 500 14px/20px var(--font-display); color: var(--ink); }
+.cell-h p { font-size: 12px; line-height: 16px; color: var(--mute); }
+.cell-h .btn { align-self: center; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.stack { display: grid; gap: 16px; align-content: start; }
+.state-lbl { font: 400 12px/16px var(--font-body); color: var(--mute); }
+.mini-h { font-size: 12px; line-height: 16px; color: var(--mute); }
+.mini { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.scroll-x { overflow-x: auto; margin: -4px; padding: 4px; scrollbar-color: var(--line-strong) transparent; }
+.matrix { border-collapse: collapse; }
+.matrix th { padding: 0 16px 8px 0; text-align: left; white-space: nowrap; font: 400 12px/16px var(--font-body); color: var(--mute); }
+.matrix tbody th { padding: 4px 24px 4px 0; font: 500 12px/16px var(--font-body); color: var(--ink-2); }
+.matrix td { padding: 4px 16px 4px 0; }
+.sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; }
+.size { display: grid; gap: 4px; justify-items: start; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.tabpanel { padding: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+
+/* komunikaty */
+.alerts { display: grid; gap: 8px; }
+.alert {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface);
+  font-size: 13px; line-height: 20px; color: var(--ink);
+}
+.alert .ag { font: 500 12px/20px var(--font-mono); text-align: center; }
+.alert-info { background: var(--c-blue-soft); border-color: color-mix(in oklab, var(--info) 40%, transparent); }
+.alert-info .ag { color: var(--info); }
+.alert-ok { background: var(--c-green-soft); border-color: color-mix(in oklab, var(--ok) 40%, transparent); }
+.alert-ok .ag { color: var(--ok); }
+.alert-warn { background: var(--c-yellow-soft); border-color: color-mix(in oklab, var(--warn) 40%, transparent); }
+.alert-warn .ag { color: var(--warn); }
+.alert-err { background: var(--c-red-soft); border-color: color-mix(in oklab, var(--danger) 45%, transparent); }
+.alert-err .ag { color: var(--danger); }
+
+/* akcent a błąd */
+.ab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-3); }
+.ab.is-gray { filter: grayscale(1); }
+.ab-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 16px; background: var(--bg); }
+.ab-col:first-child { border-radius: var(--r-3) 0 0 var(--r-3); }
+.ab-col:last-child { border-radius: 0 var(--r-3) var(--r-3) 0; }
+.ab-t { font: 600 13px/20px var(--font-body); color: var(--ink); }
+.ab-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ab-item { display: grid; gap: 6px; align-content: start; justify-items: start; min-width: 0; }
+.ab-cap { margin-top: auto; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.ab-sum { font-size: 13px; line-height: 20px; color: var(--ink-2); max-width: 80ch; }
+.demo-nav { width: 168px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--frame); }
+.demo-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.demo-tabs .tab { height: 32px; cursor: default; }
+
+/* dialog i paleta */
+dialog.dlg {
+  width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--raised); color: var(--ink-2);
+}
+dialog.pal {
+  width: min(560px, calc(100vw - 32px)); max-width: none; max-height: min(480px, 80vh);
+  margin: 12vh auto auto; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--raised); color: var(--ink-2);
+}
+dialog.dlg::backdrop, dialog.pal::backdrop { background: var(--scrim); }
+.dlg-card { width: 100%; max-width: 440px; border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--raised); }
+.dlg-in { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.dlg-t { font: 600 15px/20px var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.dlg-p { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.dlg-f { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.pal-card { width: 100%; max-width: 560px; border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--raised); }
+.pal-in { display: flex; flex-direction: column; max-height: inherit; }
+.pal-search { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); }
+.pal-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: 15px; }
+.pal-input:focus-visible { outline: none; }
+.pal-input::placeholder { color: var(--mute); opacity: 1; }
+.pal-ph { flex: 1; font-size: 15px; color: var(--mute); }
+.pal-list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 4px; overflow-y: auto; list-style: none; }
+.po {
+  position: relative; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+  border-radius: var(--r-2); color: var(--ink-2); font-size: 13px; cursor: pointer;
+}
+.po-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-list .po[aria-selected="true"], .po.is-sel { background: var(--ctl-active); color: var(--ink); }
+.pal-list .po[aria-selected="true"]::before, .po.is-sel::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; background: var(--accent);
+}
+.po-k { display: inline-flex; gap: 4px; margin-left: auto; }
+.pal-none { padding: 12px 16px; font-size: 13px; color: var(--mute); }
+.pal-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 16px;
+  border-top: 1px solid var(--line); font-size: 12px; color: var(--mute);
+}
+.pal-foot span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* postęp */
+.prog { display: grid; gap: 8px; }
+.prog-h { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.prog-h .mono { font-size: 12px; color: var(--ink); }
+.charbar { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 13px/20px var(--font-mono); color: var(--ink-2); white-space: pre; }
+.charbar .cb-d { color: var(--mute); }
+
+/* pusty stan */
+.empty {
+  display: grid; justify-items: start; gap: 12px; padding: 16px;
+  border: 1px dashed var(--line-strong); border-radius: var(--r-3);
+}
+.flat { width: 100%; height: 80px; overflow: hidden; white-space: pre; user-select: none; font: 400 12px/16px var(--font-mono); color: var(--line-strong); }
+.empty p { font-size: 14px; color: var(--ink); }
+
+/* drobne: tooltip, kbd, menu, paginacja */
+.misc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.tip-demo { padding-top: 32px; }
+.kbd-list { display: grid; gap: 8px; font-size: 13px; }
+.kbd-list div { display: flex; align-items: center; gap: 8px; }
+.kbd-list span:last-child { color: var(--mute); font-size: 12px; }
+.pager { display: flex; align-items: center; gap: 8px; }
+.pager .pg-l { min-width: 88px; font-size: 12px; color: var(--ink-2); }
+
+/* ---- tokeny ---- */
+.tok { display: grid; gap: 48px; min-width: 0; }
+.tok-blk { display: grid; gap: 12px; min-width: 0; }
+.tok-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 500 14px/20px var(--font-display); color: var(--ink); }
+.tok-h small { font: 400 12px/16px var(--font-body); color: var(--mute); }
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px 8px; }
+.sw { display: grid; gap: 4px; min-width: 0; }
+.sw-c { height: 40px; border: 1px solid var(--line); border-radius: var(--r-2); }
+.sw-n { font: 400 12px/16px var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+.sw-v { font: 400 11px/16px var(--font-mono); color: var(--mute); }
+.ramp { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
+.ramp div { display: grid; gap: 4px; min-width: 0; }
+.ramp i { display: block; height: 40px; }
+.ramp div:first-child i { border-radius: var(--r-2) 0 0 var(--r-2); }
+.ramp div:last-child i { border-radius: 0 var(--r-2) var(--r-2) 0; }
+.ramp span { font: 400 11px/16px var(--font-mono); color: var(--mute); }
+.ramp .is-base span { color: var(--ink); }
+.ext { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13px; }
+.ext th, .ext td { height: 36px; padding: 0 12px 0 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.ext thead th { height: 28px; font: 400 12px/16px var(--font-body); color: var(--mute); }
+.ext tbody th { font: 400 12px/1 var(--font-mono); color: var(--ink); }
+.ext .role { margin-left: 4px; color: var(--mute); }
+.fill, .soft { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: var(--r-1); font-size: 12px; }
+.fill { color: var(--on-fill); font-weight: 500; }
+.soft { color: var(--ink); }
+.ctr { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 13px; }
+.ctr th, .ctr td { height: 32px; padding: 0 12px 0 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.ctr thead th { font: 400 12px/16px var(--font-body); color: var(--mute); }
+.ctr td.mono { font-size: 12px; }
+.ctr .smp { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-1); }
+.ts { display: grid; border-top: 1px solid var(--line); }
+.ts-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ts-meta { display: grid; gap: 2px; align-content: start; }
+.ts-name { font-size: 13px; color: var(--ink); }
+.ts-spec { font: 400 11px/16px var(--font-mono); color: var(--mute); }
+.ts-sample { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+.tok-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; }
+.sp, .rad, .ln { display: grid; grid-template-columns: 96px 32px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 28px; font-size: 12px; color: var(--ink-2); }
+.sp-b { display: block; height: 8px; background: var(--ink-2); }
+.rad-b { display: block; width: 48px; height: 28px; border: 1px solid var(--ink-2); background: var(--surface); }
+.ln-s { display: block; width: 96px; }
+.sp .mono, .rad .mono, .ln .mono { font-size: 11px; color: var(--mute); }
+.vcard { display: grid; max-width: 760px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--surface); }
+.vcard > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.vcard > div:last-child { border-bottom: 0; }
+.vcard dt { font-size: 13px; font-weight: 500; color: var(--ink); }
+.vcard dd { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+
+/* ---- stopka ---- */
+.foot { margin-top: 96px; padding-block: 24px 48px; }
+.foot-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+  padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute);
+}
+.foot-row ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.foot-row a { color: var(--ink-2); text-decoration: none; }
+.foot-row a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.uptime { margin-left: 6px; font: 400 11px/1 var(--font-mono); color: var(--mute); letter-spacing: 0; }
+.foot-c { margin-left: auto; font-size: 12px; }
+
+/* ---- powiadomienie ---- */
+.toasts { position: fixed; right: 16px; bottom: 54px; z-index: 60; display: grid; justify-items: end; pointer-events: none; }
+.toast {
+  max-width: min(400px, calc(100vw - 32px)); padding: 8px 12px; pointer-events: auto;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--r-2);
+  color: var(--ink); font-size: 13px; line-height: 20px;
+}
+
+@media (max-width: 1100px) {
+  .misc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .tok-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .sec { padding-top: 48px; }
+  .sec-grid { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .sec-side { padding-right: 0; }
+  .sec-d { max-width: 60ch; }
+  .moments { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-left: 4px; border-top: 0; border-left: 1px solid var(--line-strong); }
+  .moments > li { padding: 0 0 0 16px; }
+  .moments > li::before { left: -5px; top: 7px; width: 9px; height: 1px; }
+  .ab { grid-template-columns: minmax(0, 1fr); }
+  .ab-col:first-child { border-radius: var(--r-3) var(--r-3) 0 0; }
+  .ab-col:last-child { border-radius: 0 0 var(--r-3) var(--r-3); }
+  .ts-row { grid-template-columns: minmax(0, 1fr); }
+  .vcard > div { grid-template-columns: minmax(0, 1fr); }
+  .foot { margin-top: 48px; }
+}
+@media (max-width: 640px) {
+  .cell { padding: 24px 0; }
+  .choice-grid, .ab-items, .misc { grid-template-columns: minmax(0, 1fr); }
+  .post h2 { font-size: 26px; line-height: 32px; }
+  .foot-c { margin-left: 0; }
+}
+
+/* ---- responsywność ---- */
+@media (max-width: 1239px) {
+  .app-body { grid-template-columns: minmax(0, 1fr); }
+  .detail { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 1023px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .app-side {
+    flex-direction: row; align-items: center; gap: 8px; padding: 8px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .app-side::-webkit-scrollbar { display: none; }
+  .ws { width: auto; flex: none; }
+  .app-side .side-nav ul { display: flex; gap: 2px; }
+  .app-side .side-nav a[aria-current="page"]::before { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2px; }
+  .side-user { display: none; }
+  .app-main { margin: 0 8px 8px; }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
+  .hero h1 { font-size: 36px; line-height: 40px; }
+  .trace { height: 112px; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; order: 3; flex-basis: 100%;
+    padding: 4px 0 12px; border-top: 1px solid var(--line);
+  }
+  .nav-links.open a { height: 36px; font-size: 14px; }
+  .nav-menu-btn { display: inline-flex; }
+}
+@media (max-width: 719px) {
+  .list-bar { flex-wrap: wrap; padding: 0 0 8px; }
+  .list-bar .tabs { flex-basis: 100%; padding: 0 4px; border-bottom: 1px solid var(--line); }
+  .list-bar .select-wrap { margin-left: 12px; }
+  .runs, .runs tbody { display: block; }
+  .runs thead, .runs colgroup { display: none; }
+  .runs tbody tr {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "id st when" "task task task" "who who prog";
+    gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  }
+  .runs td, .runs td:first-child { display: block; height: auto; padding: 0; border: 0; }
+  .runs td.c-id { grid-area: id; line-height: 20px; }
+  .runs td.c-task { grid-area: task; }
+  .runs td.c-who { grid-area: who; color: var(--mute); font-size: 12px; }
+  .runs td.c-st { grid-area: st; }
+  .runs td.c-prog { grid-area: prog; line-height: 20px; }
+  .runs td.c-when { grid-area: when; line-height: 20px; }
+  .runs tr[aria-current="true"] td.c-id::before { display: none; }
+  .runs tbody tr[aria-current="true"]::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; background: var(--accent);
+  }
+  .rowbtn { white-space: normal; }
+  .list-foot .keys { display: none; }
+  .searchbtn { width: 100%; order: 3; }
+  .app-top .btn { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: 16px; }
+  .app-main { margin: 0 4px 4px; }
+  .app-top { padding: 8px 12px; }
+  .detail { padding: 12px; }
+  .hero h1 { font-size: 32px; line-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .tip { transition: none; }
+  .bar-ind > span { animation: none; transform: translateX(115%); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Przejdź do makiety aplikacji</a>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Główna">
+    <a class="wordmark" href="#">gżegżółka</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#">Produkt</a></li>
+      <li><a href="#zmiany">Dziennik zmian</a></li>
+      <li><a href="#">Dokumentacja</a></li>
+      <li><a href="#">Cennik</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="btn btn-ghost btn-sm nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <a class="btn btn-primary btn-sm" href="#">Załóż dziennik</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="wrap hero" aria-labelledby="hero-t">
+  <div class="hero-copy">
+    <p class="eyebrow"><a href="#zmiany">Dziennik pokładowy · wersja 0.9</a></p>
+    <h1 id="hero-t">Każdy przebieg zostawia ślad.</h1>
+    <p class="lead">Gżegżółka zapisuje, co zrobili ludzie, a co agenci: zadania, przebiegi i decyzje w jednym dzienniku, który da się przeczytać po pół roku.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#">Załóż dziennik</a>
+      <a class="btn btn-secondary" href="#app">Zobacz przykładowy przebieg →</a>
+    </div>
+  </div>
+  <pre class="trace" id="trace" aria-hidden="true"></pre>
+</section>
+
+<section class="wrap app-sec" id="app" aria-labelledby="app-t">
+  <h2 class="sr" id="app-t">Makieta aplikacji: ekran Przebiegi</h2>
+  <div class="app">
+    <aside class="app-side" aria-label="Pasek boczny pracowni">
+      <button class="ws" type="button"><span class="av" aria-hidden="true">PŹ</span><span class="ws-n">Pracownia Źdźbło</span><span class="chev" aria-hidden="true"></span></button>
+      <nav class="side-nav" aria-label="Pracownia">
+        <ul>
+          <li><a href="#">Skrzynka <span class="count" aria-label="3 nowe">3</span></a></li>
+          <li><a href="#">Zadania</a></li>
+          <li><a href="#" aria-current="page">Przebiegi</a></li>
+          <li><a href="#">Agenci</a></li>
+          <li><a href="#">Dziennik</a></li>
+          <li><a href="#">Ustawienia</a></li>
+        </ul>
+      </nav>
+      <div class="side-user"><span class="av" aria-hidden="true">ZŻ</span><span>Zofia Żak</span></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-top">
+        <nav class="crumbs" aria-label="Okruszki">
+          <ol>
+            <li><a href="#">Pracownia Źdźbło</a></li>
+            <li><span aria-current="page">Przebiegi</span></li>
+          </ol>
+        </nav>
+        <button class="searchbtn" type="button" data-open-palette aria-label="Szukaj, skrót Ctrl K"><span>Szukaj…</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button class="btn btn-primary btn-sm" type="button" data-cmd="new"><span class="g" aria-hidden="true">+</span>Nowe zadanie</button>
+      </header>
+
+      <div class="app-body">
+        <div class="app-list">
+          <div class="list-bar">
+            <div class="tabs" role="tablist" aria-label="Filtr przebiegów" id="run-tabs">
+              <button class="tab" type="button" role="tab" id="rt-all" aria-selected="true" aria-controls="runs-panel" data-filter="all">Wszystkie <span class="count">6</span></button>
+              <button class="tab" type="button" role="tab" id="rt-run" aria-selected="false" aria-controls="runs-panel" data-filter="run" tabindex="-1">W toku <span class="count">1</span></button>
+              <button class="tab" type="button" role="tab" id="rt-human" aria-selected="false" aria-controls="runs-panel" data-filter="human" tabindex="-1">Wymagają człowieka <span class="count">2</span></button>
+              <button class="tab" type="button" role="tab" id="rt-done" aria-selected="false" aria-controls="runs-panel" data-filter="done" tabindex="-1">Zakończone <span class="count">2</span></button>
+            </div>
+            <label class="sr" for="sort">Sortowanie przebiegów</label>
+            <div class="select-wrap select-wrap-sm">
+              <select class="input select input-sm" id="sort">
+                <option value="new">Sortuj: najnowsze</option>
+                <option value="old">Sortuj: najstarsze</option>
+                <option value="sev">Sortuj: wg statusu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="runs-panel" role="tabpanel" id="runs-panel" aria-labelledby="rt-all">
+            <table class="runs" id="runs">
+              <caption class="sr">Przebiegi w pracowni Źdźbło. Wybierz wiersz, żeby zobaczyć szczegóły.</caption>
+              <colgroup><col class="w-id"><col><col class="w-who"><col class="w-st"><col class="w-prog"><col class="w-when"></colgroup>
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">Zadanie</th><th scope="col">Wykonawca</th><th scope="col">Status</th><th scope="col">Postęp</th><th scope="col">Kiedy</th></tr>
+              </thead>
+              <tbody>
+                <tr data-id="GŻ-412" data-group="run" data-tag="baza" data-prog="64" data-age="0" data-sev="3" aria-current="true">
+                  <td class="c-id">GŻ-412</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Migracja bazy do Postgresa 17">Migracja bazy do Postgresa 17</button></td>
+                  <td class="c-who">agent · sójka-2</td>
+                  <td class="c-st"><span class="st st-run"><i class="st-i" aria-hidden="true"></i>W toku</span></td>
+                  <td class="c-prog"><span class="minibar" aria-hidden="true"><span style="--v:64%"></span></span>64%</td>
+                  <td class="c-when">12 min temu</td>
+                </tr>
+                <tr data-id="GŻ-411" data-group="human" data-tag="wyszukiwarka" data-age="1" data-sev="2">
+                  <td class="c-id">GŻ-411</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Przegląd PR: „obsługa ogonków w wyszukiwarce”">Przegląd PR: „obsługa ogonków w wyszukiwarce”</button></td>
+                  <td class="c-who">Zofia Żak</td>
+                  <td class="c-st"><span class="st st-review"><i class="st-i" aria-hidden="true"></i>Do przeglądu</span></td>
+                  <td class="c-prog">—</td>
+                  <td class="c-when">1 godz. temu</td>
+                </tr>
+                <tr data-id="GŻ-409" data-group="human" data-tag="faktury" data-age="2" data-sev="0">
+                  <td class="c-id">GŻ-409</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Nocny eksport faktur">Nocny eksport faktur</button></td>
+                  <td class="c-who">agent · puchacz</td>
+                  <td class="c-st"><span class="st st-err"><i class="st-i" aria-hidden="true">✕</i>Błąd</span></td>
+                  <td class="c-prog">—</td>
+                  <td class="c-when">dziś, 03:12</td>
+                </tr>
+                <tr data-id="GŻ-408" data-group="done" data-tag="zależności" data-prog="100" data-age="3" data-sev="5">
+                  <td class="c-id">GŻ-408</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Aktualizacja zależności (tydz. 49)">Aktualizacja zależności (tydz. 49)</button></td>
+                  <td class="c-who">agent · sójka-1</td>
+                  <td class="c-st"><span class="st st-done"><i class="st-i" aria-hidden="true"></i>Gotowe</span></td>
+                  <td class="c-prog"><span class="minibar" aria-hidden="true"><span style="--v:100%"></span></span>100%</td>
+                  <td class="c-when">wczoraj</td>
+                </tr>
+                <tr data-id="GŻ-405" data-group="wait" data-age="4" data-sev="4">
+                  <td class="c-id">GŻ-405</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Szkic ogłoszenia o przerwie technicznej">Szkic ogłoszenia o przerwie technicznej</button></td>
+                  <td class="c-who">Łukasz Dąb</td>
+                  <td class="c-st"><span class="st st-wait"><i class="st-i" aria-hidden="true"></i>Czeka</span></td>
+                  <td class="c-prog">—</td>
+                  <td class="c-when">2 dni temu</td>
+                </tr>
+                <tr data-id="GŻ-398" data-group="done" data-tag="wyszukiwarka" data-prog="82" data-warn="1" data-age="5" data-sev="1">
+                  <td class="c-id">GŻ-398</td>
+                  <td class="c-task"><button class="rowbtn" type="button" title="Limit zapytań na /api/szukaj">Limit zapytań na /api/szukaj</button></td>
+                  <td class="c-who">agent · puchacz</td>
+                  <td class="c-st"><span class="st st-warn"><i class="st-i" aria-hidden="true">!</i>Ostrzeżenie</span></td>
+                  <td class="c-prog">82% limitu</td>
+                  <td class="c-when">3 dni temu</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="runs-empty" id="runs-empty" hidden>Brak przebiegów w tym widoku.</p>
+          </div>
+
+          <div class="list-foot">
+            <span id="runs-count">6 przebiegów</span>
+            <span class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> wybór</span>
+          </div>
+        </div>
+
+        <aside class="detail" aria-labelledby="d-title" id="detail">
+          <div class="d-head">
+            <span class="d-id" id="d-id">GŻ-412</span>
+            <div class="d-tools" id="d-tools">
+            <span class="tip-wrap">
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Kopiuj odnośnik" aria-describedby="tip-d" data-cmd="link"><span class="g" aria-hidden="true">#</span></button>
+              <span class="tip tip-end" role="tooltip" id="tip-d">Kopiuj odnośnik</span>
+            </span>
+            <div class="menu-wrap">
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Więcej akcji" data-menu-btn aria-haspopup="menu" aria-expanded="false" aria-controls="m-detail"><span class="g" aria-hidden="true">⋯</span></button>
+              <div class="menu menu-end" role="menu" id="m-detail" aria-label="Akcje zadania" hidden>
+                <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="pause" data-label-pause>Wstrzymaj</button>
+                <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="dup">Powiel</button>
+                <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="link">Kopiuj odnośnik</button>
+                <div class="mi-sep" role="separator"></div>
+                <button class="mi mi-danger" type="button" role="menuitem" tabindex="-1" data-cmd="del"><span aria-hidden="true">✕</span> Usuń zadanie</button>
+              </div>
+            </div>
+            </div>
+          </div>
+          <h3 class="d-title" id="d-title">Migracja bazy do Postgresa 17</h3>
+          <div class="d-badges">
+            <span class="badge st st-run" id="d-status"><i class="st-i" aria-hidden="true"></i>W toku</span>
+            <span class="tag" id="d-tag" style="--tag:var(--c-cyan)">baza</span>
+          </div>
+          <dl class="kv">
+            <div><dt>Wykonawca</dt><dd id="d-who">agent · sójka-2</dd></div>
+            <div id="d-by-row"><dt>Zlecił</dt><dd>Łukasz Dąb</dd></div>
+            <div id="d-time-row"><dt>Czas</dt><dd class="mono" id="d-time">00:12:47</dd></div>
+            <div><dt>Kiedy</dt><dd id="d-when">12 min temu</dd></div>
+            <div><dt>Postęp</dt><dd class="mono" id="d-prog">64%</dd></div>
+          </dl>
+          <div class="bar" id="d-bar" role="progressbar" aria-label="Postęp przebiegu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span style="--v:64%"></span></div>
+
+          <div class="d-run" id="d-run">
+            <div class="spark-row">
+              <span>Tempo, tabele/min</span>
+              <span class="spark" data-spark="3,4,4,6,5,7,6,8,5,6,7,4" aria-hidden="true">▁▂▂▄▃▅▄▇▃▄▅▂</span>
+              <span class="spark-v">4/min</span>
+            </div>
+          </div>
+
+          <div class="d-run" id="d-run-log">
+            <h4 class="d-sec">Dziennik przebiegu</h4>
+            <ol class="log" id="d-log">
+              <li><span class="t">14:02:11</span><span class="k">start</span><span class="m">sójka-2 przejęła zadanie</span></li>
+              <li><span class="t">14:02:40</span><span class="k">kopia</span><span class="m">zrzut bazy „faktury” (2,1 GB) <span class="k-ok">✓</span></span></li>
+              <li><span class="t">14:06:03</span><span class="k">migracja</span><span class="m">38/59 tabel</span></li>
+              <li><span class="t">14:09:55</span><span class="k k-warn">uwaga</span><span class="m">indeks „żądania_idx” przebudowany ręcznie</span></li>
+              <li><span class="t">14:14:58</span><span class="k">migracja</span><span class="m">47/59 tabel …</span></li>
+              <li><span class="t"></span><span class="k"></span><span class="m"><span class="cb" aria-hidden="true">████████████▊░░░</span> <span class="cb">47/59</span></span></li>
+            </ol>
+          </div>
+          <p class="d-note" id="d-note" hidden>W makiecie pełny dziennik przebiegu ma tylko GŻ-412.</p>
+
+          <div class="d-actions" id="d-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-cmd="pause" data-label-pause>Wstrzymaj</button>
+            <button class="btn btn-danger btn-sm" type="button" data-open-abort><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <p class="app-cap">
+    <span>Makieta ekranu „Przebiegi”, dane przykładowe.</span>
+    <span>Wiersz wybierzesz kliknięciem albo <kbd>↑</kbd> <kbd>↓</kbd>, paleta poleceń jest pod <kbd>Ctrl</kbd> <kbd>K</kbd>.</span>
+  </p>
+</section>
+
+<section class="wrap sec" id="momenty" aria-labelledby="mom-t">
+  <div class="sec-grid">
+    <div class="sec-side">
+      <h2 class="sec-t" id="mom-t">Trzy momenty pracy</h2>
+      <p class="sec-d">Jedno zadanie, od zlecenia do powrotu po pół roku.</p>
+    </div>
+    <ol class="moments">
+      <li>
+        <p class="m-when">6 gru · 13:58</p>
+        <h3>Zleć.</h3>
+        <p class="m-txt">Opisz zadanie raz. Gżegżółka nada mu numer, właściciela i miejsce w kolejce, obojętnie, czy bierze je Zofia, czy agent „sójka-2”.</p>
+        <p class="m-art"><span class="mono">GŻ-412</span><span>agent · sójka-2</span><span class="mono">kolejka 1/3</span></p>
+      </li>
+      <li>
+        <p class="m-when">14:02 – 14:14</p>
+        <h3>Śledź.</h3>
+        <p class="m-txt">Każdy przebieg to wpis: kto zaczął, co zmienił, ile to trwało i czym się skończyło. Błędy nie znikają w logach.</p>
+        <p class="m-art"><span class="mono">14:09:55</span><span>uwaga: indeks „żądania_idx” przebudowany ręcznie</span></p>
+      </li>
+      <li>
+        <p class="m-when">czerwiec 2027</p>
+        <h3>Wróć po pół roku.</h3>
+        <p class="m-txt">Dziennik jest tekstem. Przeszukasz go, zacytujesz i zrozumiesz, dlaczego w grudniu wyłączono nocny eksport.</p>
+        <p class="m-art"><span>„nocny eksport” →</span><span class="mono">GŻ-409</span><span class="st st-err"><i class="st-i" aria-hidden="true">✕</i>Błąd</span><span class="mono">6.12.2026, 03:12</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap sec" id="zmiany" aria-labelledby="post-t">
+  <div class="sec-grid">
+    <div class="sec-side">
+      <p class="sec-t">Dziennik zmian</p>
+      <p class="sec-d">Próbka tekstu długiego: wpis z wydania 0.9.</p>
+    </div>
+    <article class="post">
+      <p class="post-meta">6 grudnia 2026 · wydanie 0.9 „Źdźbło” · 4 min czytania</p>
+      <h2 id="post-t">Wyszukiwarka wreszcie rozumie ogonki</h2>
+      <p>Do tej pory zapytanie „zolc” nie znajdowało wpisu „żółć”, a „Lodz” omijało „Łódź”. Od wydania 0.9 wyszukiwarka porównuje teksty po sprowadzeniu znaków do postaci podstawowej, więc znajdziesz jedno i drugie, niezależnie od tego, jak piszesz.</p>
+      <p>Zmiana dotyczy także filtrów w API: parametr <code>?q=</code> przyjmuje teraz oba zapisy. Szczegóły opisaliśmy w <a href="#">dokumentacji wyszukiwania</a>, razem z listą wyjątków.</p>
+      <h3>Co jeszcze się zmieniło</h3>
+      <ul>
+        <li>Przebiegi dłuższe niż 10 minut dostają znacznik postępu.</li>
+        <li>Agent może oznaczyć wpis jako „wymaga człowieka”.</li>
+        <li>Eksport dziennika do pliku tekstowego zachowuje numerację wierszy.</li>
+      </ul>
+      <blockquote>
+        <p>„Zażółć gęślą jaźń” przechodzi teraz przez cały potok bez jednego znaku zapytania.</p>
+        <footer>— z notatek wydania</footer>
+      </blockquote>
+      <figure class="code">
+        <figcaption><span>JavaScript · normalizacja zapytania</span><button class="btn btn-ghost btn-sm" type="button" data-copy="#code-1">Kopiuj</button></figcaption>
+<pre><code id="code-1"><span class="l"><span class="tk-c">// normalizacja zapytania przed porównaniem</span></span>
+<span class="l"><span class="tk-k">const</span> <span class="tk-f">złóż</span> = (<span class="tk-v">tekst</span>) <span class="tk-k">=&gt;</span> <span class="tk-v">tekst</span></span>
+<span class="l">  .<span class="tk-f">normalize</span>(<span class="tk-s">"NFD"</span>)</span>
+<span class="l">  .<span class="tk-f">replace</span>(<span class="tk-s">/[̀-ͯ]/g</span>, <span class="tk-s">""</span>)</span>
+<span class="l">  .<span class="tk-f">replace</span>(<span class="tk-s">/ł/g</span>, <span class="tk-s">"l"</span>)</span>
+<span class="l">  .<span class="tk-f">toLowerCase</span>();</span>
+<span class="l"></span>
+<span class="l"><span class="tk-f">złóż</span>(<span class="tk-s">"Zażółć gęślą jaźń"</span>); <span class="tk-c">// → "zazolc gesla jazn"</span></span></code></pre>
+      </figure>
+      <p class="fine">Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" id="komponenty" aria-labelledby="kom-t">
+  <div class="sec-grid">
+    <div class="sec-side">
+      <h2 class="sec-t" id="kom-t">Arkusz komponentów</h2>
+    </div>
+    <p class="sec-d">Każdy element w stanach, w jakich spotkasz go w aplikacji. Wymuszone stany (najechanie, wciśnięcie, fokus) są narysowane na stałe; obok działają żywe kontrolki.</p>
+  </div>
+
+  <div class="sheet">
+
+    <!-- 1. przyciski -->
+    <div class="cell cell-wide">
+      <div class="cell-h"><h3>Przyciski</h3><p>główny · drugorzędny · ghost · destrukcyjny · wyłączony</p></div>
+      <div class="row">
+        <button class="btn btn-primary" type="button">Załóż dziennik</button>
+        <button class="btn btn-secondary" type="button">Wstrzymaj</button>
+        <button class="btn btn-ghost" type="button">Anuluj</button>
+        <button class="btn btn-danger" type="button" data-open-abort><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+        <button class="btn btn-secondary" type="button" disabled>Wyłączony</button>
+      </div>
+      <div class="sizes">
+        <div class="size"><button class="btn btn-primary btn-sm" type="button">Nowe zadanie</button><span class="state-lbl">sm · 28 px</span></div>
+        <div class="size"><button class="btn btn-primary" type="button">Nowe zadanie</button><span class="state-lbl">md · 32 px</span></div>
+        <div class="size"><button class="btn btn-secondary btn-sm" type="button">Wstrzymaj</button><span class="state-lbl">sm · 28 px</span></div>
+        <div class="size"><button class="btn btn-secondary" type="button">Wstrzymaj</button><span class="state-lbl">md · 32 px</span></div>
+        <div class="size"><button class="btn btn-secondary" type="button" data-cmd="new">Nowe zadanie <kbd>N</kbd></button><span class="state-lbl">z kbd</span></div>
+        <div class="size"><button class="btn btn-ghost" type="button" data-open-palette>Polecenia <span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></button><span class="state-lbl">ghost z kbd</span></div>
+        <div class="size">
+          <span class="row">
+            <span class="tip-wrap">
+              <button class="btn btn-secondary btn-icon" type="button" aria-label="Nowe zadanie" aria-describedby="tip-plus" data-cmd="new"><span class="g" aria-hidden="true">+</span></button>
+              <span class="tip" role="tooltip" id="tip-plus">Nowe zadanie <kbd>N</kbd></span>
+            </span>
+            <button class="btn btn-ghost btn-icon" type="button" aria-label="Więcej akcji"><span class="g" aria-hidden="true">⋯</span></button>
+            <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Dalej"><span class="g" aria-hidden="true">→</span></button>
+          </span>
+          <span class="state-lbl">ikona-glif · 32 / 28</span>
+        </div>
+      </div>
+      <div class="scroll-x">
+        <table class="matrix">
+          <caption class="sr">Stany przycisków</caption>
+          <thead><tr><th scope="col"><span class="sr">Wariant</span></th><th scope="col">spoczynek</th><th scope="col">najechanie</th><th scope="col">wciśnięty</th><th scope="col">fokus</th><th scope="col">wyłączony</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Główny</th>
+              <td><span class="btn btn-primary btn-sm">Zapisz</span></td><td><span class="btn btn-primary btn-sm is-hover">Zapisz</span></td><td><span class="btn btn-primary btn-sm is-active">Zapisz</span></td><td><span class="btn btn-primary btn-sm is-focus">Zapisz</span></td><td><span class="btn btn-primary btn-sm is-disabled">Zapisz</span></td></tr>
+            <tr><th scope="row">Drugorzędny</th>
+              <td><span class="btn btn-secondary btn-sm">Wstrzymaj</span></td><td><span class="btn btn-secondary btn-sm is-hover">Wstrzymaj</span></td><td><span class="btn btn-secondary btn-sm is-active">Wstrzymaj</span></td><td><span class="btn btn-secondary btn-sm is-focus">Wstrzymaj</span></td><td><span class="btn btn-secondary btn-sm is-disabled">Wstrzymaj</span></td></tr>
+            <tr><th scope="row">Ghost</th>
+              <td><span class="btn btn-ghost btn-sm">Anuluj</span></td><td><span class="btn btn-ghost btn-sm is-hover">Anuluj</span></td><td><span class="btn btn-ghost btn-sm is-active">Anuluj</span></td><td><span class="btn btn-ghost btn-sm is-focus">Anuluj</span></td><td><span class="btn btn-ghost btn-sm is-disabled">Anuluj</span></td></tr>
+            <tr><th scope="row">Destrukcyjny</th>
+              <td><span class="btn btn-danger btn-sm">✕ Usuń</span></td><td><span class="btn btn-danger btn-sm is-hover">✕ Usuń</span></td><td><span class="btn btn-danger btn-sm is-active">✕ Usuń</span></td><td><span class="btn btn-danger btn-sm is-focus">✕ Usuń</span></td><td><span class="btn btn-danger btn-sm is-disabled">✕ Usuń</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. pola -->
+    <div class="cell cell-wide">
+      <div class="cell-h"><h3>Pola</h3><p>tekst z podpowiedzią · błąd · wyłączone · textarea · select · szukanie</p></div>
+      <div class="fields">
+        <div class="field">
+          <label class="label" for="f-name">Nazwa dziennika</label>
+          <input class="input" id="f-name" type="text" value="Pracownia Źdźbło" aria-describedby="f-name-h">
+          <p class="hint" id="f-name-h">Widoczna dla całej pracowni.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="f-email">Adres e-mail</label>
+          <input class="input" id="f-email" type="email" value="zofia@zdzblo" aria-invalid="true" aria-describedby="f-email-err" autocomplete="off" spellcheck="false">
+          <p class="err" id="f-email-err"><span aria-hidden="true">✕</span><span class="sr">Błąd:</span> To nie wygląda na pełny adres.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="f-ws">Identyfikator pracowni</label>
+          <input class="input" id="f-ws" type="text" value="zdzblo" disabled aria-describedby="f-ws-h">
+          <p class="hint" id="f-ws-h">Wyłączone: zmienia je właściciel.</p>
+        </div>
+        <div class="field field-tall">
+          <label class="label" for="f-desc">Opis zadania</label>
+          <textarea class="input textarea" id="f-desc" rows="4" placeholder="Co ma się stać i po czym poznamy, że gotowe?"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="f-who">Wykonawca</label>
+          <div class="select-wrap">
+            <select class="input select" id="f-who">
+              <option>Zofia Żak</option>
+              <option>Łukasz Dąb</option>
+              <option selected>agent · sójka-2</option>
+              <option>agent · puchacz</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-q">Szukaj w dzienniku</label>
+          <div class="search">
+            <input class="input" id="f-q" type="search" placeholder="zolc, Lodz, GŻ-409…" aria-describedby="f-q-h">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <p class="hint" id="f-q-h">„zolc” znajdzie też „żółć”.</p>
+        </div>
+      </div>
+      <div class="field-states" aria-hidden="true">
+        <div class="fs"><span class="input fake">Źdźbło</span><span class="state-lbl">spoczynek</span></div>
+        <div class="fs"><span class="input fake is-hover">Źdźbło</span><span class="state-lbl">najechanie</span></div>
+        <div class="fs"><span class="input fake is-focus">Źdźbło</span><span class="state-lbl">fokus</span></div>
+        <div class="fs"><span class="input fake is-error">zofia@zdzblo</span><span class="state-lbl">błąd</span></div>
+        <div class="fs"><span class="input fake is-disabled">Źdźbło</span><span class="state-lbl">wyłączone</span></div>
+      </div>
+    </div>
+
+    <!-- 3. wybór -->
+    <div class="cell">
+      <div class="cell-h"><h3>Wybór</h3><p>checkbox · radio · przełącznik · segmenty</p></div>
+      <div class="choice-grid">
+        <div class="stack">
+          <div class="stack" style="gap:4px">
+            <label class="check"><input type="checkbox" checked><span class="box" aria-hidden="true"></span>Powiadom mnie o błędach</label>
+            <label class="check"><input type="checkbox"><span class="box" aria-hidden="true"></span>Powiadom mnie o błędach <span class="state-lbl">puste</span></label>
+            <label class="check"><input type="checkbox" checked disabled><span class="box" aria-hidden="true"></span>Powiadom mnie o błędach <span class="state-lbl">wył.</span></label>
+          </div>
+          <div class="switch-row">
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-l" data-state="sw-s"></button>
+            <span id="sw-l">Agenci mogą zamykać zadania</span>
+            <span class="state-lbl" id="sw-s" aria-hidden="true">wł.</span>
+          </div>
+        </div>
+        <div class="stack">
+          <fieldset class="radios">
+            <legend class="label">Kto może zlecać</legend>
+            <label class="check radio"><input type="radio" name="kto" checked><span class="box" aria-hidden="true"></span>Wszyscy</label>
+            <label class="check radio"><input type="radio" name="kto"><span class="box" aria-hidden="true"></span>Tylko ludzie</label>
+            <label class="check radio"><input type="radio" name="kto"><span class="box" aria-hidden="true"></span>Tylko właściciele</label>
+          </fieldset>
+          <fieldset class="seg-f">
+            <legend class="label">Zakres</legend>
+            <div class="seg">
+              <label><input type="radio" name="zakres"><span>Dzień</span></label>
+              <label><input type="radio" name="zakres" checked><span>Tydzień</span></label>
+              <label><input type="radio" name="zakres"><span>Miesiąc</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. zakładki i okruszki -->
+    <div class="cell">
+      <div class="cell-h"><h3>Zakładki i okruszki</h3><p>strzałki ← → przełączają zakładki</p></div>
+      <div>
+        <div class="tabs-row">
+          <div class="tabs" role="tablist" aria-label="Widok zadania GŻ-412" data-tabs>
+            <button class="tab" type="button" role="tab" id="st-1" aria-selected="true" aria-controls="sp-1">Szczegóły</button>
+            <button class="tab" type="button" role="tab" id="st-2" aria-selected="false" aria-controls="sp-2" tabindex="-1">Dziennik <span class="count">5</span></button>
+            <button class="tab" type="button" role="tab" id="st-3" aria-selected="false" aria-controls="sp-3" tabindex="-1">Pliki <span class="count">1</span></button>
+          </div>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="sp-1" aria-labelledby="st-1" tabindex="0">Migracja bazy do Postgresa 17 · agent · sójka-2 · zlecił Łukasz Dąb.</div>
+        <div class="tabpanel" role="tabpanel" id="sp-2" aria-labelledby="st-2" tabindex="0" hidden>5 wpisów, ostatni o <span class="mono">14:14:58</span>: migracja <span class="mono">47/59</span> tabel.</div>
+        <div class="tabpanel" role="tabpanel" id="sp-3" aria-labelledby="st-3" tabindex="0" hidden>Zrzut bazy „faktury”, <span class="mono">2,1 GB</span>.</div>
+      </div>
+      <nav class="crumbs" aria-label="Okruszki, przykład">
+        <ol>
+          <li><a href="#">Pracownia Źdźbło</a></li>
+          <li><a href="#">Przebiegi</a></li>
+          <li><span aria-current="page" class="mono">GŻ-412</span></li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- 5. statusy i tagi -->
+    <div class="cell">
+      <div class="cell-h"><h3>Statusy i tagi</h3><p>koło = status, kwadrat = kategoria</p></div>
+      <div class="stack" style="gap:12px">
+        <p class="mini-h">W wierszu listy: znak + neutralny tekst</p>
+        <div class="row">
+          <span class="st st-run"><i class="st-i" aria-hidden="true"></i>W toku</span>
+          <span class="st st-review"><i class="st-i" aria-hidden="true"></i>Do przeglądu</span>
+          <span class="st st-err"><i class="st-i" aria-hidden="true">✕</i>Błąd</span>
+          <span class="st st-done"><i class="st-i" aria-hidden="true"></i>Gotowe</span>
+          <span class="st st-wait"><i class="st-i" aria-hidden="true"></i>Czeka</span>
+          <span class="st st-warn"><i class="st-i" aria-hidden="true">!</i>Ostrzeżenie</span>
+        </div>
+        <p class="mini-h">Plakietka: przyciemnione tło</p>
+        <div class="row">
+          <span class="badge st st-run"><i class="st-i" aria-hidden="true"></i>W toku</span>
+          <span class="badge st st-review"><i class="st-i" aria-hidden="true"></i>Do przeglądu</span>
+          <span class="badge st st-err"><i class="st-i" aria-hidden="true">✕</i>Błąd</span>
+          <span class="badge st st-done"><i class="st-i" aria-hidden="true"></i>Gotowe</span>
+          <span class="badge st st-wait"><i class="st-i" aria-hidden="true"></i>Czeka</span>
+          <span class="badge st st-warn"><i class="st-i" aria-hidden="true">!</i>Ostrzeżenie</span>
+        </div>
+        <p class="mini-h">Tagi kategorii</p>
+        <div class="row">
+          <span class="tag" style="--tag:var(--c-cyan)">baza</span>
+          <span class="tag" style="--tag:var(--c-violet)">wyszukiwarka</span>
+          <span class="tag" style="--tag:var(--c-orange)">faktury</span>
+          <span class="tag" style="--tag:var(--mute)">zależności</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. komunikaty -->
+    <div class="cell">
+      <div class="cell-h"><h3>Komunikaty</h3><p>info · sukces · ostrzeżenie · błąd</p></div>
+      <div class="alerts">
+        <div class="alert alert-info"><span class="ag" aria-hidden="true">i</span><p><span class="sr">Informacja:</span>Przebieg GŻ-412 trwa dłużej niż zwykle.</p></div>
+        <div class="alert alert-ok"><span class="ag" aria-hidden="true">✓</span><p><span class="sr">Sukces:</span>Zapisano zmiany w dzienniku.</p></div>
+        <div class="alert alert-warn"><span class="ag" aria-hidden="true">!</span><p><span class="sr">Ostrzeżenie:</span>Zostało 18% limitu zapytań.</p></div>
+        <div class="alert alert-err"><span class="ag" aria-hidden="true">✕</span><p><span class="sr">Błąd:</span>Nocny eksport faktur nie powiódł się: brak dostępu do katalogu.</p></div>
+      </div>
+    </div>
+
+    <!-- 7. akcent a błąd -->
+    <div class="cell cell-wide">
+      <div class="cell-h"><h3>Akcent a błąd</h3><button class="btn btn-secondary btn-sm btn-toggle" type="button" id="gray-btn" aria-pressed="false" aria-controls="akcent-blok">Pokaż bez koloru</button></div>
+      <p class="ab-sum">Akcent i błąd mają podobną barwę, więc różnicę niesie forma. Akcent to cienka linia albo obwódka bez glifu: „tu jesteś”. Błąd zawsze ma glif ✕ lub ! i słowo, a akcja destrukcyjna jest tylko obrysowana: „coś poszło źle”. Przycisk „Pokaż bez koloru” sprawdza, czy różnica przetrwa w skali szarości.</p>
+      <div class="ab" id="akcent-blok">
+        <div class="ab-col">
+          <p class="ab-t">Akcent: zaznaczenie i uwaga</p>
+          <div class="ab-items">
+            <div class="ab-item">
+              <div class="side-nav demo-nav" aria-hidden="true"><ul><li><a href="#" aria-current="page" tabindex="-1">Przebiegi</a></li><li><a href="#" tabindex="-1">Agenci</a></li></ul></div>
+              <span class="state-lbl">aktywna pozycja: znacznik 2 px</span>
+            </div>
+            <div class="ab-item">
+              <div class="demo-tabs" aria-hidden="true"><span class="tab is-sel">W toku</span><span class="tab">Zakończone</span></div>
+              <span class="state-lbl">aktywna zakładka</span>
+            </div>
+            <div class="ab-item">
+              <span class="input fake is-focus" aria-hidden="true">Pracownia Źdźbło</span>
+              <span class="state-lbl">fokus: obwódka 2 px</span>
+            </div>
+            <div class="ab-item">
+              <a class="link" href="#">dokumentacji wyszukiwania</a>
+              <span class="state-lbl">link: kolor + podkreślenie</span>
+            </div>
+          </div>
+          <p class="ab-cap">Bez glifu i bez wypełnienia. Akcent pokazuje miejsce, nie ocenia stanu.</p>
+        </div>
+        <div class="ab-col">
+          <p class="ab-t">Błąd: coś poszło źle</p>
+          <div class="ab-items">
+            <div class="ab-item">
+              <span class="input fake is-error" aria-hidden="true">zofia@zdzblo</span>
+              <span class="err">✕ To nie wygląda na pełny adres.</span>
+            </div>
+            <div class="ab-item">
+              <button class="btn btn-danger btn-sm" type="button" data-open-abort><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+              <span class="state-lbl">destrukcyjny: tylko obrys</span>
+            </div>
+            <div class="ab-item">
+              <span class="badge st st-err"><i class="st-i" aria-hidden="true">✕</i>Błąd</span>
+              <span class="state-lbl">status: glif + słowo</span>
+            </div>
+            <div class="ab-item">
+              <span class="st st-warn"><i class="st-i" aria-hidden="true">!</i>Ostrzeżenie</span>
+              <span class="state-lbl">ostrzeżenie: ! + słowo</span>
+            </div>
+          </div>
+          <p class="ab-cap">Zawsze ✕ albo ! i słowo. Po zdjęciu koloru nadal widać, co jest błędem.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. dialog -->
+    <div class="cell">
+      <div class="cell-h"><h3>Dialog potwierdzenia</h3><button class="btn btn-danger btn-sm" type="button" data-open-abort><span class="g" aria-hidden="true">✕</span>Otwórz dialog</button></div>
+      <div class="dlg-card" inert aria-hidden="true">
+        <div class="dlg-in">
+          <p class="dlg-t">Przerwać przebieg GŻ-412?</p>
+          <p class="dlg-p">Migracja zatrzyma się na 47 z 59 tabel. Kopia bazy zostanie zachowana.</p>
+          <div class="dlg-f"><span class="btn btn-secondary btn-sm">Anuluj</span><span class="btn btn-danger btn-sm"><span class="g">✕</span>Przerwij przebieg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. paleta poleceń -->
+    <div class="cell">
+      <div class="cell-h"><h3>Paleta poleceń</h3><button class="btn btn-secondary btn-sm" type="button" data-open-palette>Otwórz <span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></button></div>
+      <div class="pal-card" inert aria-hidden="true">
+        <div class="pal-in">
+          <div class="pal-search"><span class="pal-ph">Wpisz polecenie albo szukaj…</span><kbd>Esc</kbd></div>
+          <ul class="pal-list">
+            <li class="po is-sel"><span class="po-l">Nowe zadanie</span><span class="po-k"><kbd>N</kbd></span></li>
+            <li class="po"><span class="po-l">Przejdź do przebiegów</span><span class="po-k"><kbd>G</kbd><kbd>P</kbd></span></li>
+            <li class="po"><span class="po-l">Wstrzymaj GŻ-412</span></li>
+            <li class="po"><span class="po-l">Przełącz motyw</span><span class="po-k"><kbd>Ctrl</kbd><kbd>J</kbd></span></li>
+            <li class="po"><span class="po-l">Eksportuj dziennik…</span></li>
+          </ul>
+          <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> wybór</span><span><kbd>Enter</kbd> wykonaj</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. postęp -->
+    <div class="cell">
+      <div class="cell-h"><h3>Postęp</h3><p>określony · nieokreślony · znakowy</p></div>
+      <div class="stack">
+        <div class="prog">
+          <div class="prog-h"><span>Migracja bazy do Postgresa 17</span><span class="mono">64%</span></div>
+          <div class="bar" role="progressbar" aria-label="Postęp GŻ-412" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span style="--v:64%"></span></div>
+        </div>
+        <div class="prog">
+          <div class="prog-h"><span>Limit zapytań na /api/szukaj</span><span class="mono">82%</span></div>
+          <div class="bar bar-warn" role="progressbar" aria-label="Zużycie limitu zapytań" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span style="--v:82%"></span></div>
+        </div>
+        <div class="prog">
+          <div class="prog-h"><span>Wczytywanie dziennika…</span></div>
+          <div class="bar bar-ind" role="progressbar" aria-label="Wczytywanie dziennika"><span></span></div>
+        </div>
+        <div class="prog">
+          <div class="prog-h"><span>Znakowy, w dzienniku przebiegu</span></div>
+          <p class="charbar"><span aria-hidden="true">████████████▊░░░░░░░</span><span>64%</span></p>
+          <p class="charbar"><span aria-hidden="true">███████████████▉░░░░</span><span>47/59 tabel</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. pusty stan -->
+    <div class="cell">
+      <div class="cell-h"><h3>Pusty stan</h3><p>zakładka „Wymagają człowieka”, gdy nic nie czeka</p></div>
+      <div class="empty">
+        <pre class="flat" data-flat aria-hidden="true"></pre>
+        <p>Żaden przebieg nie wymaga teraz człowieka.</p>
+        <button class="btn btn-secondary btn-sm" type="button" data-cmd="showall">Pokaż wszystkie</button>
+      </div>
+    </div>
+
+    <!-- 12. tooltip, kbd, menu, paginacja -->
+    <div class="cell cell-wide">
+      <div class="cell-h"><h3>Tooltip, kbd, menu, paginacja</h3><p>najedź, kliknij albo użyj klawiatury</p></div>
+      <div class="misc">
+        <div class="mini">
+          <p class="mini-h">Tooltip</p>
+          <div class="row tip-demo">
+            <span class="tip-wrap">
+              <button class="btn btn-secondary btn-icon" type="button" aria-label="Kopiuj odnośnik" aria-describedby="tip-a" data-cmd="link"><span class="g" aria-hidden="true">#</span></button>
+              <span class="tip" role="tooltip" id="tip-a">Kopiuj odnośnik</span>
+            </span>
+            <span class="tip-wrap" aria-hidden="true">
+              <span class="btn btn-secondary btn-sm">Wstrzymaj</span>
+              <span class="tip is-open">Wstrzymaj przebieg</span>
+            </span>
+          </div>
+        </div>
+        <div class="mini">
+          <p class="mini-h">Skróty (kbd)</p>
+          <div class="kbd-list">
+            <div><span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span><span>paleta poleceń</span></div>
+            <div><span class="keys"><kbd>G</kbd><kbd>P</kbd></span><span>przebiegi</span></div>
+            <div><span class="keys"><kbd>N</kbd></span><span>nowe zadanie</span></div>
+            <div><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span><span>wybór wiersza</span></div>
+            <div><span class="keys"><kbd>Esc</kbd></span><span>zamknij</span></div>
+          </div>
+        </div>
+        <div class="mini">
+          <p class="mini-h">Menu rozwijane</p>
+          <div class="menu-wrap">
+            <button class="btn btn-secondary btn-sm" type="button" data-menu-btn aria-haspopup="menu" aria-expanded="false" aria-controls="m-sheet">Akcje <span class="chev" aria-hidden="true"></span></button>
+            <div class="menu" role="menu" id="m-sheet" aria-label="Akcje zadania" hidden>
+              <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="pause" data-label-pause>Wstrzymaj</button>
+              <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="dup">Powiel</button>
+              <button class="mi" type="button" role="menuitem" tabindex="-1" data-cmd="link">Kopiuj odnośnik</button>
+              <div class="mi-sep" role="separator"></div>
+              <button class="mi mi-danger" type="button" role="menuitem" tabindex="-1" data-cmd="del"><span aria-hidden="true">✕</span> Usuń zadanie</button>
+            </div>
+          </div>
+          <div class="menu menu-static" inert aria-hidden="true">
+            <span class="mi">Wstrzymaj</span>
+            <span class="mi is-hover">Powiel</span>
+            <span class="mi">Kopiuj odnośnik</span>
+            <span class="mi-sep"></span>
+            <span class="mi mi-danger">✕ Usuń zadanie</span>
+          </div>
+        </div>
+        <div class="mini">
+          <p class="mini-h">Paginacja</p>
+          <nav class="pager" aria-label="Paginacja przebiegów">
+            <button class="btn btn-secondary btn-icon btn-sm" type="button" id="pg-prev" aria-label="Poprzednia strona" disabled><span class="g" aria-hidden="true">←</span></button>
+            <span class="pg-l mono" id="pg-l" aria-live="polite">1–6 z 48</span>
+            <button class="btn btn-secondary btn-icon btn-sm" type="button" id="pg-next" aria-label="Następna strona"><span class="g" aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap sec" id="tokeny" aria-labelledby="tok-t">
+  <div class="sec-grid">
+    <div class="sec-side">
+      <h2 class="sec-t" id="tok-t">Tokeny wariantu</h2>
+      <p class="sec-d">Wartości czytane z CSS na żywo: przełącz motyw albo paletę na dolnym pasku.</p>
+    </div>
+    <div class="tok">
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Neutralne <small>chłodne szarości, za Linearem</small></h3>
+        <div class="sw-grid">
+          <div class="sw"><span class="sw-c" style="background:var(--bg)"></span><span class="sw-n">--bg</span><span class="sw-v" data-token="--bg">#08090a</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--surface)"></span><span class="sw-n">--surface</span><span class="sw-v" data-token="--surface">#0f1011</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--surface-2)"></span><span class="sw-n">--surface-2</span><span class="sw-v" data-token="--surface-2">#161718</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--line)"></span><span class="sw-n">--line</span><span class="sw-v" data-token="--line">#23252a</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--line-strong)"></span><span class="sw-n">--line-strong</span><span class="sw-v" data-token="--line-strong">#383b3f</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--mute)"></span><span class="sw-n">--mute</span><span class="sw-v" data-token="--mute">#8a8f98</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--ink-2)"></span><span class="sw-n">--ink-2</span><span class="sw-v" data-token="--ink-2">#d0d6e0</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--ink)"></span><span class="sw-n">--ink</span><span class="sw-v" data-token="--ink">#f4f5f7</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--raised)"></span><span class="sw-n">--raised</span><span class="sw-v" data-token="--raised">#161718</span></div>
+          <div class="sw"><span class="sw-c" style="background:var(--selected)"></span><span class="sw-n">--selected</span><span class="sw-v" data-token="--selected">#1b1c1f</span></div>
+        </div>
+      </div>
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Akcent <small>--accent-100…900, baza 500</small></h3>
+        <div class="ramp">
+          <div><i style="background:var(--accent-100)"></i><span>100</span></div>
+          <div><i style="background:var(--accent-200)"></i><span>200</span></div>
+          <div><i style="background:var(--accent-300)"></i><span>300</span></div>
+          <div><i style="background:var(--accent-400)"></i><span>400</span></div>
+          <div class="is-base"><i style="background:var(--accent-500)"></i><span>500</span></div>
+          <div><i style="background:var(--accent-600)"></i><span>600</span></div>
+          <div><i style="background:var(--accent-700)"></i><span>700</span></div>
+          <div><i style="background:var(--accent-800)"></i><span>800</span></div>
+          <div><i style="background:var(--accent-900)"></i><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Kolory rozszerzone <small>tekst · wypełnienie · tło soft</small></h3>
+        <div class="scroll-x">
+          <table class="ext">
+            <thead><tr><th scope="col">kolor</th><th scope="col">tekst --c-*</th><th scope="col">--c-*-fill</th><th scope="col">--c-*-soft</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">red<span class="role">danger</span></th><td><span style="color:var(--c-red)">✕ Błąd</span></td><td><span class="fill" style="background:var(--c-red-fill)">Aa ✕</span></td><td><span class="soft" style="background:var(--c-red-soft)"><span style="color:var(--c-red)">✕</span> Błąd</span></td></tr>
+              <tr><th scope="row">orange<span class="role">kategoria</span></th><td><span style="color:var(--c-orange)">faktury</span></td><td><span class="fill" style="background:var(--c-orange-fill)">Aa</span></td><td><span class="soft" style="background:var(--c-orange-soft)">faktury</span></td></tr>
+              <tr><th scope="row">yellow<span class="role">warn</span></th><td><span style="color:var(--c-yellow)">! Ostrzeżenie</span></td><td><span class="fill" style="background:var(--c-yellow-fill)">Aa !</span></td><td><span class="soft" style="background:var(--c-yellow-soft)"><span style="color:var(--c-yellow)">!</span> Ostrzeżenie</span></td></tr>
+              <tr><th scope="row">green<span class="role">ok</span></th><td><span style="color:var(--c-green)">Gotowe</span></td><td><span class="fill" style="background:var(--c-green-fill)">Aa</span></td><td><span class="soft" style="background:var(--c-green-soft)">Gotowe</span></td></tr>
+              <tr><th scope="row">cyan<span class="role">kategoria</span></th><td><span style="color:var(--c-cyan)">baza</span></td><td><span class="fill" style="background:var(--c-cyan-fill)">Aa</span></td><td><span class="soft" style="background:var(--c-cyan-soft)">baza</span></td></tr>
+              <tr><th scope="row">blue<span class="role">info</span></th><td><span style="color:var(--c-blue)">W toku</span></td><td><span class="fill" style="background:var(--c-blue-fill)">Aa</span></td><td><span class="soft" style="background:var(--c-blue-soft)">W toku</span></td></tr>
+              <tr><th scope="row">violet<span class="role">kategoria</span></th><td><span style="color:var(--c-violet)">Do przeglądu</span></td><td><span class="fill" style="background:var(--c-violet-fill)">Aa</span></td><td><span class="soft" style="background:var(--c-violet-soft)">Do przeglądu</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Kontrast tekstu <small>liczony w przeglądarce, próg AA 4,5:1</small></h3>
+        <div class="scroll-x">
+          <table class="ctr">
+            <thead><tr><th scope="col">próbka</th><th scope="col">tekst</th><th scope="col">tło</th><th scope="col">kontrast</th></tr></thead>
+            <tbody>
+              <tr><td><span class="smp" style="color:var(--ink);background:var(--bg)">Aa</span></td><td class="mono">--ink</td><td class="mono">--bg</td><td class="mono" data-contrast="--ink --bg">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--ink-2);background:var(--bg)">Aa</span></td><td class="mono">--ink-2</td><td class="mono">--bg</td><td class="mono" data-contrast="--ink-2 --bg">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--mute);background:var(--bg)">Aa</span></td><td class="mono">--mute</td><td class="mono">--bg</td><td class="mono" data-contrast="--mute --bg">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--mute);background:var(--surface-2)">Aa</span></td><td class="mono">--mute</td><td class="mono">--surface-2</td><td class="mono" data-contrast="--mute --surface-2">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--mute);background:var(--selected)">Aa</span></td><td class="mono">--mute</td><td class="mono">--selected</td><td class="mono" data-contrast="--mute --selected">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--accent-text);background:var(--bg)">Aa</span></td><td class="mono">--accent-text</td><td class="mono">--bg</td><td class="mono" data-contrast="--accent-text --bg">—</td></tr>
+              <tr><td><span class="smp" style="color:var(--danger);background:var(--panel)">Aa</span></td><td class="mono">--danger</td><td class="mono">--panel</td><td class="mono" data-contrast="--danger --panel">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Skala pisma <small>IBM Plex Sans 400/500/600 · IBM Plex Mono 400/500</small></h3>
+        <div class="ts">
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Nagłówek strony</span><span class="ts-spec">48/52 · 500 · −0,022em</span></div><p class="ts-sample" style="font:500 48px/52px var(--font-display);letter-spacing:-0.022em">Każdy przebieg zostawia ślad.</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Nagłówek artykułu</span><span class="ts-spec">30/36 · 500 · −0,022em</span></div><p class="ts-sample" style="font:500 30px/36px var(--font-display);letter-spacing:-0.022em">Wyszukiwarka wreszcie rozumie ogonki</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Sekcja</span><span class="ts-spec">20/28 · 500 · −0,02em</span></div><p class="ts-sample" style="font:500 20px/28px var(--font-display);letter-spacing:-0.02em">Zleć, śledź, wróć po pół roku.</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Podtytuł</span><span class="ts-spec">17/24 · 600 · −0,015em</span></div><p class="ts-sample" style="font:600 17px/24px var(--font-display);letter-spacing:-0.015em">Co jeszcze się zmieniło</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Tekst długi</span><span class="ts-spec">15/26 · 400 · −0,01em</span></div><p class="ts-sample" style="font:400 15px/26px var(--font-body);letter-spacing:-0.01em;color:var(--ink-2)">Pchnąć w tę łódź jeża lub ośm skrzyń fig. Zażółć gęślą jaźń.</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Interfejs</span><span class="ts-spec">13/20 · 400 i 500 · −0,01em</span></div><p class="ts-sample" style="font:500 13px/20px var(--font-body);letter-spacing:-0.01em">Migracja bazy do Postgresa 17 · Łukasz Dąb · Wymagają człowieka</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Drobny</span><span class="ts-spec">12/16 · 400 · −0,01em</span></div><p class="ts-sample" style="font:400 12px/16px var(--font-body);color:var(--mute)">Widoczna dla całej pracowni. Źdźbło, żółć, gęś.</p></div>
+          <div class="ts-row"><div class="ts-meta"><span class="ts-name">Mono: ID, czas, liczby</span><span class="ts-spec">12/20 · 400 · 0</span></div><p class="ts-sample mono" style="font-size:12px;line-height:20px">GŻ-412 · 14:09:55 · 00:12:47 · 47/59 · ▁▂▃▅▇</p></div>
+        </div>
+      </div>
+
+      <div class="tok-blk tok-3">
+        <div class="tok-blk">
+          <h3 class="tok-h">Odstępy</h3>
+          <div class="sp"><span class="sp-b" style="width:var(--s-1)"></span><span class="mono">4</span><span>kbd, glif w przycisku</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-2)"></span><span class="mono">8</span><span>kontrolki w rzędzie</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-3)"></span><span class="mono">12</span><span>pasek, menu</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-4)"></span><span class="mono">16</span><span>panel, wiersz listy</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-5)"></span><span class="mono">24</span><span>komórka arkusza</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-6)"></span><span class="mono">48</span><span>blok, sekcja na telefonie</span></div>
+          <div class="sp"><span class="sp-b" style="width:var(--s-7)"></span><span class="mono">96</span><span>sekcja strony</span></div>
+        </div>
+        <div class="tok-blk">
+          <h3 class="tok-h">Promienie</h3>
+          <div class="rad"><span class="rad-b" style="border-radius:var(--r-1)"></span><span class="mono">4</span><span>plakietki, kbd, checkbox, przełącznik</span></div>
+          <div class="rad"><span class="rad-b" style="border-radius:var(--r-2)"></span><span class="mono">6</span><span>przyciski, pola, menu</span></div>
+          <div class="rad"><span class="rad-b" style="border-radius:var(--r-3)"></span><span class="mono">10</span><span>panele, dialog, paleta</span></div>
+          <div class="rad"><span class="rad-b" style="width:28px;border-radius:50%"></span><span class="mono">○</span><span>koło tylko dla radia i kropki statusu</span></div>
+          <h3 class="tok-h" style="margin-top:12px">Wysokości</h3>
+          <div class="rad"><span class="btn btn-secondary btn-sm" aria-hidden="true">sm</span><span class="mono">28</span><span>kontrolka mała</span></div>
+          <div class="rad"><span class="btn btn-secondary" aria-hidden="true">md</span><span class="mono">32</span><span>kontrolka</span></div>
+          <div class="rad"><span class="sp-b" style="width:48px;height:1px;background:var(--line)"></span><span class="mono">36</span><span>wiersz tabeli</span></div>
+        </div>
+        <div class="tok-blk">
+          <h3 class="tok-h">Linie</h3>
+          <div class="ln"><span class="ln-s" style="border-top:1px solid var(--line)"></span><span class="mono">1</span><span>--line: podział, wiersze</span></div>
+          <div class="ln"><span class="ln-s" style="border-top:1px solid var(--line-strong)"></span><span class="mono">1</span><span>--line-strong: obrys kontrolek, dialogu</span></div>
+          <div class="ln"><span class="ln-s" style="border-top:1px dashed var(--line-strong)"></span><span class="mono">1</span><span>przerywana: pusty stan, agent</span></div>
+          <div class="ln"><span class="ln-s" style="border-top:2px solid var(--accent)"></span><span class="mono">2</span><span>--accent: znacznik aktywnego, fokus</span></div>
+          <p class="hint" style="margin-top:8px">Bez cieni: wyższą warstwę zaznacza o stopień jaśniejsza powierzchnia i linia.</p>
+        </div>
+      </div>
+
+      <div class="tok-blk">
+        <h3 class="tok-h">Karta wariantu <small>D · Instrument</small></h3>
+        <dl class="vcard">
+          <div><dt>Krój</dt><dd>IBM Plex Sans 400/500/600 do wszystkiego, nigdy 700. IBM Plex Mono tylko do ID, skrótów, godzin i liczb.</dd></div>
+          <div><dt>Geometria</dt><dd>Promienie 4 / 6 / 10, linie 1 px zamiast cieni, kontrolki 28–32 px. Koło tylko dla radia i kropki statusu.</dd></div>
+          <div><dt>Gęstość</dt><dd>Zwarta: UI 13 px, wiersz tabeli 36 px, odstępy 4–24 w ekranach i 48–96 między sekcjami.</dd></div>
+          <div><dt>Rola ASCII</dt><dd>Najmniej ze wszystkich wariantów: mikrotekstura i atrament danych. Wykresy z bloków, znakowy pasek postępu, kropkowe prowadnice, ciche pole śladów w hero.</dd></div>
+          <div><dt>Temperatura szarości</dt><dd>Chłodna, lekko niebieskawa. W jasnym motywie panele są bielsze od tła, a nie ciemniejsze.</dd></div>
+          <div><dt>Dobre do…</dt><dd>Ekranów aplikacji, list i paneli z danymi, narzędzi, w których pracuje się godzinami.</dd></div>
+          <div><dt>Ryzyko…</dt><dd>Blisko „kolejnego ciemnego SaaS-a”. W marketingu i długim tekście mało charakteru; ASCII łatwo przeoczyć.</dd></div>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-row">
+    <a class="wordmark" href="#">gżegżółka</a>
+    <span>Pracownia Źdźbło, Gdańsk</span>
+    <nav aria-label="Stopka">
+      <ul>
+        <li><a href="#">Dokumentacja</a></li>
+        <li><a href="#zmiany">Dziennik zmian</a></li>
+        <li><a href="#">Stan usług<span class="uptime" id="uptime" aria-hidden="true">▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇</span><span class="sr"> (ostatnie 30 dni)</span></a></li>
+      </ul>
+    </nav>
+    <span class="foot-c mono">© 2026</span>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlg-abort" aria-labelledby="dlg-t" aria-describedby="dlg-p">
+  <form class="dlg-in" method="dialog">
+    <h2 class="dlg-t" id="dlg-t">Przerwać przebieg GŻ-412?</h2>
+    <p class="dlg-p" id="dlg-p">Migracja zatrzyma się na 47 z 59 tabel. Kopia bazy zostanie zachowana.</p>
+    <div class="dlg-f">
+      <button class="btn btn-secondary" type="submit" value="cancel" autofocus>Anuluj</button>
+      <button class="btn btn-danger" type="submit" value="confirm"><span class="g" aria-hidden="true">✕</span>Przerwij przebieg</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="pal" id="palette" aria-label="Paleta poleceń">
+  <div class="pal-in">
+    <div class="pal-search">
+      <input class="pal-input" id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Polecenie" placeholder="Wpisz polecenie albo szukaj…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">Esc</kbd>
+    </div>
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="Polecenia">
+      <li class="po" role="option" id="po-new" data-pal="new" data-label="Nowe zadanie" aria-selected="true"><span class="po-l">Nowe zadanie</span><span class="po-k" aria-hidden="true"><kbd>N</kbd></span></li>
+      <li class="po" role="option" id="po-goto" data-pal="goto" data-label="Przejdź do przebiegów" aria-selected="false"><span class="po-l">Przejdź do przebiegów</span><span class="po-k" aria-hidden="true"><kbd>G</kbd><kbd>P</kbd></span></li>
+      <li class="po" role="option" id="po-pause" data-pal="pause" data-label="Wstrzymaj GŻ-412" aria-selected="false"><span class="po-l" id="po-pause-l">Wstrzymaj GŻ-412</span></li>
+      <li class="po" role="option" id="po-theme" data-pal="theme" data-label="Przełącz motyw" aria-selected="false"><span class="po-l">Przełącz motyw</span><span class="po-k" aria-hidden="true"><kbd>Ctrl</kbd><kbd>J</kbd></span></li>
+      <li class="po" role="option" id="po-export" data-pal="export" data-label="Eksportuj dziennik" aria-selected="false"><span class="po-l">Eksportuj dziennik…</span></li>
+    </ul>
+    <p class="pal-none" id="pal-none" hidden>Brak poleceń dla tego zapytania.</p>
+    <div class="pal-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> wybór</span>
+      <span><kbd>Enter</kbd> wykonaj</span>
+      <span>„przelacz” znajdzie „Przełącz”</span>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var BLOCKS = '▁▂▃▄▅▆▇█';
+  var App = {};
+
+  function safe(name, fn) {
+    try { fn(); } catch (e) { if (window.console) console.error('[' + name + ']', e); }
+  }
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function charWidth(el) {
+    var s = document.createElement('span');
+    s.textContent = '0000000000';
+    s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0';
+    el.appendChild(s);
+    var w = s.getBoundingClientRect().width / 10;
+    s.remove();
+    return w > 0 ? w : 7.2;
+  }
+  function debounce(fn, ms) {
+    var t;
+    return function () { clearTimeout(t); t = setTimeout(fn, ms || 150); };
+  }
+  function onFonts(fn) {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn, function () {});
+  }
+
+  /* ---- powiadomienie ---- */
+  var toastTimer;
+  function toast(msg) {
+    var region = $('#toasts');
+    if (!region) return;
+    region.textContent = '';
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = msg;
+    region.appendChild(d);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { region.textContent = ''; }, 4000);
+  }
+
+  /* ---- motyw: przez przyciski wspólnego paska, żeby wybór się zapisał ---- */
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    var b = document.querySelector('[data-set-theme="' + next + '"]');
+    if (b) b.click(); else document.documentElement.setAttribute('data-theme', next);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) resolve(); else reject(new Error('copy'));
+    });
+  }
+
+  /* ---- polecenia (paleta, skróty, przyciski z data-cmd) ---- */
+  var CMDS = {
+    'new': function () { toast('Nowe zadanie: szkic GŻ-413 czeka na opis.'); },
+    'goto': function () { if (App.goto) App.goto(); },
+    'pause': function () { if (App.togglePause) App.togglePause(); },
+    'theme': toggleTheme,
+    'export': function () { toast('Eksport dziennika: plik tekstowy z numeracją wierszy.'); },
+    'dup': function () { toast('Powielono GŻ-412 jako GŻ-413.'); },
+    'link': function () {
+      copyText(location.href.split('#')[0] + '#app').then(
+        function () { toast('Skopiowano odnośnik do GŻ-412.'); },
+        function () { toast('Nie udało się skopiować odnośnika.'); });
+    },
+    'del': function () { toast('To makieta: zadanie zostaje w dzienniku.'); },
+    'showall': function () { if (App.showAll) App.showAll(); }
+  };
+  function runCmd(name) { var f = CMDS[name]; if (f) f(); }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href="#"]') : null;
+    if (a) e.preventDefault();
+    var b = e.target.closest ? e.target.closest('[data-cmd]') : null;
+    if (!b || b.disabled) return;
+    runCmd(b.getAttribute('data-cmd'));
+  });
+
+  /* ---- hero: pole śladów przebiegów ---- */
+  safe('trace', function () {
+    var pre = $('#trace');
+    if (!pre) return;
+    var rnd = rng(412);
+    var cols = 0, rows = 0, age = null, runs = [], timer = null, onScreen = false;
+
+    function spawn(accent, anywhere) {
+      return {
+        x: anywhere ? Math.floor(rnd() * cols * 0.9) : 0,
+        y: 1 + rnd() * Math.max(1, rows - 2),
+        vy: (rnd() - 0.5) * 0.4,
+        p: 0.35 + rnd() * 0.55,
+        a: accent
+      };
+    }
+    function step() {
+      for (var i = 0; i < age.length; i++) if (age[i] < 999) age[i]++;
+      runs.forEach(function (r) {
+        if (rnd() < r.p) {
+          r.x++;
+          r.vy = (r.vy + (rnd() - 0.5) * 0.35) * 0.82;
+          r.y += r.vy;
+          if (r.y < 0) { r.y = 0; r.vy = Math.abs(r.vy); }
+          if (r.y > rows - 1) { r.y = rows - 1; r.vy = -Math.abs(r.vy); }
+        }
+        if (r.x >= cols) {
+          var n = spawn(r.a, false);
+          r.x = n.x; r.y = n.y; r.vy = n.vy; r.p = n.p;
+        }
+        age[Math.round(r.y) * cols + r.x] = 0;
+      });
+    }
+    function layout() {
+      var cw = charWidth(pre);
+      var lh = parseFloat(getComputedStyle(pre).lineHeight) || 16;
+      var c = Math.max(12, Math.floor(pre.clientWidth / cw));
+      var r = Math.max(4, Math.floor(pre.clientHeight / lh));
+      if (c === cols && r === rows) return false;
+      cols = c; rows = r;
+      age = new Uint16Array(cols * rows);
+      age.fill(999);
+      runs = [];
+      var n = Math.max(3, Math.round(rows / 3));
+      for (var i = 0; i < n; i++) runs.push(spawn(i === 0, true));
+      for (var s = 0; s < Math.round(cols * 0.8); s++) step();
+      return true;
+    }
+    function glyph(a, x, y) {
+      if (a <= 2) return ['*', 2];
+      if (a <= 6) return ['+', 2];
+      if (a <= 12) return [':', 1];
+      if (a <= 22) return ['.', 1];
+      if (x % 3 === 0 && y % 2 === 0) return ['·', 0];
+      return [' ', -1];
+    }
+    function render() {
+      var heads = {};
+      runs.forEach(function (r) { heads[Math.round(r.y) * cols + r.x] = r.a ? 4 : 3; });
+      var out = '', buf = '', cur = -2;
+      function flush() {
+        if (!buf) return;
+        out += cur >= 0 ? '<span class="t' + cur + '">' + buf + '</span>' : buf;
+        buf = '';
+      }
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var i = y * cols + x, ch, k;
+          if (heads[i] !== undefined) { ch = '#'; k = heads[i]; }
+          else { var g = glyph(age[i], x, y); ch = g[0]; k = g[1]; }
+          if (k === -1) { buf += ch; continue; }
+          if (k !== cur) { flush(); cur = k; }
+          buf += ch;
+        }
+        buf += '\n';
+      }
+      flush();
+      pre.innerHTML = out;
+    }
+    function tick() { step(); render(); }
+    function start() {
+      if (timer || reduced.matches || !onScreen || document.hidden) return;
+      timer = setInterval(tick, 110);
+    }
+    function stop() { clearInterval(timer); timer = null; }
+
+    layout();
+    render();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        onScreen = es[0].isIntersecting;
+        if (onScreen) start(); else stop();
+      }).observe(pre);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if (reduced.addEventListener) reduced.addEventListener('change', function () { if (reduced.matches) stop(); else start(); });
+    window.addEventListener('resize', debounce(function () { if (layout()) render(); }));
+    onFonts(function () { if (layout()) render(); });
+  });
+
+  /* ---- pusty stan: płaska linia, nic się nie dzieje ---- */
+  safe('flat', function () {
+    $$('[data-flat]').forEach(function (pre) {
+      function draw() {
+        var cols = Math.max(8, Math.floor(pre.clientWidth / charWidth(pre)));
+        var rows = 5, mid = 2, rnd = rng(405), s = '';
+        for (var y = 0; y < rows; y++) {
+          for (var x = 0; x < cols; x++) {
+            if (y === mid) { s += x % 2 === 0 ? '·' : ' '; continue; }
+            var d = Math.abs(y - mid);
+            s += rnd() < 0.07 / d ? '.' : ' ';
+          }
+          s += '\n';
+        }
+        pre.textContent = s;
+      }
+      draw();
+      window.addEventListener('resize', debounce(draw));
+      onFonts(draw);
+    });
+  });
+
+  /* ---- wykresy z bloków ---- */
+  safe('spark', function () {
+    $$('[data-spark]').forEach(function (el) {
+      var v = el.getAttribute('data-spark').split(',').map(Number);
+      var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
+      el.textContent = v.map(function (n) { return BLOCKS[Math.round((n - mn) / ((mx - mn) || 1) * 6)]; }).join('');
+    });
+    var up = $('#uptime');
+    if (up) {
+      var r = rng(2026), s = '';
+      for (var i = 0; i < 30; i++) s += BLOCKS[r() < 0.1 ? 2 + Math.floor(r() * 3) : 6];
+      up.textContent = s;
+    }
+  });
+
+  /* ---- generyczne zakładki: strzałki, Home, End ---- */
+  function tabKeys(list, act) {
+    return function (e) {
+      var i = list.indexOf(e.currentTarget), j = -1;
+      if (e.key === 'ArrowRight') j = (i + 1) % list.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = list.length - 1;
+      if (j < 0) return;
+      e.preventDefault();
+      act(list[j], true);
+    };
+  }
+  safe('tabs', function () {
+    $$('[data-tabs]').forEach(function (list) {
+      var tabs = $$('[role="tab"]', list);
+      function act(t, focus) {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.tabIndex = on ? 0 : -1;
+          var p = document.getElementById(x.getAttribute('aria-controls'));
+          if (p) p.hidden = !on;
+        });
+        if (focus) t.focus();
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { act(t); });
+        t.addEventListener('keydown', tabKeys(tabs, act));
+      });
+    });
+  });
+
+  /* ---- makieta: lista przebiegów + panel szczegółów ---- */
+  safe('app', function () {
+    var table = $('#runs');
+    if (!table) return;
+    var tbody = table.tBodies[0];
+    var rows = function () { return Array.prototype.slice.call(tbody.rows); };
+    var tabs = $$('#run-tabs [role="tab"]');
+    var panel = $('#runs-panel');
+    var count = $('#runs-count');
+    var empty = $('#runs-empty');
+    var D = {
+      id: $('#d-id'), title: $('#d-title'), status: $('#d-status'), tag: $('#d-tag'),
+      who: $('#d-who'), byRow: $('#d-by-row'), timeRow: $('#d-time-row'), time: $('#d-time'),
+      when: $('#d-when'), prog: $('#d-prog'), bar: $('#d-bar'), note: $('#d-note'),
+      run: $('#d-run'), runLog: $('#d-run-log'), actions: $('#d-actions'), log: $('#d-log'), tools: $('#d-tools')
+    };
+    var TAG = { 'baza': 'var(--c-cyan)', 'wyszukiwarka': 'var(--c-violet)', 'faktury': 'var(--c-orange)', 'zależności': 'var(--mute)' };
+    var START = 14 * 3600 + 2 * 60 + 11;
+    var state = { paused: false, aborted: false, secs: 12 * 60 + 47 };
+    var visible = false;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function hms(s) { return pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
+    function plural(n, one, few, many) {
+      if (n === 1) return one;
+      var d = n % 10, h = n % 100;
+      return d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+    }
+    function row412() { return tbody.querySelector('tr[data-id="GŻ-412"]'); }
+    function current() { return tbody.querySelector('tr[aria-current="true"]'); }
+
+    function fill(tr) {
+      var is412 = tr.getAttribute('data-id') === 'GŻ-412';
+      D.id.textContent = tr.getAttribute('data-id');
+      D.title.textContent = tr.querySelector('.rowbtn').textContent;
+      var st = tr.querySelector('.st');
+      D.status.className = 'badge ' + st.className;
+      D.status.innerHTML = st.innerHTML;
+      var tag = tr.getAttribute('data-tag');
+      D.tag.hidden = !tag;
+      if (tag) { D.tag.textContent = tag; D.tag.style.setProperty('--tag', TAG[tag] || 'var(--mute)'); }
+      D.who.textContent = tr.cells[2].textContent;
+      D.when.textContent = tr.cells[5].textContent;
+      D.prog.textContent = tr.cells[4].textContent.trim() || '—';
+      var p = tr.getAttribute('data-prog');
+      D.bar.hidden = !p;
+      if (p) {
+        D.bar.firstElementChild.style.setProperty('--v', p + '%');
+        D.bar.setAttribute('aria-valuenow', p);
+        var warn = tr.hasAttribute('data-warn');
+        D.bar.classList.toggle('bar-warn', warn);
+        D.bar.setAttribute('aria-label', warn ? 'Zużycie limitu zapytań' : 'Postęp przebiegu');
+      }
+      D.byRow.hidden = !is412;
+      D.timeRow.hidden = !is412;
+      D.run.hidden = !is412;
+      D.runLog.hidden = !is412;
+      D.actions.hidden = !is412;
+      if (D.tools) D.tools.hidden = !is412;
+      D.note.hidden = is412;
+    }
+    function select(tr, focus) {
+      rows().forEach(function (r) {
+        if (r === tr) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
+      });
+      fill(tr);
+      if (focus) { var b = tr.querySelector('.rowbtn'); if (b) b.focus(); }
+    }
+
+    var GROUPS = {
+      all: function () { return true; },
+      run: function (r) { return r.getAttribute('data-group') === 'run'; },
+      human: function (r) { return r.getAttribute('data-group') === 'human'; },
+      done: function (r) { return r.getAttribute('data-group') === 'done'; }
+    };
+    function applyFilter(f) {
+      var n = 0;
+      rows().forEach(function (r) { var on = GROUPS[f](r); r.hidden = !on; if (on) n++; });
+      empty.hidden = n > 0;
+      count.textContent = n + ' ' + plural(n, 'przebieg', 'przebiegi', 'przebiegów');
+      var cur = current();
+      if (!cur || cur.hidden) {
+        var first = rows().filter(function (r) { return !r.hidden; })[0];
+        if (first) select(first, false);
+      }
+    }
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', tab.id);
+      applyFilter(tab.getAttribute('data-filter'));
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { activate(t); });
+      t.addEventListener('keydown', tabKeys(tabs, activate));
+    });
+
+    tbody.addEventListener('click', function (e) {
+      var tr = e.target.closest('tr');
+      if (tr && !tr.hidden) select(tr, false);
+    });
+    tbody.addEventListener('keydown', function (e) {
+      var tr = e.target.closest('tr');
+      if (!tr) return;
+      var dir = 0;
+      if (e.key === 'ArrowDown' || e.key === 'j') dir = 1;
+      else if (e.key === 'ArrowUp' || e.key === 'k') dir = -1;
+      else return;
+      e.preventDefault();
+      var vis = rows().filter(function (r) { return !r.hidden; });
+      var i = vis.indexOf(tr);
+      var next = vis[Math.min(vis.length - 1, Math.max(0, i + dir))];
+      if (next) select(next, true);
+    });
+
+    var sort = $('#sort');
+    if (sort) sort.addEventListener('change', function () {
+      var v = sort.value, key = v === 'sev' ? 'data-sev' : 'data-age', dir = v === 'old' ? -1 : 1;
+      rows().sort(function (a, b) { return (Number(a.getAttribute(key)) - Number(b.getAttribute(key))) * dir; })
+        .forEach(function (r) { tbody.appendChild(r); });
+    });
+
+    /* zegar przebiegu: tyka tylko, gdy makieta jest na ekranie */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe($('#app'));
+    }
+    setInterval(function () {
+      if (!visible || state.paused || state.aborted || document.hidden) return;
+      state.secs++;
+      D.time.textContent = hms(state.secs);
+    }, 1000);
+
+    function addLog(kind, msg, cls) {
+      var li = document.createElement('li');
+      var parts = [hms(START + state.secs), kind, msg];
+      ['t', 'k', 'm'].forEach(function (c, i) {
+        var s = document.createElement('span');
+        s.className = c + (c === 'k' && cls ? ' ' + cls : '');
+        s.textContent = parts[i];
+        li.appendChild(s);
+      });
+      D.log.appendChild(li);
+    }
+    function setStatus(tr, cls, label) {
+      var st = tr.querySelector('.st');
+      st.className = 'st ' + cls;
+      st.lastChild.textContent = label;
+      if (tr.getAttribute('aria-current') === 'true') fill(tr);
+    }
+
+    App.togglePause = function () {
+      if (state.aborted) { toast('Przebieg GŻ-412 został już przerwany.'); return; }
+      state.paused = !state.paused;
+      setStatus(row412(), state.paused ? 'st-wait' : 'st-run', state.paused ? 'Wstrzymany' : 'W toku');
+      $$('[data-label-pause]').forEach(function (b) { b.textContent = state.paused ? 'Wznów' : 'Wstrzymaj'; });
+      var pl = $('#po-pause-l');
+      if (pl) { pl.textContent = (state.paused ? 'Wznów' : 'Wstrzymaj') + ' GŻ-412'; pl.parentNode.setAttribute('data-label', pl.textContent); }
+      addLog(state.paused ? 'pauza' : 'wznowiono', state.paused ? 'Zofia Żak wstrzymała przebieg' : 'Zofia Żak wznowiła przebieg');
+      toast(state.paused ? 'Wstrzymano przebieg GŻ-412.' : 'Wznowiono przebieg GŻ-412.');
+    };
+    App.abort = function () {
+      if (state.aborted) return;
+      state.aborted = true;
+      state.paused = false;
+      setStatus(row412(), 'st-wait', 'Przerwany');
+      addLog('przerwano', 'kopia bazy zachowana, 47/59 tabel', 'k-warn');
+      $$('#app [data-label-pause], #app [data-open-abort]').forEach(function (b) { b.disabled = true; });
+      toast('Przerwano przebieg GŻ-412. Kopia bazy zostanie zachowana.');
+    };
+    App.goto = function () {
+      var app = $('#app');
+      app.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+      var b = $('#runs tr[aria-current="true"] .rowbtn');
+      if (b) b.focus({ preventScroll: true });
+    };
+    App.showAll = function () {
+      activate(tabs[0]);
+      App.goto();
+    };
+  });
+
+  /* ---- menu rozwijane ---- */
+  safe('menus', function () {
+    $$('[data-menu-btn]').forEach(function (btn) {
+      var menu = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!menu) return;
+      function items() { return $$('[role="menuitem"]', menu).filter(function (i) { return !i.disabled; }); }
+      function open(last) {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        var it = items();
+        if (it.length) (last ? it[it.length - 1] : it[0]).focus();
+      }
+      function close(refocus) {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        if (refocus) btn.focus();
+      }
+      btn.addEventListener('click', function () { if (menu.hidden) open(false); else close(false); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); open(false); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); open(true); }
+      });
+      menu.addEventListener('keydown', function (e) {
+        var it = items(), i = it.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); it[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); it[it.length - 1].focus(); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+        else if (e.key === 'Tab') { close(false); }
+      });
+      menu.addEventListener('click', function (e) { if (e.target.closest('[role="menuitem"]')) close(true); });
+      document.addEventListener('pointerdown', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(false);
+      });
+    });
+  });
+
+  /* ---- dialog potwierdzenia ---- */
+  safe('abort', function () {
+    var dlg = $('#dlg-abort');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    function open() {
+      if (dlg.open) return;
+      dlg.returnValue = '';
+      dlg.showModal();
+      var c = dlg.querySelector('[autofocus]');
+      if (c) c.focus();
+    }
+    dlg.addEventListener('close', function () { if (dlg.returnValue === 'confirm' && App.abort) App.abort(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close('cancel'); });
+    $$('[data-open-abort]').forEach(function (b) { b.addEventListener('click', open); });
+  });
+
+  /* ---- paleta poleceń ---- */
+  safe('palette', function () {
+    var pal = $('#palette'), input = $('#pal-input'), list = $('#pal-list'), none = $('#pal-none');
+    if (!pal || typeof pal.showModal !== 'function') return;
+    var opts = $$('[role="option"]', list);
+    var active = null;
+    function norm(s) {
+      return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'l').toLowerCase();
+    }
+    function vis() { return opts.filter(function (o) { return !o.hidden; }); }
+    function setActive(o) {
+      opts.forEach(function (x) { x.setAttribute('aria-selected', x === o ? 'true' : 'false'); });
+      active = o || null;
+      if (active) {
+        input.setAttribute('aria-activedescendant', active.id);
+        if (active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function filter() {
+      var q = norm(input.value.trim());
+      opts.forEach(function (o) { o.hidden = !!q && norm(o.getAttribute('data-label')).indexOf(q) < 0; });
+      var v = vis();
+      none.hidden = v.length > 0;
+      setActive(v[0]);
+    }
+    function open() {
+      if (pal.open) return;
+      var other = document.querySelector('dialog[open]');
+      if (other) return;
+      input.value = '';
+      filter();
+      pal.showModal();
+      input.focus();
+    }
+    function close() { if (pal.open) pal.close(); }
+    function run(o) {
+      if (!o) return;
+      var c = o.getAttribute('data-pal');
+      close();
+      setTimeout(function () { runCmd(c); }, 0);
+    }
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', function (e) {
+      var v = vis(), i = v.indexOf(active);
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (v.length) setActive(v[(i + 1) % v.length]); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (v.length) setActive(v[(i - 1 + v.length) % v.length]); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(active); }
+    });
+    list.addEventListener('click', function (e) { var o = e.target.closest('[role="option"]'); if (o) run(o); });
+    list.addEventListener('mousemove', function (e) { var o = e.target.closest('[role="option"]'); if (o && o !== active) setActive(o); });
+    pal.addEventListener('click', function (e) { if (e.target === pal) close(); });
+    $$('[data-open-palette]').forEach(function (b) { b.addEventListener('click', open); });
+    App.togglePalette = function () { if (pal.open) close(); else open(); };
+  });
+
+  /* ---- skróty globalne ---- */
+  safe('keys', function () {
+    var gAt = 0;
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      var mod = (e.ctrlKey || e.metaKey) && !e.altKey;
+      if (mod && k === 'k') { e.preventDefault(); if (App.togglePalette) App.togglePalette(); return; }
+      if (mod && k === 'j') { e.preventDefault(); toggleTheme(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (k === 'n') { e.preventDefault(); runCmd('new'); return; }
+      if (k === 'g') { gAt = Date.now(); return; }
+      if (k === 'p' && Date.now() - gAt < 1000) { gAt = 0; e.preventDefault(); runCmd('goto'); }
+    });
+  });
+
+  /* ---- arkusz: przełącznik, e-mail, test bez koloru, paginacja, kopiowanie, menu strony ---- */
+  safe('sheet', function () {
+    $$('.switch').forEach(function (s) {
+      s.addEventListener('click', function () {
+        var on = s.getAttribute('aria-checked') !== 'true';
+        s.setAttribute('aria-checked', on ? 'true' : 'false');
+        var lbl = document.getElementById(s.getAttribute('data-state'));
+        if (lbl) lbl.textContent = on ? 'wł.' : 'wył.';
+      });
+    });
+
+    var em = $('#f-email'), emErr = $('#f-email-err');
+    if (em && emErr) em.addEventListener('input', function () {
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+      em.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      emErr.hidden = ok;
+    });
+
+    var gb = $('#gray-btn'), blk = $('#akcent-blok');
+    if (gb && blk) gb.addEventListener('click', function () {
+      var on = gb.getAttribute('aria-pressed') !== 'true';
+      gb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      blk.classList.toggle('is-gray', on);
+    });
+
+    var pg = 1, PAGES = 8, prev = $('#pg-prev'), next = $('#pg-next'), lbl = $('#pg-l');
+    function upd(step) {
+      var f = document.activeElement;
+      pg = Math.min(PAGES, Math.max(1, pg + step));
+      lbl.textContent = ((pg - 1) * 6 + 1) + '–' + Math.min(pg * 6, 48) + ' z 48';
+      prev.disabled = pg === 1;
+      next.disabled = pg === PAGES;
+      if (f && f.disabled) (f === prev ? next : prev).focus();
+    }
+    if (prev && next && lbl) {
+      prev.addEventListener('click', function () { upd(-1); });
+      next.addEventListener('click', function () { upd(1); });
+    }
+
+    $$('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var el = $(b.getAttribute('data-copy'));
+        if (!el) return;
+        copyText(el.textContent).then(function () {
+          b.textContent = 'Skopiowano';
+          setTimeout(function () { b.textContent = 'Kopiuj'; }, 1600);
+        }, function () { toast('Nie udało się skopiować. Zaznacz kod ręcznie.'); });
+      });
+    });
+
+    var nb = $('.nav-menu-btn'), nl = $('#nav-links');
+    if (nb && nl) nb.addEventListener('click', function () {
+      var on = nb.getAttribute('aria-expanded') !== 'true';
+      nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      nl.classList.toggle('open', on);
+    });
+  });
+
+  /* ---- tokeny: wartości i kontrast liczone na żywo ---- */
+  safe('tokens', function () {
+    var probe = document.createElement('span');
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    function rgb(name) {
+      probe.style.color = 'var(' + name + ')';
+      var m = getComputedStyle(probe).color.match(/[\d.]+/g);
+      return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
+    }
+    function lum(c) {
+      var f = function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    }
+    function refresh() {
+      var cs = getComputedStyle(document.documentElement);
+      $$('[data-token]').forEach(function (el) {
+        var v = cs.getPropertyValue(el.getAttribute('data-token')).trim();
+        if (v) el.textContent = v;
+      });
+      $$('[data-contrast]').forEach(function (el) {
+        var p = el.getAttribute('data-contrast').split(' ');
+        var a = lum(rgb(p[0])), b = lum(rgb(p[1]));
+        var r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        el.textContent = r.toFixed(2).replace('.', ',') + ':1 ' + (r >= 4.5 ? '✓ AA' : '✕ poniżej AA');
+      });
+    }
+    refresh();
+    document.addEventListener('magik:change', function () { safe('tokens-refresh', refresh); });
+  });
+})();
+</script>
+</body>
+</html>

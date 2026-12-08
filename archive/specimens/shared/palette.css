@@ -1,0 +1,114 @@
+/* Magik Design System — wspólne tokeny koloru dla wszystkich wariantów specimen.
+   Stałe we wszystkich wariantach: akcent marki i rozszerzona paleta (do aplikacji).
+   Neutralne (tło, tekst, linie) definiuje każdy wariant sam: temperatura szarości to jedna z osi porównania.
+
+   Przełączniki na <html>:
+     data-theme="dark" | "light"       (domyślnie dark)
+     data-palette="baba" | "monokai"   (domyślnie baba; pytanie otwarte, stąd przełącznik)
+     data-temp="warm" | "cool"         (tylko warianty F i G: temperatura czerni, bieli i szarości)
+
+   Konwencja kolorów rozszerzonych:
+     --c-<nazwa>        kolor bezpieczny jako TEKST / linia / ikona na tle bieżącego motywu (AA ≥ 4.5:1)
+     --c-<nazwa>-fill   pełny, nasycony kolor jako WYPEŁNIENIE; tekst na nim zawsze --on-fill (ciemny)
+     --c-<nazwa>-soft   delikatne tło (kolor zmieszany z przezroczystością)
+*/
+
+:root {
+  /* ---- akcent marki: czerwień-róż z cyrkumfleks.pl ---- */
+  --accent: #ff0066;          /* wypełnienia, znaki, linie, duży tekst */
+  --accent-text: #ff4d88;     /* drobny tekst akcentowy na ciemnym tle (AA także na podniesionych panelach) */
+  --on-accent: #0a0a0a;       /* tekst na wypełnieniu akcentem: zawsze ciemny (5:1), nigdy biały */
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+
+  /* odcienie akcentu (stała barwa OKLCH, zmienna jasność) */
+  --accent-100: #ffe4ec;
+  --accent-200: #ffc4d5;
+  --accent-300: #ff98b6;
+  --accent-400: #ff6393;
+  --accent-500: #ff0066;
+  --accent-600: #d10054;
+  --accent-700: #a00041;
+  --accent-800: #66002a;
+  --accent-900: #47001d;
+
+  --on-fill: #0a0a0a;         /* tekst na wypełnieniach kolorami rozszerzonymi */
+
+  /* ---- role semantyczne (wspólne dla wariantów) ---- */
+  --ok: var(--c-green);
+  --warn: var(--c-yellow);
+  --danger: var(--c-red);
+  --info: var(--c-blue);
+}
+
+:root[data-theme="light"] {
+  --accent-text: #d10054;     /* drobny tekst akcentowy na jasnym tle (5,1:1) */
+}
+
+/* ---- paleta rozszerzona: Baba Is Dark (warm) — domyślna ---- */
+:root,
+:root[data-palette="baba"] {
+  --c-red-fill: #e06479;
+  --c-orange-fill: #e5974c;
+  --c-yellow-fill: #e0b85c;
+  --c-green-fill: #8db456;
+  --c-cyan-fill: #6cc7d7;
+  --c-blue-fill: #599fd8;
+  --c-violet-fill: #d387c2;
+
+  --c-red: #e06479;
+  --c-orange: #e5974c;
+  --c-yellow: #e0b85c;
+  --c-green: #8db456;
+  --c-cyan: #6cc7d7;
+  --c-blue: #599fd8;
+  --c-violet: #d387c2;
+}
+:root[data-theme="light"],
+:root[data-theme="light"][data-palette="baba"] {
+  --c-red: #b63e57;
+  --c-orange: #9c5905;
+  --c-yellow: #846405;
+  --c-green: #507308;
+  --c-cyan: #127482;
+  --c-blue: #266ea4;
+  --c-violet: #975088;
+}
+
+/* ---- paleta rozszerzona: Monokai (classic) ----
+   Uwaga: Monokai nie ma niebieskiego (blue = cyan), a jego róż #f92672 niemal pokrywa się z akcentem marki. */
+:root[data-palette="monokai"] {
+  --c-red-fill: #f92672;
+  --c-orange-fill: #fd971f;
+  --c-yellow-fill: #e6db74;
+  --c-green-fill: #a6e22e;
+  --c-cyan-fill: #66d9ef;
+  --c-blue-fill: #66d9ef;
+  --c-violet-fill: #ae81ff;
+
+  --c-red: #f92672;
+  --c-orange: #fd971f;
+  --c-yellow: #e6db74;
+  --c-green: #a6e22e;
+  --c-cyan: #66d9ef;
+  --c-blue: #66d9ef;
+  --c-violet: #ae81ff;
+}
+:root[data-theme="light"][data-palette="monokai"] {
+  --c-red: #cd0b5a;
+  --c-orange: #9a5907;
+  --c-yellow: #746b0b;
+  --c-green: #527307;
+  --c-cyan: #057484;
+  --c-blue: #057484;
+  --c-violet: #7e4fc8;
+}
+
+:root {
+  --c-red-soft: color-mix(in oklab, var(--c-red-fill) 16%, transparent);
+  --c-orange-soft: color-mix(in oklab, var(--c-orange-fill) 16%, transparent);
+  --c-yellow-soft: color-mix(in oklab, var(--c-yellow-fill) 16%, transparent);
+  --c-green-soft: color-mix(in oklab, var(--c-green-fill) 16%, transparent);
+  --c-cyan-soft: color-mix(in oklab, var(--c-cyan-fill) 16%, transparent);
+  --c-blue-soft: color-mix(in oklab, var(--c-blue-fill) 16%, transparent);
+  --c-violet-soft: color-mix(in oklab, var(--c-violet-fill) 16%, transparent);
+}
