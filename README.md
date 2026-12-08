@@ -35,7 +35,7 @@ Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `
 npm run demo   # http://127.0.0.1:4319/demo/
 ```
 
-[`demo/index.html`](demo/index.html) components · [`demo/app.html`](demo/app.html) app screen · [`demo/site.html`](demo/site.html) site page
+Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/) · [app screen](https://mariusz-peplinski.github.io/magik-design-system/demo/app.html) · [site page](https://mariusz-peplinski.github.io/magik-design-system/demo/site.html) · [specimen archive](https://mariusz-peplinski.github.io/magik-design-system/archive/specimens/)
 
 ![Colour tokens](docs/screenshots/c-colour.png)
 
