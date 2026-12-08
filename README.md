@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small 
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.1
 ```
 
 ```ts
@@ -27,7 +27,7 @@ import 'magik-design-system'; // optional behaviours
 <html class="mg" data-mg-temp="warm">
 ```
 
-Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `magik.css`. More in [docs/install.md](docs/install.md).
+Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `magik.css`, or copy `dist/` too and link `dist/magik.min.css`, one minified file. More in [docs/install.md](docs/install.md).
 
 ## Look
 

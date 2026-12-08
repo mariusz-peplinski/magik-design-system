@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.0 */
+/* magik-design-system 0.3.1 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
@@ -24,6 +24,8 @@
    data-mg-reg  data-mg-frames  data-mg-interval  data-mg-paused  data-mg-backdrop="static"
    data-mg-step="-1|1" (stepper buttons)  data-mg-autofocus (focused when its dialog opens)
    data-mg-busy (on a dialog or drawer: Escape, backdrop, data-mg-close and submit do not close it)
+   data-mg-keep-open (a menu, or a part of it, whose items do not close it)
+   data-mg-place="off" (a menu the script does not keep inside the window)
 
    Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
    magik:toggle  magik:open                                                                         */
@@ -35,7 +37,7 @@
   var doc = document;
   var html = doc.documentElement;
   html.classList.add('mg-js');
-  var mq =window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function reduced() { return !!(mq && mq.matches); }
 
   /* ---------------------------------------------------------------- utilities */
@@ -464,9 +466,13 @@
      Every close (data-mg-close, form method="dialog", Escape, backdrop click, Magik.dialog.close)
      plays the exit animation first via data-mg-closing, then calls dialog.close(), so the native
      "close" event and returnValue work as usual. Reduced motion closes at once.
-     On open, focus goes to [data-mg-autofocus] (or [autofocus]) inside, and never rests on a
-     scrolling body. While data-mg-busy is set, the user cannot close it (Escape, backdrop,
-     data-mg-close, form submit); Magik.dialog.close() from code still can. */
+     On open, focus goes to [data-mg-autofocus] (or [autofocus]) inside; else to the first text
+     field; else to the data-mg-close button; else to the first other button or link; else to the
+     dialog itself. It never starts on a select, a radio, a checkbox, a number field or a range
+     (arrow keys would change a value) and never on a scrolling body. Focus does not scroll: the
+     body opens at its top, and moves only as far as needed to show a target below the fold.
+     While data-mg-busy is set, the user cannot close it (Escape, backdrop, data-mg-close, form
+     submit); Magik.dialog.close() from code still can. */
   var closing = new WeakMap(), openers = new WeakMap();
   function isOverlay(el) {
     return !!el && el.nodeType === 1 && el.tagName === 'DIALOG' &&
@@ -476,16 +482,33 @@
   var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), ' +
     'textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
   var SCROLL_BODY = '.mg-dialog__body, .mg-drawer__body';
+  /* text entry: typing there changes nothing by accident */
+  var TEXT_FIELD = 'textarea, [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"], ' +
+    'input[type="email"], input[type="url"], input[type="tel"], input[type="password"]';
+  /* controls whose arrow keys (or wheel) change a value: never the first stop */
+  var VALUE_KEYS = 'select, input[type="radio"], input[type="checkbox"], input[type="range"], input[type="number"], ' +
+    '[role="radio"], [role="slider"], [role="spinbutton"], [role="switch"], [role="combobox"], [role="listbox"], [role="option"]';
   function focusInto(d) {
     var t = d.querySelector('[data-mg-autofocus]') || d.querySelector('[autofocus]');
-    if (t && typeof t.focus === 'function') { t.focus(); return; }
-    var a = doc.activeElement;
-    if (a && a !== d && d.contains(a) && !a.matches(SCROLL_BODY)) return;
-    var first = $$(FOCUSABLE, d).filter(function (el) {
-      return !el.matches(SCROLL_BODY) && el.getClientRects().length && !el.closest('[hidden], [inert]');
-    })[0];
-    if (first) first.focus();
-    else if (a && a.matches(SCROLL_BODY)) { d.tabIndex = -1; d.focus(); }
+    if (!t || typeof t.focus !== 'function') {
+      var all = $$(FOCUSABLE, d).filter(function (el) {
+        return !el.matches(SCROLL_BODY) && el.getClientRects().length && !el.closest('[hidden], [inert]');
+      });
+      t = all.filter(function (el) { return el.matches(TEXT_FIELD) && !el.readOnly; })[0] ||
+        all.filter(function (el) { return el.matches('[data-mg-close]'); })[0] ||
+        all.filter(function (el) { return !el.matches(VALUE_KEYS); })[0] || null;
+    }
+    if (!t) { if (!d.hasAttribute('tabindex')) d.tabIndex = -1; t = d; }
+    t.focus({ preventScroll: true });
+    /* showModal() may already have scrolled to its own pick: open the body at the top, then
+       scroll only as far as the focused control needs */
+    d.scrollTop = 0;
+    $$(SCROLL_BODY, d).forEach(function (b) {
+      b.scrollTop = 0;
+      if (t === d || !b.contains(t)) return;
+      var br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      if (tr.bottom > br.bottom) b.scrollTop = Math.min(tr.top - br.top - 8, tr.bottom - br.bottom + 8);
+    });
   }
   function topModal() {
     var open = $$('dialog[open]').filter(function (d) {
@@ -617,7 +640,72 @@
   /* ---------------------------------------------------------------- menus */
   /* <details class="mg-menu"> works without script; a .mg-menu whose first child is a button with
      aria-controls toggles that [hidden] list. Script adds: one menu open at a time, outside click,
-     Escape, arrow keys, Home/End, and closing after an item is chosen. */
+     Escape, arrow keys, Home/End, and closing after an item is chosen (not inside an element with
+     data-mg-keep-open: a picker that stays open while you switch group or effort).
+     On open the list is kept inside the window and inside any clipping ancestor (a dialog body):
+     it shifts sideways, opens upward when there is more room above, and caps its height (lists
+     with panes cap the panes through --mg-menu-pane-max) and, on a narrow screen, its width.
+     A list that fits gets no inline style; on close its own inline values come back.
+     data-mg-place="off" on the .mg-menu turns this off. */
+  var placed = new WeakMap(); /* list -> the inline values it had before placement */
+  function placeSet(l, prop, value) {
+    var saved = placed.get(l);
+    if (!saved) placed.set(l, saved = {});
+    if (!(prop in saved)) saved[prop] = [l.style.getPropertyValue(prop), l.style.getPropertyPriority(prop)];
+    l.style.setProperty(prop, value);
+  }
+  function menuUnplace(l) {
+    var saved = l && placed.get(l);
+    if (!saved) return;
+    placed.delete(l);
+    Object.keys(saved).forEach(function (p) {
+      if (saved[p][0]) l.style.setProperty(p, saved[p][0], saved[p][1]);
+      else l.style.removeProperty(p);
+    });
+  }
+  /* the visible box: the window without its scrollbars, narrowed by every ancestor that clips
+     (overflow other than visible) */
+  function clipBox(el) {
+    var b = { left: 0, top: 0, right: html.clientWidth || window.innerWidth, bottom: html.clientHeight || window.innerHeight };
+    for (var p = el.parentElement; p && p !== doc.body && p !== html; p = p.parentElement) {
+      var cs = getComputedStyle(p);
+      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      var r = p.getBoundingClientRect();
+      b = { left: Math.max(b.left, r.left), top: Math.max(b.top, r.top), right: Math.min(b.right, r.right), bottom: Math.min(b.bottom, r.bottom) };
+    }
+    return b;
+  }
+  function menuPlace(m) {
+    var l = menuList(m);
+    if (!l || l.hidden || m.classList.contains('mg-menu--static') || m.getAttribute('data-mg-place') === 'off') return;
+    menuUnplace(l);
+    if (getComputedStyle(l).position !== 'absolute' || l.offsetParent !== m) return;
+    var gap = 8, b = clipBox(m), a = m.getBoundingClientRect();
+    /* layout box, not getBoundingClientRect: the opening animation scales the list */
+    var avail = Math.floor(b.right - b.left - 2 * gap);
+    if (l.offsetWidth > avail && avail >= 160) placeSet(l, 'max-width', avail + 'px');
+    var w = l.offsetWidth, h = l.offsetHeight, x = a.left + l.offsetLeft, y = a.top + l.offsetTop;
+    var dx = 0;
+    if (x + w > b.right - gap) dx = b.right - gap - (x + w);
+    if (x + dx < b.left + gap) dx = b.left + gap - x;
+    if (Math.round(dx)) placeSet(l, 'translate', Math.round(dx) + 'px 0');
+    var up = y < a.top, below = b.bottom - gap - (a.bottom + 6), above = a.top - 6 - (b.top + gap);
+    var room = up ? above : below;
+    if (h <= room) return;
+    if (!up && above > below) { placeSet(l, 'top', 'auto'); placeSet(l, 'bottom', 'calc(100% + 6px)'); room = above; }
+    else if (up && below > above) { placeSet(l, 'top', 'calc(100% + 6px)'); placeSet(l, 'bottom', 'auto'); room = below; }
+    if (h <= room) return;
+    room = Math.max(120, Math.floor(room));
+    var panes = $$(':scope > .mg-menu__pane', l);
+    if (panes.length) {
+      /* the list's own padding and border stay; the panes get the rest */
+      var tallest = Math.max.apply(null, panes.map(function (p) { return p.offsetHeight; }));
+      placeSet(l, '--mg-menu-pane-max', Math.max(80, room - (h - tallest)) + 'px');
+    } else {
+      placeSet(l, 'max-height', room + 'px');
+      placeSet(l, 'overflow-y', 'auto');
+    }
+  }
   function menuButton(m) {
     return m.tagName === 'DETAILS' ? m.querySelector(':scope > summary') : m.querySelector(':scope > [aria-controls]');
   }
@@ -642,8 +730,10 @@
     var b = menuButton(m), l = menuList(m);
     if (m.tagName === 'DETAILS') m.open = open;
     else if (b && l) { l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
+    if (!open) menuUnplace(l);
     if (open) {
       closeMenus(m, null);
+      safe('place', function () { menuPlace(m); });
       var it = menuItems(m);
       if (focus === 'first' && it.length) it[0].focus();
       else if (focus === 'last' && it.length) it[it.length - 1].focus();
@@ -1276,8 +1366,9 @@
       }
       var item = t.closest('.mg-menu__item');
       if (item && !isDisabled(item)) {
-        var mm = item.closest('.mg-menu');
-        if (mm && !mm.classList.contains('mg-menu--static') && menuIsOpen(mm)) menuSet(mm, false, 'button');
+        var mm = item.closest('.mg-menu'), keep = item.closest('[data-mg-keep-open]');
+        if (keep && mm && keep !== mm && !mm.contains(keep)) keep = null;
+        if (mm && !keep && !mm.classList.contains('mg-menu--static') && menuIsOpen(mm)) menuSet(mm, false, 'button');
       }
       var tr = t.closest('table[data-mg-select] > tbody > tr');
       if (tr && !tr.hidden) selectRow(tr.closest('table'), tr, false);
@@ -1359,10 +1450,16 @@
     closeDialog(d, s && s.hasAttribute('value') ? s.value : null, true);
   }, true);
 
-  /* one menu open at a time (details menus) */
+  /* one menu open at a time (details menus), kept inside the window */
   doc.addEventListener('toggle', function (e) {
     var m = e.target;
-    if (m && m.tagName === 'DETAILS' && m.classList.contains('mg-menu') && m.open) closeMenus(m, null);
+    if (!m || m.tagName !== 'DETAILS' || !m.classList.contains('mg-menu')) return;
+    if (m.open) {
+      closeMenus(m, null);
+      safe('place', function () { menuPlace(m); });
+    } else {
+      menuUnplace(menuList(m));
+    }
   }, true);
 
   /* theme attributes on <html>, and data-driven ASCII whose data changes after render */
@@ -1389,7 +1486,9 @@
      mapping colours stored by an older UI (tags, labels, calendars) onto the palette. Each name is
      matched by its fill and its dark and light text colours (css/tokens.css), in OKLab with
      lightness weighted down, so a dark red and a pale red both land on "red". Greys go to the
-     nearest hue too; anything that is not a hex colour returns null. */
+     nearest hue too, unless you ask: nearest(hex, { neutral: true }) returns 'neutral' for a
+     colour whose OKLab chroma is below 0.04, about half that of the least saturated palette colour
+     (or below a number you pass: { neutral: 0.06 }). Anything that is not a hex colour returns null. */
   var PALETTE = {
     red: ['#e06479', '#f17488', '#a62f49'],
     orange: ['#e5974c', '#8d5000'],
@@ -1418,9 +1517,15 @@
     ];
   }
   var paletteLab = null;
-  function nearest(hex) {
+  var NEUTRAL_CHROMA = 0.04; /* the least saturated palette colour (dark cyan) sits at 0.084 */
+  function nearest(hex, opts) {
     var p = hexToLab(hex);
     if (!p) return null;
+    var n = opts && opts.neutral;
+    if (n) {
+      var limit = typeof n === 'number' && n > 0 ? n : NEUTRAL_CHROMA;
+      if (Math.sqrt(p[1] * p[1] + p[2] * p[2]) < limit) return 'neutral';
+    }
     if (!paletteLab) {
       paletteLab = PALETTE_NAMES.map(function (n) { return { name: n, labs: PALETTE[n].map(hexToLab) }; });
     }
@@ -1476,7 +1581,7 @@
   }
 
   var api = {
-    version: '0.3.0',
+    version: '0.3.1',
     init: init,
     refresh: refresh,
     toast: toast,

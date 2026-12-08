@@ -62,7 +62,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 | Theme | dark | dark or light | Ship both when you can; dark is the reference. |
 | Density | 44px rows, 34px controls (28px small) | rows 36–48px, controls 28–36px (24px only inside chips and dense rows) | Tools go denser, sites go looser. Re-declare `--mg-row` and `--mg-control-*` on your root, not sizes on individual components. |
 | Page whitespace | 136px between sections (`--mg-section`) | 72–160px | Sites only. A dense personal site: `.site { --mg-section: 88px; }` |
-| Sidebar width | 216px (`--mg-rail`) | 200–280px | One width per product. |
+| Sidebar width | 216px (`--mg-rail`) | 200–280px | One width per product. Only `.mg-window` reads it; an app with its own shell uses `var(--mg-rail)` for its sidebar column. |
 | Line length | 680px (`--mg-measure`), 760px under `.mg-reading` | 560–840px | Prose and documents. `.mg-reading` also sets running text to 16/27. |
 | Display size | `--mg-text-display` | up to 1.5× on a site hero | Weight stays 300–400. |
 | Accent shades | `--mg-accent` | any step of `--mg-accent-100…900` | For hover/pressed, soft backgrounds and charts. Same hue only. |

@@ -361,12 +361,13 @@
 
   <div class="demo-comp" id="print">
     <h3 class="mg-text-heading">Print</h3>
-    <p>Under <code>.mg</code> every theme prints black on white: the base re-declares the colour tokens inside <code>@media print</code> (the one place the system does that), keeps headings with their text and figures, code and rows in one piece, and wraps long code. <code>.mg-noprint</code> hides navigation, toolbars and composers on paper; ASCII fields, being decoration, are left off too.</p>
+    <p>Under <code>.mg</code> every theme prints black on white: the base re-declares the colour tokens inside <code>@media print</code> (the one place the system does that), keeps headings with their text and figures, code and rows in one piece, and wraps long code. <code>.mg-noprint</code> hides navigation, toolbars and composers on paper; ASCII fields, being decoration, are left off too. Lists, figures, cards and messages are kept whole on one page; <code>.mg-print-flow</code> on a long one (a chat log, a long list) lets it break across pages.</p>
     <div class="demo-stage" data-demo-example>
       <div class="mg-noprint" style="display:flex;align-items:center;gap:14px">
         <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" data-demo-print>Print this page</button>
         <span class="mg-text-small">This row has .mg-noprint, so it is not on the paper.</span>
       </div>
+      <ol class="mg-print-flow mg-text-small" style="margin:0;padding-left:20px;color:var(--mg-ink-2)"><li>A long list with .mg-print-flow may break between pages; its items too.</li></ol>
     </div>
   </div>
 </section>
@@ -670,6 +671,7 @@
   <div class="demo-comp" id="inputs">
     <h3 class="mg-text-heading">Inputs and field states</h3>
     <p><code>.mg-field</code> stacks <code>.mg-label</code>, the control and <code>.mg-hint</code>. Inputs are filled with a stronger bottom edge. Errors use <code>aria-invalid="true"</code> plus <code>.mg-hint--error</code> with a glyph and a word; disabled is dashed.</p>
+    <p><code>.mg-input--mono</code> sets an input or a textarea in Mono at the Mono size, for commands, paths, IDs and JSON. (<code>.mg-mono</code> only swaps the family and keeps the size it lands on.)</p>
     <div class="demo-stage demo-stage--grid" data-demo-example>
       <div class="mg-field">
         <label class="mg-label" for="in-name">Task name</label>
@@ -696,6 +698,16 @@
       <div class="mg-field">
         <label class="mg-label" for="in-sm">Small</label>
         <input class="mg-input mg-input--sm" id="in-sm" type="text" placeholder="Filter">
+      </div>
+    </div>
+    <div class="demo-stage demo-stage--grid" style="margin-top:16px" data-demo-example>
+      <div class="mg-field">
+        <label class="mg-label" for="in-cmd">Command</label>
+        <input class="mg-input mg-input--mono" id="in-cmd" type="text" value="claude -p --setting-sources &quot;&quot;" spellcheck="false">
+      </div>
+      <div class="mg-field">
+        <label class="mg-label" for="in-json">Parameters</label>
+        <textarea class="mg-input mg-input--textarea mg-input--mono" id="in-json" rows="3" spellcheck="false">{ "tables": 59, "batch": 50000 }</textarea>
       </div>
     </div>
   </div>
@@ -799,7 +811,7 @@
 
   <div class="demo-comp" id="stepper">
     <h3 class="mg-text-heading">Stepper</h3>
-    <p><code>.mg-stepper</code>: minus, a mono number input, plus. With <code>data-mg-step="-1"</code> and <code>"1"</code> on the buttons the script steps the input within its <code>min</code>, <code>max</code> and <code>step</code>, then fires <code>input</code> and <code>change</code>; or handle the clicks yourself. Sizes: 34px, <code>--sm</code> 28px, <code>--xs</code> 24px (inside chips). <code>.mg-stepper__unit</code> right before the input is a prefix (× 3), right after it a suffix (30 s); say the unit in the input's label too.</p>
+    <p><code>.mg-stepper</code>: minus, a mono number input, plus. With <code>data-mg-step="-1"</code> and <code>"1"</code> on the buttons the script steps the input within its <code>min</code>, <code>max</code> and <code>step</code>, then fires <code>input</code> and <code>change</code>; or handle the clicks yourself. Sizes: 34px, <code>--sm</code> 28px, <code>--xs</code> 24px (inside chips). <code>.mg-stepper__unit</code> right before the input is a prefix (× 3), right after it a suffix (30 s); say the unit in the input's label too. <code>--narrow</code> fits a value of one or two digits (the chips below); <code>--mg-stepper-value-w</code> sets any other width.</p>
     <div class="demo-stage" data-demo-example>
       <span class="mg-stepper" role="group" aria-label="Parallel agents"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer agents">−</button><input class="mg-stepper__value" type="number" value="2" min="1" max="8" aria-label="Parallel agents"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More agents">+</button></span>
       <span class="mg-stepper mg-stepper--sm" role="group" aria-label="Batch size"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Smaller batch">−</button><input class="mg-stepper__value" type="number" value="500" min="100" max="5000" step="100" aria-label="Batch size"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="Larger batch">+</button></span>
@@ -810,12 +822,13 @@
       <span class="mg-stepper mg-stepper--sm" role="group" aria-label="Copies"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer copies">−</button><span class="mg-stepper__unit" aria-hidden="true">×</span><input class="mg-stepper__value" type="number" value="3" min="1" max="9" aria-label="Copies (times)"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More copies">+</button></span>
       <span class="mg-stepper mg-stepper--sm" role="group" aria-label="Timeout"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Shorter timeout">−</button><input class="mg-stepper__value" type="number" value="30" min="5" max="300" step="5" aria-label="Timeout in seconds"><span class="mg-stepper__unit" aria-hidden="true">s</span><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="Longer timeout">+</button></span>
       <span class="mg-chip mg-chip--sm mg-chip--green"><span class="mg-chip__tag" aria-hidden="true"></span><span class="mg-chip__label">Agents</span><span class="mg-stepper mg-stepper--xs" role="group" aria-label="Agents"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer agents">−</button><span class="mg-stepper__unit" aria-hidden="true">×</span><input class="mg-stepper__value" type="number" value="2" min="1" max="8" aria-label="Agents (times)"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More agents">+</button></span></span>
+      <span class="mg-chip mg-chip--sm mg-chip--violet"><span class="mg-chip__tag" aria-hidden="true"></span><span class="mg-chip__label">Reviewers</span><span class="mg-stepper mg-stepper--xs mg-stepper--narrow" role="group" aria-label="Reviewers"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer reviewers">−</button><span class="mg-stepper__unit" aria-hidden="true">×</span><input class="mg-stepper__value" type="number" value="2" min="1" max="9" aria-label="Reviewers (times)"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More reviewers">+</button></span></span>
     </div>
   </div>
 
   <div class="demo-comp" id="swatches">
     <h3 class="mg-text-heading">Swatches</h3>
-    <p><code>.mg-swatches</code> picks one of the seven palette colours (a tag, a label, a calendar): a radio group of squares, the chosen one with an ink ring and a <code>✓</code>, so the choice never rests on colour alone. Name each swatch (<code>.mg-sr</code>). To map colours saved by an older UI onto the palette, <code>Magik.palette.nearest('#e5604f')</code> returns the closest name; <code>Magik.palette.names</code> lists all seven.</p>
+    <p><code>.mg-swatches</code> picks one of the seven palette colours (a tag, a label, a calendar): a radio group of squares, the chosen one with an ink ring and a <code>✓</code>, so the choice never rests on colour alone. Name each swatch (<code>.mg-sr</code>). To map colours saved by an older UI onto the palette, <code>Magik.palette.nearest('#e5604f')</code> returns the closest name; <code>Magik.palette.names</code> lists all seven. Greys get the nearest hue too, unless you pass <code>{ neutral: true }</code>: then a colour with almost no chroma returns <code>'neutral'</code>, for a plain <code>.mg-tag</code>.</p>
     <div class="demo-stage" data-demo-example>
       <div class="mg-swatches" role="radiogroup" aria-label="Tag colour">
         <label class="mg-swatch mg-swatch--red"><input type="radio" name="demo-colour" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
@@ -826,7 +839,7 @@
         <label class="mg-swatch mg-swatch--blue"><input type="radio" name="demo-colour" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
         <label class="mg-swatch mg-swatch--violet"><input type="radio" name="demo-colour" value="violet" disabled><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Violet (in use)</span></label>
       </div>
-      <span class="mg-text-small" data-demo-nearest>#e5604f → nearest: red</span>
+      <span class="mg-text-small" data-demo-nearest>#e5604f → nearest: red · #8a8f98 → neutral</span>
     </div>
   </div>
 </section>
@@ -936,7 +949,7 @@
 
   <div class="demo-comp" id="nav">
     <h3 class="mg-text-heading">Site nav</h3>
-    <p><code>.mg-nav</code>: wordmark, links, end actions. A muted <code>^</code> rises on hover; the current page (<code>aria-current</code> with any value but <code>false</code>: <code>page</code>, <code>true</code>) gets it in accent. Below 760px the script collapses the links behind <code>.mg-nav__toggle</code>; without the script they stay visible and scroll. <code>.mg-nav--inline</code> is the short form for small sites, with no toggle: the links stay beside the wordmark at every width (scrolling sideways if they must), and the end wraps below them when it does not fit. The second example adds the two usual end patterns: a language switch (<code>.mg-nav__langs</code>, the current language marked like the current page) and a theme toggle (<code>data-mg-set-theme="toggle"</code>, pressed while the theme is light) that is hidden until the script runs (<code>.mg-js-only</code>). A site with its own logo keeps it in place of the wordmark.</p>
+    <p><code>.mg-nav</code>: wordmark, links, end actions. A muted <code>^</code> rises on hover; the current page (<code>aria-current</code> with any value but <code>false</code>: <code>page</code>, <code>true</code>) gets it in accent. Below 760px the script collapses the links behind <code>.mg-nav__toggle</code>; without the script they stay visible and scroll. <code>.mg-nav--inline</code> is the short form for small sites, with no toggle: the links stay beside the wordmark at every width (scrolling sideways if they must), and the end wraps below them when it does not fit (8px of padding above and below keep a second row off the edges; one row still sits in 64px). The second example adds the two usual end patterns: a language switch (<code>.mg-nav__langs</code>: language names in the same Sans as the other links, the current language marked like the current page) and a theme toggle (<code>data-mg-set-theme="toggle"</code>, pressed while the theme is light) that is hidden until the script runs (<code>.mg-js-only</code>). A site with its own logo keeps it in place of the wordmark.</p>
     <div class="demo-stage demo-stage--block" data-demo-example>
       <nav class="mg-nav" aria-label="Main">
         <a class="mg-wordmark" href="#nav"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
@@ -962,8 +975,8 @@
         </ul>
         <div class="mg-nav__end">
           <ul class="mg-nav__langs" aria-label="Language">
-            <li><a class="mg-nav__link" href="#nav" hreflang="en" lang="en" aria-current="true">EN</a></li>
-            <li><a class="mg-nav__link" href="#nav" hreflang="pl" lang="pl">PL</a></li>
+            <li><a class="mg-nav__link" href="#nav" hreflang="en" lang="en" aria-current="true">English</a></li>
+            <li><a class="mg-nav__link" href="#nav" hreflang="pl" lang="pl">Polski</a></li>
           </ul>
           <button class="mg-btn mg-btn--ghost mg-btn--sm mg-js-only" type="button" data-mg-set-theme="toggle">Light theme</button>
         </div>
@@ -973,7 +986,7 @@
 
   <div class="demo-comp" id="sidebar">
     <h3 class="mg-text-heading">Sidebar</h3>
-    <p>Sits on the frame layer, <code>--mg-rail</code> wide (216px, adjustable 200–280px). One shared box follows hover and focus and returns to the current item (<code>aria-current</code>, any value but <code>false</code>); without the script the current item simply gets the panel tone. A <code>button.mg-sidebar__link</code> (a view switch in a single-page app) looks the same as a link. On narrow screens put the sidebar in a drawer.</p>
+    <p>Sits on the frame layer, <code>--mg-rail</code> wide (216px, adjustable 200–280px). Only <code>.mg-window</code> reads that token: an app with its own shell gives its sidebar column <code>var(--mg-rail)</code> itself. One shared box follows hover and focus and returns to the current item (<code>aria-current</code>, any value but <code>false</code>); without the script the current item simply gets the panel tone. A <code>button.mg-sidebar__link</code> (a view switch in a single-page app) looks the same as a link. On narrow screens put the sidebar in a drawer.</p>
     <div class="demo-stage" data-demo-example>
       <div class="mg-layer-0 demo-sidebar-frame">
         <aside class="mg-sidebar" aria-label="Workspace">
@@ -1056,7 +1069,8 @@
 
   <div class="demo-comp" id="menu">
     <h3 class="mg-text-heading">Menu</h3>
-    <p>A <code>details.mg-menu</code> opens without any script. Alternatively a button with <code>aria-controls</code> toggles a <code>[hidden]</code> list. The script adds one-open-at-a-time, outside click, Escape and arrow keys. The danger item is red with <code>×</code>. <code>.mg-menu__list--end</code> aligns the list to the right edge, <code>--up</code> opens it upward. A framework that manages its own popups can use <code>.mg-menu__list</code> and <code>.mg-menu__item</code> without the <code>.mg-menu</code> wrapper. As a listbox or combobox popup, <code>aria-selected="true"</code> (or <code>aria-checked="true"</code>) marks the chosen value with the accent <code>^</code> and <code>.is-active</code> the option the keyboard is on. <code>.mg-menu--split</code> puts groups on the left and the chosen group's options on the right (provider → model); <code>.mg-menu__label</code> heads a group.</p>
+    <p>A <code>details.mg-menu</code> opens without any script. Alternatively a button with <code>aria-controls</code> toggles a <code>[hidden]</code> list. The script adds one-open-at-a-time, outside click, Escape and arrow keys. The danger item is red with <code>×</code>. <code>.mg-menu__list--end</code> aligns the list to the right edge, <code>--up</code> opens it upward. A framework that manages its own popups can use <code>.mg-menu__list</code> and <code>.mg-menu__item</code> without the <code>.mg-menu</code> wrapper. As a listbox or combobox popup, <code>aria-selected="true"</code> (or <code>aria-checked="true"</code>) marks the chosen value with the accent <code>^</code> and <code>.is-active</code> the option the keyboard is on. <code>.mg-menu--split</code> puts groups on the left and the chosen group's options on the right (provider → model); <code>.mg-menu__label</code> heads a group and <code>.mg-menu__hint</code> is a quiet Sans suffix at the end of an item.</p>
+    <p>A split list sizes to its content, so it changes width when another group is chosen: <code>--mg-menu-split-w</code> on the list or the menu holds it still. Panes scroll past <code>--mg-menu-pane-max</code> (<code>min(360px, 60vh)</code>). A pane that mixes options with an action wraps the options in their own <code>role="listbox"</code> and leaves the pane without a role, as in the third example. Items close the menu when chosen, except inside <code>data-mg-keep-open</code> (here the provider pane, so you can switch provider and then pick a model). On open the script keeps the list inside the window and inside a clipping dialog body: it shifts it sideways, opens it upward when there is more room above, and caps its height (and its width on a narrow screen); <code>data-mg-place="off"</code> on the <code>.mg-menu</code> leaves placement to you. The last example sits at the right edge to show it.</p>
     <div class="demo-stage" style="align-items:start;min-height:240px" data-demo-example>
       <details class="mg-menu">
         <summary class="mg-btn mg-btn--secondary mg-btn--sm">Actions<span class="mg-chevron" aria-hidden="true"></span></summary>
@@ -1105,6 +1119,43 @@
             <div class="mg-menu__item" role="option" aria-selected="true">sójka-2 large <span class="mg-count mg-count--plain">200k</span></div>
             <div class="mg-menu__item is-active" role="option" aria-selected="false">sójka-2 small <span class="mg-count mg-count--plain">200k</span></div>
             <div class="mg-menu__item" role="option" aria-selected="false">sójka-1 <span class="mg-count mg-count--plain">32k</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-stage" style="align-items:start;margin-top:16px" data-demo-example>
+      <div class="mg-menu mg-menu--static mg-menu--split" style="--mg-menu-split-w:460px;max-width:100%">
+        <div class="mg-menu__list">
+          <div class="mg-menu__pane mg-menu__pane--groups">
+            <div role="listbox" aria-label="Provider">
+              <div class="mg-menu__item" role="option" aria-selected="true">Sójka<span class="mg-chevron mg-chevron--right" aria-hidden="true"></span></div>
+              <div class="mg-menu__item" role="option" aria-selected="false">Puchacz<span class="mg-chevron mg-chevron--right" aria-hidden="true"></span></div>
+              <div class="mg-menu__item" role="option" aria-selected="false" aria-disabled="true">Local <span class="mg-menu__hint">not installed</span></div>
+            </div>
+            <span class="mg-menu__sep" role="separator"></span>
+            <button class="mg-menu__item" type="button">One of each</button>
+          </div>
+          <div class="mg-menu__pane" role="listbox" aria-label="Sójka models">
+            <p class="mg-menu__label">Sójka</p>
+            <div class="mg-menu__item" role="option" aria-selected="true">sójka-2 large <span class="mg-menu__hint">default</span></div>
+            <div class="mg-menu__item" role="option" aria-selected="false">sójka-2 small</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-stage" style="align-items:start;min-height:300px;margin-top:16px" data-demo-example>
+      <span class="mg-text-small" style="color:var(--mg-mute)" data-demo-skip>The list opens past the right edge, so the script shifts it back inside the window.</span>
+      <div class="mg-menu" style="margin-left:auto">
+        <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-menu-model">Model: sójka-2 large<span class="mg-chevron" aria-hidden="true"></span></button>
+        <div class="mg-menu__list mg-menu__list--split" id="demo-menu-model" style="--mg-menu-split-w:420px" hidden>
+          <div class="mg-menu__pane mg-menu__pane--groups" role="listbox" aria-label="Provider" data-mg-keep-open data-demo-pick>
+            <button class="mg-menu__item" type="button" role="option" aria-selected="true">Sójka<span class="mg-chevron mg-chevron--right" aria-hidden="true"></span></button>
+            <button class="mg-menu__item" type="button" role="option" aria-selected="false">Puchacz<span class="mg-chevron mg-chevron--right" aria-hidden="true"></span></button>
+          </div>
+          <div class="mg-menu__pane" role="listbox" aria-label="Models" data-demo-pick>
+            <button class="mg-menu__item" type="button" role="option" aria-selected="true">sójka-2 large <span class="mg-menu__hint">200k</span></button>
+            <button class="mg-menu__item" type="button" role="option" aria-selected="false">sójka-2 small <span class="mg-menu__hint">200k</span></button>
+            <button class="mg-menu__item" type="button" role="option" aria-selected="false">sójka-1 <span class="mg-menu__hint">32k</span></button>
           </div>
         </div>
       </div>
@@ -1180,14 +1231,26 @@
 
   <div class="demo-comp" id="content-table">
     <h3 class="mg-text-heading">Content table</h3>
-    <p><code>.mg-table--wrap</code> is for reading, not for scanning rows: text wraps, rows grow, cells sit at the top. <code>&lt;th scope="row"&gt;</code> cells are row headers in ink (add <code>.mg-table__mono</code> for dates and IDs). Inside a <code>.mg-table-wrap</code> narrower than 560px every row stacks, each cell under its column name from <code>data-label</code>.</p>
+    <p><code>.mg-table--wrap</code> is for reading, not for scanning rows: text wraps, rows grow, cells sit at the top. <code>&lt;th scope="row"&gt;</code> cells are row headers in ink (add <code>.mg-table__mono</code> for dates and IDs). Inside a <code>.mg-table-wrap</code> narrower than 560px every row stacks, each cell under its column name from <code>data-label</code>. The header row is then hidden from sight only, so screen readers still get it. Some browsers drop table semantics from rows shown as blocks; to keep them everywhere, give the table its roles, as in the first example (<code>table</code>, <code>rowgroup</code>, <code>row</code>, <code>columnheader</code>, <code>rowheader</code>, <code>cell</code>).</p>
+    <p><code>.mg-table--reading</code> sets the cells in the reading size (16/27) for <code>.mg-reading</code> pages; headers and labels stay small. A two-line cell puts <code>.mg-table__title</code> over <code>.mg-table__sub</code> (a company over what it does, a file over its path); it works in every table.</p>
     <div class="demo-stage demo-stage--block" data-demo-example>
       <div class="mg-table-wrap">
-        <table class="mg-table mg-table--wrap">
-          <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Who should care</th></tr></thead>
+        <table class="mg-table mg-table--wrap" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Version</th><th scope="col" role="columnheader">What changed</th><th scope="col" role="columnheader">Who should care</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader" class="mg-table__mono">0.9 · 6.12.2026</th><td role="cell" data-label="What changed">Search folds diacritics, so “zolw” finds “Żółw”. Old saved searches keep working; the index is rebuilt on first start.</td><td role="cell" data-label="Who should care">Anyone with Polish, Czech or German data.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader" class="mg-table__mono">0.8 · 21.11.2026</th><td role="cell" data-label="What changed">The log keeps 18 months instead of 12.</td><td role="cell" data-label="Who should care">Admins planning disk space.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="demo-stage demo-stage--block" style="margin-top:16px" data-demo-example>
+      <div class="mg-table-wrap">
+        <table class="mg-table mg-table--wrap mg-table--reading">
+          <thead><tr><th scope="col">Years</th><th scope="col">Client</th><th scope="col">Work</th></tr></thead>
           <tbody>
-            <tr><th scope="row" class="mg-table__mono">0.9 · 6.12.2026</th><td data-label="What changed">Search folds diacritics, so “zolw” finds “Żółw”. Old saved searches keep working; the index is rebuilt on first start.</td><td data-label="Who should care">Anyone with Polish, Czech or German data.</td></tr>
-            <tr><th scope="row" class="mg-table__mono">0.8 · 21.11.2026</th><td data-label="What changed">The log keeps 18 months instead of 12.</td><td data-label="Who should care">Admins planning disk space.</td></tr>
+            <tr><th scope="row" class="mg-table__mono">2024–2026</th><td data-label="Client"><span class="mg-table__title">Pracownia Źdźbło</span><span class="mg-table__sub">Poland. Invoicing for small firms</span></td><td data-label="Work">Moved twelve years of invoices to Postgres 17 without a night of downtime.</td></tr>
+            <tr><th scope="row" class="mg-table__mono">2021–2024</th><td data-label="Client"><span class="mg-table__title">Gżegżółka</span><span class="mg-table__sub">Remote. Logs for agent runs</span></td><td data-label="Work">Search that folds diacritics, and the run log people still read half a year later.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1230,7 +1293,7 @@
 
   <div class="demo-comp" id="code">
     <h3 class="mg-text-heading">Code block</h3>
-    <p><code>figure.mg-code</code> with a caption and copy button (<code>data-mg-copy="#id"</code>). Wrap each line in <code>.mg-code__line</code> for numbers; syntax colours come from the extended palette. <code>.mg-code--compact</code> has a 30px caption and tighter text, for chat answers, cards and dialogs.</p>
+    <p><code>figure.mg-code</code> with a caption and copy button (<code>data-mg-copy="#id"</code>). Wrap each line in <code>.mg-code__line</code> for numbers; syntax colours come from the extended palette. <code>.mg-code--compact</code> has a 30px caption and tighter text, for chat answers, cards and dialogs; a caption with text only (a label and a meta, no button) keeps the same inset on both ends.</p>
     <div class="demo-stage demo-stage--block" data-demo-example>
       <figure class="mg-code">
         <figcaption class="mg-code__caption"><span>JavaScript · query normalisation</span><button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-copy="#demo-code-1">Copy</button></figcaption>
@@ -1248,6 +1311,10 @@
       <figure class="mg-code mg-code--compact">
         <figcaption class="mg-code__caption"><span>shell</span><button class="mg-btn mg-btn--ghost mg-btn--xs" type="button" data-mg-copy="#demo-code-2">Copy</button></figcaption>
 <pre class="mg-code__pre"><code id="demo-code-2">npm run build</code></pre>
+      </figure>
+      <figure class="mg-code mg-code--compact" style="margin-top:12px">
+        <figcaption class="mg-code__caption"><span>stdout · sójka-2</span><span class="mg-mono">exit 0 · 1.4 s</span></figcaption>
+<pre class="mg-code__pre"><code>59 tables copied, 0 skipped</code></pre>
       </figure>
     </div>
   </div>
@@ -1323,7 +1390,8 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
 
   <div class="demo-comp" id="frame">
     <h3 class="mg-text-heading">Figure and frame</h3>
-    <p><code>figure.mg-figure</code> frames an image or screenshot with a caption: a 1px line and the panel radius, never a shadow. <code>.mg-frame</code> on its own frames an image, video, iframe or canvas; <code>.mg-frame--sample</code> frames a text sample (a type specimen, a quoted message, UI copy) with padding on the panel plane. In <code>.mg-prose</code> a figure gets room above and below.</p>
+    <p><code>figure.mg-figure</code> frames an image or screenshot with a caption: a 1px line and the panel radius, never a shadow. <code>.mg-frame</code> on its own frames an image, video, iframe or canvas; <code>.mg-frame--sample</code> frames a text sample (a type specimen, a quoted message, UI copy) with padding on the panel plane, and <code>.mg-frame--mono</code> a Mono one (terminal output, a log) that keeps its line breaks and scrolls sideways. In <code>.mg-prose</code> a figure gets room above and below.</p>
+    <p><code>.mg-frame--crop</code> cuts the picture to <code>--mg-frame-ratio</code> (16 / 10) from <code>--mg-frame-position</code> (top left), so portrait and landscape shots line up in a row. <code>.mg-frame--link</code> on an <code>a.mg-frame</code> gives it a hover edge and a focus ring.</p>
     <div class="demo-stage demo-stage--grid" data-demo-example>
       <figure class="mg-figure">
         <div class="mg-frame"><img src="../docs/screenshots/app-dark.png" alt="The app example: a sidebar, a list of runs and a detail panel" width="1440" height="900"></div>
@@ -1332,6 +1400,23 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
       <figure class="mg-figure">
         <div class="mg-frame mg-frame--sample">Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</div>
         <figcaption class="mg-figure__cap"><span class="mg-figure__num">Fig. 3</span>IBM Plex Sans 16/27, the reading size</figcaption>
+      </figure>
+    </div>
+    <div class="demo-stage demo-stage--grid" style="margin-top:16px" data-demo-example>
+      <figure class="mg-figure">
+        <a class="mg-frame mg-frame--crop mg-frame--link" href="../docs/screenshots/app-mobile.png"><img src="../docs/screenshots/app-mobile.png" alt="The app example at phone width" width="390" height="844" loading="lazy"></a>
+        <figcaption class="mg-figure__cap">A portrait shot, cut to 16 / 10</figcaption>
+      </figure>
+      <figure class="mg-figure">
+        <a class="mg-frame mg-frame--crop mg-frame--link" href="../docs/screenshots/site-dark.png"><img src="../docs/screenshots/site-dark.png" alt="The site example, dark theme" width="1440" height="900" loading="lazy"></a>
+        <figcaption class="mg-figure__cap">A landscape one, the same shape</figcaption>
+      </figure>
+      <figure class="mg-figure">
+        <pre class="mg-frame mg-frame--mono">$ npm run build
+67 components documented
+dist/magik.css      157 KB
+dist/magik.min.css  110 KB</pre>
+        <figcaption class="mg-figure__cap">Terminal output in <span class="mg-mono">.mg-frame--mono</span></figcaption>
       </figure>
     </div>
   </div>
@@ -1408,7 +1493,7 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
   <div class="demo-comp" id="dialog">
     <h3 class="mg-text-heading">Dialog</h3>
     <p>A native <code>&lt;dialog class="mg-dialog"&gt;</code>. <code>data-mg-open="#id"</code> opens it as a modal; Escape, the backdrop, <code>data-mg-close</code> and <code>form method="dialog"</code> all close it with the same fade, and the native <code>close</code> event reports <code>returnValue</code>. Opening a modal is the one thing that needs the script. The dialog itself never clips: a tall <code>__body</code> scrolls, and a <code>__footer</code> placed after the body (both inside a plain <code>form method="dialog"</code>) stays in view and may hold menus. Widths: 460px, <code>--md</code> 560px, <code>--lg</code> 720px, <code>--xl</code> 960px. <code>--overflow</code> turns the body scroll off for a short dialog with popovers in the body.</p>
-    <p>Focus starts on <code>[data-mg-autofocus]</code>, else <code>[autofocus]</code>, else the first control, never on the scrolling body. React’s <code>autoFocus</code> writes no attribute, so use <code>data-mg-autofocus</code> there. While <code>data-mg-busy</code> is set (a request in flight), Escape, the backdrop, <code>data-mg-close</code> and submit buttons do not close it; <code>Magik.dialog.close()</code> from code still does.</p>
+    <p>Focus starts on <code>[data-mg-autofocus]</code>, else <code>[autofocus]</code>, else the first text field, else the <code>data-mg-close</code> button, else the first control that arrow keys do not change (selects, radios, number fields and sliders are skipped), never on the scrolling body. Focus does not scroll the dialog away from its title: the body opens at the top, scrolled only as far as a lower autofocus field needs. React’s <code>autoFocus</code> writes no attribute, so use <code>data-mg-autofocus</code> there. While <code>data-mg-busy</code> is set (a request in flight), Escape, the backdrop, <code>data-mg-close</code> and submit buttons do not close it; <code>Magik.dialog.close()</code> from code still does.</p>
     <div class="demo-stage" data-demo-example>
       <button class="mg-btn mg-btn--danger" type="button" data-mg-open="#demo-dialog"><span class="mg-btn__glyph" aria-hidden="true">×</span>Abort run…</button>
       <dialog class="mg-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-text">
@@ -1622,6 +1707,7 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
     <h3 class="mg-text-heading">Message</h3>
     <p><code>.mg-msg</code> is what a person wrote: a square bubble on the raised plane. A plain-text <code>__body</code> keeps the line breaks of the text inside it; a body that is (or holds) <code>.mg-prose</code> is rendered Markdown and wraps normally. <code>--user</code> sits on the right under a small caps label; <code>--system</code> is a quiet notice across the thread.</p>
     <p>An agent’s answer is not a bubble. <code>--agent</code> is a speaker line (the name as an inline tag, mono meta, <code>__actions</code> at its end) over a <code>.mg-prose--dense</code> body, the full width of the thread.</p>
+    <p><code>--user</code> takes the same <code>__speaker</code> line, right-aligned, with its <code>__actions</code> on the inner side. <code>.mg-msg__actions--reveal</code> shows the actions on hover and keyboard focus (always on touch screens); the speaker line then stays on one row, so hidden actions never leave a blank row and long meta is cut with an ellipsis rather than covered. <code>.mg-mention</code> sets an @mention in ink and medium; with <code>.mg-tag.mg-tag--inline</code> it also carries the person's swatch. The second example is a narrow thread.</p>
     <div class="demo-stage demo-stage--col demo-stage--panel" data-demo-example>
       <div class="mg-msg mg-msg--system"><p class="mg-msg__body">Session started · Pracownia Źdźbło · agent sójka-2</p></div>
       <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:02</span><div class="mg-msg__body">Plan the migration of `faktury` to Postgres 17.&#10;Keep the night export working.</div></div>
@@ -1645,6 +1731,30 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
         </div>
       </article>
       <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:05</span><div class="mg-msg__body mg-prose mg-prose--dense"><p>Good. Before the swap, check:</p><ul><li>row counts per year</li><li>file names with <code>ł</code></li></ul></div></div>
+    </div>
+    <div class="demo-stage demo-stage--col demo-stage--panel" style="max-width:460px;margin-top:16px" data-demo-example>
+      <div class="mg-msg mg-msg--user">
+        <header class="mg-msg__speaker">
+          <span class="mg-msg__name">You</span>
+          <span class="mg-msg__meta">14:06</span>
+          <div class="mg-msg__actions mg-msg__actions--reveal">
+            <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
+            <button class="mg-btn mg-btn--danger mg-btn--xs" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
+          </div>
+        </header>
+        <div class="mg-msg__body mg-prose mg-prose--dense"><p><span class="mg-mention mg-tag mg-tag--inline mg-tag--violet">@sójka-2</span> check the row counts; <span class="mg-mention mg-tag mg-tag--inline mg-tag--cyan">@puchacz</span> review the swap.</p></div>
+      </div>
+      <article class="mg-msg mg-msg--agent">
+        <header class="mg-msg__speaker">
+          <span class="mg-msg__name mg-tag mg-tag--inline mg-tag--cyan">puchacz</span>
+          <span class="mg-msg__meta">8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok</span>
+          <div class="mg-msg__actions mg-msg__actions--reveal">
+            <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
+            <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Retry</button>
+          </div>
+        </header>
+        <div class="mg-msg__body mg-prose mg-prose--dense"><p>The swap is safe once the counts match. <span class="mg-mention">@You</span>, the night export needs no change.</p></div>
+      </article>
     </div>
   </div>
 
@@ -1917,8 +2027,14 @@ WHERE id &gt; $1 ORDER BY id LIMIT 50000;</code></pre>
       }, 2400);
     }
   });
+  /* options in a [data-demo-pick] pane: the clicked one becomes aria-selected (your app's state) */
+  doc.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-demo-pick] > [role="option"]');
+    if (!o || o.getAttribute('aria-disabled') === 'true') return;
+    Array.prototype.forEach.call(o.parentNode.children, function (x) { x.setAttribute('aria-selected', String(x === o)); });
+  });
   doc.querySelectorAll('[data-demo-nearest]').forEach(function (el) {
-    if (window.Magik && Magik.palette) el.textContent = '#e5604f → Magik.palette.nearest: ' + Magik.palette.nearest('#e5604f');
+    if (window.Magik && Magik.palette) el.textContent = '#e5604f → ' + Magik.palette.nearest('#e5604f') + ' · #8a8f98 with { neutral: true } → ' + Magik.palette.nearest('#8a8f98', { neutral: true });
   });
 
   /* 5. the composer example does not leave the page */

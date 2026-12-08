@@ -54,8 +54,16 @@ export type MagikPaletteName = 'red' | 'orange' | 'yellow' | 'green' | 'cyan' | 
 export interface MagikPaletteApi {
   /** ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet'] (frozen). */
   readonly names: readonly MagikPaletteName[];
-  /** The palette colour closest to a hex colour ('#e5604f', 'e5604f', '#e56'); null if not a hex colour. */
+  /** The palette colour closest to a hex colour ('#e5604f', 'e5604f', '#e56'); null if not a hex colour.
+   *  Greys land on the nearest hue. */
   nearest(hex: string): MagikPaletteName | null;
+  /** With `neutral`, a colour with OKLab chroma below 0.04 (or below the number given) returns 'neutral'. */
+  nearest(hex: string, options: MagikNearestOptions): MagikPaletteName | 'neutral' | null;
+}
+
+export interface MagikNearestOptions {
+  /** true: greys (chroma below 0.04) return 'neutral'; a number sets that chroma limit; false/0: off. */
+  neutral?: boolean | number;
 }
 
 export interface MagikApi {

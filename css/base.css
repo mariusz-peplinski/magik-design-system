@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.0 */
+/* magik-design-system 0.3.1 */
 /* Magik Design System · base (opt-in)
    Applies only inside an element with class "mg" (usually <html class="mg"> or <body class="mg">).
    Everything is wrapped in :where(), so specificity is zero and any utility or component wins.
@@ -165,7 +165,8 @@
    The one place the system re-declares colour tokens. Every theme and every data-theme island
    prints as plain paper; !important on the tokens beats the theme selectors at any specificity.
    .mg-noprint hides an element on paper (navigation, toolbars, composers); ASCII fields, which are
-   decoration, are hidden too. Code wraps instead of being cut at the margin. */
+   decoration, are hidden too. Code wraps instead of being cut at the margin. Lists, figures, cards
+   and messages are kept whole on a page; .mg-print-flow lets a long one break. */
 @media print {
   :where(.mg),
   :where(.mg) :where([data-theme], [data-mg-temp]) {
@@ -199,6 +200,9 @@
   .mg-ascii--field { display: none !important; }
   :where(.mg) :where(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
   :where(.mg) :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: avoid; }
+  /* .mg-print-flow: this element and everything in it may break across pages (a long list, a chat log) */
+  .mg-print-flow,
+  .mg-print-flow :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: auto; }
   :where(.mg) :where(p) { orphans: 3; widows: 3; }
   :where(.mg) pre:not(.mg-ascii__art) { white-space: pre-wrap !important; overflow: visible !important; }
 }

@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.0 */
+/* magik-design-system 0.3.1 */
 /* Magik Design System · dist/magik.css
    The same CSS as magik.css (fonts, tokens, opt-in base under .mg, components) in one flat file
    with no imports, for bundlers: import 'magik-design-system/dist/magik.css'.
@@ -164,7 +164,8 @@
   --mg-row: 44px;             /* table row */
   --mg-row-head: 38px;        /* table header */
   --mg-tab-h: 46px;
-  --mg-rail: 216px;           /* sidebar width; adjustable 200–280px */
+  --mg-rail: 216px;           /* sidebar width; adjustable 200–280px. Only .mg-window reads it: an app
+                                 with its own shell uses var(--mg-rail) for its sidebar column itself */
   --mg-drawer: 320px;         /* off-canvas drawer width (capped at the viewport minus 48px) */
   --mg-detail: 360px;         /* detail panel width */
   --mg-inset: 10px;           /* gap between a layer and its parent's edge */
@@ -526,7 +527,8 @@
    The one place the system re-declares colour tokens. Every theme and every data-theme island
    prints as plain paper; !important on the tokens beats the theme selectors at any specificity.
    .mg-noprint hides an element on paper (navigation, toolbars, composers); ASCII fields, which are
-   decoration, are hidden too. Code wraps instead of being cut at the margin. */
+   decoration, are hidden too. Code wraps instead of being cut at the margin. Lists, figures, cards
+   and messages are kept whole on a page; .mg-print-flow lets a long one break. */
 @media print {
   :where(.mg),
   :where(.mg) :where([data-theme], [data-mg-temp]) {
@@ -560,6 +562,9 @@
   .mg-ascii--field { display: none !important; }
   :where(.mg) :where(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
   :where(.mg) :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: avoid; }
+  /* .mg-print-flow: this element and everything in it may break across pages (a long list, a chat log) */
+  .mg-print-flow,
+  .mg-print-flow :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-msg) { break-inside: auto; }
   :where(.mg) :where(p) { orphans: 3; widows: 3; }
   :where(.mg) pre:not(.mg-ascii__art) { white-space: pre-wrap !important; overflow: visible !important; }
 }
@@ -570,7 +575,8 @@
    Components set their own font, colour and box model, so they work with or without base.css
    and next to Tailwind / daisyUI. States follow ARIA where it exists (aria-selected, aria-current,
    aria-checked, aria-invalid, aria-pressed, [open], [hidden]); .is-hover / .is-active / .is-focus /
-   .is-disabled / .is-open / .is-selected draw a state statically for documentation.
+   .is-disabled / .is-open / .is-selected draw a state statically for documentation. Exception:
+   .mg-menu__item.is-active is real state, the keyboard's option in a listbox or combobox popup.
    Colours come only from tokens. Motion lists explicit properties, 140–240 ms. */
 
 /* ---- scope helpers (zero specificity) ---- */
@@ -775,7 +781,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 }
 /* small group heading inside panels: LABEL ──────── */
 .mg-rule--sub {
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   margin: 0;
   font-size: var(--mg-text-micro);
   letter-spacing: 0.1em;
@@ -827,7 +833,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-plate,
 .mg-ascii--plate {
   position: relative;
-  padding: 20px 16px 14px;
+  padding: var(--mg-space-fine-20) 16px var(--mg-space-fine-14);
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-mark);
 }
@@ -903,7 +909,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-ascii__axis {
   display: flex;
   justify-content: space-between;
-  margin: 6px 0 0;
+  margin: var(--mg-space-fine-6) 0 0;
   padding-top: 5px;
   border-top: var(--mg-line-w) solid var(--mg-line-strong);
   font: var(--mg-weight-regular) 11.5px / 16px var(--mg-font-mono);
@@ -1005,14 +1011,14 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px var(--mg-space-fine-14);
   margin: 0;
   padding: 0;
   list-style: none;
   font: var(--mg-weight-regular) 12px / 17px var(--mg-font-sans);
   color: var(--mg-mute);
 }
-.mg-legend__item { display: inline-flex; align-items: baseline; gap: 6px; }
+.mg-legend__item { display: inline-flex; align-items: baseline; gap: var(--mg-space-fine-6); }
 .mg-legend__swatch,
 .mg-legend__value {
   font-family: var(--mg-font-mono);
@@ -1049,7 +1055,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   gap: var(--mg-space-2);
   height: var(--mg-control-md);
   margin: 0;
-  padding: 0 14px;
+  padding: 0 var(--mg-space-fine-14);
   border: var(--mg-line-w) solid transparent;
   border-radius: var(--mg-radius-control);
   background: transparent;
@@ -1067,7 +1073,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 }
 .mg-btn:active:not(:disabled, [aria-disabled="true"]),
 .mg-btn.is-active { transform: translateY(1px) scale(.98); }
-.mg-btn--sm { height: var(--mg-control-sm); padding: 0 10px; gap: 6px; font-size: 12.5px; }
+.mg-btn--sm { height: var(--mg-control-sm); padding: 0 var(--mg-space-fine-10); gap: var(--mg-space-fine-6); font-size: 12.5px; }
 .mg-btn--xs { height: var(--mg-control-xs); padding: 0 8px; gap: 4px; font-size: 12px; }
 .mg-btn__glyph {
   display: inline-block;
@@ -1221,7 +1227,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   padding: 0;
   border: 0;
 }
-.mg-fieldset > legend { margin-bottom: 10px; padding: 0; }
+.mg-fieldset > legend { margin-bottom: var(--mg-space-fine-10); padding: 0; }
 
 /* filled field, stronger bottom edge, dashed when disabled */
 .mg-input {
@@ -1262,7 +1268,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 }
 .mg-input--sm {
   height: 30px;
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   font-size: 13px;
   border-bottom-color: var(--mg-line);
 }
@@ -1280,6 +1286,14 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   resize: vertical;
 }
 .mg-input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+/* Mono field (an input or a textarea): commands, paths, IDs, JSON. The mono size, not the Sans one */
+.mg-input--mono {
+  font-family: var(--mg-font-mono);
+  font-size: var(--mg-text-mono);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.mg-input--mono.mg-input--xs { font-size: 11.5px; }
 
 /* select: wrap the <select class="mg-input"> so the CSS chevron can sit on top */
 .mg-select { position: relative; min-width: 0; }
@@ -1301,7 +1315,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-select--sm > .mg-input { width: auto; padding-right: 30px; }
 .mg-select--sm::after { right: 11px; }
 .mg-select--xs { flex: none; }
-.mg-select--xs > .mg-input { width: auto; padding-right: 22px; }
+.mg-select--xs > .mg-input { width: auto; padding-right: var(--mg-space-fine-22); }
 .mg-select--xs::after { right: 8px; width: 5px; height: 5px; }
 
 /* search field with a key hint */
@@ -1318,7 +1332,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   max-width: 100%;
   height: 32px;
   margin: 0;
-  padding: 0 5px 0 10px;
+  padding: 0 5px 0 var(--mg-space-fine-10);
   border: var(--mg-line-w) solid var(--mg-line);
   border-radius: var(--mg-radius-control);
   background: var(--mg-bg);
@@ -1515,7 +1529,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   display: inline-flex;
   align-items: center;
   height: var(--mg-control-sm);
-  padding: 0 14px;
+  padding: 0 var(--mg-space-fine-14);
   border: var(--mg-line-w) solid transparent;
   border-radius: var(--mg-radius-mark);
   color: var(--mg-mute);
@@ -1533,7 +1547,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-seg__item > input:focus-visible + .mg-seg__label { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 1px; }
 .mg-seg__item > input:disabled + .mg-seg__label { color: var(--mg-mute); cursor: not-allowed; text-decoration: line-through; }
 /* sizes: default 34px, --sm 28px, --xs 24px (next to --xs controls in a composer or a dense toolbar) */
-.mg-seg--sm .mg-seg__label { height: calc(var(--mg-control-sm) - 6px); padding: 0 10px; font-size: 12.5px; }
+.mg-seg--sm .mg-seg__label { height: calc(var(--mg-control-sm) - 6px); padding: 0 var(--mg-space-fine-10); font-size: 12.5px; }
 .mg-seg--xs { gap: 1px; padding: 1px; }
 .mg-seg--xs .mg-seg__label { height: calc(var(--mg-control-xs) - 4px); padding: 0 8px; font-size: 12px; }
 
@@ -1569,7 +1583,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-control);
   background: transparent;
@@ -1586,7 +1600,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 }
 .mg-chip:has(> .mg-chip__remove, > .mg-select, > .mg-stepper, > .mg-btn) { padding-right: 4px; }
 /* 28px, for option rows next to --xs controls (the composer) */
-.mg-chip--sm { height: var(--mg-control-sm); gap: 6px; padding: 0 8px; font-size: 12.5px; }
+.mg-chip--sm { height: var(--mg-control-sm); gap: var(--mg-space-fine-6); padding: 0 8px; font-size: 12.5px; }
 .mg-chip--sm:has(> .mg-chip__remove, > .mg-select, > .mg-stepper, > .mg-btn) { padding-right: 2px; }
 .mg-chip--red { --mg-chip-c: var(--mg-c-red); }
 .mg-chip--orange { --mg-chip-c: var(--mg-c-orange); }
@@ -1693,7 +1707,7 @@ a.mg-chip:hover,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 5ch;
+  width: var(--mg-stepper-value-w, 5ch);
   min-width: 0;
   height: auto;
   margin: 0;
@@ -1717,7 +1731,7 @@ a.mg-chip:hover,
 .mg-stepper__value:disabled { color: var(--mg-mute); }
 .mg-stepper--sm .mg-stepper__btn { font-size: 14px; }
 .mg-stepper--xs .mg-stepper__btn { font-size: 13px; }
-.mg-stepper--xs .mg-stepper__value { width: 4ch; font-size: 11.5px; }
+.mg-stepper--xs .mg-stepper__value { width: var(--mg-stepper-value-w, 4ch); font-size: 11.5px; }
 .mg-stepper__unit {
   display: inline-flex;
   align-items: center;
@@ -1730,11 +1744,15 @@ a.mg-chip:hover,
 }
 .mg-stepper__unit:has(+ .mg-stepper__value) { padding: 0 1px 0 8px; border-left-width: var(--mg-line-w); }
 .mg-stepper__value + .mg-stepper__unit { padding: 0 8px 0 1px; border-right-width: var(--mg-line-w); }
-.mg-stepper__unit + .mg-stepper__value { width: 3.5ch; padding-left: 0; border-left: 0; text-align: left; }
-.mg-stepper__value:has(+ .mg-stepper__unit) { width: 3.5ch; padding-right: 0; border-right: 0; text-align: right; }
+.mg-stepper__unit + .mg-stepper__value { width: var(--mg-stepper-value-w, 3.5ch); padding-left: 0; border-left: 0; text-align: left; }
+.mg-stepper__value:has(+ .mg-stepper__unit) { width: var(--mg-stepper-value-w, 3.5ch); padding-right: 0; border-right: 0; text-align: right; }
 .mg-stepper--xs .mg-stepper__unit { font-size: 11.5px; }
-.mg-stepper--xs .mg-stepper__unit:has(+ .mg-stepper__value) { padding-left: 6px; }
-.mg-stepper--xs .mg-stepper__value + .mg-stepper__unit { padding-right: 6px; }
+.mg-stepper--xs .mg-stepper__unit:has(+ .mg-stepper__value) { padding-left: var(--mg-space-fine-6); }
+.mg-stepper--xs .mg-stepper__value + .mg-stepper__unit { padding-right: var(--mg-space-fine-6); }
+/* --narrow: a value of one or two digits (copies × 3, retries 2). --mg-stepper-value-w sets any width */
+.mg-stepper--narrow { --mg-stepper-value-w: 2.5ch; }
+.mg-stepper--narrow .mg-stepper__unit:has(+ .mg-stepper__value) { padding-left: 5px; }
+.mg-stepper--narrow .mg-stepper__value + .mg-stepper__unit { padding-right: 5px; }
 
 /* Swatches: pick one of the seven palette colours (a tag colour, a calendar, a label).
    A radio group of squares; the chosen one gets an ink ring and a ✓, so colour is never the only cue.
@@ -1802,9 +1820,9 @@ a.mg-chip:hover,
   --mg-status-c: var(--mg-mute);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   height: 22px;
-  padding: 0 7px 0 6px;
+  padding: 0 7px 0 var(--mg-space-fine-6);
   border: var(--mg-line-w) solid color-mix(in oklab, var(--mg-status-c) 45%, transparent);
   border-radius: var(--mg-radius-mark);
   color: var(--mg-status-c);
@@ -1900,7 +1918,7 @@ a.mg-chip:hover,
   --mg-alert-c: var(--mg-info);
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--mg-space-fine-14);
   align-items: start;
   padding: 13px 0;
   border-top: var(--mg-line-w) solid var(--mg-line);
@@ -1922,7 +1940,7 @@ a.mg-chip:hover,
 }
 .mg-alert__body { margin: 0; padding-top: 1px; }
 .mg-alert__key {
-  margin-right: 10px;
+  margin-right: var(--mg-space-fine-10);
   font: var(--mg-weight-medium) var(--mg-text-micro) / 1 var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-caps);
   text-transform: uppercase;
@@ -1956,9 +1974,9 @@ a.mg-chip:hover,
   --mg-toast-c: var(--mg-mute);
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   max-width: min(420px, calc(100vw - 32px));
-  padding: 10px 14px;
+  padding: var(--mg-space-fine-10) var(--mg-space-fine-14);
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-panel);
   background: var(--mg-raised);
@@ -2035,7 +2053,7 @@ a.mg-chip:hover,
 .mg-wordmark {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   color: var(--mg-ink);
   font: var(--mg-weight-semibold) 17px / 1 var(--mg-font-sans);
   letter-spacing: -0.03em;
@@ -2048,7 +2066,7 @@ a.mg-chip:hover,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 28px;
+  gap: 8px var(--mg-space-fine-28);
   min-height: 64px;
   font-family: var(--mg-font-sans);
 }
@@ -2058,7 +2076,7 @@ a.mg-chip:hover,
   align-items: center;
   gap: 4px;
   height: 32px;
-  padding: 0 10px 0 6px;
+  padding: 0 var(--mg-space-fine-10) 0 var(--mg-space-fine-6);
   border-radius: var(--mg-radius-control);
   color: var(--mg-ink-2);
   font: var(--mg-weight-regular) var(--mg-text-ui) / 1 var(--mg-font-sans);
@@ -2101,7 +2119,8 @@ a.mg-chip:hover,
 /* Inline: a short nav (a few links, a language switch, a theme toggle) that keeps its links on the
    wordmark's row at every width. No toggle. The links take at least 40% of the row and scroll
    sideways if they have to; when the end does not fit beside them, it wraps to a row below. */
-.mg-nav--inline { gap: 8px 20px; }
+/* padding-block: one row still sits in the 64px; two rows (the end wrapped) keep air above and below */
+.mg-nav--inline { gap: 8px var(--mg-space-fine-20); padding-block: var(--mg-space-2); }
 .mg-nav--inline .mg-nav__links {
   flex: 1 1 0;
   min-width: 40%;
@@ -2114,14 +2133,15 @@ a.mg-chip:hover,
 .mg-nav--inline .mg-nav__end { flex: none; }
 @media (max-width: 760px) {
   .mg-nav--inline { gap: 8px 12px; }
-  .mg-nav--inline .mg-nav__link { padding: 0 6px 0 2px; }
+  .mg-nav--inline .mg-nav__link { padding: 0 var(--mg-space-fine-6) 0 2px; }
 }
 /* Language switch, usually in .mg-nav__end: links to the same page in other languages, the current
    one marked like the current page. It never collapses behind the toggle.
    <ul class="mg-nav__langs" aria-label="Language"><li><a class="mg-nav__link" href="/en/" hreflang="en"
    lang="en" aria-current="true">EN</a></li><li><a class="mg-nav__link" href="/pl/" hreflang="pl" lang="pl">PL</a></li></ul> */
 .mg-nav__langs { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
-.mg-nav__langs .mg-nav__link { padding: 0 8px 0 4px; font-family: var(--mg-font-mono); font-size: var(--mg-text-small); letter-spacing: 0; }
+/* language names are words (EN, Polski), so the same Sans as the other links */
+.mg-nav__langs .mg-nav__link { padding: 0 8px 0 4px; }
 
 .mg-avatar {
   flex: none;
@@ -2142,9 +2162,9 @@ a.mg-chip:hover,
 .mg-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--mg-space-fine-22);
   min-width: 0;
-  padding: 16px 10px;
+  padding: 16px var(--mg-space-fine-10);
   color: var(--mg-ink-2);
   font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
@@ -2152,11 +2172,11 @@ a.mg-chip:hover,
 .mg-sidebar__workspace {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   width: 100%;
   height: 36px;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   border: 0;
   border-radius: var(--mg-radius-control);
   background: none;
@@ -2187,7 +2207,7 @@ a.mg-chip:hover,
   align-items: center;
   column-gap: 9px;
   height: 34px;
-  padding: 0 10px 0 9px;
+  padding: 0 var(--mg-space-fine-10) 0 9px;
   border-radius: var(--mg-radius-control);
   color: var(--mg-ink-2);
   text-decoration: none;
@@ -2224,9 +2244,9 @@ button.mg-sidebar__link {
 .mg-sidebar__user {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   margin-top: auto;
-  padding: 14px 10px 2px;
+  padding: var(--mg-space-fine-14) var(--mg-space-fine-10) 2px;
   border-top: var(--mg-line-w) solid var(--mg-line);
   color: var(--mg-ink-2);
 }
@@ -2250,7 +2270,7 @@ button.mg-sidebar__link {
   gap: 7px;
   height: var(--mg-tab-h);
   margin: 0;
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   border: 0;
   background: none;
   color: var(--mg-mute);
@@ -2348,7 +2368,7 @@ button.mg-sidebar__link {
   width: 100%;
   height: 32px;
   margin: 0;
-  padding: 0 10px 0 8px;
+  padding: 0 var(--mg-space-fine-10) 0 8px;
   border: 0;
   border-radius: var(--mg-radius-control);
   background: none;
@@ -2394,7 +2414,7 @@ button.mg-sidebar__link {
 /* small caps heading over a group of items or a pane */
 .mg-menu__label {
   margin: 0;
-  padding: 8px 10px 4px 25px;
+  padding: 8px var(--mg-space-fine-10) 4px 25px;
   color: var(--mg-mute);
   font: var(--mg-weight-medium) var(--mg-text-micro) / 16px var(--mg-font-sans);
   letter-spacing: 0.1em;
@@ -2402,21 +2422,35 @@ button.mg-sidebar__link {
 }
 .mg-chevron--right { margin: 0 2px 0 0; transform: rotate(-45deg); }
 
+/* a quiet Sans suffix at the end of an item: "not installed", "200k context", "default" */
+.mg-menu__hint {
+  margin-left: auto;
+  color: var(--mg-mute);
+  font: var(--mg-weight-regular) var(--mg-text-small) / 1 var(--mg-font-sans);
+  letter-spacing: var(--mg-tracking-ui);
+  white-space: nowrap;
+}
+
 /* Split menu: groups on the left, the options of the selected group on the right (provider → model).
    The group items carry aria-selected; your code fills the right pane. Stacks below 560px.
    <details class="mg-menu mg-menu--split"><summary>…</summary><div class="mg-menu__list">
-   <div class="mg-menu__pane mg-menu__pane--groups">group items</div><div class="mg-menu__pane">options</div></div></details> */
+   <div class="mg-menu__pane mg-menu__pane--groups">group items</div><div class="mg-menu__pane">options</div></div></details>
+   The list sizes to its content, so it can change width when another group is chosen; set
+   --mg-menu-split-w (e.g. 520px) on the list or the menu to hold it still. Panes scroll past
+   --mg-menu-pane-max (min(360px, 60vh)). A pane that mixes options with an action (a separator, then
+   "One of each") wraps the options in their own <div role="listbox"> and leaves the pane without a role. */
 .mg-menu--split .mg-menu__list,
 .mg-menu__list--split {
   grid-template-columns: minmax(136px, max-content) minmax(220px, 1fr);
+  width: var(--mg-menu-split-w, auto);
   padding: 0;
 }
-.mg-menu--split.mg-menu--static .mg-menu__list { width: auto; }
+.mg-menu--split.mg-menu--static .mg-menu__list { width: var(--mg-menu-split-w, auto); }
 .mg-menu__pane {
   display: grid;
   align-content: start;
   min-width: 0;
-  max-height: min(360px, 60vh);
+  max-height: var(--mg-menu-pane-max, min(360px, 60vh));
   padding: 5px;
   overflow-y: auto;
 }
@@ -2432,7 +2466,7 @@ button.mg-sidebar__link {
 }
 
 /* Pager: ← 1–6 of 48 → */
-.mg-pager { display: flex; align-items: center; gap: 10px; }
+.mg-pager { display: flex; align-items: center; gap: var(--mg-space-fine-10); }
 .mg-pager__label {
   min-width: 88px;
   font: var(--mg-weight-regular) var(--mg-text-small) / 1 var(--mg-font-mono);
@@ -2464,7 +2498,7 @@ button.mg-sidebar__link {
 .mg-table--fixed { table-layout: fixed; }
 .mg-table th {
   height: var(--mg-row-head);
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   border-bottom: var(--mg-line-w) solid var(--mg-line);
   color: var(--mg-mute);
   font: var(--mg-weight-medium) var(--mg-text-label) / 16px var(--mg-font-sans);
@@ -2474,7 +2508,7 @@ button.mg-sidebar__link {
 }
 .mg-table td {
   height: var(--mg-row);
-  padding: 0 10px;
+  padding: 0 var(--mg-space-fine-10);
   border-bottom: var(--mg-line-w) solid var(--mg-line);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2487,6 +2521,12 @@ button.mg-sidebar__link {
 .mg-table__num { text-align: right; }
 .mg-table__id { font: var(--mg-weight-regular) var(--mg-text-small) / 1 var(--mg-font-mono); letter-spacing: 0; color: var(--mg-mute); }
 .mg-table__meta { font-size: var(--mg-text-small); color: var(--mg-mute); }
+/* two lines in one cell: a title over a secondary line (a company over what it does, a file over its path).
+   <td><span class="mg-table__title">Elfsquad</span><span class="mg-table__sub">Netherlands. Configurators</span></td> */
+.mg-table__title,
+.mg-table__sub { display: block; overflow: hidden; text-overflow: ellipsis; }
+.mg-table__title { color: var(--mg-ink); font-weight: var(--mg-weight-medium); }
+.mg-table__sub { color: var(--mg-mute); font-size: var(--mg-text-small); line-height: var(--mg-leading-small); }
 .mg-table__rowbtn {
   display: block;
   width: 100%;
@@ -2506,7 +2546,7 @@ button.mg-sidebar__link {
 .mg-table__rowbtn:focus-visible { outline: none; }
 .mg-table tbody tr:has(.mg-table__rowbtn:focus-visible) { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: -2px; }
 .mg-table--interactive th:first-child,
-.mg-table--interactive td:first-child { position: relative; padding-left: 28px; }
+.mg-table--interactive td:first-child { position: relative; padding-left: var(--mg-space-fine-28); }
 .mg-table--interactive tbody tr { cursor: pointer; transition: background-color var(--mg-dur-fast) var(--mg-ease); }
 .mg-table--interactive tbody tr:hover { background: var(--mg-hover); }
 .mg-table tbody tr[aria-current="true"],
@@ -2540,8 +2580,8 @@ button.mg-sidebar__link {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
-    padding: 14px 16px 14px 12px;
+    gap: var(--mg-space-fine-6) 12px;
+    padding: var(--mg-space-fine-14) 16px var(--mg-space-fine-14) 12px;
     border-bottom: var(--mg-line-w) solid var(--mg-line);
   }
   .mg-table--cards td,
@@ -2554,18 +2594,21 @@ button.mg-sidebar__link {
     position: static;
     display: inline-block;
     width: 1ch;
-    margin-right: 6px;
+    margin-right: var(--mg-space-fine-6);
     transform: translateX(-4px);
   }
   .mg-table--cards.mg-table--interactive tbody tr:hover td:first-child::before,
   .mg-table--cards.mg-table--interactive tbody tr[aria-current="true"] td:first-child::before { transform: none; }
 }
-.mg-table-empty { margin: 0; padding: 28px; color: var(--mg-mute); font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans); }
+.mg-table-empty { margin: 0; padding: var(--mg-space-fine-28); color: var(--mg-mute); font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans); }
 
 /* Content table (docs, comparisons, a changelog, a CV): text wraps, rows grow, cells sit at the top.
    <th scope="row"> cells are row headers in ink (add .mg-table__mono for dates and IDs).
    In a .mg-table-wrap narrower than 560px each row stacks: the row header, then every cell under
-   its column name, taken from data-label="…" on the cell. */
+   its column name, taken from data-label="…" on the cell. The <thead> is then hidden only from
+   sight. Some browsers drop table semantics from cells shown as blocks; where that matters, give
+   the table its roles (role="table", "rowgroup", "row", "columnheader", "rowheader", "cell").
+   .mg-table--reading sets the cells in the reading size (16/27) for .mg-reading pages. */
 .mg-table--wrap th,
 .mg-table--wrap td {
   height: auto;
@@ -2577,7 +2620,7 @@ button.mg-sidebar__link {
 }
 .mg-table--wrap td,
 .mg-table--wrap tbody th { padding-top: 11px; padding-bottom: 11px; }
-.mg-table--wrap thead th { padding-top: 10px; padding-bottom: 10px; vertical-align: bottom; }
+.mg-table--wrap thead th { padding-top: var(--mg-space-fine-10); padding-bottom: var(--mg-space-fine-10); vertical-align: bottom; }
 .mg-table--wrap tbody th {
   color: var(--mg-ink);
   font: var(--mg-weight-medium) var(--mg-text-control) / var(--mg-leading-ui) var(--mg-font-sans);
@@ -2595,13 +2638,21 @@ button.mg-sidebar__link {
   .mg-table--wrap tr,
   .mg-table--wrap td,
   .mg-table--wrap tbody th { display: block; }
-  .mg-table--wrap thead { display: none; }
+  /* the column headers leave the screen but stay for screen readers */
+  .mg-table--wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .mg-table--wrap tr { padding: 12px 16px; border-bottom: var(--mg-line-w) solid var(--mg-line); }
   .mg-table--wrap td,
   .mg-table--wrap tbody th,
   .mg-table--wrap td:first-child,
   .mg-table--wrap th:first-child { padding: 2px 0; border: 0; }
-  .mg-table--wrap tbody th { padding-bottom: 6px; }
+  .mg-table--wrap tbody th { padding-bottom: var(--mg-space-fine-6); }
   .mg-table--wrap td[data-label]::before {
     content: attr(data-label);
     display: block;
@@ -2611,11 +2662,19 @@ button.mg-sidebar__link {
   }
   .mg-table--wrap td + td { padding-top: 8px; }
 }
+/* reading size: the cells in the body text size for .mg-reading pages; headers and labels stay small */
+.mg-table--reading { font-size: var(--mg-text-body); line-height: var(--mg-leading-body); }
+.mg-table--reading.mg-table--wrap tbody th { font-size: var(--mg-text-body); line-height: var(--mg-leading-body); }
+.mg-table--reading .mg-table__mono,
+.mg-table--reading .mg-table__num,
+.mg-table--reading.mg-table--wrap tbody th.mg-table__mono { font-size: var(--mg-text-ui); line-height: var(--mg-leading-body); }
+.mg-table--reading .mg-table__meta,
+.mg-table--reading .mg-table__sub { font-size: var(--mg-text-ui); line-height: var(--mg-leading-ui); }
 
 /* Key–value list with dotted leaders: <dl class="mg-kv"><div><dt>Key</dt><dd>Value</dd></div></dl> */
 .mg-kv {
   display: grid;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   margin: 0;
   font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
@@ -2678,8 +2737,8 @@ button.mg-sidebar__link {
   position: relative;
   display: grid;
   justify-items: start;
-  gap: 14px;
-  padding: 26px 20px 20px;
+  gap: var(--mg-space-fine-14);
+  padding: 26px var(--mg-space-fine-20) var(--mg-space-fine-20);
   border: var(--mg-line-w) dashed var(--mg-line-strong);
   border-radius: var(--mg-radius-mark);
 }
@@ -2714,7 +2773,7 @@ button.mg-sidebar__link {
 }
 .mg-code__pre {
   margin: 0;
-  padding: 14px 16px;
+  padding: var(--mg-space-fine-14) 16px;
   overflow-x: auto;
   counter-reset: mg-line;
   tab-size: 2;
@@ -2725,6 +2784,8 @@ button.mg-sidebar__link {
 .mg-code__pre:has(.mg-code__line) { padding-left: 0; }
 /* compact: a 30px caption and tighter text, for code inside chat answers, cards and dialogs */
 .mg-code--compact .mg-code__caption { height: 30px; padding: 0 3px 0 12px; }
+/* a caption with only text (a label and a meta, no copy button) keeps the same inset on both sides */
+.mg-code--compact .mg-code__caption:not(:has(button, .mg-btn)) { padding-right: 12px; }
 .mg-code--compact .mg-code__pre { padding: 8px 12px; font-size: 12.5px; line-height: 19px; }
 .mg-code--compact .mg-code__pre:has(.mg-code__line) { padding-left: 0; }
 .mg-code--compact .mg-code__line::before { width: 32px; padding-right: 12px; }
@@ -2762,7 +2823,7 @@ button.mg-sidebar__link {
   margin: 0 0 var(--mg-prose-gap);
 }
 .mg-prose__title {
-  margin: 0 0 28px;
+  margin: 0 0 var(--mg-space-fine-28);
   color: var(--mg-ink);
   font: var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-title);
@@ -2775,12 +2836,12 @@ button.mg-sidebar__link {
   letter-spacing: -0.026em;
 }
 .mg-prose :where(h2:not([class^="mg-"], [class*=" mg-"])) {
-  margin: 40px 0 14px;
+  margin: 40px 0 var(--mg-space-fine-14);
   font: var(--mg-weight-regular) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-quote);
 }
 .mg-prose :where(h3:not([class^="mg-"], [class*=" mg-"])) {
-  margin: 32px 0 14px;
+  margin: 32px 0 var(--mg-space-fine-14);
   font: var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-heading);
 }
@@ -2795,7 +2856,7 @@ button.mg-sidebar__link {
 /* lists: ^ marks the first level (accent), deeper levels get a quiet dash */
 .mg-prose :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { padding-left: 26px; }
 .mg-prose :where(ul:not([class^="mg-"], [class*=" mg-"])) { list-style: none; }
-.mg-prose :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) > :where(li) { position: relative; margin: 0 0 10px; }
+.mg-prose :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) > :where(li) { position: relative; margin: 0 0 var(--mg-space-fine-10); }
 .mg-prose :where(ol:not([class^="mg-"], [class*=" mg-"])) > :where(li) { padding-left: 4px; }
 .mg-prose :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before {
   content: "^";
@@ -2821,9 +2882,9 @@ button.mg-sidebar__link {
   font-size: 0.8125em;
   color: var(--mg-mute);
 }
-.mg-prose :where(li) > :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { margin: 10px 0 0; }
+.mg-prose :where(li) > :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { margin: var(--mg-space-fine-10) 0 0; }
 .mg-prose :where(li) > :where(p:not([class^="mg-"], [class*=" mg-"])) { margin: 0 0 8px; }
-.mg-prose :where(li) > :where(input[type="checkbox"]) { margin: 0 6px 0 0; vertical-align: -1px; accent-color: var(--mg-ink); }
+.mg-prose :where(li) > :where(input[type="checkbox"]) { margin: 0 var(--mg-space-fine-6) 0 0; vertical-align: -1px; accent-color: var(--mg-ink); }
 
 .mg-prose a:not([class]) {
   color: var(--mg-ink);
@@ -2849,7 +2910,7 @@ button.mg-sidebar__link {
 }
 .mg-prose :where(pre:not([class^="mg-"], [class*=" mg-"])) {
   overflow-x: auto;
-  padding: 12px 14px;
+  padding: 12px var(--mg-space-fine-14);
   border: var(--mg-line-w) solid var(--mg-line);
   border-radius: var(--mg-radius-panel);
   background: var(--mg-code-bg);
@@ -2879,7 +2940,7 @@ button.mg-sidebar__link {
   font-variant-numeric: tabular-nums;
 }
 .mg-prose :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td) {
-  padding: 7px 18px 7px 0;
+  padding: 7px var(--mg-space-fine-18) 7px 0;
   border-bottom: var(--mg-line-w) solid var(--mg-line);
   text-align: left;
   vertical-align: top;
@@ -2893,17 +2954,17 @@ button.mg-sidebar__link {
 
 .mg-prose :where(hr:not([class^="mg-"], [class*=" mg-"])) {
   height: 0;
-  margin: 28px 0;
+  margin: var(--mg-space-fine-28) 0;
   border: 0;
   border-top: var(--mg-line-w) solid var(--mg-line);
 }
 .mg-prose :where(blockquote:not([class^="mg-"], [class*=" mg-"])) {
   margin: 32px 0;
-  padding-left: 20px;
+  padding-left: var(--mg-space-fine-20);
   border-left: 2px solid var(--mg-line-strong);
 }
 .mg-prose :where(blockquote:not([class^="mg-"], [class*=" mg-"])) > :where(p:not([class^="mg-"], [class*=" mg-"])) {
-  margin: 0 0 10px;
+  margin: 0 0 var(--mg-space-fine-10);
   color: var(--mg-ink);
   font: var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-quote);
@@ -2919,24 +2980,24 @@ button.mg-sidebar__link {
   line-height: 22px;
 }
 .mg-prose--dense .mg-prose__title { margin-bottom: 12px; font: var(--mg-weight-medium) 20px / 26px var(--mg-font-sans); letter-spacing: -0.02em; }
-.mg-prose--dense :where(h1:not([class^="mg-"], [class*=" mg-"])) { margin: 22px 0 8px; font: var(--mg-weight-semibold) 18px / 24px var(--mg-font-sans); letter-spacing: -0.015em; }
-.mg-prose--dense :where(h2:not([class^="mg-"], [class*=" mg-"])) { margin: 20px 0 6px; font: var(--mg-weight-semibold) 16px / 22px var(--mg-font-sans); letter-spacing: -0.01em; }
+.mg-prose--dense :where(h1:not([class^="mg-"], [class*=" mg-"])) { margin: var(--mg-space-fine-22) 0 8px; font: var(--mg-weight-semibold) 18px / 24px var(--mg-font-sans); letter-spacing: -0.015em; }
+.mg-prose--dense :where(h2:not([class^="mg-"], [class*=" mg-"])) { margin: var(--mg-space-fine-20) 0 var(--mg-space-fine-6); font: var(--mg-weight-semibold) 16px / 22px var(--mg-font-sans); letter-spacing: -0.01em; }
 .mg-prose--dense :where(h3:not([class^="mg-"], [class*=" mg-"])) { margin: 16px 0 4px; font: var(--mg-weight-semibold) 14px / 22px var(--mg-font-sans); letter-spacing: var(--mg-tracking-ui); }
-.mg-prose--dense :where(h4:not([class^="mg-"], [class*=" mg-"])) { margin: 14px 0 2px; color: var(--mg-ink-2); font: var(--mg-weight-semibold) 12.5px / 20px var(--mg-font-sans); letter-spacing: 0; }
-.mg-prose--dense :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { padding-left: 20px; }
+.mg-prose--dense :where(h4:not([class^="mg-"], [class*=" mg-"])) { margin: var(--mg-space-fine-14) 0 2px; color: var(--mg-ink-2); font: var(--mg-weight-semibold) 12.5px / 20px var(--mg-font-sans); letter-spacing: 0; }
+.mg-prose--dense :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { padding-left: var(--mg-space-fine-20); }
 .mg-prose--dense :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) > :where(li) { margin-bottom: 4px; }
 .mg-prose--dense :where(li) > :where(ul, ol):where(:not([class^="mg-"], [class*=" mg-"])) { margin-top: 4px; }
 .mg-prose--dense :where(li) > :where(p:not([class^="mg-"], [class*=" mg-"])) { margin-bottom: 4px; }
 /* in a stream of answers the accent would repeat on every list: dense carets are grey */
 .mg-prose--dense :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before { left: -17px; font-size: 13px; color: var(--mg-mute); }
 .mg-prose--dense :where(ul, ol) :where(ul:not([class^="mg-"], [class*=" mg-"])) > :where(li)::before { left: -16px; }
-.mg-prose--dense :where(pre:not([class^="mg-"], [class*=" mg-"])) { padding: 10px 12px; font-size: 12.5px; line-height: 19px; }
+.mg-prose--dense :where(pre:not([class^="mg-"], [class*=" mg-"])) { padding: var(--mg-space-fine-10) 12px; font-size: 12.5px; line-height: 19px; }
 .mg-prose--dense :where(table:not([class^="mg-"], [class*=" mg-"])) { font-size: 13px; }
-.mg-prose--dense :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td) { padding: 5px 14px 5px 0; }
+.mg-prose--dense :where(table:not([class^="mg-"], [class*=" mg-"])) :where(th, td) { padding: 5px var(--mg-space-fine-14) 5px 0; }
 .mg-prose--dense :where(hr:not([class^="mg-"], [class*=" mg-"])) { margin: 16px 0; }
 .mg-prose--dense :where(blockquote:not([class^="mg-"], [class*=" mg-"])) { margin: 0 0 var(--mg-prose-gap); padding-left: 12px; }
 .mg-prose--dense :where(blockquote:not([class^="mg-"], [class*=" mg-"])) > :where(p:not([class^="mg-"], [class*=" mg-"])) {
-  margin: 0 0 6px;
+  margin: 0 0 var(--mg-space-fine-6);
   color: var(--mg-ink-2);
   font: inherit;
   letter-spacing: inherit;
@@ -2949,8 +3010,8 @@ button.mg-sidebar__link {
 .mg-prose :where(li, blockquote, td, th) > :where(:last-child) { margin-bottom: 0; }
 .mg-prose__meta { margin: 0 0 16px; color: var(--mg-mute); font: var(--mg-weight-regular) 13px / 20px var(--mg-font-sans); letter-spacing: var(--mg-tracking-ui); }
 .mg-fine {
-  margin: 28px 0 0;
-  padding-top: 14px;
+  margin: var(--mg-space-fine-28) 0 0;
+  padding-top: var(--mg-space-fine-14);
   border-top: var(--mg-line-w) solid var(--mg-line);
   color: var(--mg-mute);
   font: var(--mg-weight-regular) var(--mg-text-small) / 19px var(--mg-font-sans);
@@ -2959,7 +3020,7 @@ button.mg-sidebar__link {
 @media (max-width: 640px) {
   .mg-prose__title { font-size: 28px; line-height: 33px; }
 }
-.mg-prose > .mg-figure { margin: 28px 0; }
+.mg-prose > .mg-figure { margin: var(--mg-space-fine-28) 0; }
 
 /* Reading mode, for sites and documents: running text under .mg becomes body 16/27 and .mg-prose
    gets the wider reading measure. On the root (<html class="mg mg-reading">) or on one section.
@@ -2979,7 +3040,10 @@ html.mg-reading > body {
    <figure class="mg-figure"><div class="mg-frame"><img src="…" alt="…"></div>
    <figcaption class="mg-figure__cap"><span class="mg-figure__num">Fig. 2</span> The run list</figcaption></figure>
    .mg-frame on its own frames an image, video, iframe or canvas; .mg-frame--sample frames a text
-   sample (a type specimen, a quoted message, UI copy) with padding on the panel plane. */
+   sample (a type specimen, a quoted message, UI copy) with padding on the panel plane, and
+   .mg-frame--mono a Mono one (terminal output, a log), which keeps its line breaks and scrolls.
+   .mg-frame--crop cuts the picture to --mg-frame-ratio (16 / 10) from --mg-frame-position (top left),
+   so portrait and landscape shots line up. .mg-frame--link on an <a class="mg-frame"> adds hover and focus. */
 .mg-figure { min-width: 0; margin: 0; }
 .mg-frame {
   display: block;
@@ -2991,20 +3055,36 @@ html.mg-reading > body {
 }
 .mg-frame > :where(img, video, canvas, iframe, svg, picture) { display: block; width: 100%; height: auto; border: 0; }
 .mg-frame--sample {
-  padding: 22px 24px;
+  padding: var(--mg-space-fine-22) 24px;
   color: var(--mg-ink);
   font: var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
   overflow-wrap: break-word;
 }
+.mg-frame--mono {
+  margin: 0;
+  padding: var(--mg-space-4) var(--mg-space-fine-18);
+  overflow-x: auto;
+  color: var(--mg-ink-2);
+  font: var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-mono);
+  letter-spacing: 0;
+  white-space: pre;
+  tab-size: 2;
+}
+.mg-frame--crop { aspect-ratio: var(--mg-frame-ratio, 16 / 10); }
+.mg-frame--crop > :where(img, video, canvas, iframe, svg, picture) { height: 100%; object-fit: cover; object-position: var(--mg-frame-position, top left); }
+.mg-frame--crop > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--mg-frame-position, top left); }
+.mg-frame--link { transition: border-color var(--mg-dur-fast) var(--mg-ease); }
+.mg-frame--link:hover { border-color: var(--mg-line-strong); }
+.mg-frame--link:focus-visible { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 2px; }
 .mg-figure__cap {
-  margin: 10px 0 0;
+  margin: var(--mg-space-fine-10) 0 0;
   color: var(--mg-mute);
   font: var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans);
   letter-spacing: var(--mg-tracking-ui);
 }
 .mg-figure__num {
-  margin-right: 6px;
+  margin-right: var(--mg-space-fine-6);
   color: var(--mg-ink-2);
   font-family: var(--mg-font-mono);
   letter-spacing: 0;
@@ -3021,7 +3101,7 @@ html.mg-reading > body {
   border-top: var(--mg-line-w) solid var(--mg-line-strong);
   font-family: var(--mg-font-sans);
 }
-.mg-timeline__item { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 32px 0 0; }
+.mg-timeline__item { position: relative; display: flex; flex-direction: column; gap: var(--mg-space-fine-10); padding: 24px 32px 0 0; }
 .mg-timeline__item::before {
   content: "+";
   content: "+" / "";
@@ -3043,11 +3123,11 @@ html.mg-reading > body {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row;
     gap: 32px;
-    margin-left: 6px;
+    margin-left: var(--mg-space-fine-6);
     border-top: 0;
     border-left: var(--mg-line-w) solid var(--mg-line-strong);
   }
-  .mg-timeline__item { padding: 0 0 0 22px; }
+  .mg-timeline__item { padding: 0 0 0 var(--mg-space-fine-22); }
   .mg-timeline__item::before { top: 2px; padding: 2px 0; transform: translate(-50%, 0); }
 }
 
@@ -3089,15 +3169,15 @@ html.mg-reading > body {
 /* --mono: for times, IDs, counts and paths */
 .mg-card__meta--mono,
 .mg-prose__meta--mono { font-family: var(--mg-font-mono); font-size: 12px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.mg-card__body { min-width: 0; padding: 14px 16px; }
-.mg-card__head + .mg-card__body { padding-top: 10px; }
+.mg-card__body { min-width: 0; padding: var(--mg-space-fine-14) 16px; }
+.mg-card__head + .mg-card__body { padding-top: var(--mg-space-fine-10); }
 .mg-card__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   margin-top: auto;
-  padding: 8px 10px;
+  padding: 8px var(--mg-space-fine-10);
   border-top: var(--mg-line-w) solid var(--mg-line);
 }
 
@@ -3151,7 +3231,7 @@ html.mg-reading > body {
   font: var(--mg-weight-regular) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-mono);
   letter-spacing: 0;
 }
-.mg-disclosure__body { min-width: 0; padding: 6px 0 8px 19px; }
+.mg-disclosure__body { min-width: 0; padding: var(--mg-space-fine-6) 0 8px 19px; }
 
 /* ==========================================================================
    Overlays: dialog, command palette, tooltip
@@ -3207,10 +3287,10 @@ html.mg-reading > body {
 .mg-dialog__body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   min-height: 0;
   margin: 0;
-  padding: 28px;
+  padding: var(--mg-space-fine-28);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -3224,12 +3304,12 @@ html.mg-reading > body {
   letter-spacing: -0.015em;
 }
 .mg-dialog__text { margin: 0; color: var(--mg-ink-2); font-size: var(--mg-text-ui); line-height: 22px; }
-.mg-dialog__figure { margin-top: 12px; padding: 20px 14px 12px; }
+.mg-dialog__figure { margin-top: 12px; padding: var(--mg-space-fine-20) var(--mg-space-fine-14) 12px; }
 .mg-dialog__figure .mg-ascii__art { font-size: 11.5px; line-height: 15px; }
-.mg-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.mg-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--mg-space-fine-10); margin-top: var(--mg-space-fine-18); }
 /* footer outside the scrolling body stays in view and may hold menus */
-.mg-dialog__body:has(+ .mg-dialog__footer) { padding-bottom: 18px; }
-.mg-dialog__body + .mg-dialog__footer { flex: none; margin: 0; padding: 0 28px 28px; }
+.mg-dialog__body:has(+ .mg-dialog__footer) { padding-bottom: var(--mg-space-fine-18); }
+.mg-dialog__body + .mg-dialog__footer { flex: none; margin: 0; padding: 0 var(--mg-space-fine-28) var(--mg-space-fine-28); }
 
 /* Drawer: an off-canvas panel for narrow layouts (the sidebar, filters, a detail panel). A modal
    <dialog> handled like .mg-dialog: data-mg-open="#id" opens it; data-mg-close, Escape and a click
@@ -3278,7 +3358,7 @@ html.mg-reading > body {
   justify-content: space-between;
   gap: var(--mg-space-2);
   min-height: 56px;
-  padding: 0 10px 0 16px;
+  padding: 0 var(--mg-space-fine-10) 0 16px;
   border-bottom: var(--mg-line-w) solid var(--mg-line);
 }
 .mg-drawer__title {
@@ -3290,7 +3370,7 @@ html.mg-reading > body {
 .mg-drawer__body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 12px 10px;
+  padding: 12px var(--mg-space-fine-10);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -3328,9 +3408,9 @@ html.mg-reading > body {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   height: 54px;
-  padding: 0 14px 0 18px;
+  padding: 0 var(--mg-space-fine-14) 0 var(--mg-space-fine-18);
   border-bottom: var(--mg-line-w) solid var(--mg-line);
 }
 .mg-palette__search .mg-caret { font-size: 14px; }
@@ -3354,7 +3434,7 @@ html.mg-reading > body {
   flex: 1 1 auto;
   min-height: 0;
   margin: 0;
-  padding: 6px;
+  padding: var(--mg-space-fine-6);
   overflow-y: auto;
   list-style: none;
 }
@@ -3363,9 +3443,9 @@ html.mg-reading > body {
   display: grid;
   grid-template-columns: 1ch minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 10px;
+  column-gap: var(--mg-space-fine-10);
   height: 40px;
-  padding: 0 12px 0 10px;
+  padding: 0 12px 0 var(--mg-space-fine-10);
   border-radius: var(--mg-radius-control);
   color: var(--mg-ink-2);
   font-size: var(--mg-text-ui);
@@ -3387,15 +3467,15 @@ html.mg-reading > body {
 .mg-palette__option.is-selected::before { opacity: 1; transform: none; }
 .mg-palette__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mg-palette__keys { display: inline-flex; gap: 4px; }
-.mg-palette__empty { margin: 0; padding: 14px 18px; color: var(--mg-ink-2); font-size: var(--mg-text-ui); }
+.mg-palette__empty { margin: 0; padding: var(--mg-space-fine-14) var(--mg-space-fine-18); color: var(--mg-ink-2); font-size: var(--mg-text-ui); }
 .mg-palette__foot {
   display: flex;
   flex: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 18px;
+  gap: 4px var(--mg-space-fine-18);
   margin: 0;
-  padding: 10px 18px;
+  padding: var(--mg-space-fine-10) var(--mg-space-fine-18);
   border-top: var(--mg-line-w) solid var(--mg-line);
   color: var(--mg-ink-2);
   font-size: var(--mg-text-small);
@@ -3412,7 +3492,7 @@ html.mg-reading > body {
   z-index: var(--mg-z-menu);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   padding: 5px 9px;
   border-radius: var(--mg-radius-control);
   background: var(--mg-ink);
@@ -3473,7 +3553,7 @@ html.mg-reading > body {
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 9px 14px;
+  padding: 9px var(--mg-space-fine-14);
   border: var(--mg-line-w) solid var(--mg-line-strong);
   border-radius: var(--mg-radius-panel);
   background: var(--mg-raised);
@@ -3502,7 +3582,7 @@ html.mg-reading > body {
 }
 .mg-msg--agent {
   align-items: stretch;
-  gap: 6px;
+  gap: var(--mg-space-fine-6);
   width: 100%;
   max-width: none;
 }
@@ -3510,7 +3590,7 @@ html.mg-reading > body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 10px;
+  gap: 2px var(--mg-space-fine-10);
   min-height: var(--mg-control-xs);
   margin: 0;
 }
@@ -3527,6 +3607,35 @@ html.mg-reading > body {
 }
 .mg-msg__actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .mg-msg--agent > .mg-msg__body { padding: 0; border: 0; border-radius: 0; background: none; color: var(--mg-ink-2); }
+/* --user takes the same speaker line, right-aligned over the bubble, with the actions on its inner
+   (left) side: <div class="mg-msg mg-msg--user"><header class="mg-msg__speaker"><span class="mg-msg__name">You</span>
+   <span class="mg-msg__meta">14:02</span><div class="mg-msg__actions">…</div></header><div class="mg-msg__body">…</div></div> */
+.mg-msg--user > .mg-msg__speaker { justify-content: flex-end; }
+.mg-msg--user > .mg-msg__speaker > .mg-msg__actions { order: -1; margin-left: 0; }
+/* --reveal: the actions show on hover and keyboard focus (always on touch screens). The speaker line
+   then never wraps: the actions keep their place at its end (no blank row, nothing jumps on hover),
+   and long meta is cut with an ellipsis instead of sliding under them. */
+.mg-msg__actions--reveal { flex: none; opacity: 0; transition: opacity var(--mg-dur-fast) var(--mg-ease); }
+.mg-msg:hover .mg-msg__actions--reveal,
+.mg-msg:focus-within .mg-msg__actions--reveal,
+.mg-msg__actions--reveal:has([aria-expanded="true"]) { opacity: 1; }
+@media (hover: none) { .mg-msg__actions--reveal { opacity: 1; } }
+.mg-msg__speaker:has(> .mg-msg__actions--reveal) { flex-wrap: nowrap; }
+.mg-msg__speaker:has(> .mg-msg__actions--reveal) > :is(.mg-msg__name, .mg-msg__meta) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the name keeps its width (up to 60% of the line); the meta gives way first */
+.mg-msg__speaker:has(> .mg-msg__actions--reveal) > .mg-msg__name { flex-shrink: 0; max-width: 60%; }
+/* @mention in message text: ink and medium against the grey answer text; add mg-tag mg-tag--inline
+   (and a colour) to give it the speaker's swatch. <span class="mg-mention">@sójka-2</span> */
+.mg-mention {
+  color: var(--mg-ink);
+  font-weight: var(--mg-weight-medium);
+  white-space: nowrap;
+}
 
 /* Composer: the prompt box. A textarea that grows with its text (field-sizing; fixed rows where
    unsupported), an options row (chips, --xs selects, ghost buttons) and one primary send button.
@@ -3564,7 +3673,7 @@ html.mg-reading > body {
   min-height: 66px;
   max-height: 40vh;
   margin: 0;
-  padding: 12px 14px 4px;
+  padding: 12px var(--mg-space-fine-14) 4px;
   border: 0;
   background: transparent;
   color: var(--mg-ink);
@@ -3576,8 +3685,8 @@ html.mg-reading > body {
 }
 .mg-composer__input::placeholder { color: var(--mg-mute); opacity: 1; }
 .mg-composer__input:disabled { color: var(--mg-mute); cursor: not-allowed; }
-.mg-composer__bar { display: flex; align-items: center; gap: var(--mg-space-2); padding: 6px 8px 8px 10px; }
-.mg-composer__options { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.mg-composer__bar { display: flex; align-items: center; gap: var(--mg-space-2); padding: var(--mg-space-fine-6) 8px 8px var(--mg-space-fine-10); }
+.mg-composer__options { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: var(--mg-space-fine-6); min-width: 0; }
 .mg-composer__send { flex: none; margin-left: auto; }
 
 /* ==========================================================================
@@ -3633,9 +3742,9 @@ html.mg-reading > body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: var(--mg-space-fine-10) var(--mg-space-fine-14);
   min-height: 58px;
-  padding: 10px 14px 10px 22px;
+  padding: var(--mg-space-fine-10) var(--mg-space-fine-14) var(--mg-space-fine-10) var(--mg-space-fine-22);
   border-bottom: var(--mg-line-w) solid var(--mg-line);
 }
 .mg-window__top > .mg-crumbs { flex: 1 1 auto; min-width: 0; }
@@ -3644,18 +3753,18 @@ html.mg-reading > body {
 .mg-window__bar {
   display: flex;
   align-items: center;
-  gap: 10px 14px;
-  padding: 0 14px 0 12px;
+  gap: var(--mg-space-fine-10) var(--mg-space-fine-14);
+  padding: 0 var(--mg-space-fine-14) 0 12px;
   border-bottom: var(--mg-line-w) solid var(--mg-line);
 }
 .mg-window__bar > .mg-tabs { flex: 1 1 auto; min-width: 0; }
 .mg-window__foot {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--mg-space-fine-10);
   min-height: 44px;
   margin-top: auto;
-  padding: 0 20px 0 28px;
+  padding: 0 var(--mg-space-fine-20) 0 var(--mg-space-fine-28);
   border-top: var(--mg-line-w) solid var(--mg-line);
   color: var(--mg-mute);
   font-size: var(--mg-text-small);
@@ -3674,16 +3783,16 @@ html.mg-reading > body {
   letter-spacing: var(--mg-tracking-ui);
 }
 .mg-window__body > .mg-detail { margin: var(--mg-inset) var(--mg-inset) var(--mg-inset) 0; }
-.mg-detail__inner { display: flex; flex-direction: column; min-height: 100%; padding: 18px 20px 20px; }
+.mg-detail__inner { display: flex; flex-direction: column; min-height: 100%; padding: var(--mg-space-fine-18) var(--mg-space-fine-20) var(--mg-space-fine-20); }
 .mg-detail__head { display: flex; align-items: center; gap: 4px; }
 .mg-detail__id { margin-right: auto; color: var(--mg-mute); font: var(--mg-weight-medium) var(--mg-text-small) / 1 var(--mg-font-mono); letter-spacing: 0; }
 .mg-detail__tools { display: inline-flex; gap: 4px; }
-.mg-detail__title { margin: 6px 0 0; color: var(--mg-ink); font: var(--mg-weight-medium) 18px / 24px var(--mg-font-sans); letter-spacing: -0.018em; }
-.mg-detail__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; }
-.mg-detail__group { display: grid; gap: 12px; margin-top: 22px; }
-.mg-detail__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
-.mg-detail__note { margin: 22px 0 0; color: var(--mg-mute); font-size: var(--mg-text-small); line-height: 18px; }
-.mg-detail__row { display: flex; align-items: baseline; gap: 10px; color: var(--mg-mute); font-size: 13px; }
+.mg-detail__title { margin: var(--mg-space-fine-6) 0 0; color: var(--mg-ink); font: var(--mg-weight-medium) 18px / 24px var(--mg-font-sans); letter-spacing: -0.018em; }
+.mg-detail__badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mg-space-fine-10) 12px; margin-top: var(--mg-space-fine-14); }
+.mg-detail__group { display: grid; gap: 12px; margin-top: var(--mg-space-fine-22); }
+.mg-detail__actions { display: flex; flex-wrap: wrap; gap: var(--mg-space-fine-10); margin-top: auto; padding-top: 24px; }
+.mg-detail__note { margin: var(--mg-space-fine-22) 0 0; color: var(--mg-mute); font-size: var(--mg-text-small); line-height: 18px; }
+.mg-detail__row { display: flex; align-items: baseline; gap: var(--mg-space-fine-10); color: var(--mg-mute); font-size: 13px; }
 .mg-detail__row > .mg-spark { margin-left: auto; }
 
 @container mg-window (max-width: 1150px) {
@@ -3696,8 +3805,8 @@ html.mg-reading > body {
   .mg-window > .mg-sidebar {
     flex-direction: row;
     align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
+    gap: var(--mg-space-fine-10);
+    padding: 8px var(--mg-space-fine-10);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -3711,12 +3820,12 @@ html.mg-reading > body {
   .mg-window > .mg-window__main { margin: 0 var(--mg-inset) var(--mg-inset); }
 }
 @container mg-window (max-width: 680px) {
-  .mg-window__bar { flex-wrap: wrap; padding: 0 0 10px; }
+  .mg-window__bar { flex-wrap: wrap; padding: 0 0 var(--mg-space-fine-10); }
   .mg-window__bar > .mg-tabs { flex-basis: 100%; padding: 0 4px; border-bottom: var(--mg-line-w) solid var(--mg-line); }
-  .mg-window__bar > .mg-select { margin-left: 14px; }
+  .mg-window__bar > .mg-select { margin-left: var(--mg-space-fine-14); }
   .mg-window__foot { padding-left: 16px; }
   .mg-window__foot > .mg-keys { display: none; }
-  .mg-window__top { padding: 10px 14px; }
+  .mg-window__top { padding: var(--mg-space-fine-10) var(--mg-space-fine-14); }
   .mg-window__top > .mg-search-trigger { order: 3; width: 100%; }
   .mg-window__top > .mg-btn { margin-left: auto; }
   .mg-detail__inner { padding: 16px; }

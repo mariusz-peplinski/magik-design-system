@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Magik Design System: build dist/magik.css, one flat stylesheet without @import.
+// Magik Design System: build dist/magik.css, one flat stylesheet without @import, and its
+// minified copy dist/magik.min.css.
 //   node scripts/build-dist.mjs            (or: npm run build, which also regenerates the docs)
 // magik.css is a chain of @import url(...) for file:// and static hosting. Some bundlers drop
 // imports inside an imported stylesheet (Tailwind 4's Vite plugin, for one), so bundlers get this
@@ -80,6 +81,47 @@ const header = `${BANNER}
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, header + '\n' + body + '\n');
 
+// 2b. dist/magik.min.css: the same rules without comments and spare whitespace. No dependencies, so
+// deliberately conservative: strings and url() are copied untouched, whitespace runs become one space,
+// and a space is only dropped next to { } ; , > and after a colon. "+", "-", "*" and "/" keep their
+// spaces (calc() needs them), and so does a space before a colon (".a :where(…)" is a descendant).
+function minify(css) {
+  const parts = []; // { kept: true } for strings and url(), whose text is copied as is
+  let raw = '';
+  const keep = (text) => { parts.push({ text: raw }, { text, kept: true }); raw = ''; };
+  for (let i = 0; i < css.length;) {
+    const c = css[i];
+    if (c === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      if (end < 0) throw new Error('unclosed comment');
+      i = end + 2;
+      raw += ' ';
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < css.length && css[j] !== c) { if (css[j] === '\\') j++; j++; }
+      keep(css.slice(i, j + 1));
+      i = j + 1;
+      continue;
+    }
+    if (/^url\(\s*[^'"\s)]/i.test(css.slice(i, i + 6)) && !/[\w-]$/.test(raw)) {
+      const end = css.indexOf(')', i);
+      keep(css.slice(i, end + 1));
+      i = end + 1;
+      continue;
+    }
+    raw += c;
+    i++;
+  }
+  parts.push({ text: raw });
+  const squeeze = (s) => s.replace(/\s+/g, ' ').replace(/ *([{};,>]) */g, '$1').replace(/: +/g, ':').replace(/;}/g, '}');
+  return parts.map((p) => (p.kept ? p.text : squeeze(p.text))).join('').trim();
+}
+const MIN = resolve(ROOT, 'dist', 'magik.min.css');
+const min = `${BANNER}\n` + minify(body) + '\n';
+writeFileSync(MIN, min);
+
 // 3. every rewritten url() must point at a file that exists
 const missing = [];
 for (const m of body.matchAll(URL_RE)) {
@@ -91,3 +133,4 @@ if (missing.length) {
   process.exit(1);
 }
 console.log(`dist/magik.css written (${(Buffer.byteLength(header + body) / 1024).toFixed(1)} KB, version ${version})`);
+console.log(`dist/magik.min.css written (${(Buffer.byteLength(min) / 1024).toFixed(1)} KB)`);

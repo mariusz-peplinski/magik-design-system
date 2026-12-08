@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.0 */
+/* magik-design-system 0.3.1 */
 /* Magik Design System · tokens
    Custom properties only. Nothing here styles an element.
 
@@ -96,7 +96,8 @@
   --mg-row: 44px;             /* table row */
   --mg-row-head: 38px;        /* table header */
   --mg-tab-h: 46px;
-  --mg-rail: 216px;           /* sidebar width; adjustable 200–280px */
+  --mg-rail: 216px;           /* sidebar width; adjustable 200–280px. Only .mg-window reads it: an app
+                                 with its own shell uses var(--mg-rail) for its sidebar column itself */
   --mg-drawer: 320px;         /* off-canvas drawer width (capped at the viewport minus 48px) */
   --mg-detail: 360px;         /* detail panel width */
   --mg-inset: 10px;           /* gap between a layer and its parent's edge */

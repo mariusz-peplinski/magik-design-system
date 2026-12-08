@@ -33,7 +33,7 @@ let out = [
   'Conventions:',
   '',
   '- Classes are `mg-block`, `mg-block__part`, `mg-block--modifier`. State comes from ARIA (`aria-current`, `aria-selected`, `aria-pressed`, `aria-invalid`, `disabled`, `[open]`, `[hidden]`).',
-  '- `.is-hover`, `.is-active`, `.is-focus` exist only to show states in documentation. Do not ship them.',
+  '- `.is-hover`, `.is-focus` and the other `.is-*` classes exist only to show states in documentation. Do not ship them. The one exception is `.mg-menu__item.is-active`: in a listbox or combobox popup it marks the option the keyboard is on (`aria-activedescendant`), so set it from your code.',
   '- Colours, sizes and motion come from `--mg-*` tokens ([`css/tokens.css`](../css/tokens.css), [`tokens/tokens.json`](../tokens/tokens.json)).',
   '- `data-mg-*` attributes are read by the optional [`js/magik.js`](../js/magik.js). See [install.md](install.md) for the list.',
   '',
