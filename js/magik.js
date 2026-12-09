@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.2 */
+/* magik-design-system 0.3.3 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
@@ -28,6 +28,8 @@
    data-mg-place="off" (a menu the script does not keep inside the window)
    data-mg-scroll="start" (a dialog or drawer that opens at its start, even when the focused field
    is further down)  data-mg-token="--mg-frame|off" (on <meta name="theme-color">: what it follows)
+   data-mg-confirm="what to announce" (a button that acts on its second click; data-mg-armed while it
+   waits)  data-mg-opened="up|down" (set on an open menu list: the side it opened on; read only)
 
    Events (all bubble):  magik:theme (on document)  magik:tabchange  magik:select  magik:command
    magik:toggle  magik:open                                                                         */
@@ -694,17 +696,26 @@
      Arrow keys, Home and End move between items when focus is on an item (or on a plain button
      or link of the list); on a control whose keys change a value or move a caret (radios, a
      segmented control, selects, text fields) they belong to that control.
-     The list is kept inside the window and inside any clipping ancestor (a dialog body): on open it
-     shifts sideways, opens upward when there is more room above, and caps its height (lists with
-     panes cap the panes through --mg-menu-pane-max) and, on a narrow screen, its width. While it is
-     open it is placed again when its size changes (another pane shown), when the window is resized
-     and when the page or a scrolling ancestor scrolls; it keeps the side it opened on and its own
-     scroll position. Magik.menu.place(menu) places it again on demand.
-     A list that fits gets no inline style; on close its own inline values come back.
+     The list is kept inside the window and inside any clipping ancestor (a dialog body, inside its
+     scrollbars): on open it shifts sideways, opens upward when there is more room above, and caps
+     its height (lists with panes cap the panes through --mg-menu-pane-max) and, on a narrow screen,
+     its width. data-mg-opened="up" or "down" on the list says which way it went (read only: the
+     script sets it on open and removes it on close).
+     While it is open it is placed again when its size changes (another pane shown), when the page
+     or a scrolling ancestor scrolls and when the window is resized. Its rows must not slide under a
+     pointer that rests on them, so its top-left corner stays where it was on open, relative to the
+     button: a list that grows (a taller pane) grows downward, over its button if it opened upward,
+     and is capped at the bottom of the visible box (one that already had to scroll on open keeps
+     its height and scrolls); a wider one is capped at its right edge. Only a window resize places
+     it afresh, on the side it opened on. Its own scroll position is kept.
+     Magik.menu.place(menu) places it again on demand, by the same rule.
+     A list that fits and hangs from its top-left corner gets no inline style (an upward or --end
+     list holds its corner in inline top and left); on close its own inline values come back.
      data-mg-place="off" on the .mg-menu turns this off. Placement applies to menus this script
      opens (and to Magik.menu.place); a popup opened by a framework positions itself. */
   var placed = new WeakMap(); /* list -> the inline values it had before placement */
   var sides = new WeakMap(); /* list -> 'up' | 'down': the side chosen when it opened */
+  var pins = new WeakMap(); /* list -> { top, left }: its corner on open, in px from the menu's box */
   function placeSet(l, prop, value) {
     var saved = placed.get(l);
     if (!saved) placed.set(l, saved = {});
@@ -720,56 +731,39 @@
       else l.style.removeProperty(p);
     });
   }
-  /* the visible box: the window without its scrollbars, narrowed by every ancestor that clips
-     (overflow other than visible) */
+  /* the visible box: the window without its scrollbars, narrowed by the client area (inside the
+     borders and scrollbars) of every ancestor that clips (overflow other than visible) */
   function clipBox(el) {
     var b = { left: 0, top: 0, right: html.clientWidth || window.innerWidth, bottom: html.clientHeight || window.innerHeight };
     for (var p = el.parentElement; p && p !== doc.body && p !== html; p = p.parentElement) {
       var cs = getComputedStyle(p);
       if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
-      var r = p.getBoundingClientRect();
-      b = { left: Math.max(b.left, r.left), top: Math.max(b.top, r.top), right: Math.min(b.right, r.right), bottom: Math.min(b.bottom, r.bottom) };
+      var r = p.getBoundingClientRect(), x = r.left + p.clientLeft, y = r.top + p.clientTop;
+      b = {
+        left: Math.max(b.left, x), top: Math.max(b.top, y),
+        right: Math.min(b.right, x + p.clientWidth), bottom: Math.min(b.bottom, y + p.clientHeight)
+      };
     }
     return b;
   }
-  /* again: a re-place of an open list, which keeps the side it opened on (a pane that grows must not
-     flip the list away from the pointer) and the scroll position of the list and its panes */
-  function menuPlace(m, again) {
+  /* again: a re-place of an open list. It keeps the side it opened on and, unless fresh (a window
+     resize), the corner it opened at, so its rows stay under a resting pointer; and the scroll
+     position of the list and its panes. */
+  function menuPlace(m, again, fresh, box) {
     var l = menuList(m);
     if (!l || l.hidden || m.classList.contains('mg-menu--static') || m.getAttribute('data-mg-place') === 'off') return;
     var scrolls = [l].concat($$(':scope > .mg-menu__pane', l)).map(function (p) { return [p, p.scrollTop]; });
-    try { placeList(m, l, again ? sides.get(l) : null); } finally {
+    try { placeList(m, l, again ? sides.get(l) : null, again && !fresh ? pins.get(l) : null, box); } finally {
       scrolls.forEach(function (s) { if (s[1] && s[0].scrollTop !== s[1]) s[0].scrollTop = s[1]; });
     }
   }
-  function placeList(m, l, keep) {
-    menuUnplace(l);
-    if (getComputedStyle(l).position !== 'absolute' || l.offsetParent !== m) return;
-    var gap = 8, b = clipBox(m), a = m.getBoundingClientRect();
-    /* layout box, not getBoundingClientRect: the opening animation scales the list */
-    var avail = Math.floor(b.right - b.left - 2 * gap);
-    if (l.offsetWidth > avail && avail >= 160) placeSet(l, 'max-width', avail + 'px');
-    var w = l.offsetWidth, h = l.offsetHeight, x = a.left + l.offsetLeft, y = a.top + l.offsetTop;
-    var dx = 0;
-    if (x + w > b.right - gap) dx = b.right - gap - (x + w);
-    if (x + dx < b.left + gap) dx = b.left + gap - x;
-    if (Math.round(dx)) placeSet(l, 'translate', Math.round(dx) + 'px 0');
-    var natural = y < a.top ? 'up' : 'down', below = b.bottom - gap - (a.bottom + 6), above = a.top - 6 - (b.top + gap);
-    var side = keep || natural;
-    if (!keep && h > (natural === 'up' ? above : below) && (natural === 'up' ? below > above : above > below)) {
-      side = natural === 'up' ? 'down' : 'up';
-    }
-    sides.set(l, side);
-    if (side !== natural) {
-      if (side === 'up') { placeSet(l, 'top', 'auto'); placeSet(l, 'bottom', 'calc(100% + 6px)'); }
-      else { placeSet(l, 'top', 'calc(100% + 6px)'); placeSet(l, 'bottom', 'auto'); }
-    }
-    var room = side === 'up' ? above : below;
+  /* height past the room: lists with panes cap the panes (the list's own padding and border stay),
+     the others scroll */
+  function capList(l, h, room) {
     if (h <= room) return;
     room = Math.max(120, Math.floor(room));
     var panes = $$(':scope > .mg-menu__pane', l);
     if (panes.length) {
-      /* the list's own padding and border stay; the panes get the rest */
       var tallest = Math.max.apply(null, panes.map(function (p) { return p.offsetHeight; }));
       placeSet(l, '--mg-menu-pane-max', Math.max(80, room - (h - tallest)) + 'px');
     } else {
@@ -777,18 +771,72 @@
       placeSet(l, 'overflow-y', 'auto');
     }
   }
+  /* box: the clip box measured before the list was shown. Measure it while the list is hidden or
+     placed: at its natural place it can overflow a scrolling ancestor and add a scrollbar for a
+     moment, which would narrow the box. */
+  function placeList(m, l, keep, pin, box) {
+    var b = box || clipBox(m);
+    menuUnplace(l);
+    if (getComputedStyle(l).position !== 'absolute' || l.offsetParent !== m) return;
+    var gap = 8, a = m.getBoundingClientRect();
+    if (pin) {
+      /* open already: the corner stays, the list grows or shrinks at its bottom and right edges */
+      if (keep === 'up' || l.offsetTop !== pin.top) { placeSet(l, 'top', pin.top + 'px'); placeSet(l, 'bottom', 'auto'); }
+      if (l.classList.contains('mg-menu__list--end') || l.offsetLeft !== pin.left) { placeSet(l, 'left', pin.left + 'px'); placeSet(l, 'right', 'auto'); }
+      var roomW = Math.floor(b.right - gap - (a.left + pin.left));
+      if (l.offsetWidth > roomW) placeSet(l, 'max-width', Math.max(160, roomW) + 'px');
+      /* a list that had to scroll on open keeps that height; one that fitted may grow down to the
+         bottom of the visible box */
+      capList(l, l.offsetHeight, pin.room != null ? pin.room : b.bottom - gap - (a.top + pin.top));
+      return;
+    }
+    /* layout box, not getBoundingClientRect: the opening animation scales the list */
+    var avail = Math.floor(b.right - b.left - 2 * gap);
+    if (l.offsetWidth > avail && avail >= 160) placeSet(l, 'max-width', avail + 'px');
+    var w = l.offsetWidth, h = l.offsetHeight, x = a.left + l.offsetLeft, y = a.top + l.offsetTop;
+    var dx = 0;
+    if (x + w > b.right - gap) dx = b.right - gap - (x + w);
+    if (x + dx < b.left + gap) dx = b.left + gap - x;
+    dx = Math.round(dx);
+    if (dx) placeSet(l, 'translate', dx + 'px 0');
+    var natural = y < a.top ? 'up' : 'down', below = b.bottom - gap - (a.bottom + 6), above = a.top - 6 - (b.top + gap);
+    var side = keep || natural;
+    if (!keep && h > (natural === 'up' ? above : below) && (natural === 'up' ? below > above : above > below)) {
+      side = natural === 'up' ? 'down' : 'up';
+    }
+    sides.set(l, side);
+    if (l.getAttribute('data-mg-opened') !== side) l.setAttribute('data-mg-opened', side);
+    if (side !== natural) {
+      if (side === 'up') { placeSet(l, 'top', 'auto'); placeSet(l, 'bottom', 'calc(100% + 6px)'); }
+      else { placeSet(l, 'top', 'calc(100% + 6px)'); placeSet(l, 'bottom', 'auto'); }
+    }
+    var room = side === 'up' ? above : below;
+    capList(l, h, room);
+    var pin = { top: l.offsetTop, left: l.offsetLeft + dx, room: h > room ? room : null };
+    pins.set(l, pin);
+    /* a list anchored by its bottom or right edge holds its corner in its inline style as well, so
+       content that grows before the next placement (a frame later) cannot move it either */
+    if (side === 'up') { placeSet(l, 'top', pin.top + 'px'); placeSet(l, 'bottom', 'auto'); }
+    if (l.classList.contains('mg-menu__list--end')) {
+      placeSet(l, 'left', pin.left + 'px');
+      placeSet(l, 'right', 'auto');
+      if (dx) l.style.removeProperty('translate');
+    }
+  }
   /* open menus whose lists are placed again on resize and scroll: menu -> its list */
-  var watched = new Map(), placeQueued = false;
+  var watched = new Map(), placeQueued = false, placeFresh = false;
   var placeRO = 'ResizeObserver' in window ? new ResizeObserver(function () { queuePlace(); }) : null;
-  function queuePlace() {
+  function queuePlace(e) {
+    if (e && e.type === 'resize') placeFresh = true;
     if (placeQueued) return;
     placeQueued = true;
     requestAnimationFrame(function () {
-      placeQueued = false;
+      var fresh = placeFresh;
+      placeQueued = placeFresh = false;
       watched.forEach(function (l, m) {
         /* closed, removed or re-rendered by someone else: stop watching */
         if (!m.isConnected || !l.isConnected || menuList(m) !== l || !menuIsOpen(m)) { menuUnwatch(m); return; }
-        safe('place', function () { menuPlace(m, true); });
+        safe('place', function () { menuPlace(m, true, fresh); });
       });
     });
   }
@@ -813,11 +861,14 @@
     }
   }
   function menuUnwatch(m) {
-    var l = watched.get(m);
+    var l = watched.get(m) || menuList(m);
     if (!l) return;
+    sides.delete(l);
+    pins.delete(l);
+    if (l.hasAttribute('data-mg-opened')) l.removeAttribute('data-mg-opened');
+    if (!watched.has(m)) return;
     watched.delete(m);
     if (placeRO) placeRO.unobserve(l);
-    sides.delete(l);
     if (!watched.size) {
       window.removeEventListener('resize', queuePlace);
       doc.removeEventListener('scroll', placeOnScroll, true);
@@ -845,12 +896,13 @@
   }
   function menuSet(m, open, focus) {
     var b = menuButton(m), l = menuList(m);
+    var box = open && l && l.hidden ? clipBox(m) : null;
     if (m.tagName === 'DETAILS') m.open = open;
     else if (b && l) { l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
     if (!open) { menuUnwatch(m); menuUnplace(l); }
     if (open) {
       closeMenus(m, null);
-      safe('place', function () { menuPlace(m); menuWatch(m); });
+      safe('place', function () { menuPlace(m, false, false, box); menuWatch(m); });
       var it = menuItems(m);
       if (focus === 'first' && it.length) it[0].focus();
       else if (focus === 'last' && it.length) it[it.length - 1].focus();
@@ -1103,6 +1155,10 @@
         return true;
       }
       if (modal && !modal.contains(el)) continue;
+      if (el.hasAttribute('data-mg-confirm')) {
+        if (e.repeat || (armed === el && Date.now() - armAt < 250)) return true;
+        if (armed !== el) { confirmArm(el); return true; }
+      }
       el.click();
       return true;
     }
@@ -1547,10 +1603,81 @@
     el.appendChild(s);
   }
 
+  /* ---------------------------------------------------------------- confirm once */
+  /* [data-mg-confirm] (a button or link) acts on its second click. The first click is stopped in
+     the capture phase, so it reaches no handler of yours or ours (no submit, no data-mg-close), and
+     arms the button: data-mg-armed, and the attribute's value ("Click again to delete the
+     message") is announced in a polite status region (inside the open modal dialog, which keeps the
+     rest of the page inert). A second, separate click goes through untouched: it is the ordinary
+     click your onClick or listener gets. Never counted: the second and third click of a double or
+     triple click (event.detail > 1, someone selecting text), a click within 250ms of arming, an
+     Enter held down (keyboard auto-repeat). It disarms after 4s, when the mouse leaves it (a pen or
+     finger leaves on every lift), when focus leaves it, on a press anywhere else and on Escape (which
+     then does nothing else). A data-mg-hotkey on it arms it too; pressed again, it acts. A click from
+     code (el.click(), a test's synthetic event) is not stopped: code means it.
+     Only data-mg-armed is written, never the text, class or children: safe under React. */
+  var armed = null, armTimer = 0, armAt = 0;
+  function confirmLive(btn, create) {
+    var host = btn.closest('dialog[open]') || doc.body;
+    var live = host && host.querySelector(':scope > .mg-sr[data-mg-confirm-live]');
+    if (!live && create && host) {
+      live = doc.createElement('span');
+      live.className = 'mg-sr';
+      live.setAttribute('role', 'status');
+      live.setAttribute('data-mg-confirm-live', '');
+      host.appendChild(live);
+    }
+    return live;
+  }
+  function confirmArm(btn) {
+    confirmDisarm();
+    armed = btn;
+    armAt = Date.now();
+    btn.setAttribute('data-mg-armed', '');
+    armTimer = setTimeout(confirmDisarm, 4000);
+    var live = confirmLive(btn, true), msg = btn.getAttribute('data-mg-confirm') || 'Press again to confirm';
+    if (!live) return;
+    live.textContent = '';
+    /* a region that was just added, or text that did not change, is not read: set it a moment later */
+    setTimeout(function () { if (armed === btn) live.textContent = msg; }, 50);
+  }
+  function confirmDisarm() {
+    clearTimeout(armTimer);
+    var btn = armed;
+    if (!btn) return;
+    armed = null;
+    btn.removeAttribute('data-mg-armed');
+    var live = confirmLive(btn, false);
+    if (live) live.textContent = '';
+  }
+  doc.addEventListener('click', function (e) {
+    var t = e.target && e.target.nodeType === 1 ? e.target : null;
+    var btn = t && t.closest('[data-mg-confirm]');
+    if (!btn || isDisabled(btn)) return;
+    if (!e.isTrusted) { if (armed === btn) confirmDisarm(); return; }
+    if (armed === btn && e.detail <= 1 && Date.now() - armAt >= 250) { confirmDisarm(); return; }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (armed !== btn && e.detail <= 1) safe('confirm', function () { confirmArm(btn); });
+  }, true);
+  doc.addEventListener('keydown', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-mg-confirm]') : null;
+    if (!btn) return;
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    else if (e.key === 'Escape' && armed === btn) { e.preventDefault(); e.stopImmediatePropagation(); confirmDisarm(); }
+  }, true);
+  doc.addEventListener('pointerout', function (e) {
+    if (armed && e.pointerType === 'mouse' && armed.contains(e.target) && !armed.contains(e.relatedTarget)) confirmDisarm();
+  }, true);
+  doc.addEventListener('focusout', function (e) {
+    if (armed && armed.contains(e.target) && !armed.contains(e.relatedTarget)) confirmDisarm();
+  }, true);
+
   /* ---------------------------------------------------------------- delegated listeners */
   var downTarget = null;
   doc.addEventListener('pointerdown', function (e) {
     downTarget = e.target;
+    if (armed && !armed.contains(e.target)) confirmDisarm();
     safe('menus', function () { closeMenus(null, e.target); });
   }, true);
 
@@ -1716,7 +1843,9 @@
      lightness weighted down, so a dark red and a pale red both land on "red". Greys go to the
      nearest hue too, unless you ask: nearest(hex, { neutral: true }) returns 'neutral' for a
      colour whose OKLab chroma is below 0.04, about half that of the least saturated palette colour
-     (or below a number you pass: { neutral: 0.06 }). Anything that is not a hex colour returns null. */
+     (or below a number you pass: { neutral: 0.06 }). Anything that is not a hex colour returns null.
+     The grey to store for a neutral choice is --mg-c-neutral-fill (#8a8f98, chroma 0.015): it comes
+     back as 'neutral' with the default limit. */
   var PALETTE = {
     red: ['#e06479', '#f17488', '#a62f49'],
     orange: ['#e5974c', '#8d5000'],
@@ -1810,7 +1939,7 @@
   }
 
   var api = {
-    version: '0.3.2',
+    version: '0.3.3',
     init: init,
     refresh: refresh,
     toast: toast,

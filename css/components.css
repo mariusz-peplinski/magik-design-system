@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.2 */
+/* magik-design-system 0.3.3 */
 /* Magik Design System · components
    Every selector starts from an .mg-* class or a data-mg-* attribute; nothing styles bare elements.
    Components set their own font, colour and box model, so they work with or without base.css
@@ -638,6 +638,24 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
 .mg-btn--danger.is-hover { background: var(--mg-c-red-soft); border-color: var(--mg-danger); }
 .mg-btn--danger:active,
 .mg-btn--danger.is-active { background: color-mix(in oklab, var(--mg-c-red-fill) 28%, transparent); border-color: var(--mg-danger); }
+/* Confirm once: a button that asks once before it acts (Delete where a pointer may come to rest).
+   <button class="mg-btn mg-btn--danger mg-btn--xs" type="button" data-mg-confirm="Click again to delete
+   the message"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
+   js/magik.js stops the first click and arms the button (data-mg-armed: "Delete?", filled); a second,
+   separate click goes through as an ordinary click. The value of data-mg-confirm is announced when it
+   arms. The "?" keeps its width at rest, so arming does not move the button from under the pointer. */
+.mg-btn:not(.mg-btn--icon)[data-mg-confirm]::after {
+  content: "?";
+  content: "?" / "";
+  margin-left: calc(-1 * var(--mg-space-2));
+  visibility: hidden;
+}
+.mg-btn--sm:not(.mg-btn--icon)[data-mg-confirm]::after { margin-left: calc(-1 * var(--mg-space-fine-6)); }
+.mg-btn--xs:not(.mg-btn--icon)[data-mg-confirm]::after { margin-left: -4px; }
+.mg-btn[data-mg-confirm][data-mg-armed]::after { visibility: visible; }
+/* armed: the hover fill and an ink border; a primary button keeps its fill and only adds the "?" */
+.mg-btn:not(.mg-btn--primary)[data-mg-confirm][data-mg-armed] { border-color: currentColor; background: var(--mg-hover); }
+.mg-btn--danger[data-mg-confirm][data-mg-armed] { border-color: var(--mg-danger); background: color-mix(in oklab, var(--mg-c-red-fill) 28%, transparent); }
 
 .mg-btn:focus-visible,
 .mg-btn.is-focus { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 2px; }
@@ -1303,9 +1321,10 @@ a.mg-chip:hover,
 .mg-swatch--cyan { --mg-swatch-c: var(--mg-c-cyan-fill); }
 .mg-swatch--blue { --mg-swatch-c: var(--mg-c-blue-fill); }
 .mg-swatch--violet { --mg-swatch-c: var(--mg-c-violet-fill); }
-/* --neutral: the grey of a tag or chip without a colour (nearest(hex, { neutral: true }) === 'neutral');
-   --none: no colour at all, an empty box with a dashed edge */
-.mg-swatch--neutral { --mg-swatch-c: var(--mg-mute); }
+/* --neutral: the grey of a tag or chip without a colour. The value to store for it is
+   --mg-c-neutral-fill (#8a8f98, the same in every theme); nearest(that, { neutral: true }) returns
+   'neutral'. --none: no colour at all, an empty box with a dashed edge (store nothing) */
+.mg-swatch--neutral { --mg-swatch-c: var(--mg-c-neutral-fill); }
 .mg-swatch--none > .mg-swatch__box { border-style: dashed; border-color: var(--mg-line-strong); background: transparent; color: var(--mg-ink); }
 .mg-swatch > input {
   position: absolute;
@@ -1862,7 +1881,11 @@ button.mg-sidebar__link {
 .mg-crumbs [aria-current]:not([aria-current="false"]) { color: var(--mg-ink); font-weight: var(--mg-weight-medium); }
 
 /* Menu. CSS-only: <details class="mg-menu"><summary class="mg-btn …">Actions</summary><div class="mg-menu__list">…</div></details>.
-   Or a button with aria-controls + a [hidden] list (js toggles it). js adds arrow keys, Escape, outside click. */
+   Or a button with aria-controls + a [hidden] list (js toggles it). js adds arrow keys, Escape, outside click.
+   js keeps an open list inside the window and any clipping ancestor (inside its scrollbars), and sets
+   data-mg-opened="up|down" on it: the side it opened on. Once open the list keeps its top-left corner,
+   so its rows stay under a resting pointer: it grows downward (over its button if it opened upward),
+   capped at the bottom of the visible box. Only a window resize places it afresh. */
 .mg-menu { position: relative; display: inline-flex; }
 .mg-menu > summary { list-style: none; }
 .mg-menu > summary::-webkit-details-marker { display: none; }
@@ -3158,10 +3181,12 @@ html.mg-reading > body {
 /* --reveal: the actions show on hover and keyboard focus. Until then they take no room: the name and
    the meta have the whole speaker line. They appear over the end of the line on its background
    (--mg-plate-bg, set by cards, layers, dialogs and drawers), so nothing moves when they show; the
-   meta's tail is covered meanwhile (give the meta a title with its full text). On a user line they
+   meta's tail is covered meanwhile. A title on the meta does not help there: over the covered tail
+   the pointer is on the actions, so no title shows; put what matters first in the meta. On a user line they
    appear on its inner (left) side, beside the right-aligned speaker. The line never wraps; a long
    meta is cut with an ellipsis. On touch screens they always show and keep their own place at the
-   end of the line, as a plain mg-msg__actions does. */
+   end of the line, as a plain mg-msg__actions does. A Delete among them takes data-mg-confirm (see
+   Confirm once, under buttons): the first click arms it, the second acts. */
 .mg-msg__actions--reveal {
   position: absolute;
   top: 0;

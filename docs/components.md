@@ -566,7 +566,7 @@ A rectangular track with a square knob. The checkbox form works with CSS alone; 
 
 `.mg-swatches` picks one of the seven palette colours (a tag, a label, a calendar): a radio group of squares, the chosen one with an ink ring and a `✓`, so the choice never rests on colour alone. Name each swatch (`.mg-sr`). To map colours saved by an older UI onto the palette, `Magik.palette.nearest('#e5604f')` returns the closest name; `Magik.palette.names` lists all seven. Greys get the nearest hue too, unless you pass `{ neutral: true }`: then a colour with almost no chroma returns `'neutral'`, for a plain `.mg-tag`.
 
-The `.mg-sr` name is read out but not shown: add the same name as `title` so a mouse user can see it too. Two swatches are not palette colours: `--neutral` is the grey of a tag or chip without a colour (what `nearest(hex, { neutral: true })` calls `'neutral'`), and `--none` is no colour at all, an empty box with a dashed edge. Put them before the seven.
+The `.mg-sr` name is read out but not shown: add the same name as `title` so a mouse user can see it too. Two swatches are not palette colours: `--neutral` is the grey of a tag or chip without a colour (what `nearest(hex, { neutral: true })` calls `'neutral'`), and `--none` is no colour at all, an empty box with a dashed edge. Put them before the seven. To store a choice as a hex, as for the seven (their `--mg-c-*-fill`), the neutral one is `--mg-c-neutral-fill`, `#8a8f98` in every theme: `nearest('#8a8f98', { neutral: true })` gives `'neutral'` back. For `--none` store nothing.
 
 ```html
 <div class="mg-swatches" role="radiogroup" aria-label="Tag colour">
@@ -584,10 +584,10 @@ The `.mg-sr` name is read out but not shown: add the same name as `title` so a m
 ```html
 <div class="mg-swatches" role="radiogroup" aria-label="Persona colour">
   <label class="mg-swatch mg-swatch--none" title="No colour"><input type="radio" name="demo-colour-2" value=""><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">No colour</span></label>
-  <label class="mg-swatch mg-swatch--neutral" title="Grey"><input type="radio" name="demo-colour-2" value="neutral" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Grey</span></label>
-  <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour-2" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
-  <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour-2" value="green"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
-  <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour-2" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
+  <label class="mg-swatch mg-swatch--neutral" title="Grey"><input type="radio" name="demo-colour-2" value="#8a8f98" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Grey</span></label>
+  <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour-2" value="#e06479"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
+  <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour-2" value="#8db456"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
+  <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour-2" value="#599fd8"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
 </div>
 <span class="mg-tag">grey tag</span>
 ```
@@ -810,7 +810,7 @@ An ordered list in a labelled `nav`; the last item carries `aria-current="page"`
 
 A `details.mg-menu` opens without any script. Alternatively a button with `aria-controls` toggles a `[hidden]` list. The script adds one-open-at-a-time, outside click, Escape and arrow keys. The danger item is red with `×`. `.mg-menu__list--end` aligns the list to the right edge, `--up` opens it upward. A framework that manages its own popups can use `.mg-menu__list` and `.mg-menu__item` without the `.mg-menu` wrapper. As a listbox or combobox popup, `aria-selected="true"` (or `aria-checked="true"`) marks the chosen value with the accent `^` and `.is-active` the option the keyboard is on. `.mg-menu--split` puts groups on the left and the chosen group's options on the right (provider → model); `.mg-menu__label` heads a group and `.mg-menu__hint` is a quiet Sans suffix at the end of an item.
 
-A split list sizes to its content, so it changes width when another group is chosen: `--mg-menu-split-w` on the list or the menu holds it still. Panes scroll past `--mg-menu-pane-max` (`min(360px, 60vh)`). A pane that mixes options with an action wraps the options in their own `role="listbox"` and leaves the pane without a role, as in the third example. Items close the menu when chosen, except inside `data-mg-keep-open` (here the provider pane, so you can switch provider and then pick a model). On open the script keeps the list inside the window and inside a clipping dialog body: it shifts it sideways, opens it upward when there is more room above, and caps its height (and its width on a narrow screen); `data-mg-place="off"` on the `.mg-menu` leaves placement to you. The last example sits at the right edge to show it.
+A split list sizes to its content, so it changes width when another group is chosen: `--mg-menu-split-w` on the list or the menu holds it still. Panes scroll past `--mg-menu-pane-max` (`min(360px, 60vh)`). A pane that mixes options with an action wraps the options in their own `role="listbox"` and leaves the pane without a role, as in the third example. Items close the menu when chosen, except inside `data-mg-keep-open` (here the provider pane, so you can switch provider and then pick a model). On open the script keeps the list inside the window and inside a clipping dialog body: it shifts it sideways, opens it upward when there is more room above, and caps its height (and its width on a narrow screen), inside the box's scrollbars; `data-mg-place="off"` on the `.mg-menu` leaves placement to you. The last example sits at the right edge to show it. `data-mg-opened="up"` or `"down"` on the open list says which way it went. Once open, the list keeps its top-left corner, so a row under a resting pointer stays there when the pane beside it grows or shrinks: it grows downward (over its button if it opened upward) and is capped at the bottom of the visible box. Only a window resize places it afresh.
 
 ```html
 <details class="mg-menu">
@@ -1461,7 +1461,9 @@ An agent’s answer is not a bubble. `--agent` is a speaker line (the name as an
 
 `--user` takes the same `__speaker` line, right-aligned, with its `__actions` on the inner side. `.mg-msg__actions--reveal` shows the actions on hover and keyboard focus. Until then they take no room, so the name and meta have the whole line; they appear over its end on the line's own background (`--mg-plate-bg`), so nothing moves under the pointer. The speaker line stays on one row and a long meta is cut with an ellipsis. On touch screens the actions always show, in their own place at the end of the line. `.mg-mention` sets an @mention in ink and medium; with `.mg-tag.mg-tag--inline` it also carries the person's swatch. The second example is a narrow thread.
 
-Keep the meta in one `__meta` element (time, model, duration joined with `·`) and put the most important part first: when the line is short it is cut from its end, and a meta split into several elements would lose whole pieces instead. Give it a `title` with the full text, so a mouse user can read what was cut. Anything else in the line, an `mg-status` for a failed answer for example, goes between the name and the meta: it keeps its width and only the meta gives way.
+Keep the meta in one `__meta` element (time, model, duration joined with `·`) and put the most important part first: when the line is short it is cut from its end, and a meta split into several elements would lose whole pieces instead. Give it a `title` with the full text, so a mouse user can read what was cut. Anything else in the line, an `mg-status` for a failed answer for example, goes between the name and the meta: it keeps its width and only the meta gives way. The `title` shows only while the pointer is on the visible part of the meta: where revealed actions cover its tail the pointer is on the actions, so no title appears there, and on touch screens there is none. Keep what matters at the start of the meta.
+
+A revealed Delete sits where a pointer may come to rest. `data-mg-confirm` makes it ask once: the first click arms it (`data-mg-armed`: “× Delete?”, filled, the same width) and goes nowhere; a second, separate click is the ordinary click your handler gets. Never counted: the second and third click of a double or triple click (someone selecting the meta), a click within 250 ms of arming, a held Enter. It disarms after 4 s, when the mouse or focus leaves it, on a press elsewhere and on Escape. The attribute’s value is announced when it arms. The script only sets and removes `data-mg-armed`, so in React render the button as usual with `data-mg-confirm` and put the delete in `onClick`: the arming click never reaches it. Try it on Delete below (the demo only shows a toast).
 
 ```html
 <div class="mg-msg mg-msg--system"><p class="mg-msg__body">Session started · Pracownia Źdźbło · agent sójka-2</p></div>
@@ -1495,7 +1497,7 @@ Keep the meta in one `__meta` element (time, model, duration joined with `·`) a
     <span class="mg-msg__meta">14:06</span>
     <div class="mg-msg__actions mg-msg__actions--reveal">
       <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
-      <button class="mg-btn mg-btn--danger mg-btn--xs" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
+      <button class="mg-btn mg-btn--danger mg-btn--xs" type="button" data-mg-confirm="Click again to delete the message"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
     </div>
   </header>
   <div class="mg-msg__body mg-prose mg-prose--dense"><p><span class="mg-mention mg-tag mg-tag--inline mg-tag--violet">@sójka-2</span> check the row counts; <span class="mg-mention mg-tag mg-tag--inline mg-tag--cyan">@puchacz</span> review the swap.</p></div>
@@ -1506,7 +1508,7 @@ Keep the meta in one `__meta` element (time, model, duration joined with `·`) a
     <span class="mg-msg__meta" title="8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok">8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok</span>
     <div class="mg-msg__actions mg-msg__actions--reveal">
       <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
-      <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Retry</button>
+      <button class="mg-btn mg-btn--danger mg-btn--xs" type="button" data-mg-confirm="Click again to delete the message"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
     </div>
   </header>
   <div class="mg-msg__body mg-prose mg-prose--dense"><p>The swap is safe once the counts match. <span class="mg-mention">@You</span>, the night export needs no change.</p></div>

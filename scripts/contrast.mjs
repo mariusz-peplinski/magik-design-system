@@ -75,7 +75,8 @@ for (const [name, s] of Object.entries(sets)) {
 
   // fills and accent fills carry dark text
   const fills = [['--mg-on-accent on --mg-accent', s['--mg-on-accent'], s['--mg-accent']],
-    ...HUES.map((h) => [`--mg-on-fill on --mg-c-${h}-fill`, s['--mg-on-fill'], s[`--mg-c-${h}-fill`]])];
+    ...HUES.map((h) => [`--mg-on-fill on --mg-c-${h}-fill`, s['--mg-on-fill'], s[`--mg-c-${h}-fill`]]),
+    ['--mg-on-fill on --mg-c-neutral-fill', s['--mg-on-fill'], s['--mg-c-neutral-fill']]];
   const fillLine = fills.map(([label, fg, bg]) => {
     const r = contrast(fg, bg);
     if (r < AA) fail(`${name}: ${label} = ${r.toFixed(2)}`);

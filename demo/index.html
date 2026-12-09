@@ -267,7 +267,7 @@
       <div class="demo-swatches" data-demo-swatches="--mg-accent the mark|--mg-accent-text accent as text|--mg-on-accent text on accent|--mg-accent-soft tint"></div>
       <div class="demo-ramp" data-demo-ramp></div>
       <span class="demo-cap">Extended palette: text, fill, soft</span>
-      <div class="demo-swatches" data-demo-swatches="--mg-c-red|--mg-c-red-fill|--mg-c-red-soft|--mg-c-orange|--mg-c-orange-fill|--mg-c-orange-soft|--mg-c-yellow|--mg-c-yellow-fill|--mg-c-yellow-soft|--mg-c-green|--mg-c-green-fill|--mg-c-green-soft|--mg-c-cyan|--mg-c-cyan-fill|--mg-c-cyan-soft|--mg-c-blue|--mg-c-blue-fill|--mg-c-blue-soft|--mg-c-violet|--mg-c-violet-fill|--mg-c-violet-soft"></div>
+      <div class="demo-swatches" data-demo-swatches="--mg-c-red|--mg-c-red-fill|--mg-c-red-soft|--mg-c-orange|--mg-c-orange-fill|--mg-c-orange-soft|--mg-c-yellow|--mg-c-yellow-fill|--mg-c-yellow-soft|--mg-c-green|--mg-c-green-fill|--mg-c-green-soft|--mg-c-cyan|--mg-c-cyan-fill|--mg-c-cyan-soft|--mg-c-blue|--mg-c-blue-fill|--mg-c-blue-soft|--mg-c-violet|--mg-c-violet-fill|--mg-c-violet-soft|--mg-c-neutral-fill"></div>
       <span class="demo-cap">Status (aliases of the palette; never the accent)</span>
       <div class="demo-swatches" data-demo-swatches="--mg-ok done|--mg-warn warning|--mg-danger error, destructive|--mg-info running, info"></div>
     </div>
@@ -895,7 +895,7 @@
   <div class="demo-comp" id="swatches">
     <h3 class="mg-text-heading">Swatches</h3>
     <p><code>.mg-swatches</code> picks one of the seven palette colours (a tag, a label, a calendar): a radio group of squares, the chosen one with an ink ring and a <code>✓</code>, so the choice never rests on colour alone. Name each swatch (<code>.mg-sr</code>). To map colours saved by an older UI onto the palette, <code>Magik.palette.nearest('#e5604f')</code> returns the closest name; <code>Magik.palette.names</code> lists all seven. Greys get the nearest hue too, unless you pass <code>{ neutral: true }</code>: then a colour with almost no chroma returns <code>'neutral'</code>, for a plain <code>.mg-tag</code>.</p>
-    <p>The <code>.mg-sr</code> name is read out but not shown: add the same name as <code>title</code> so a mouse user can see it too. Two swatches are not palette colours: <code>--neutral</code> is the grey of a tag or chip without a colour (what <code>nearest(hex, { neutral: true })</code> calls <code>'neutral'</code>), and <code>--none</code> is no colour at all, an empty box with a dashed edge. Put them before the seven.</p>
+    <p>The <code>.mg-sr</code> name is read out but not shown: add the same name as <code>title</code> so a mouse user can see it too. Two swatches are not palette colours: <code>--neutral</code> is the grey of a tag or chip without a colour (what <code>nearest(hex, { neutral: true })</code> calls <code>'neutral'</code>), and <code>--none</code> is no colour at all, an empty box with a dashed edge. Put them before the seven. To store a choice as a hex, as for the seven (their <code>--mg-c-*-fill</code>), the neutral one is <code>--mg-c-neutral-fill</code>, <code>#8a8f98</code> in every theme: <code>nearest('#8a8f98', { neutral: true })</code> gives <code>'neutral'</code> back. For <code>--none</code> store nothing.</p>
     <div class="demo-stage" data-demo-example>
       <div class="mg-swatches" role="radiogroup" aria-label="Tag colour">
         <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
@@ -911,12 +911,12 @@
     <div class="demo-stage" data-demo-example>
       <div class="mg-swatches" role="radiogroup" aria-label="Persona colour">
         <label class="mg-swatch mg-swatch--none" title="No colour"><input type="radio" name="demo-colour-2" value=""><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">No colour</span></label>
-        <label class="mg-swatch mg-swatch--neutral" title="Grey"><input type="radio" name="demo-colour-2" value="neutral" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Grey</span></label>
-        <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour-2" value="red"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
-        <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour-2" value="green"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
-        <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour-2" value="blue"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
+        <label class="mg-swatch mg-swatch--neutral" title="Grey"><input type="radio" name="demo-colour-2" value="#8a8f98" checked><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Grey</span></label>
+        <label class="mg-swatch mg-swatch--red" title="Red"><input type="radio" name="demo-colour-2" value="#e06479"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Red</span></label>
+        <label class="mg-swatch mg-swatch--green" title="Green"><input type="radio" name="demo-colour-2" value="#8db456"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Green</span></label>
+        <label class="mg-swatch mg-swatch--blue" title="Blue"><input type="radio" name="demo-colour-2" value="#599fd8"><span class="mg-swatch__box" aria-hidden="true"></span><span class="mg-sr">Blue</span></label>
       </div>
-      <span class="mg-tag">grey tag</span>
+      <span class="mg-tag" data-demo-stored>grey tag</span>
     </div>
   </div>
 </section>
@@ -1147,7 +1147,7 @@
   <div class="demo-comp" id="menu">
     <h3 class="mg-text-heading">Menu</h3>
     <p>A <code>details.mg-menu</code> opens without any script. Alternatively a button with <code>aria-controls</code> toggles a <code>[hidden]</code> list. The script adds one-open-at-a-time, outside click, Escape and arrow keys. The danger item is red with <code>×</code>. <code>.mg-menu__list--end</code> aligns the list to the right edge, <code>--up</code> opens it upward. A framework that manages its own popups can use <code>.mg-menu__list</code> and <code>.mg-menu__item</code> without the <code>.mg-menu</code> wrapper. As a listbox or combobox popup, <code>aria-selected="true"</code> (or <code>aria-checked="true"</code>) marks the chosen value with the accent <code>^</code> and <code>.is-active</code> the option the keyboard is on. <code>.mg-menu--split</code> puts groups on the left and the chosen group's options on the right (provider → model); <code>.mg-menu__label</code> heads a group and <code>.mg-menu__hint</code> is a quiet Sans suffix at the end of an item.</p>
-    <p>A split list sizes to its content, so it changes width when another group is chosen: <code>--mg-menu-split-w</code> on the list or the menu holds it still. Panes scroll past <code>--mg-menu-pane-max</code> (<code>min(360px, 60vh)</code>). A pane that mixes options with an action wraps the options in their own <code>role="listbox"</code> and leaves the pane without a role, as in the third example. Items close the menu when chosen, except inside <code>data-mg-keep-open</code> (here the provider pane, so you can switch provider and then pick a model). On open the script keeps the list inside the window and inside a clipping dialog body: it shifts it sideways, opens it upward when there is more room above, and caps its height (and its width on a narrow screen); <code>data-mg-place="off"</code> on the <code>.mg-menu</code> leaves placement to you. The last example sits at the right edge to show it.</p>
+    <p>A split list sizes to its content, so it changes width when another group is chosen: <code>--mg-menu-split-w</code> on the list or the menu holds it still. Panes scroll past <code>--mg-menu-pane-max</code> (<code>min(360px, 60vh)</code>). A pane that mixes options with an action wraps the options in their own <code>role="listbox"</code> and leaves the pane without a role, as in the third example. Items close the menu when chosen, except inside <code>data-mg-keep-open</code> (here the provider pane, so you can switch provider and then pick a model). On open the script keeps the list inside the window and inside a clipping dialog body: it shifts it sideways, opens it upward when there is more room above, and caps its height (and its width on a narrow screen), inside the box's scrollbars; <code>data-mg-place="off"</code> on the <code>.mg-menu</code> leaves placement to you. The last example sits at the right edge to show it. <code>data-mg-opened="up"</code> or <code>"down"</code> on the open list says which way it went. Once open, the list keeps its top-left corner, so a row under a resting pointer stays there when the pane beside it grows or shrinks: it grows downward (over its button if it opened upward) and is capped at the bottom of the visible box. Only a window resize places it afresh.</p>
     <div class="demo-stage" style="align-items:start;min-height:240px" data-demo-example>
       <details class="mg-menu">
         <summary class="mg-btn mg-btn--secondary mg-btn--sm">Actions<span class="mg-chevron" aria-hidden="true"></span></summary>
@@ -1849,7 +1849,8 @@ dist/magik.min.css  113 KB</pre>
       </article>
       <div class="mg-msg mg-msg--user"><span class="mg-msg__label">You · 14:05</span><div class="mg-msg__body mg-prose mg-prose--dense"><p>Good. Before the swap, check:</p><ul><li>row counts per year</li><li>file names with <code>ł</code></li></ul></div></div>
     </div>
-    <p>Keep the meta in one <code>__meta</code> element (time, model, duration joined with <code>·</code>) and put the most important part first: when the line is short it is cut from its end, and a meta split into several elements would lose whole pieces instead. Give it a <code>title</code> with the full text, so a mouse user can read what was cut. Anything else in the line, an <code>mg-status</code> for a failed answer for example, goes between the name and the meta: it keeps its width and only the meta gives way.</p>
+    <p>Keep the meta in one <code>__meta</code> element (time, model, duration joined with <code>·</code>) and put the most important part first: when the line is short it is cut from its end, and a meta split into several elements would lose whole pieces instead. Give it a <code>title</code> with the full text, so a mouse user can read what was cut. Anything else in the line, an <code>mg-status</code> for a failed answer for example, goes between the name and the meta: it keeps its width and only the meta gives way. The <code>title</code> shows only while the pointer is on the visible part of the meta: where revealed actions cover its tail the pointer is on the actions, so no title appears there, and on touch screens there is none. Keep what matters at the start of the meta.</p>
+    <p>A revealed Delete sits where a pointer may come to rest. <code>data-mg-confirm</code> makes it ask once: the first click arms it (<code>data-mg-armed</code>: “× Delete?”, filled, the same width) and goes nowhere; a second, separate click is the ordinary click your handler gets. Never counted: the second and third click of a double or triple click (someone selecting the meta), a click within 250&nbsp;ms of arming, a held Enter. It disarms after 4&nbsp;s, when the mouse or focus leaves it, on a press elsewhere and on Escape. The attribute’s value is announced when it arms. The script only sets and removes <code>data-mg-armed</code>, so in React render the button as usual with <code>data-mg-confirm</code> and put the delete in <code>onClick</code>: the arming click never reaches it. Try it on Delete below (the demo only shows a toast).</p>
     <div class="demo-stage demo-stage--col demo-stage--panel" style="max-width:460px;margin-top:16px" data-demo-example>
       <div class="mg-msg mg-msg--user">
         <header class="mg-msg__speaker">
@@ -1857,7 +1858,7 @@ dist/magik.min.css  113 KB</pre>
           <span class="mg-msg__meta">14:06</span>
           <div class="mg-msg__actions mg-msg__actions--reveal">
             <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
-            <button class="mg-btn mg-btn--danger mg-btn--xs" type="button"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
+            <button class="mg-btn mg-btn--danger mg-btn--xs" type="button" data-mg-confirm="Click again to delete the message"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
           </div>
         </header>
         <div class="mg-msg__body mg-prose mg-prose--dense"><p><span class="mg-mention mg-tag mg-tag--inline mg-tag--violet">@sójka-2</span> check the row counts; <span class="mg-mention mg-tag mg-tag--inline mg-tag--cyan">@puchacz</span> review the swap.</p></div>
@@ -1868,7 +1869,7 @@ dist/magik.min.css  113 KB</pre>
           <span class="mg-msg__meta" title="8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok">8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok</span>
           <div class="mg-msg__actions mg-msg__actions--reveal">
             <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Copy</button>
-            <button class="mg-btn mg-btn--ghost mg-btn--xs" type="button">Retry</button>
+            <button class="mg-btn mg-btn--danger mg-btn--xs" type="button" data-mg-confirm="Click again to delete the message"><span class="mg-btn__glyph" aria-hidden="true">×</span>Delete</button>
           </div>
         </header>
         <div class="mg-msg__body mg-prose mg-prose--dense"><p>The swap is safe once the counts match. <span class="mg-mention">@You</span>, the night export needs no change.</p></div>
@@ -2169,6 +2170,23 @@ dist/magik.min.css  113 KB</pre>
   themeColorReadout();
   window.addEventListener('load', themeColorReadout);
   doc.addEventListener('magik:theme', themeColorReadout);
+  /* confirmed Delete in the message example: the ordinary click arrives only on the second click */
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#msg [data-mg-confirm]');
+    if (b && window.Magik) Magik.toast('Deleted (demo only).', 'ok');
+  });
+  /* the second swatch row stores fills as hex; show what comes back */
+  doc.querySelectorAll('[data-demo-stored]').forEach(function (tag) {
+    var group = tag.previousElementSibling;
+    function show() {
+      var r = group.querySelector('input:checked'), hex = r ? r.value : '';
+      var name = hex && window.Magik && Magik.palette ? Magik.palette.nearest(hex, { neutral: true }) : null;
+      tag.className = 'mg-tag' + (name && name !== 'neutral' ? ' mg-tag--' + name : '');
+      tag.textContent = hex ? 'stored ' + hex + ' → ' + name : 'nothing stored';
+    }
+    group.addEventListener('change', show);
+    show();
+  });
   doc.querySelectorAll('[data-demo-nearest]').forEach(function (el) {
     if (window.Magik && Magik.palette) el.textContent = '#e5604f → ' + Magik.palette.nearest('#e5604f') + ' · #8a8f98 with { neutral: true } → ' + Magik.palette.nearest('#8a8f98', { neutral: true });
   });

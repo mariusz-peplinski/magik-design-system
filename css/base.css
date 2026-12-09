@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.2 */
+/* magik-design-system 0.3.3 */
 /* Magik Design System · base (opt-in)
    Applies only inside an element with class "mg" (usually <html class="mg"> or <body class="mg">).
    Everything is wrapped in :where(), so specificity is zero and any utility or component wins.

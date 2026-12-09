@@ -57,7 +57,8 @@ export interface MagikPaletteApi {
   /** The palette colour closest to a hex colour ('#e5604f', 'e5604f', '#e56'); null if not a hex colour.
    *  Greys land on the nearest hue. */
   nearest(hex: string): MagikPaletteName | null;
-  /** With `neutral`, a colour with OKLab chroma below 0.04 (or below the number given) returns 'neutral'. */
+  /** With `neutral`, a colour with OKLab chroma below 0.04 (or below the number given) returns 'neutral'.
+   *  Store --mg-c-neutral-fill (#8a8f98) for a neutral choice: it comes back as 'neutral'. */
   nearest(hex: string, options: MagikNearestOptions): MagikPaletteName | 'neutral' | null;
 }
 
@@ -70,7 +71,9 @@ export interface MagikMenuApi {
   /** Place an open .mg-menu's list again inside the window and any clipping ancestor (the script
    *  already does this on open, when the list changes size, on window resize and on scroll). Takes
    *  the menu, its button or its list; returns the list, or null when there is no menu. Menus with
-   *  --static or data-mg-place="off", and closed ones, are left as they are. */
+   *  --static or data-mg-place="off", and closed ones, are left as they are. An open list keeps its
+   *  top-left corner (its rows do not move under the pointer); data-mg-opened="up|down" on it says
+   *  which way it opened. */
   place(menu: MagikTarget): HTMLElement | null;
 }
 

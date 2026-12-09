@@ -26,7 +26,7 @@ Monochrome, dark-first UI with one accent (`#ff0066`), IBM Plex Sans + Mono, 3�
 
 - Primary button is inverse ink (`mg-btn--primary`), one per view. **Never fill a button with the accent.**
 - Accent means "current / look here": focus ring, current nav item, selected tab, the `^` mark. Aim for about one accent moment per view. **Accent is never a status.**
-- Status is glyph + word in a palette colour (`mg-status--run|done|error|warn|review|wait`). Danger is outlined red with `×`.
+- Status is glyph + word in a palette colour (`mg-status--run|done|error|warn|review|wait`). Danger is outlined red with `×`. A Delete that appears where a pointer rests (revealed message actions) takes `data-mg-confirm`: it acts on the second click; do not hand-write an armed state.
 - Depth is `mg-layer-0` → `mg-layer-1` → `mg-layer-2` and 1px lines. **No shadows, gradients, blur, glow.**
 - Corners: 3px controls, 4px panels. **No pills, no circles.**
 - Sans for words; Mono only for IDs, numbers, times, shortcuts, code and ASCII.

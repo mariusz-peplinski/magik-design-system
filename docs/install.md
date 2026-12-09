@@ -20,17 +20,17 @@ Copy `magik.css`, `css/`, `fonts/` (it holds `OFL.txt`, the font licence), `LICE
   <meta charset="utf-8">
   <!-- 1. a theme snippet of your own, if any (Follow the OS on the first visit, below) -->
   <!-- 2. the stylesheet: one of the three -->
-  <link rel="stylesheet" href="/magik-0.3.2/magik.css">
-  <!-- <link rel="stylesheet" href="/magik-0.3.2/dist/magik.css"> -->
-  <!-- <link rel="stylesheet" href="/magik-0.3.2/dist/magik.min.css"> -->
+  <link rel="stylesheet" href="/magik-0.3.3/magik.css">
+  <!-- <link rel="stylesheet" href="/magik-0.3.3/dist/magik.css"> -->
+  <!-- <link rel="stylesheet" href="/magik-0.3.3/dist/magik.min.css"> -->
   <!-- 3. the script, without defer: it restores the stored theme before the first paint -->
-  <script src="/magik-0.3.2/js/magik.js"></script>
+  <script src="/magik-0.3.3/js/magik.js"></script>
 </head>
 ```
 
 The order in `<head>`: a theme snippet first, then the stylesheet, then `magik.js`. A plain script after a stylesheet waits for it to download, so the snippet goes before it and sets `data-theme` at once. Anywhere in `<head>` it still runs before the first paint, unless it is `defer`, `async` or a module: those can run after the page has painted once.
 
-Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.3.2`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
+Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.3.3`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
 
 ### Preload the fonts of the first screen
 
@@ -43,16 +43,16 @@ Put the lines above the stylesheet. The `href` must be the URL the stylesheet as
 
 ```html
 <!-- static layout: the release folder as above -->
-<link rel="preload" href="/magik-0.3.2/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/magik-0.3.2/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/magik-0.3.2/dist/magik.min.css">
+<link rel="preload" href="/magik-0.3.3/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/magik-0.3.3/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/magik-0.3.3/dist/magik.min.css">
 ```
 
 ```html
 <!-- vendored layout: the files copied into the site's own assets (dist/ and fonts/ side by side) -->
-<link rel="preload" href="/assets/magik-0.3.2/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/magik-0.3.2/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/magik-0.3.2/dist/magik.min.css">
+<link rel="preload" href="/assets/magik-0.3.3/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/magik-0.3.3/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/magik-0.3.3/dist/magik.min.css">
 ```
 
 Preload no more than these two: every preload competes with the stylesheet. Mono, Medium and the rest load when the page first uses them. A bundled app (Vite) renames the files with a hash, so a static `<link>` cannot name them; an app has no hero to move, so skip the preload there. To check the lines, open the page with the console showing: the browser warns about a preload it did not use within a few seconds (a wrong `href` or a missing `crossorigin`).
@@ -62,10 +62,10 @@ Preload no more than these two: every preload competes with the stylesheet. Mono
 Install from GitHub, pinned to a release tag:
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.2
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.3
 ```
 
-npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.3.2` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
+npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.3.3` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
 
 ```ts
 // main.tsx
@@ -143,7 +143,7 @@ The CSS never reads `prefers-color-scheme`. To start from the OS setting and kee
         document.documentElement.setAttribute('data-theme', 'light');
     } catch (e) {}
   </script>
-  <script src="/magik-0.3.2/js/magik.js"></script>
+  <script src="/magik-0.3.3/js/magik.js"></script>
 </head>
 ```
 
@@ -202,10 +202,22 @@ A `.mg-menu` (button plus list) rendered by React and opened by `magik.js` works
 
 - **`hidden` on the list and `aria-expanded` on the button belong to the script.** Render them once, as constants (`hidden` on the list, `aria-expanded="false"` on the button), never from state: a re-render that writes them back closes the menu, or leaves a closed menu marked as open. To know whether it is open, read the button's `aria-expanded` (a `MutationObserver` on that attribute tells you when it changes); to open or close it from code, call `button.click()`.
 - **Placement is the script's.** It places the list when it opens it, and again when the list changes size (a pane switched inside a picker), on window resize and on scroll. After you change the list's content in a way that does not change its size, or when you open it yourself, call `Magik.menu.place(menuOrButtonOrList)`. A list opened by your own code without the script is not placed.
+- **An open list does not move its rows.** Once open, the list keeps its top-left corner where it was, relative to the button, so a row under a resting pointer stays under it (a picker that switches its group on `mouseenter` would otherwise select whatever slides in). A list that grows grows downward, over its own button if it opened upward, and is capped at the bottom of the visible box; one that had to scroll on open keeps that height. One opened on a tall group and then switched to a short one ends above its button with a gap. Only a window resize places it afresh. `data-mg-opened="up"` or `"down"` on the list says which way it opened, for your CSS or tests; the script sets it when it opens the list and removes it on close, so do not render it.
 
 Inside an open list, Tab and Shift+Tab move through everything focusable in it, items and controls of its own (an `mg-seg` effort switch above the items, a search field); the menu closes when focus leaves it. Arrow keys move between items from an item, and belong to the control when focus is on a radio group, a select or a text field.
 
 `--mg-menu-split-w` is the side-by-side width of a split list. Below 560px the panes stack and a popup list takes `min(320px, 100vw - 32px)`, whatever `--mg-menu-split-w` says; a static split list keeps it, but never grows past its container.
+
+### Confirm-once buttons in a framework
+
+`data-mg-confirm` on a button makes its first click arm it and only the second, separate click act (see the message example). `magik.js` stops the arming click in the capture phase on `document`, before React (or any listener of yours) sees it, and lets the confirming click through. So render the button as usual, put the action in `onClick`, and do not keep an "armed" state of your own: the script only writes `data-mg-armed`, which React does not own, and never touches the text, `className` or children. Style anything extra off `[data-mg-armed]`. The value of `data-mg-confirm` is what a screen reader hears when it arms ("Click again to delete the message"). A click from code (`button.click()`, a synthetic click in a component test) is not stopped: only a person's clicks and keys are asked twice. A `data-mg-hotkey` on the button arms it as well; pressed again, it acts.
+
+```tsx
+<button type="button" className="mg-btn mg-btn--danger mg-btn--xs"
+  data-mg-confirm="Click again to delete the message" onClick={() => onDelete(message.id)}>
+  <span className="mg-btn__glyph" aria-hidden="true">×</span>Delete
+</button>
+```
 
 ### Menus owned by a framework
 
@@ -263,7 +275,8 @@ Magik.dialog.open('#id', opener)       // dialogs and drawers; focus returns to 
 Magik.dialog.close('#id', value)       // closes even while data-mg-busy is set
 Magik.palette.names                    // ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet']
 Magik.palette.nearest('#e5604f')       // 'red': the closest palette colour, null if not a hex colour
-Magik.palette.nearest('#8a8f98', { neutral: true })  // 'neutral' for a grey (chroma under 0.04; or { neutral: 0.06 })
+Magik.palette.nearest('#8a8f98', { neutral: true })  // 'neutral' for a grey (chroma under 0.04; or { neutral: 0.06 });
+                                       // #8a8f98 is --mg-c-neutral-fill, the value to store for a neutral choice
 Magik.menu.place('#picker')            // place an open .mg-menu's list again (menu, button or list); returns the list
 Magik.ascii.animate('#sea', (t) => frame(t), { fps: 8 })  // your own ASCII piece on Magik's clock: { stop(), stats() }
 ```
@@ -282,6 +295,8 @@ Magik.ascii.animate('#sea', (t) => frame(t), { fps: 8 })  // your own ASCII piec
 | `data-mg-copy="#id\|text"` | copy to clipboard |
 | `data-mg-keep-open` | on a `.mg-menu`, or a part of its list: clicking an item there does not close the menu (pickers) |
 | `data-mg-place="off"` | on a `.mg-menu`: the script does not shift, flip or cap the open list to keep it inside the window or dialog |
+| `data-mg-opened="up\|down"` | set by the script on an open menu list: the side it opened on (read only) |
+| `data-mg-confirm="announcement"` | a button that acts on its second, separate click; `data-mg-armed` while it waits (4 s) |
 | `data-mg-step="-1\|1"` | on a button in `.mg-stepper`: step its number input (respects `min`, `max`, `step`), then fire `input` and `change` |
 | `data-mg-indicator="off"` | disable the sliding indicator on a tab list / segmented control / sidebar |
 | `data-mg-ascii="field\|plate\|trace"` | ASCII renderers (`data-mg-cells`, `data-mg-fps`, `data-mg-speed`, `data-mg-seed`, `data-mg-rows`, `data-mg-live`) |

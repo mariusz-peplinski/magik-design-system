@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.2 */
+/* magik-design-system 0.3.3 */
 /* Magik Design System · tokens
    Custom properties only. Nothing here styles an element.
 
@@ -142,6 +142,9 @@
   --mg-c-cyan-fill: #6cc7d7;
   --mg-c-blue-fill: #599fd8;
   --mg-c-violet-fill: #d387c2;
+  /* not a palette colour: the grey to store for "no hue" (a plain tag, the neutral swatch); the
+     same lightness as the fills, OKLab chroma 0.015, so nearest(it, { neutral: true }) is 'neutral' */
+  --mg-c-neutral-fill: #8a8f98;
   --mg-on-fill: #0a0a0a;      /* text on any --mg-c-*-fill */
   --mg-c-red-soft: color-mix(in oklab, var(--mg-c-red-fill) 16%, transparent);
   --mg-c-orange-soft: color-mix(in oklab, var(--mg-c-orange-fill) 16%, transparent);
