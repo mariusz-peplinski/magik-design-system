@@ -50,6 +50,20 @@ A site's first screen may carry one statement larger than display: `.mg-text-her
 <h1 class="mg-text-hero">Każdy ślad</h1>
 ```
 
+### Ornament face
+
+`.mg-text-ornament` sets a heading in Old English Gothic Pixel PL (`--mg-font-ornament`), a pixel blackletter with Polish letters. It is the one very decorative voice in the system: a masthead, a chapter opening, a 404, the name on a poster. Use it for one heading per page, a few short words, on sites and documents only; never for interface, labels, buttons or running text, and never in capitals only, which blackletter makes unreadable.
+
+One font pixel is 1/20 em, so the face is sharp only at multiples of 20px. The three sizes are fixed, not fluid: `.mg-text-ornament--sm` 40px, the default 60px, `.mg-text-ornament--lg` 80px (`--mg-text-ornament-sm`, `--mg-text-ornament`, `--mg-text-ornament-lg`); below 640px each drops one step. Do not add tracking, weight or italic. Operating-system scaling of 125% or 150% softens the pixel edges, and CSS cannot prevent that.
+
+The font has all of printable ASCII, the Polish letters, the en and em dash, the ellipsis, curly and Polish quotes (`„ ”`) and guillemets. It has no other accents and no symbols such as `€ § © ×`: a missing character falls back to Plex Sans inside the word. The file is fetched only on pages that use the class.
+
+```html
+<h1 class="mg-text-ornament mg-text-ornament--lg">Księga śladów</h1>
+<h2 class="mg-text-ornament">Zażółć gęślą jaźń</h2>
+<h3 class="mg-text-ornament mg-text-ornament--sm">Rozdział 4: „Żadnych cieni”</h3>
+```
+
 ### Reading mode
 
 `.mg-reading` on the root (`<html class="mg mg-reading">`) or on one section turns running text into body 16/27 and gives `.mg-prose` the wider reading measure (`--mg-measure-reading`, 760px instead of 680px). Use it for sites and documents; components keep their own sizes.
@@ -450,6 +464,8 @@ Primary is inverse ink, never accent-filled; one per view. Secondary is outlined
 
 Wrap a native `select.mg-input` in `.mg-select` for the CSS chevron. `.mg-input--textarea` on a textarea.
 
+`.mg-input--sample` is a field whose text is the thing on show, in a face and at a size of its own: a type tester, a preview of a heading. Set `--mg-sample-font` (the ornament face by default), `--mg-sample-size` (40px) and `--mg-sample-leading` (1.3) on it or on an ancestor, and change the size by changing the property.
+
 ```html
 <div class="mg-field">
   <label class="mg-label" for="sel-agent">Executor</label>
@@ -473,6 +489,13 @@ Wrap a native `select.mg-input` in `.mg-select` for the CSS chevron. `.mg-input-
 <div class="mg-field">
   <label class="mg-label" for="ta-note">Note</label>
   <textarea class="mg-input mg-input--textarea" id="ta-note" placeholder="What should the next person know?"></textarea>
+</div>
+```
+
+```html
+<div class="mg-field">
+  <label class="mg-label" for="ta-sample">Try the ornament face</label>
+  <textarea class="mg-input mg-input--textarea mg-input--sample" id="ta-sample" spellcheck="false">Pchnąć w tę łódź jeża lub ośm skrzyń fig.</textarea>
 </div>
 ```
 
@@ -560,6 +583,16 @@ A rectangular track with a square knob. The checkbox form works with CSS alone; 
 <span class="mg-stepper mg-stepper--sm" role="group" aria-label="Timeout"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Shorter timeout">−</button><input class="mg-stepper__value" type="number" value="30" min="5" max="300" step="5" aria-label="Timeout in seconds"><span class="mg-stepper__unit" aria-hidden="true">s</span><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="Longer timeout">+</button></span>
 <span class="mg-chip mg-chip--sm mg-chip--green"><span class="mg-chip__tag" aria-hidden="true"></span><span class="mg-chip__label">Agents</span><span class="mg-stepper mg-stepper--xs" role="group" aria-label="Agents"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer agents">−</button><span class="mg-stepper__unit" aria-hidden="true">×</span><input class="mg-stepper__value" type="number" value="2" min="1" max="8" aria-label="Agents (times)"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More agents">+</button></span></span>
 <span class="mg-chip mg-chip--sm mg-chip--violet"><span class="mg-chip__tag" aria-hidden="true"></span><span class="mg-chip__label">Reviewers</span><span class="mg-stepper mg-stepper--xs mg-stepper--narrow" role="group" aria-label="Reviewers"><button class="mg-stepper__btn" type="button" data-mg-step="-1" aria-label="Fewer reviewers">−</button><span class="mg-stepper__unit" aria-hidden="true">×</span><input class="mg-stepper__value" type="number" value="2" min="1" max="9" aria-label="Reviewers (times)"><button class="mg-stepper__btn" type="button" data-mg-step="1" aria-label="More reviewers">+</button></span></span>
+```
+
+### Range
+
+`input.mg-range` is a native slider for a value picked by feel: a size, a zoom, a volume. A 1px track and an ink thumb, with no fill and no accent. When the number matters, put a mono readout or a `.mg-stepper` next to it and keep the two in step from your code; give the slider an `aria-label` or a `label`.
+
+```html
+<input class="mg-range" type="range" min="20" max="120" step="20" value="60" aria-label="Sample size" style="max-width:280px">
+<span class="mg-mono">60 px</span>
+<input class="mg-range" type="range" min="0" max="100" value="30" aria-label="Volume (locked)" style="max-width:160px" disabled>
 ```
 
 ### Swatches
@@ -1030,6 +1063,16 @@ Column alignment from Markdown (`|--:|`, `|:-:|`), written by the renderer as `a
   <div><dt>Tables</dt><dd>faktury, klienci, żądania, płatności, zwroty</dd></div>
   <div><dt>Time</dt><dd class="mg-mono">00:12:47</dd></div>
 </dl>
+```
+
+### Glyph grid
+
+`.mg-glyphs` shows the characters of a font, one per cell: `.mg-glyphs__glyph` and a mono `.mg-glyphs__code` under it (the code point, a name, a key). Set `--mg-glyphs-font` (mono by default), `--mg-glyphs-size` (40px) and `--mg-glyphs-cell`, the least cell width (96px). Cells share 1px lines and an unfinished last row leaves no filler.
+
+```html
+<ul class="mg-glyphs" style="--mg-glyphs-font:var(--mg-font-ornament);--mg-glyphs-size:60px">
+  <li><span class="mg-glyphs__glyph">ą</span><span class="mg-glyphs__code">U+0105</span></li><li><span class="mg-glyphs__glyph">ć</span><span class="mg-glyphs__code">U+0107</span></li><li><span class="mg-glyphs__glyph">ę</span><span class="mg-glyphs__code">U+0119</span></li><li><span class="mg-glyphs__glyph">ł</span><span class="mg-glyphs__code">U+0142</span></li><li><span class="mg-glyphs__glyph">ń</span><span class="mg-glyphs__code">U+0144</span></li><li><span class="mg-glyphs__glyph">ó</span><span class="mg-glyphs__code">U+00F3</span></li><li><span class="mg-glyphs__glyph">ś</span><span class="mg-glyphs__code">U+015B</span></li><li><span class="mg-glyphs__glyph">ź</span><span class="mg-glyphs__code">U+017A</span></li><li><span class="mg-glyphs__glyph">ż</span><span class="mg-glyphs__code">U+017C</span></li><li><span class="mg-glyphs__glyph">„</span><span class="mg-glyphs__code">U+201E</span></li><li><span class="mg-glyphs__glyph">—</span><span class="mg-glyphs__code">U+2014</span></li><li><span class="mg-glyphs__glyph">…</span><span class="mg-glyphs__code">U+2026</span></li>
+</ul>
 ```
 
 ### Run log

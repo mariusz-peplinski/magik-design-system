@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small 
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.3
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.5
 ```
 
 ```ts
@@ -83,4 +83,4 @@ Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/
 | [tokens/tokens.json](tokens/tokens.json) | tokens for tooling |
 | [archive/specimens](archive/specimens) | the seven variants this was chosen from |
 
-MIT. IBM Plex is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
+MIT. IBM Plex is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)), and so is the ornament face, [Old English Gothic Pixel PL](https://github.com/mariusz-peplinski/old-english-gothic-pixel-pl) ([fonts/OFL-OldEnglishGothicPixelPL.txt](fonts/OFL-OldEnglishGothicPixelPL.txt)).

@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.3 */
+/* magik-design-system 0.3.5 */
 /* Magik Design System · components
    Every selector starts from an .mg-* class or a data-mg-* attribute; nothing styles bare elements.
    Components set their own font, colour and box model, so they work with or without base.css
@@ -80,6 +80,27 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   letter-spacing: var(--mg-tracking-display);
   color: var(--mg-ink);
   text-wrap: balance;
+}
+/* The ornament: a pixel blackletter for one decorative heading on a site or a document (a masthead,
+   a chapter opening, a 404), never for interface or running text. The sizes are fixed multiples of
+   20px because one font pixel is 1/20 em; anything between them blurs. No tracking, one weight, no
+   italic. Below 640px every size drops one step. The font covers ASCII, the Polish letters,
+   dashes, the ellipsis and Polish quotes (see fonts/fonts.css), and no other language. */
+.mg-text-ornament {
+  --mg-ornament-size: var(--mg-text-ornament);
+  font: var(--mg-weight-regular) var(--mg-ornament-size) / var(--mg-leading-ornament) var(--mg-font-ornament);
+  font-synthesis: none;
+  font-kerning: none;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mg-ink);
+  text-wrap: balance;
+}
+.mg-text-ornament--sm { --mg-ornament-size: var(--mg-text-ornament-sm); }
+.mg-text-ornament--lg { --mg-ornament-size: var(--mg-text-ornament-lg); }
+@media (max-width: 640px) {
+  .mg-text-ornament { --mg-ornament-size: var(--mg-text-ornament-sm); }
+  .mg-text-ornament--lg { --mg-ornament-size: var(--mg-text-ornament); }
 }
 .mg-text-title {
   font: var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans);
@@ -822,6 +843,19 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   resize: vertical;
 }
 .mg-input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+/* Sample field: a textarea (or an input) whose text is the thing being shown, in a face and at a
+   size of its own: a type tester, a preview of a heading. Set the face and the size on it or on an
+   ancestor: --mg-sample-font (default the ornament face), --mg-sample-size (default 40px),
+   --mg-sample-leading (default 1.3). Label it: the big text is content, not a label. */
+.mg-input--sample {
+  height: auto;
+  min-height: calc(var(--mg-sample-size, 40px) * var(--mg-sample-leading, 1.3) + 2 * var(--mg-space-4) + 2px);
+  padding: var(--mg-space-4);
+  font: var(--mg-weight-regular) var(--mg-sample-size, 40px) / var(--mg-sample-leading, 1.3) var(--mg-sample-font, var(--mg-font-ornament));
+  font-synthesis: none;
+  letter-spacing: 0;
+  resize: vertical;
+}
 /* Mono field (an input or a textarea): commands, paths, IDs, JSON. The mono size, not the Sans one */
 .mg-input--mono {
   font-family: var(--mg-font-mono);
@@ -1191,6 +1225,28 @@ a.mg-chip:hover,
 .mg-chip__remove.is-hover { background: var(--mg-hover); color: var(--mg-ink); }
 .mg-chip__remove:focus-visible { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 0; }
 .mg-chip__remove:disabled { color: var(--mg-mute); background: none; cursor: not-allowed; }
+
+/* Range: a native slider for a value picked by feel (a size, a zoom, a volume), not an exact number.
+   <input class="mg-range" type="range" min="20" max="120" step="20" aria-label="Size">
+   A 1px track and an ink thumb, no fill and no accent. Pair it with a mono readout or a stepper
+   when the number matters. */
+.mg-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 80px;
+  height: var(--mg-control-sm);
+  margin: 0;
+  background: transparent;
+  color-scheme: var(--mg-scheme);
+  cursor: pointer;
+}
+.mg-range::-webkit-slider-runnable-track { height: var(--mg-line-w); background: var(--mg-line-strong); }
+.mg-range::-moz-range-track { height: var(--mg-line-w); background: var(--mg-line-strong); }
+.mg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 18px; margin-top: -9px; border: 0; border-radius: var(--mg-radius-mark); background: var(--mg-ink); }
+.mg-range::-moz-range-thumb { width: 8px; height: 18px; border: 0; border-radius: var(--mg-radius-mark); background: var(--mg-ink); }
+.mg-range:focus-visible { outline: var(--mg-focus-w) solid var(--mg-focus); outline-offset: 2px; border-radius: var(--mg-radius-control); }
+.mg-range:disabled { cursor: not-allowed; opacity: 0.45; }
 
 /* Stepper: − value +. Put data-mg-step="-1" / "1" on the buttons and js/magik.js steps the number
    input (stepUp/stepDown, then input and change events), or handle the clicks yourself.
@@ -2230,6 +2286,41 @@ button.mg-sidebar__link {
 .mg-table--reading.mg-table--wrap tbody th.mg-table__mono { font-size: var(--mg-text-ui); line-height: var(--mg-leading-body); }
 .mg-table--reading .mg-table__meta,
 .mg-table--reading .mg-table__sub { font-size: var(--mg-text-ui); line-height: var(--mg-leading-ui); }
+
+/* Glyph grid: the characters of a font, one per cell, each with a mono caption (the code point,
+   the name, the key).
+   <ul class="mg-glyphs"><li><span class="mg-glyphs__glyph">ą</span><span class="mg-glyphs__code">U+0105</span></li></ul>
+   --mg-glyphs-font (default mono), --mg-glyphs-size (default 40px), --mg-glyphs-cell (the least
+   cell width, default 96px). Cells share 1px lines; an unfinished last row leaves no filler. */
+.mg-glyphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--mg-glyphs-cell, 96px), 1fr));
+  gap: var(--mg-line-w);
+  margin: 0;
+  padding: var(--mg-line-w);
+  list-style: none;
+}
+.mg-glyphs > * {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--mg-space-1);
+  margin: 0;
+  padding: var(--mg-space-4) var(--mg-space-1) var(--mg-space-3);
+  outline: var(--mg-line-w) solid var(--mg-line);
+  background: var(--mg-bg);
+}
+.mg-glyphs__glyph {
+  color: var(--mg-ink);
+  font: var(--mg-weight-regular) var(--mg-glyphs-size, 40px) / 1.5 var(--mg-glyphs-font, var(--mg-font-mono));
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.mg-glyphs__code {
+  color: var(--mg-mute);
+  font: var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-mono);
+  letter-spacing: 0;
+}
 
 /* Key–value list with dotted leaders: <dl class="mg-kv"><div><dt>Key</dt><dd>Value</dd></div></dl> */
 .mg-kv {

@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.3 */
+/* magik-design-system 0.3.5 */
 /* Magik Design System · tokens
    Custom properties only. Nothing here styles an element.
 
@@ -18,6 +18,8 @@
   /* type: IBM Plex Sans for everything, IBM Plex Mono only for measuring */
   --mg-font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mg-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  /* ornament: a pixel blackletter for one decorative heading on a site, see .mg-text-ornament */
+  --mg-font-ornament: "Old English Gothic Pixel PL", "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mg-weight-light: 300;
   --mg-weight-regular: 400;
   --mg-weight-medium: 500;
@@ -27,6 +29,10 @@
   --mg-text-hero: clamp(66px, 6.9vw + 33px, 132px);    /* 1.5 x display: a site's one statement, weight 300 */
   --mg-leading-display: 0.98;
   --mg-tracking-display: -0.042em;
+  --mg-text-ornament-sm: 40px;                         /* ornament sizes are whole multiples of 20px: */
+  --mg-text-ornament: 60px;                            /* one font pixel is 1/20 em, so 2, 3 and 4 px */
+  --mg-text-ornament-lg: 80px;
+  --mg-leading-ornament: 1.35;                         /* 27 font pixels: Ż clears a g on the line above */
   --mg-text-title: 36px;                               /* article h2, weight 400 */
   --mg-leading-title: 40px;
   --mg-tracking-title: -0.03em;

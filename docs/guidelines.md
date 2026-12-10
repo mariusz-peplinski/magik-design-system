@@ -25,7 +25,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 - No shadows, gradients, blur, glow or translucency (the dialog scrim is the single exception).
 
 ### Type
-- **IBM Plex Sans speaks, IBM Plex Mono measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans.
+- **IBM Plex Sans speaks, IBM Plex Mono measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans. The only other bundled face is the ornament (see Adjustable): one decorative heading on a site, nothing else.
 - Use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
 - Tabular numerals wherever numbers align in a column.
 
@@ -71,6 +71,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 | ASCII ramp | `` .:-=+*#%@`` | any ramp from covered glyphs | Keep one ramp per product. |
 | Extended palette | Baba (warm) | fixed set, but you choose which 2–4 colours a product uses | Fewer is better. |
 | Display face | IBM Plex Sans | a serif display face for long-form editorial sites | Only for headings and pull quotes; UI stays Plex Sans. Ask first if unsure. |
+| Ornament face | none | `.mg-text-ornament` (Old English Gothic Pixel PL, bundled) for one heading per page | Sites and documents only: a masthead, a chapter opening, a 404. A few short words in mixed case, at 40, 60 or 80px and nothing in between; no tracking, bold or italic. Never interface, labels, buttons or running text. The font has ASCII, Polish letters, dashes, the ellipsis and Polish quotes; no other language. |
 | Layout | — | free | Grids, asymmetry, split panes, long documents: all fine while Fixed rules hold. |
 | New components | — | free | Build from tokens and existing parts; follow the naming in [components.md](components.md). |
 
@@ -81,6 +82,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 - Pills, fully round avatars-as-decoration, radius above 4px.
 - Bento grids, icon-title-blurb feature cards, stat-banner rows, logo strips, pill badges above headings.
 - Mono for prose, labels or buttons "because it looks technical".
+- The ornament face anywhere but one heading: in app chrome, in body text, in several headings of one page, at sizes off its 20px grid, or in capitals only.
 - Emoji or icon fonts as decoration. Glyphs come from the Mono font or are drawn in CSS.
 - More than one primary button per view; more than one accent-coloured element competing for attention.
 - Colour as the only carrier of meaning.
@@ -97,6 +99,6 @@ When a product should feel less like the reference and more like itself, move al
 3. **ASCII role**: none but the marks, measured micro-texture, or a full living field.
 4. **Layout and rhythm**: where the layers sit, how asymmetric the page is, how long the lines are.
 5. **Which extended colours appear**, and how rarely.
-6. **Display voice**: larger and lighter headings, or (editorial sites only) a serif display face.
+6. **Display voice**: larger and lighter headings, (editorial sites only) a serif display face, or one heading in the pixel blackletter ornament face.
 
 If a change is not on this list and not in the Adjustable table, it is a change to the system: propose it in the design-system repo instead of patching it into one product.
