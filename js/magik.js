@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.5 */
+/* magik-design-system 0.4.0 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
@@ -21,6 +21,7 @@
    data-mg-toast="message" (+ data-mg-toast-tone)  data-mg-copy="#id|text"  data-mg-select (table)
    data-mg-indicator="off"  data-mg-ascii="field|plate|trace"  data-mg-target  data-mg-live
    data-mg-bar="0..100|indeterminate"  data-mg-cells  data-mg-spark="1,2,3"  data-mg-blockchart
+   data-mg-plan  data-mg-colors (bars)  data-mg-spinner="sand|braille|line|arrows|letters|eq|dots"
    data-mg-reg  data-mg-frames  data-mg-interval  data-mg-paused  data-mg-backdrop="static"
    data-mg-step="-1|1" (stepper buttons)  data-mg-autofocus (focused when its dialog opens)
    data-mg-busy (on a dialog or drawer: Escape, backdrop, data-mg-close and submit do not close it)
@@ -1166,13 +1167,33 @@
   }
 
   /* ---------------------------------------------------------------- ASCII */
-  /* Only glyphs that IBM Plex Mono contains. Three tones come from CSS classes bound to tokens
+  /* Only glyphs that Source Code Pro (or Magik Glyphs, for braille and ▪▫) contains. Three tones come from CSS classes bound to tokens
      (.mg-ascii__far / __mid / __near), so a theme change recolours everything with no redraw. */
   var RAMP = ' .:-=+*#%@';
   var BLOCKS = '▁▂▃▄▅▆▇█';
   var EIGHTHS = ' ▁▂▃▄▅▆▇█';
-  var SPIN = '▖▘▝▗';
-  var INDET = '▒▓█▓▒';
+  var SQ = '▪', SQ_OPEN = '▫';
+  var INDET = 3;
+  /* Spinner presets. Frames are strings of equal length, so a multi-cell spinner does not shift
+     the text after it. Every preset stays at or under 12 fps. Sand fill is the default. */
+  function eqFrames() {
+    var out = [], E = ' ▁▂▃▄▅▆▇█';
+    for (var t = 0; t < 12; t++) {
+      var f = '';
+      for (var k = 0; k < 3; k++) f += E.charAt(Math.max(1, Math.round((Math.sin(2 * Math.PI * t / 12 - k * 0.9) + 1) / 2 * 8)));
+      out.push(f);
+    }
+    return out;
+  }
+  var SPINNERS = {
+    sand: { ms: 84, start: 17, frames: Array.from('⠁⠂⠄⡀⡈⡐⡠⣀⣁⣂⣄⣌⣔⣤⣥⣦⣮⣶⣷⣿⡿⠿⢟⠟⡛⠛⠫⢋⠋⠍⡉⠉⠑⠡⢁') },
+    braille: { ms: 84, frames: Array.from('⣾⣽⣻⢿⡿⣟⣯⣷') },
+    line: { ms: 130, frames: Array.from('|/-\\') },
+    arrows: { ms: 100, frames: Array.from('←↖↑↗→↘↓↙') },
+    letters: { ms: 100, frames: Array.from('dqpb') },
+    eq: { ms: 110, frames: eqFrames() },
+    dots: { ms: 300, frames: ['·  ', '·· ', '···', '   '] }
+  };
   var TONES = ['mg-ascii__far', 'mg-ascii__mid', 'mg-ascii__near'];
 
   function artOf(el) {
@@ -1508,16 +1529,16 @@
   }
 
   /* ---------------------------------------------------------------- character bars, sparks, charts */
-  /* █ full cells, ▓ ▒ for the fraction, ░ for the rest */
-  function barChars(v, n) {
-    var x = clamp(v, 0, 1) * n, full = Math.floor(x + 1e-9), fr = x - full, f = rep('█', full), e = '';
-    if (full < n) {
-      if (fr >= 0.66) f += '▓';
-      else if (fr >= 0.33) f += '▒';
-      else e += '░';
-      e += rep('░', n - full - 1);
-    }
-    return [f, e];
+  /* Square cells: ▪ done in the bar colour, ▫ planned in the bar colour, ▫ empty in the line tone.
+     data-mg-bar="64" (one value), "4,78,18" (segments, coloured by data-mg-colors="cyan,ink,violet"),
+     or "indeterminate"; data-mg-plan="10" adds planned cells after the value. Whole cells only:
+     a value above 0 shows at least one cell, and a value under 100 never fills the last one. */
+  var BAR_COLORS = { red: 1, orange: 1, yellow: 1, green: 1, cyan: 1, blue: 1, violet: 1, ink: 1, mute: 1 };
+  function barCells(v, n) {
+    var c = Math.round(clamp(v, 0, 100) / 100 * n);
+    if (v > 0 && c === 0) c = 1;
+    if (v < 100 && c === n) c = n - 1;
+    return c;
   }
   var barState = new WeakMap();
   function drawBar(el) {
@@ -1526,12 +1547,12 @@
     var v = (el.getAttribute('data-mg-bar') || '').trim();
     var n = Math.max(1, Math.round(num(el, 'data-mg-cells', 24))), markup;
     if (v === 'indeterminate') {
-      var W = INDET.length;
+      var W = INDET;
       if (st.frame < 0) st.frame = Math.floor((n - W) / 2) + W - 1;
       var pos = st.frame % (n + W) - (W - 1);
       var s = Math.max(0, pos), end = Math.min(n, pos + W);
-      markup = line('mg-bar__empty', rep('░', s)) + line('mg-bar__fill', INDET.substring(s - pos, end - pos)) +
-        line('mg-bar__empty', rep('░', n - end));
+      markup = line('mg-bar__empty', rep(SQ_OPEN, s)) + line('mg-bar__fill', rep(SQ, end - s)) +
+        line('mg-bar__empty', rep(SQ_OPEN, n - end));
       if (!st.live) {
         st.live = Live.add(el, 100, function () {
           if (el.getAttribute('data-mg-bar') !== 'indeterminate') return;
@@ -1540,8 +1561,28 @@
         });
       }
     } else {
-      var p = barChars((parseFloat(v) || 0) / 100, n);
-      markup = line('mg-bar__fill', p[0]) + line('mg-bar__empty', p[1]);
+      var parts = v.split(',').map(parseFloat).map(function (x) { return isFinite(x) ? Math.max(0, x) : 0; });
+      var colors = (el.getAttribute('data-mg-colors') || '').split(',').map(function (c) { return c.trim(); });
+      var total = parts.reduce(function (a, b) { return a + b; }, 0), used = 0, acc = 0;
+      markup = '';
+      if (parts.length > 1) {
+        /* segments: cumulative rounding, so the cells add up to the rounded total */
+        var all = barCells(total, n);
+        parts.forEach(function (x, i) {
+          acc += x;
+          var to = i === parts.length - 1 ? all : Math.min(all, Math.round(clamp(acc, 0, 100) / 100 * n));
+          if (x > 0 && to <= used && used < all) to = used + 1;
+          var k = Math.max(0, to - used), c = BAR_COLORS[colors[i]] ? ' mg-bar__fill--' + colors[i] : '';
+          if (k) markup += line('mg-bar__fill' + c, rep(SQ, k));
+          used += k;
+        });
+      } else {
+        used = barCells(total, n);
+        markup = line('mg-bar__fill', rep(SQ, used));
+      }
+      var plan = Math.min(n - used, Math.round(clamp(num(el, 'data-mg-plan', 0), 0, 100) / 100 * n));
+      if (plan > 0) markup += line('mg-bar__plan', rep(SQ_OPEN, plan));
+      markup += line('mg-bar__empty', rep(SQ_OPEN, n - used - Math.max(0, plan)));
     }
     if (markup !== st.markup) { el.innerHTML = markup; st.markup = markup; }
   }
@@ -1574,20 +1615,35 @@
   }
 
   /* ---------------------------------------------------------------- spinner, registration marks */
-  /* .mg-spinner ticks through data-mg-frames (default ▖▘▝▗) every data-mg-interval ms (default 120).
+  /* .mg-spinner plays a preset, data-mg-spinner="sand" (default) | braille | line | arrows | letters |
+     eq | dots, or its own data-mg-frames (one character per frame); data-mg-interval overrides the
+     preset's speed (ms per frame; below 84, the ≤ 12 fps floor, it is raised to 84). Magik.spinner.define(name, { frames, ms })
+     adds a preset whose frames may be several characters wide. The text in the markup is the first
+     frame (a frame of the preset, or anything else: it is then shown until the first tick); an empty
+     spinner starts on the preset's fullest frame (⣶ for sand), so it is a mark under reduced motion.
      It edits its own text node, so a framework that rendered the first frame keeps its node.
      Stops inside [data-mg-paused] and when the element loses the class. */
   function initSpinner(el) {
-    var frames = Array.from(el.getAttribute('data-mg-frames') || SPIN);
-    if (!el.firstChild) el.appendChild(doc.createTextNode(frames[0]));
-    var i = Math.max(0, frames.indexOf(el.textContent.trim()));
-    Live.add(el, num(el, 'data-mg-interval', 120), function () {
+    var preset = SPINNERS[el.getAttribute('data-mg-spinner') || 'sand'] || SPINNERS.sand;
+    var own = el.getAttribute('data-mg-frames');
+    var frames = own ? Array.from(own) : preset.frames;
+    var cells = Array.from(frames[0]).length;
+    if (cells > 1) el.style.width = (cells + 0.2) + 'ch';
+    if (!el.firstChild) el.appendChild(doc.createTextNode(frames[own ? 0 : preset.start || 0]));
+    var i = frames.indexOf(el.textContent);
+    if (i < 0) i = Math.max(0, frames.indexOf(el.textContent.trim()));
+    Live.add(el, Math.max(84, num(el, 'data-mg-interval', own ? 120 : preset.ms)), function () {
       if (!el.classList.contains('mg-spinner') || el.closest('[data-mg-paused]')) return;
       i = (i + 1) % frames.length;
       var t = el.firstChild;
       if (t && t.nodeType === 3 && !t.nextSibling) t.data = frames[i];
       else el.textContent = frames[i];
     });
+  }
+  function defineSpinner(name, o) {
+    var frames = (o && o.frames || []).map(String);
+    if (!name || !frames.length) return;
+    SPINNERS[name] = { ms: Math.max(84, +(o.ms || 120)), frames: frames };
   }
   function initReg(el) {
     if (el.querySelector(':scope > .mg-reg__marks')) return;
@@ -1822,7 +1878,7 @@
     recs.forEach(function (r) {
       var el = r.target, a = r.attributeName;
       if (el === html && (a === 'data-theme' || a === 'data-mg-temp')) { themeChanged = true; return; }
-      if (a === 'data-mg-bar' && seen.bar && seen.bar.has(el)) safe('bar', function () { drawBar(el); });
+      if ((a === 'data-mg-bar' || a === 'data-mg-plan' || a === 'data-mg-colors') && seen.bar && seen.bar.has(el)) safe('bar', function () { drawBar(el); });
       else if (a === 'data-mg-spark' && seen.spark && seen.spark.has(el)) safe('spark', function () { drawSpark(el); });
       else if ((a === 'data-mg-blockchart' || a === 'data-mg-max') && seen.chart && seen.chart.has(el)) safe('chart', function () { drawBlockchart(el); });
     });
@@ -1833,7 +1889,7 @@
     }
   }).observe(html, {
     subtree: true, attributes: true,
-    attributeFilter: ['data-theme', 'data-mg-temp', 'data-mg-bar', 'data-mg-spark', 'data-mg-blockchart', 'data-mg-max']
+    attributeFilter: ['data-theme', 'data-mg-temp', 'data-mg-bar', 'data-mg-plan', 'data-mg-colors', 'data-mg-spark', 'data-mg-blockchart', 'data-mg-max']
   });
 
   /* ---------------------------------------------------------------- palette */
@@ -1939,7 +1995,7 @@
   }
 
   var api = {
-    version: '0.3.5',
+    version: '0.4.0',
     init: init,
     refresh: refresh,
     toast: toast,
@@ -1950,6 +2006,11 @@
     },
     palette: { names: PALETTE_NAMES, nearest: nearest },
     ascii: { animate: animateAscii },
+    spinner: {
+      define: defineSpinner,
+      names: function () { return Object.keys(SPINNERS); },
+      frames: function (name) { var p = SPINNERS[name]; return p ? p.frames.slice() : null; }
+    },
     menu: {
       /* place an open menu's list again (inside the window and any clipping ancestor) */
       place: function (ref) {

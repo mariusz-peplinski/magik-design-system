@@ -111,6 +111,23 @@ export interface MagikAsciiApi {
   animate(el: MagikTarget, frame: (t: number) => MagikAsciiFrame, options?: MagikAsciiOptions): MagikAsciiHandle | null;
 }
 
+/** Built-in spinner presets; Magik.spinner.define adds more. */
+export type MagikSpinnerName = 'sand' | 'braille' | 'line' | 'arrows' | 'letters' | 'eq' | 'dots';
+
+export interface MagikSpinnerPreset {
+  /** One string per frame; all of one length (in characters) so the text after it does not move. */
+  frames: string[];
+  /** Milliseconds per frame. At least 84 (≤ 12 fps). Default 120. */
+  ms?: number;
+}
+
+export interface MagikSpinnerApi {
+  /** Add or replace a preset, used with data-mg-spinner="name". */
+  define(name: string, preset: MagikSpinnerPreset): void;
+  names(): string[];
+  frames(name: MagikSpinnerName | string): string[] | null;
+}
+
 export interface MagikApi {
   readonly version: string;
   /** Set up indicators, ASCII renderers, spinners, bars and marks inside root (default: document). Idempotent. */
@@ -124,6 +141,7 @@ export interface MagikApi {
   readonly palette: MagikPaletteApi;
   readonly menu: MagikMenuApi;
   readonly ascii: MagikAsciiApi;
+  readonly spinner: MagikSpinnerApi;
   /** True when prefers-reduced-motion: reduce matches. */
   reducedMotion(): boolean;
 }

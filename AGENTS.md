@@ -4,7 +4,7 @@ You are styling a site or app with Magik. Read this file fully; open the linked 
 
 ## What it is
 
-Monochrome, dark-first UI with one accent (`#ff0066`), IBM Plex Sans + Mono, 3–4px corners, depth by surface tone, and ASCII as ornament. Plain CSS (`magik.css`) and one optional script (`js/magik.js`). Everything is prefixed `mg-` / `--mg-`.
+Monochrome, dark-first UI with one accent (`#ff0066`), IBM Plex Sans + Source Code Pro, 3–4px corners, depth by surface tone, and ASCII as ornament. Plain CSS (`magik.css`) and one optional script (`js/magik.js`). Everything is prefixed `mg-` / `--mg-`.
 
 - Install and theme switching: [docs/install.md](docs/install.md)
 - Every component with markup: [docs/components.md](docs/components.md) (live: `demo/index.html`)
@@ -32,7 +32,7 @@ Monochrome, dark-first UI with one accent (`#ff0066`), IBM Plex Sans + Mono, 3�
 - Sans for words; Mono only for IDs, numbers, times, shortcuts, code and ASCII. A site or document may set one heading per page in the pixel blackletter ornament face (`mg-text-ornament`, fixed 40/60/80px, ASCII and Polish only); never in an app, never for anything but that heading.
 - Colour always through `--mg-*` tokens; spacing, sizes and motion through tokens wherever a step exists.
 - Motion 140–240 ms on named properties; off under `prefers-reduced-motion`.
-- Glyphs must exist in IBM Plex Mono: box drawing, `█▓▒░▁▂▃▄▅▆▇`, arrows, `✓ × » · … ^ +`. No emoji, no icon fonts, no braille.
+- Glyphs must exist in Source Code Pro (braille and the bar squares `▪▫` come from the bundled Magik Glyphs): box drawing, blocks `▁▂▃▄▅▆▇█`, squares `▪▫`, braille, arrows, `✓ × » · … ^ +`. No emoji, no icon fonts, no shades `░▒▓`. Segments are told apart by colour, not by glyph.
 
 ## What you may change
 
@@ -46,7 +46,7 @@ If the product needs something the system cannot express, do not improvise a one
 
 ## ASCII
 
-Apps get marks and micro-texture (`mg-caret`, `mg-rule`, `mg-bar`, `mg-spark`, `mg-spinner`, dotted leaders) and at most one plate, usually the empty state. Sites may add one field or large plate, usually in the hero. When you build a new piece, follow [docs/ascii.md](docs/ascii.md): about the product's own subject, sparse, slow, three grey tones, at most one accent glyph, static first frame, ≤ 12 fps, paused off-screen. Run it with `Magik.ascii.animate` instead of a runtime of your own.
+Apps get marks and micro-texture (`mg-caret`, `mg-rule`, `mg-bar`, `mg-spark`, `mg-spinner`, dotted leaders) and at most one plate, usually the empty state. Sites may add one field or large plate, usually in the hero. When you build a new piece, follow [docs/ascii.md](docs/ascii.md): about the product's own subject, sparse, slow, three grey tones (only bar segments and their legend take palette colours), at most one accent glyph, static first frame, ≤ 12 fps, paused off-screen. Run it with `Magik.ascii.animate` instead of a runtime of your own.
 
 ## Report back
 

@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.5 */
+/* magik-design-system 0.4.0 */
 /* Magik Design System · dist/magik.css
    The same CSS as magik.css (fonts, tokens, opt-in base under .mg, components) in one flat file
    with no imports, for bundlers: import 'magik-design-system/dist/magik.css'.
@@ -6,15 +6,21 @@
 
 /* ======== fonts/fonts.css ======== */
 /* Magik Design System · fonts
-   IBM Plex Sans (300, 400, 400 italic, 500, 600) and IBM Plex Mono (400, 500), bundled as woff2.
-   SIL Open Font License 1.1, see OFL.txt. No CDN: works from file://, Vite and Electron.
-   Sans is font version 3.005 (npm @ibm/plex-sans@1.1.0, fonts/complete/woff2), unmodified. Do not
-   upgrade to 3.006 (@ibm/plex-sans@2.0.0): its `mark` feature treats the spacing accents ` ´ ¨ ˜
-   as combining marks, so "`merge`" renders as "mergè". 3.005 has the same metrics and features.
-   Mono is font version 2.005.
-   Coverage: Latin incl. Polish (ą ć ę ł ń ó ś ź ż). Mono also has box drawing (U+2500–257F),
-   block elements (▁…█ ░▒▓ ▖▗▘▝), arrows ← ↑ → ↓ and ✓ × » · …; neither font has braille,
-   ✕ (U+2715), ⋯, ‖, ■ □ ◆ ◇ ▲ or ●. Sans has no box drawing or blocks: set ASCII in mono.
+   IBM Plex Sans (300, 400, 400 italic, 500, 600) and Source Code Pro (400, 500), bundled as woff2,
+   plus Magik Glyphs. No CDN: works from file://, Vite and Electron.
+   Plex Sans: SIL Open Font License 1.1, see OFL.txt. Font version 3.005 (npm @ibm/plex-sans@1.1.0,
+   fonts/complete/woff2), unmodified. Do not upgrade to 3.006 (@ibm/plex-sans@2.0.0): its `mark`
+   feature treats the spacing accents ` ´ ¨ ˜ as combining marks, so "`merge`" renders as "mergè".
+   Source Code Pro: Adobe, SIL Open Font License 1.1 with Reserved Font Name "Source", see
+   OFL-SourceCodePro.txt. Upright 2.042, the release's WOFF2/TTF files, unmodified (only renamed).
+   Do not subset or edit them: a modified copy may not be called "Source".
+   Magik Glyphs: our own face, drawn on the Source Code Pro cell (scripts/build-glyphs.py): all 256
+   braille patterns U+2800–28FF as dots, and the bar squares ▪ ▫ on one outer box (Source Code
+   Pro's own pair round 1px apart at 13px). Part of this package, MIT. It is first in
+   --mg-font-mono and limited by unicode-range, so it draws nothing else.
+   Coverage: Latin incl. Polish (ą ć ę ł ń ó ś ź ż). Mono has box drawing (U+2500–257F), all block
+   elements (▁…█ ▏…▉ ▖…▟ ░▒▓), arrows ← ↖ ↑ ↗ → ↘ ↓ ↙, ✓ × » · … • ‖ ≡, ■ □ ▪ ▫ ● ○ ◦ ◉ ◌ ◆ ▲ ▶ ▸
+   and braille; it has no ✕, ⋯ or ◇. Sans has no box drawing or blocks: set ASCII in mono.
 
    Old English Gothic Pixel PL (400) is the ornament face of .mg-text-ornament: a pixel blackletter
    by ColorSwitchFan25 with Polish letters and missing punctuation added, version 1.0-pl2, from
@@ -61,18 +67,26 @@
   src: url("../fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
 }
 @font-face {
-  font-family: "IBM Plex Mono";
+  font-family: "Source Code Pro";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  src: url("../fonts/SourceCodePro-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: "IBM Plex Mono";
+  font-family: "Source Code Pro";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  src: url("../fonts/SourceCodePro-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Magik Glyphs";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/MagikGlyphs-Regular.woff2") format("woff2");
+  unicode-range: U+25AA-25AB, U+2800-28FF;
 }
 @font-face {
   font-family: "Old English Gothic Pixel PL";
@@ -99,9 +113,9 @@
 
 /* ---- constants: type, space, radii, sizes, motion, accent, palette fills ---- */
 :root {
-  /* type: IBM Plex Sans for everything, IBM Plex Mono only for measuring */
+  /* type: IBM Plex Sans for everything, Source Code Pro only for measuring (Magik Glyphs draws braille and ▪▫) */
   --mg-font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mg-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --mg-font-mono: "Magik Glyphs", "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
   /* ornament: a pixel blackletter for one decorative heading on a site, see .mg-text-ornament */
   --mg-font-ornament: "Old English Gothic Pixel PL", "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mg-weight-light: 300;
@@ -1089,19 +1103,22 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   color: var(--mg-mute);
 }
 
-/* character bar █▓▒░: filled part in ink, the rest in line colour.
+/* character bar of squares: ▪ done, ▫ planned (in the bar colour), ▫ empty (in the line tone).
+   Segments are told apart by colour, never by a different glyph.
    <span class="mg-bar" data-mg-bar="64" data-mg-cells="24" aria-hidden="true">
-   <span class="mg-bar__fill">███████████████▒</span><span class="mg-bar__empty">░░░░░░░░</span></span> */
+   <span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫▫▫▫▫▫▫▫▫</span></span> */
 .mg-bar {
+  --mg-bar-c: var(--mg-ink-2);
   font-family: var(--mg-font-mono);
   letter-spacing: 0;
   font-variant-ligatures: none;
   white-space: pre;
 }
-.mg-bar__fill { color: var(--mg-ink-2); }
+.mg-bar__fill,
+.mg-bar__plan { color: var(--mg-bar-c); }
 .mg-bar__empty { color: var(--mg-line-strong); }
-.mg-bar--warn .mg-bar__fill { color: var(--mg-warn); }
-.mg-bar--danger .mg-bar__fill { color: var(--mg-danger); }
+.mg-bar--warn { --mg-bar-c: var(--mg-warn); }
+.mg-bar--danger { --mg-bar-c: var(--mg-danger); }
 .mg-bar-row {
   display: flex;
   flex-wrap: wrap;
@@ -1114,10 +1131,12 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   color: var(--mg-ink-2);
 }
 
-/* spinner: covered glyphs only (default ▖▘▝▗), ticked by js/magik.js; static first frame */
+/* spinner: a preset from js/magik.js (default sand fill ⣶), static first frame in the markup.
+   Multi-cell presets (eq, dots) get their width from the script. */
 .mg-spinner {
   display: inline-block;
   width: 1.2ch;
+  white-space: pre;
   font-family: var(--mg-font-mono);
   font-style: normal;
   letter-spacing: 0;
@@ -1164,6 +1183,16 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   letter-spacing: 0;
   color: var(--mg-ink-2);
 }
+/* segment and legend colours: the categorical palette, ink (the default fill) and mute */
+.mg-bar__fill--red, .mg-legend__swatch--red { color: var(--mg-c-red); }
+.mg-bar__fill--orange, .mg-legend__swatch--orange { color: var(--mg-c-orange); }
+.mg-bar__fill--yellow, .mg-legend__swatch--yellow { color: var(--mg-c-yellow); }
+.mg-bar__fill--green, .mg-legend__swatch--green { color: var(--mg-c-green); }
+.mg-bar__fill--cyan, .mg-legend__swatch--cyan { color: var(--mg-c-cyan); }
+.mg-bar__fill--blue, .mg-legend__swatch--blue { color: var(--mg-c-blue); }
+.mg-bar__fill--violet, .mg-legend__swatch--violet { color: var(--mg-c-violet); }
+.mg-bar__fill--ink, .mg-legend__swatch--ink { color: var(--mg-ink-2); }
+.mg-bar__fill--mute, .mg-legend__swatch--mute { color: var(--mg-mute); }
 
 /* ==========================================================================
    Actions: buttons, links, kbd
@@ -2012,7 +2041,7 @@ a.mg-chip:hover,
 /* ==========================================================================
    Status: labels, tags, counts, alerts, toasts, progress
    ========================================================================== */
-/* Status label: outline + glyph + word in the status colour. Glyphs: run ▖ (spinner), review ?,
+/* Status label: outline + glyph + word in the status colour. Glyphs: run ⣶ (spinner), review ?,
    error ×, done ✓, wait …, warn !; paused and stopped are CSS shapes. Accent is never a status. */
 .mg-status {
   --mg-status-c: var(--mg-mute);
@@ -2047,7 +2076,7 @@ a.mg-chip:hover,
 /* in running text: only the glyph is coloured, the word stays neutral */
 .mg-status--plain { height: auto; padding: 0; border: 0; color: var(--mg-ink-2); }
 .mg-status--plain .mg-status__glyph { color: var(--mg-status-c); }
-/* paused ‖ and stopped ■ are drawn in CSS (Plex Mono has neither glyph): leave __glyph empty */
+/* paused and stopped are drawn in CSS, so they sit on the pixel grid at any size: leave __glyph empty */
 .mg-status--paused,
 .mg-status--stopped { --mg-status-c: var(--mg-mute); }
 .mg-status--paused .mg-status__glyph,

@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.5 */
+/* magik-design-system 0.4.0 */
 /* Magik Design System · components
    Every selector starts from an .mg-* class or a data-mg-* attribute; nothing styles bare elements.
    Components set their own font, colour and box model, so they work with or without base.css
@@ -489,19 +489,22 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   color: var(--mg-mute);
 }
 
-/* character bar █▓▒░: filled part in ink, the rest in line colour.
+/* character bar of squares: ▪ done, ▫ planned (in the bar colour), ▫ empty (in the line tone).
+   Segments are told apart by colour, never by a different glyph.
    <span class="mg-bar" data-mg-bar="64" data-mg-cells="24" aria-hidden="true">
-   <span class="mg-bar__fill">███████████████▒</span><span class="mg-bar__empty">░░░░░░░░</span></span> */
+   <span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫▫▫▫▫▫▫▫▫</span></span> */
 .mg-bar {
+  --mg-bar-c: var(--mg-ink-2);
   font-family: var(--mg-font-mono);
   letter-spacing: 0;
   font-variant-ligatures: none;
   white-space: pre;
 }
-.mg-bar__fill { color: var(--mg-ink-2); }
+.mg-bar__fill,
+.mg-bar__plan { color: var(--mg-bar-c); }
 .mg-bar__empty { color: var(--mg-line-strong); }
-.mg-bar--warn .mg-bar__fill { color: var(--mg-warn); }
-.mg-bar--danger .mg-bar__fill { color: var(--mg-danger); }
+.mg-bar--warn { --mg-bar-c: var(--mg-warn); }
+.mg-bar--danger { --mg-bar-c: var(--mg-danger); }
 .mg-bar-row {
   display: flex;
   flex-wrap: wrap;
@@ -514,10 +517,12 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   color: var(--mg-ink-2);
 }
 
-/* spinner: covered glyphs only (default ▖▘▝▗), ticked by js/magik.js; static first frame */
+/* spinner: a preset from js/magik.js (default sand fill ⣶), static first frame in the markup.
+   Multi-cell presets (eq, dots) get their width from the script. */
 .mg-spinner {
   display: inline-block;
   width: 1.2ch;
+  white-space: pre;
   font-family: var(--mg-font-mono);
   font-style: normal;
   letter-spacing: 0;
@@ -564,6 +569,16 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   letter-spacing: 0;
   color: var(--mg-ink-2);
 }
+/* segment and legend colours: the categorical palette, ink (the default fill) and mute */
+.mg-bar__fill--red, .mg-legend__swatch--red { color: var(--mg-c-red); }
+.mg-bar__fill--orange, .mg-legend__swatch--orange { color: var(--mg-c-orange); }
+.mg-bar__fill--yellow, .mg-legend__swatch--yellow { color: var(--mg-c-yellow); }
+.mg-bar__fill--green, .mg-legend__swatch--green { color: var(--mg-c-green); }
+.mg-bar__fill--cyan, .mg-legend__swatch--cyan { color: var(--mg-c-cyan); }
+.mg-bar__fill--blue, .mg-legend__swatch--blue { color: var(--mg-c-blue); }
+.mg-bar__fill--violet, .mg-legend__swatch--violet { color: var(--mg-c-violet); }
+.mg-bar__fill--ink, .mg-legend__swatch--ink { color: var(--mg-ink-2); }
+.mg-bar__fill--mute, .mg-legend__swatch--mute { color: var(--mg-mute); }
 
 /* ==========================================================================
    Actions: buttons, links, kbd
@@ -1412,7 +1427,7 @@ a.mg-chip:hover,
 /* ==========================================================================
    Status: labels, tags, counts, alerts, toasts, progress
    ========================================================================== */
-/* Status label: outline + glyph + word in the status colour. Glyphs: run ▖ (spinner), review ?,
+/* Status label: outline + glyph + word in the status colour. Glyphs: run ⣶ (spinner), review ?,
    error ×, done ✓, wait …, warn !; paused and stopped are CSS shapes. Accent is never a status. */
 .mg-status {
   --mg-status-c: var(--mg-mute);
@@ -1447,7 +1462,7 @@ a.mg-chip:hover,
 /* in running text: only the glyph is coloured, the word stays neutral */
 .mg-status--plain { height: auto; padding: 0; border: 0; color: var(--mg-ink-2); }
 .mg-status--plain .mg-status__glyph { color: var(--mg-status-c); }
-/* paused ‖ and stopped ■ are drawn in CSS (Plex Mono has neither glyph): leave __glyph empty */
+/* paused and stopped are drawn in CSS, so they sit on the pixel grid at any size: leave __glyph empty */
 .mg-status--paused,
 .mg-status--stopped { --mg-status-c: var(--mg-mute); }
 .mg-status--paused .mg-status__glyph,

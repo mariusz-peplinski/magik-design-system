@@ -116,7 +116,7 @@
 
 <header class="demo-top">
   <a class="mg-wordmark" href="#main"><span class="mg-caret" aria-hidden="true">^</span>magik</a>
-  <span class="demo-top__title">Design system 0.3 · components</span>
+  <span class="demo-top__title">Design system 0.4 · components</span>
   <div class="demo-top__group" role="group" aria-label="Theme">
     <span>Theme</span>
     <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="dark">Dark</button>
@@ -303,7 +303,7 @@
 
   <div class="demo-comp" id="type">
     <h3 class="mg-text-heading">Type scale</h3>
-    <p>IBM Plex Sans for words, IBM Plex Mono only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the <code>.mg-text-*</code> classes or the tokens. The base never sets a size on <code>&lt;html&gt;</code>: the root keeps the visitor's font size (so <code>rem</code> follows their setting), and running text under <code>.mg</code> gets 14/20 on <code>body</code> from <code>--mg-text-base</code> / <code>--mg-leading-base</code>.</p>
+    <p>IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the <code>.mg-text-*</code> classes or the tokens. The base never sets a size on <code>&lt;html&gt;</code>: the root keeps the visitor's font size (so <code>rem</code> follows their setting), and running text under <code>.mg</code> gets 14/20 on <code>body</code> from <code>--mg-text-base</code> / <code>--mg-leading-base</code>.</p>
     <div class="demo-stage demo-stage--block">
       <div class="demo-type">
         <div><code>.mg-text-display</code><span class="mg-text-display">Każdy ślad</span></div>
@@ -461,18 +461,18 @@
 
 <!-- ================================================================ ASCII -->
 <section class="demo-group" id="ascii" aria-labelledby="g-ascii">
-  <header class="mg-rule"><h2 class="mg-rule__label" id="g-ascii">ASCII</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">three tones · ≤10 fps · Plex Mono glyphs only</span></header>
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-ascii">ASCII</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">three tones · ≤12 fps · Source Code Pro glyphs only</span></header>
 
   <div class="demo-comp" id="ramp">
     <h3 class="mg-text-heading">Ramp and glyphs</h3>
-    <p>ASCII art is drawn in three grey tones: <code>.mg-ascii__far</code> (line-strong), <code>.mg-ascii__mid</code> (mute) and <code>.mg-ascii__near</code> (ink-2). Use only glyphs that IBM Plex Mono contains: it has no braille patterns, no heavy X mark and no filled squares or diamonds, so use × and draw shapes in CSS.</p>
+    <p>ASCII art is drawn in three grey tones: <code>.mg-ascii__far</code> (line-strong), <code>.mg-ascii__mid</code> (mute) and <code>.mg-ascii__near</code> (ink-2). Use only glyphs that Source Code Pro contains, plus braille and the bar squares <code>▪▫</code>, which Magik Glyphs draws on the same cell. There is no heavy X mark (✕), no ⋯ and no ◇: use ×, … and draw other shapes in CSS. Shades <code>░▒▓</code> exist but are not used: they sit half a dither step off the cell, so they never line up with <code>█</code>.</p>
     <div class="demo-stage" data-demo-example>
       <pre class="mg-ascii__art" style="font-size:14px;line-height:22px"><span class="mg-ascii__far"> .:-</span><span class="mg-ascii__mid">=+*</span><span class="mg-ascii__near">#%@</span>      ramp, far → near
 <span class="mg-ascii__near">▁▂▃▄▅▆▇█</span>        blocks (sparks, charts)
-<span class="mg-ascii__near">█▓▒</span><span class="mg-ascii__far">░</span>            shades (character bars)
+<span class="mg-ascii__near">▪▪▪</span><span class="mg-ascii__far">▫▫</span>           squares (character bars)
 <span class="mg-ascii__mid">─│┌┐└┘├┤┬┴┼</span>     box drawing
 <span class="mg-ascii__near">← ↑ → ↓ ✓ × » · …</span>  marks
-<span class="mg-ascii__near">▖▘▝▗</span>            spinner frames</pre>
+<span class="mg-ascii__near">⠁⡀⣀⣤⣶⣿</span>          braille (spinners)</pre>
     </div>
   </div>
 
@@ -499,7 +499,7 @@
     <div class="demo-stage" style="align-items:flex-start;gap:24px 56px" data-demo-example>
       <figure class="mg-ascii mg-ascii--plate">
         <figcaption class="mg-ascii__cap">State after abort</figcaption>
-        <pre class="mg-ascii__art" aria-hidden="true"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▒</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">░░░░</span><span class="mg-ascii__mid">  47/59</span>
+        <pre class="mg-ascii__art" aria-hidden="true"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▌</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">····</span><span class="mg-ascii__mid">  47/59</span>
 <span class="mg-ascii__mid">copy   </span><span class="mg-ascii__near">████████████████████████</span><span class="mg-ascii__mid">  2.1 GB ✓</span></pre>
         <p class="mg-sr">47 of 59 tables migrated; the 2.1 GB backup is complete.</p>
       </figure>
@@ -579,13 +579,15 @@
 
   <div class="demo-comp" id="bars">
     <h3 class="mg-text-heading">Character bars</h3>
-    <p><code>.mg-bar</code>: full cells <code>█</code>, the fraction in <code>▓ ▒</code>, the rest <code>░</code> in the line tone. Write the characters yourself, or give <code>data-mg-bar="0–100"</code> (and <code>data-mg-cells</code>) and the script draws and redraws it when the value changes. <code>data-mg-bar="indeterminate"</code> scans.</p>
+    <p><code>.mg-bar</code>: squares, whole cells only. <code>▪</code> is done, <code>▫</code> in the line tone is what is left. Write the characters yourself, or give <code>data-mg-bar="0–100"</code> (and <code>data-mg-cells</code>) and the script draws and redraws it when the value changes. <code>data-mg-plan</code> adds planned cells as <code>▫</code> in the bar colour. Several values (<code>data-mg-bar="4,78,18"</code>) are segments, told apart only by colour: <code>data-mg-colors="cyan,ink,violet"</code> (palette names, <code>ink</code> or <code>mute</code>); key them with <code>.mg-legend__swatch--{colour}</code>. <code>data-mg-bar="indeterminate"</code> scans.</p>
     <div class="demo-stage demo-stage--col" data-demo-example>
-      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="64" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████▒</span><span class="mg-bar__empty">░░░░░░░░</span></span><span>64%</span></p>
-      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="100" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">████████████████████████</span><span class="mg-bar__empty"></span></span><span>100% ✓</span></p>
-      <p class="mg-bar-row"><span class="mg-bar mg-bar--warn" data-mg-bar="82" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████████▓</span><span class="mg-bar__empty">░░░░</span></span><span>82% of limit</span></p>
-      <p class="mg-bar-row"><span class="mg-bar mg-bar--danger" data-mg-bar="96" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">███████████████████████</span><span class="mg-bar__empty">░</span></span><span>96% of disk</span></p>
-      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="indeterminate" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__empty">░░░░░░░░░</span><span class="mg-bar__fill">▒▓█▓▒</span><span class="mg-bar__empty">░░░░░░░░░░</span></span><span><span class="mg-spinner" aria-hidden="true">▖</span> loading</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="64" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫▫▫▫▫▫▫▫▫</span></span><span>64%</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="100" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty"></span></span><span>100% ✓</span></p>
+      <p class="mg-bar-row"><span class="mg-bar mg-bar--warn" data-mg-bar="82" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫▫▫▫</span></span><span>82% of limit</span></p>
+      <p class="mg-bar-row"><span class="mg-bar mg-bar--danger" data-mg-bar="96" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫</span></span><span>96% of disk</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="55" data-mg-plan="25" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__plan">▫▫▫▫▫▫</span><span class="mg-bar__empty">▫▫▫▫▫</span></span><span>47 done · 8 queued</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="4,78,18" data-mg-colors="cyan,ink,violet" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__fill mg-bar__fill--cyan">▪</span><span class="mg-bar__fill mg-bar__fill--ink">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__fill mg-bar__fill--violet">▪▪▪▪</span><span class="mg-bar__empty"></span></span><span>share of run time</span></p>
+      <p class="mg-bar-row"><span class="mg-bar" data-mg-bar="indeterminate" data-mg-cells="24" aria-hidden="true"><span class="mg-bar__empty">▫▫▫▫▫▫▫▫▫▫</span><span class="mg-bar__fill">▪▪▪</span><span class="mg-bar__empty">▫▫▫▫▫▫▫▫▫▫▫</span></span><span><span class="mg-spinner" aria-hidden="true">⣶</span> loading</span></p>
     </div>
   </div>
 
@@ -603,13 +605,17 @@
 
   <div class="demo-comp" id="spinner">
     <h3 class="mg-text-heading">Spinner</h3>
-    <p><code>.mg-spinner</code> ticks through <code>▖▘▝▗</code> at about 8 fps. The first frame is in the markup, so it is still a mark without the script or under reduced motion. <code>data-mg-frames</code> and <code>data-mg-interval</code> change it; <code>data-mg-paused</code> on any ancestor holds it.</p>
+    <p><code>.mg-spinner</code> plays a preset: <code>data-mg-spinner="sand"</code> (the default, a braille sand fill at 12 fps), <code>braille</code>, <code>line</code>, <code>arrows</code>, <code>letters</code>, <code>eq</code> (three cells) or <code>dots</code> (three cells). Put one of its frames in the markup, so it is still a mark without the script or under reduced motion. <code>data-mg-frames</code> (one character per frame) and <code>data-mg-interval</code> change it; <code>Magik.spinner.define(name, { frames, ms })</code> adds a preset with wider frames; <code>data-mg-paused</code> on any ancestor holds it. Every preset stays at or under 12 fps.</p>
     <div class="demo-stage" data-demo-example>
-      <span class="mg-spinner" aria-hidden="true">▖</span>
-      <span class="mg-spinner" data-mg-frames="|/-\" aria-hidden="true">|</span>
-      <span class="mg-spinner" data-mg-frames="░▒▓█▓▒" data-mg-interval="100" aria-hidden="true">░</span>
-      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span>
-      <span data-mg-paused><span class="mg-spinner" aria-hidden="true">▖</span> paused</span>
+      <span class="mg-spinner" aria-hidden="true">⣶</span>
+      <span class="mg-spinner" data-mg-spinner="braille" aria-hidden="true">⣾</span>
+      <span class="mg-spinner" data-mg-spinner="line" aria-hidden="true">|</span>
+      <span class="mg-spinner" data-mg-spinner="arrows" aria-hidden="true">←</span>
+      <span class="mg-spinner" data-mg-spinner="letters" aria-hidden="true">d</span>
+      <span class="mg-spinner" data-mg-spinner="eq" aria-hidden="true">▄▁▁</span>
+      <span class="mg-spinner" data-mg-spinner="dots" aria-hidden="true">···</span>
+      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span>
+      <span data-mg-paused><span class="mg-spinner" aria-hidden="true">⣶</span> paused</span>
     </div>
   </div>
 
@@ -642,11 +648,11 @@
     <h3 class="mg-text-heading">Legend</h3>
     <p>A stacked character bar and its key: the shade glyph is the swatch, never colour alone.</p>
     <div class="demo-stage demo-stage--col" data-demo-example>
-      <span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">▓██████████████████████▒▒▒▒▒</span></span>
+      <span class="mg-bar" data-mg-bar="4,78,18" data-mg-colors="cyan,ink,violet" data-mg-cells="28" aria-hidden="true"><span class="mg-bar__fill mg-bar__fill--cyan">▪</span><span class="mg-bar__fill mg-bar__fill--ink">▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__fill mg-bar__fill--violet">▪▪▪▪▪</span><span class="mg-bar__empty"></span></span>
       <ul class="mg-legend">
-        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▓</span>backup <span class="mg-legend__value">0:29</span></li>
-        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">█</span>migration <span class="mg-legend__value">10:00</span></li>
-        <li class="mg-legend__item"><span class="mg-legend__swatch" aria-hidden="true">▒</span>manual index <span class="mg-legend__value">2:18</span></li>
+        <li class="mg-legend__item"><span class="mg-legend__swatch mg-legend__swatch--cyan" aria-hidden="true">▪</span>backup <span class="mg-legend__value">0:29</span></li>
+        <li class="mg-legend__item"><span class="mg-legend__swatch mg-legend__swatch--ink" aria-hidden="true">▪</span>migration <span class="mg-legend__value">10:00</span></li>
+        <li class="mg-legend__item"><span class="mg-legend__swatch mg-legend__swatch--violet" aria-hidden="true">▪</span>manual index <span class="mg-legend__value">2:18</span></li>
       </ul>
     </div>
   </div>
@@ -959,9 +965,9 @@
 
   <div class="demo-comp" id="status">
     <h3 class="mg-text-heading">Status labels</h3>
-    <p><code>.mg-status</code>: outline, glyph and word in the status colour, so it reads without colour. Glyphs: running <code>▖</code> (a spinner), review <code>?</code>, error <code>×</code>, done <code>✓</code>, waiting <code>…</code>, warning <code>!</code>; <code>--paused</code> and <code>--stopped</code> draw their bars and square in CSS (leave the glyph empty). <code>--plain</code> colours only the glyph, for running text.</p>
+    <p><code>.mg-status</code>: outline, glyph and word in the status colour, so it reads without colour. Glyphs: running <code>⣶</code> (a spinner), review <code>?</code>, error <code>×</code>, done <code>✓</code>, waiting <code>…</code>, warning <code>!</code>; <code>--paused</code> and <code>--stopped</code> draw their bars and square in CSS (leave the glyph empty). <code>--plain</code> colours only the glyph, for running text.</p>
     <div class="demo-stage" data-demo-example>
-      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span>
+      <span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span>
       <span class="mg-status mg-status--review"><span class="mg-status__glyph" aria-hidden="true">?</span>In review</span>
       <span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span>
       <span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span>
@@ -1304,8 +1310,8 @@
               <td class="mg-table__id">GŻ-412</td>
               <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td>
               <td class="mg-table__cell--meta">agent · sójka-2</td>
-              <td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td>
-              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="64" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">███▓</span><span class="mg-bar__empty">░░</span></span> <span class="mg-table__mono">64%</span></td>
+              <td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span></td>
+              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="64" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪</span><span class="mg-bar__empty">▫▫</span></span> <span class="mg-table__mono">64%</span></td>
               <td class="mg-table__meta mg-table__cell--meta">12 min ago</td>
             </tr>
             <tr>
@@ -1329,7 +1335,7 @@
               <td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Update dependencies (week 49)</button></td>
               <td class="mg-table__cell--meta">agent · sójka-1</td>
               <td class="mg-table__cell--end"><span class="mg-status mg-status--done"><span class="mg-status__glyph" aria-hidden="true">✓</span>Done</span></td>
-              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="100" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">██████</span><span class="mg-bar__empty"></span></span> <span class="mg-table__mono">100%</span></td>
+              <td class="mg-table__cell--meta"><span class="mg-bar" data-mg-bar="100" data-mg-cells="6" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪</span><span class="mg-bar__empty"></span></span> <span class="mg-table__mono">100%</span></td>
               <td class="mg-table__meta mg-table__cell--meta">yesterday</td>
             </tr>
           </tbody>
@@ -1418,7 +1424,7 @@
         <li><span class="mg-log__time">14:06:03</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">38/59 tables</span></li>
         <li><span class="mg-log__time">14:09:55</span><span class="mg-log__kind mg-log__warn">note</span><span class="mg-log__msg">index “żądania_idx” rebuilt by hand</span></li>
         <li><span class="mg-log__time">14:14:58</span><span class="mg-log__kind">migrate</span><span class="mg-log__msg">47/59 tables …</span></li>
-        <li><span class="mg-log__time"><span class="mg-spinner" aria-hidden="true">▖</span></span><span class="mg-log__kind"></span><span class="mg-log__msg"><span class="mg-bar" aria-hidden="true"><span class="mg-bar__fill">████████████▓</span><span class="mg-bar__empty">░░░</span></span> 47/59</span></li>
+        <li><span class="mg-log__time"><span class="mg-spinner" aria-hidden="true">⣶</span></span><span class="mg-log__kind"></span><span class="mg-log__msg"><span class="mg-bar" data-mg-bar="79.66" data-mg-cells="16" aria-hidden="true"><span class="mg-bar__fill">▪▪▪▪▪▪▪▪▪▪▪▪▪</span><span class="mg-bar__empty">▫▫▫</span></span> 47/59</span></li>
       </ol>
     </div>
   </div>
@@ -1595,7 +1601,7 @@ dist/magik.min.css  113 KB</pre>
         </footer>
       </article>
       <article class="mg-card mg-card--raised">
-        <header class="mg-card__head"><h4 class="mg-card__title">GŻ-412</h4><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></header>
+        <header class="mg-card__head"><h4 class="mg-card__title">GŻ-412</h4><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span></header>
         <div class="mg-card__body">
           <dl class="mg-kv">
             <div><dt>Executor</dt><dd>agent · sójka-2</dd></div>
@@ -1661,7 +1667,7 @@ dist/magik.min.css  113 KB</pre>
           <p class="mg-dialog__text" id="demo-dialog-text">The migration stops at 47 of 59 tables. The database backup is kept.</p>
           <figure class="mg-ascii mg-ascii--plate mg-dialog__figure" aria-hidden="true">
             <figcaption class="mg-ascii__cap">State after abort</figcaption>
-            <pre class="mg-ascii__art"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▒</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">░░░░</span><span class="mg-ascii__mid">  47/59</span>
+            <pre class="mg-ascii__art"><span class="mg-ascii__mid">tables </span><span class="mg-ascii__near">███████████████████▌</span><span class="mg-ascii__ink">│</span><span class="mg-ascii__far">····</span><span class="mg-ascii__mid">  47/59</span>
 <span class="mg-ascii__mid">copy   </span><span class="mg-ascii__near">████████████████████████</span><span class="mg-ascii__mid">  2.1 GB ✓</span></pre>
           </figure>
           <div class="mg-dialog__footer">
@@ -1992,7 +1998,7 @@ dist/magik.min.css  113 KB</pre>
                   <caption class="mg-sr">Runs</caption>
                   <thead><tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Status</th></tr></thead>
                   <tbody>
-                    <tr aria-current="true"><td class="mg-table__id">GŻ-412</td><td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td><td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span></td></tr>
+                    <tr aria-current="true"><td class="mg-table__id">GŻ-412</td><td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Migrate database to Postgres 17</button></td><td class="mg-table__cell--end"><span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span></td></tr>
                     <tr><td class="mg-table__id">GŻ-409</td><td class="mg-table__cell--title"><button class="mg-table__rowbtn" type="button">Night invoice export</button></td><td class="mg-table__cell--end"><span class="mg-status mg-status--error"><span class="mg-status__glyph" aria-hidden="true">×</span>Error</span></td></tr>
                   </tbody>
                 </table>
@@ -2003,7 +2009,7 @@ dist/magik.min.css  113 KB</pre>
               <div class="mg-detail__inner">
                 <div class="mg-detail__head"><span class="mg-detail__id">GŻ-412</span></div>
                 <h4 class="mg-detail__title">Migrate database to Postgres 17</h4>
-                <div class="mg-detail__badges"><span class="mg-status mg-status--run mg-status--lg"><span class="mg-status__glyph mg-spinner" aria-hidden="true">▖</span>Running</span><span class="mg-tag mg-tag--cyan">database</span></div>
+                <div class="mg-detail__badges"><span class="mg-status mg-status--run mg-status--lg"><span class="mg-status__glyph mg-spinner" aria-hidden="true">⣶</span>Running</span><span class="mg-tag mg-tag--cyan">database</span></div>
                 <div class="mg-detail__group">
                   <h5 class="mg-rule mg-rule--sub">Parameters</h5>
                   <dl class="mg-kv"><div><dt>Executor</dt><dd>agent · sójka-2</dd></div><div><dt>Progress</dt><dd class="mg-mono">64%</dd></div></dl>

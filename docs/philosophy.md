@@ -12,7 +12,7 @@ Magik is a design system for small tools and the sites that explain them. It is 
 
 4. **Two voices.** Sans speaks to people. Mono measures: identifiers, numbers, times, shortcuts, code. Keeping them apart is what makes a dense screen readable.
 
-5. **ASCII is the ornament.** Where other systems reach for illustration, icons or gradients, Magik reaches for characters: a rule drawn with `──┤ ├──`, a bar made of `█▓▒░`, a field of `.:-=+*#%@` breathing behind a hero. It is cheap, it scales, it is honest about being a screen, and it comes from the same font as the data.
+5. **ASCII is the ornament.** Where other systems reach for illustration, icons or gradients, Magik reaches for characters: a rule drawn with `──┤ ├──`, a bar made of `▪▪▪▫▫`, a field of `.:-=+*#%@` breathing behind a hero. It is cheap, it scales, it is honest about being a screen, and it comes from the same font as the data.
 
 ## What it should feel like
 

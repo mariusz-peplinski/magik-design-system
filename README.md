@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small 
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.5
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.4.0
 ```
 
 ```ts
@@ -48,7 +48,7 @@ Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/
 ![Buttons](docs/screenshots/c-buttons.png)
 
 ```html
-<span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner"></span>Running</span>
+<span class="mg-status mg-status--run"><span class="mg-status__glyph mg-spinner">⣶</span>Running</span>
 <span class="mg-bar" data-mg-bar="64" data-mg-cells="24"></span>
 <header class="mg-rule"><h2 class="mg-rule__label">Changelog</h2><span class="mg-rule__line"></span></header>
 ```
@@ -83,4 +83,4 @@ Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/
 | [tokens/tokens.json](tokens/tokens.json) | tokens for tooling |
 | [archive/specimens](archive/specimens) | the seven variants this was chosen from |
 
-MIT. IBM Plex is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)), and so is the ornament face, [Old English Gothic Pixel PL](https://github.com/mariusz-peplinski/old-english-gothic-pixel-pl) ([fonts/OFL-OldEnglishGothicPixelPL.txt](fonts/OFL-OldEnglishGothicPixelPL.txt)).
+MIT, including the Magik Glyphs face. IBM Plex Sans is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)), Source Code Pro too ([fonts/OFL-SourceCodePro.txt](fonts/OFL-SourceCodePro.txt), unmodified, Reserved Font Name "Source"), and so is the ornament face, [Old English Gothic Pixel PL](https://github.com/mariusz-peplinski/old-english-gothic-pixel-pl) ([fonts/OFL-OldEnglishGothicPixelPL.txt](fonts/OFL-OldEnglishGothicPixelPL.txt)).

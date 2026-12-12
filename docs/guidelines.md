@@ -25,7 +25,7 @@ When a rule and a product need collide, the order of authority is: accessibility
 - No shadows, gradients, blur, glow or translucency (the dialog scrim is the single exception).
 
 ### Type
-- **IBM Plex Sans speaks, IBM Plex Mono measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans. The only other bundled face is the ornament (see Adjustable): one decorative heading on a site, nothing else.
+- **IBM Plex Sans speaks, Source Code Pro measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans. The only other bundled face is the ornament (see Adjustable): one decorative heading on a site, nothing else.
 - Use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
 - Tabular numerals wherever numbers align in a column.
 

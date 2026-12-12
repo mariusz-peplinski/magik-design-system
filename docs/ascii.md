@@ -7,7 +7,7 @@ ASCII is Magik's ornament and its illustration style. This guide is for whoever 
 | Use | Good for | Where |
 |---|---|---|
 | **Marks** (`^`, `──┤ ├──`, `+`) | orientation, brand | everywhere |
-| **Micro-texture** (bars `█▓▒░`, sparklines `▁▂▃▅▇`, dotted leaders, spinners) | showing a quantity or a state in one line | tables, detail panels, logs, status lines |
+| **Micro-texture** (bars `▪▫`, sparklines `▁▂▃▅▇`, dotted leaders, spinners) | showing a quantity or a state in one line | tables, detail panels, logs, status lines |
 | **Plate** (a framed, captioned figure) | one idea per page that deserves a picture | article figures, empty states, dialogs, 404, footers |
 | **Field** (a large living texture) | atmosphere, the first screen of a site | site hero, login/boot screen, section break |
 
@@ -30,23 +30,29 @@ Quiet instrument, not arcade. Think oscilloscope trace, bubble-chamber photograp
 
 ## Glyphs
 
-Draw only with glyphs **IBM Plex Mono contains**, otherwise the browser substitutes a fallback font and the grid breaks.
+Draw only with glyphs **Source Code Pro contains** (braille and the bar squares `▪ ▫` come from Magik Glyphs, first in `--mg-font-mono`), otherwise the browser substitutes a fallback font and the grid breaks.
 
 | Set | Glyphs |
 |---|---|
 | Density ramp (default) | `` .:-=+*#%@`` (space first) |
-| Shades | `░ ▒ ▓ █` |
-| Eighth blocks | `▁ ▂ ▃ ▄ ▅ ▆ ▇ █` |
+| Eighth blocks | `▁ ▂ ▃ ▄ ▅ ▆ ▇ █`, `▏ ▎ ▍ ▌ ▋ ▊ ▉`, quadrants `▖ ▗ ▘ ▝ ▙ ▚ ▛ ▜ ▞ ▟` |
+| Squares and dots | `▪ ▫ ■ □ ● ○ ◦ •` |
+| Braille | all of U+2800–28FF (`⠁ ⡀ ⣀ ⣤ ⣶ ⣿`), drawn by Magik Glyphs |
 | Box drawing | `─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ╌` and the rest of U+2500–257F |
 | Arrows and marks | `← ↑ → ↓ ✓ × » · … ^ + ~ / \ \| _` |
 
-**Not in the font, do not use:** braille (`⠋⠙…`), `✕`, `‖`, `■ □ ◆ ◇ ▲ ●`, emoji. Check a new glyph before relying on it:
+**Not in the font, do not use:** `✕`, `⋯`, `◇`, emoji.
+
+**In the font, but do not use:** the shades `░ ▒ ▓`. Their dither is drawn half a step off the cell, so next to `█` they always look a pixel too high or too low, at any size or zoom. Tell parts apart by colour instead, and show "planned" or "partly" with an open glyph (`▫`, `○`).
+
+Check a new glyph before relying on it:
 
 ```sh
-python -c "from fontTools.ttLib import TTFont; c=TTFont('fonts/IBMPlexMono-Regular.woff2').getBestCmap(); print([hex(ord(g)) for g in '░▒▓' if ord(g) not in c])"
+python -c "from fontTools.ttLib import TTFont; c=TTFont('fonts/SourceCodePro-Regular.woff2').getBestCmap(); print([hex(ord(g)) for g in '▁▄█▪●→✓' if ord(g) not in c])"
+# braille (U+2800–28FF) and ▪ ▫ are drawn by fonts/MagikGlyphs-Regular.woff2, so check those there
 ```
 
-Keep **one ramp per piece** and do not mix the character ramp with block shades in the same field.
+Keep **one ramp per piece** and do not mix the character ramp with block glyphs in the same field.
 
 ## Colour
 
@@ -57,6 +63,8 @@ ASCII is grey. Use the neutral tokens as three tones and nothing else:
 | far | `--mg-line-strong` | background texture, the bulk of the field |
 | mid | `--mg-mute` | structure, trails |
 | near | `--mg-ink-2` | the few brightest cells |
+
+**One exception: data bars.** The segments of a character bar (`data-mg-colors`) and their legend swatches (`.mg-legend__swatch--{colour}`) take the categorical palette (`--mg-c-*`), because a segment is told apart by colour, never by a different glyph. Warn and danger bars use the status colours. Art, fields, plates and sparklines stay grey.
 
 - **Accent: at most one glyph or one short run**, and it marks the subject (the head of a trail, the current sample, the `^`). A field with no accent at all is fine.
 - **Extended colours only when the piece is a chart** and the colour is the same status colour used elsewhere on the screen.
@@ -74,7 +82,7 @@ ASCII is grey. Use the neutral tokens as three tones and nothing else:
 ## Motion
 
 - **Static first frame.** The piece must look finished before it moves. Render frame 0 immediately. The ready-made `data-mg-ascii` renderers draw in the browser, so without JavaScript they are empty: when a piece must be there without scripts (a site hero, a plate in an article), put frame 0 in the markup (see [Frame 0 in the markup](#frame-0-in-the-markup)).
-- **6–12 fps** for fields, 8–10 fps for spinners. Never `requestAnimationFrame` at 60 fps for text.
+- **6–12 fps** for fields, at most 12 fps for spinners (every preset keeps to it). Never `requestAnimationFrame` at 60 fps for text.
 - **Pause** when off-screen (`IntersectionObserver`), when the tab is hidden (`visibilitychange`), and stop entirely under `prefers-reduced-motion: reduce` (keep the static frame). `Magik.ascii.animate` does all three for a piece of your own (see [Your own piece](#your-own-piece)).
 - **Change little per frame.** A good target is under 5% of cells. The eye should find the moving part, not a shimmering wall.
 - **Ease through the ramp.** A cell brightens or decays one or two ramp steps per frame.

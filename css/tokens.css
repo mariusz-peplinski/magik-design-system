@@ -1,4 +1,4 @@
-/* magik-design-system 0.3.5 */
+/* magik-design-system 0.4.0 */
 /* Magik Design System · tokens
    Custom properties only. Nothing here styles an element.
 
@@ -15,9 +15,9 @@
 
 /* ---- constants: type, space, radii, sizes, motion, accent, palette fills ---- */
 :root {
-  /* type: IBM Plex Sans for everything, IBM Plex Mono only for measuring */
+  /* type: IBM Plex Sans for everything, Source Code Pro only for measuring (Magik Glyphs draws braille and ▪▫) */
   --mg-font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mg-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --mg-font-mono: "Magik Glyphs", "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
   /* ornament: a pixel blackletter for one decorative heading on a site, see .mg-text-ornament */
   --mg-font-ornament: "Old English Gothic Pixel PL", "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mg-weight-light: 300;

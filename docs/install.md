@@ -20,17 +20,17 @@ Copy `magik.css`, `css/`, `fonts/` (it holds `OFL.txt` and `OFL-OldEnglishGothic
   <meta charset="utf-8">
   <!-- 1. a theme snippet of your own, if any (Follow the OS on the first visit, below) -->
   <!-- 2. the stylesheet: one of the three -->
-  <link rel="stylesheet" href="/magik-0.3.5/magik.css">
-  <!-- <link rel="stylesheet" href="/magik-0.3.5/dist/magik.css"> -->
-  <!-- <link rel="stylesheet" href="/magik-0.3.5/dist/magik.min.css"> -->
+  <link rel="stylesheet" href="/magik-0.4.0/magik.css">
+  <!-- <link rel="stylesheet" href="/magik-0.4.0/dist/magik.css"> -->
+  <!-- <link rel="stylesheet" href="/magik-0.4.0/dist/magik.min.css"> -->
   <!-- 3. the script, without defer: it restores the stored theme before the first paint -->
-  <script src="/magik-0.3.5/js/magik.js"></script>
+  <script src="/magik-0.4.0/js/magik.js"></script>
 </head>
 ```
 
 The order in `<head>`: a theme snippet first, then the stylesheet, then `magik.js`. A plain script after a stylesheet waits for it to download, so the snippet goes before it and sets `data-theme` at once. Anywhere in `<head>` it still runs before the first paint, unless it is `defer`, `async` or a module: those can run after the page has painted once.
 
-Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.3.5`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
+Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.4.0`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
 
 ### Preload the fonts of the first screen
 
@@ -43,16 +43,16 @@ Put the lines above the stylesheet. The `href` must be the URL the stylesheet as
 
 ```html
 <!-- static layout: the release folder as above -->
-<link rel="preload" href="/magik-0.3.5/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/magik-0.3.5/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/magik-0.3.5/dist/magik.min.css">
+<link rel="preload" href="/magik-0.4.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/magik-0.4.0/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/magik-0.4.0/dist/magik.min.css">
 ```
 
 ```html
 <!-- vendored layout: the files copied into the site's own assets (dist/ and fonts/ side by side) -->
-<link rel="preload" href="/assets/magik-0.3.5/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/magik-0.3.5/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/magik-0.3.5/dist/magik.min.css">
+<link rel="preload" href="/assets/magik-0.4.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/magik-0.4.0/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/magik-0.4.0/dist/magik.min.css">
 ```
 
 Preload no more than these two: every preload competes with the stylesheet. Mono, Medium and the rest load when the page first uses them. A bundled app (Vite) renames the files with a hash, so a static `<link>` cannot name them; an app has no hero to move, so skip the preload there. To check the lines, open the page with the console showing: the browser warns about a preload it did not use within a few seconds (a wrong `href` or a missing `crossorigin`).
@@ -62,10 +62,10 @@ Preload no more than these two: every preload competes with the stylesheet. Mono
 Install from GitHub, pinned to a release tag:
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.3.5
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.4.0
 ```
 
-npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.3.5` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
+npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.4.0` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
 
 ```ts
 // main.tsx
@@ -143,7 +143,7 @@ The CSS never reads `prefers-color-scheme`. To start from the OS setting and kee
         document.documentElement.setAttribute('data-theme', 'light');
     } catch (e) {}
   </script>
-  <script src="/magik-0.3.5/js/magik.js"></script>
+  <script src="/magik-0.4.0/js/magik.js"></script>
 </head>
 ```
 
@@ -300,8 +300,8 @@ Magik.ascii.animate('#sea', (t) => frame(t), { fps: 8 })  // your own ASCII piec
 | `data-mg-step="-1\|1"` | on a button in `.mg-stepper`: step its number input (respects `min`, `max`, `step`), then fire `input` and `change` |
 | `data-mg-indicator="off"` | disable the sliding indicator on a tab list / segmented control / sidebar |
 | `data-mg-ascii="field\|plate\|trace"` | ASCII renderers (`data-mg-cells`, `data-mg-fps`, `data-mg-speed`, `data-mg-seed`, `data-mg-rows`, `data-mg-live`) |
-| `data-mg-bar="64"`, `data-mg-spark="1,4,2"`, `data-mg-blockchart="…"` | character bar, sparkline, block chart |
-| `data-mg-frames`, `data-mg-interval`, `data-mg-paused` | spinner |
+| `data-mg-bar="64"` (or `"4,78,18"` with `data-mg-colors`), `data-mg-plan`, `data-mg-spark="1,4,2"`, `data-mg-blockchart="…"` | character bar (value, segments, planned), sparkline, block chart |
+| `data-mg-spinner="sand\|braille\|line\|arrows\|letters\|eq\|dots"`, `data-mg-frames`, `data-mg-interval`, `data-mg-paused` | spinner (`Magik.spinner.define(name, { frames, ms })` adds presets) |
 | `data-mg-reg` | add registration `+` marks to a framed element |
 | `data-mg-token="--mg-frame\|off"` | on `<meta name="theme-color">`: the token it follows (default `--mg-bg`), or off |
 
