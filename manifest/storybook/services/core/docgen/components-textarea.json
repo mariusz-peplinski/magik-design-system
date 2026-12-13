@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-textarea": {
+      "id": "components-textarea",
+      "path": "./src/components/Textarea/Textarea.stories.tsx",
+      "name": "Textarea",
+      "description": "A text field of several lines, filled like `Input`, at least 96px tall and resizable\nvertically. It is a native `<textarea>`: `value` and `onChange` or `defaultValue` work as\nusual. Inside a `Field` it takes the field's id, hint and error by itself; without one, give\nit `aria-label`.",
+      "summary": "Multi-line text field (native textarea); wrap it in Field for its label.",
+      "jsDocTags": {
+        "summary": [
+          "Multi-line text field (native textarea); wrap it in Field for its label."
+        ],
+        "useWhen": [
+          "A person writes more than a line: a note, a description, parameters as JSON."
+        ],
+        "alternative": [
+          "Input: a one-line value.",
+          "Composer: the message box of a chat."
+        ],
+        "should": [
+          "Use `mono` for JSON and other code."
+        ],
+        "see": [
+          "docs/components.md#select-and-textarea",
+          "docs/components.md#inputs-and-field-states"
+        ],
+        "import": [
+          "import { Textarea } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Textarea",
+        "exportName": "Textarea",
+        "filePath": "src/components/Textarea/Textarea.tsx",
+        "props": {
+          "mono": {
+            "name": "mono",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set the text in Mono at the Mono size, for JSON, logs and other code (`mg-input--mono`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/components/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "sample": {
+            "name": "sample",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\r\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\r\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\r\nthe size; label it, since the big text is content, not a label.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/components/Textarea/Textarea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "mono": {
+          "name": "mono",
+          "description": "Set the text in Mono at the Mono size, for JSON, logs and other code (`mg-input--mono`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sample": {
+          "name": "sample",
+          "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\r\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\r\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\r\nthe size; label it, since the big text is content, not a label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

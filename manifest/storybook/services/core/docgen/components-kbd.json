@@ -1,0 +1,137 @@
+{
+  "components": {
+    "components-kbd": {
+      "id": "components-kbd",
+      "path": "./src/components/Kbd/Kbd.stories.tsx",
+      "name": "Kbd",
+      "description": "One key cap, in Mono. A chord of several keys goes in `Keys`. It only shows the key; it does\nnot bind it.",
+      "summary": "One keyboard key as a key cap (`Esc`); group a chord in Keys.",
+      "jsDocTags": {
+        "summary": [
+          "One keyboard key as a key cap (`Esc`); group a chord in Keys."
+        ],
+        "useWhen": [
+          "Naming a key in a hint, a help text, a menu row or a tooltip."
+        ],
+        "alternative": [
+          "Keys: a chord (`Ctrl` `K`) or a pair of keys with a word after them.",
+          "Button `shortcut`: the shortcut of the button's own action, inside the button.",
+          "InlineCode: code, a parameter or a path in running text, not a key."
+        ],
+        "see": [
+          "docs/components.md#keys-and-inline-code"
+        ],
+        "import": [
+          "import { Kbd } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Kbd",
+        "exportName": "Kbd",
+        "filePath": "src/components/Kbd/Kbd.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The key as printed on the keyboard: `Ctrl`, `K`, `Esc`, `↑`. One key per `Kbd`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KbdProps",
+              "fileName": "src/components/Kbd/Kbd.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KbdProps",
+                "fileName": "src/components/Kbd/Kbd.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Keys": {
+          "name": "Keys",
+          "path": "./src/components/Kbd/Kbd.tsx",
+          "description": "Groups the key caps of a chord, or of keys that belong together (`↑` `↓` select), with a\nsmall gap between them.",
+          "summary": "Groups the Kbd caps of a chord (`Ctrl` `K`) or of a key pair with its word.",
+          "import": "import { Keys } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Groups the Kbd caps of a chord (`Ctrl` `K`) or of a key pair with its word."
+            ],
+            "useWhen": [
+              "A chord (`Ctrl` `K`) or keys that belong together (`↑` `↓` select) read as one hint."
+            ],
+            "see": [
+              "docs/components.md#keys-and-inline-code"
+            ],
+            "import": [
+              "import { Keys } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Keys",
+            "exportName": "Keys",
+            "filePath": "src/components/Kbd/Kbd.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`Kbd` elements, one per key, optionally followed by a word that says what they do (\"select\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "KeysProps",
+                  "fileName": "src/components/Kbd/Kbd.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "KeysProps",
+                    "fileName": "src/components/Kbd/Kbd.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "`Kbd` elements, one per key, optionally followed by a word that says what they do (\"select\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The key as printed on the keyboard: `Ctrl`, `K`, `Esc`, `↑`. One key per `Kbd`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

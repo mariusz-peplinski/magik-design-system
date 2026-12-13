@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Guidelines/Fixed"
+  summary="The Fixed rules of Magik, the brand: break one and the result is no longer Magik. Every rule is labelled Must or Must not. Covers colour, tokens, depth, type, shape, marks, ASCII, motion and accessibility."
+/>
+
+# Fixed rules
+
+Three tiers: **Fixed** (this page: the brand), **Adjustable** (rules with a stated range) and **Forbidden** (things that look tempting and are always wrong here). Break a Fixed rule and the result is no longer Magik.
+
+When a rule and a product need collide, the order of authority is: accessibility, then Fixed, then the product need, then Adjustable defaults.
+
+Every rule below is **Must** or **Must not**, except one permission labelled **May** (re-declaring density tokens). Read the whole page before styling anything.
+
+## Colour
+
+- **Must** be monochrome first: a screen is greys plus, at most, one accent moment and a few status marks.
+- **Must** use the accent `#ff0066` for "look here" only: focus ring, current item, selection, the `^` mark, one highlight per view.
+- **Must not** use the accent as a status, or as the fill of the primary button.
+- **Must** make the primary action inverse ink (`--mg-ink` background, `--mg-bg` text), and have one primary action per view.
+- **Must** put dark text on an accent fill (`--mg-on-accent`): white on `#ff0066` fails contrast.
+- **Must** show status with the extended palette (`--mg-ok`, `--mg-warn`, `--mg-danger`, `--mg-info`), always as glyph + word, never colour alone.
+- **Must** make danger palette red and outlined: a destructive button is an outline with a `×` and a verb.
+- **Must not** fill a destructive button, and **must not** make it accent.
+- **Must** use extended colours for data and status only: tags, status labels, charts, syntax.
+- **Must not** use extended colours for chrome, backgrounds of sections or decoration.
+- **Must** take all colour from tokens. **Must not** write a literal hex in product CSS.
+
+## Tokens
+
+- **Must** use tokens for colour, always.
+- **Must** use tokens for spacing where a step exists: `--mg-space-1…9` (4 to 128px) and the fine steps `--mg-space-fine-6`, `-10`, `-14`, `-18`, `-20`, `-22`, `-28`. A value between steps (a 1px nudge, an optical offset) may stay literal.
+- **May** re-declare density and spacing tokens (`--mg-row`, `--mg-control-*`, `--mg-section`, `--mg-rail`, `--mg-measure`) on the product's root element, within the Adjustable ranges.
+- **Must not** re-declare colour tokens. The one place colour tokens are re-declared is the system's own print block in `base.css`: every theme prints black on white.
+
+## Depth
+
+- **Must** build depth from surface tone plus a 1px line: `bg` → `surface` → `surface-2`, each step one layer up.
+- **Must not** use shadows, gradients, blur, glow or translucency. The dialog scrim is the single exception.
+
+## Type
+
+- **Must** use IBM Plex Sans for words and Source Code Pro for measuring: Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans.
+- **Must not** use any other bundled face except the ornament face (see Adjustable): one decorative heading on a site, nothing else.
+- **Must** use the type scale tokens.
+- **Must** set headings in light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
+- **Must** use tabular numerals wherever numbers align in a column.
+
+## Shape
+
+- **Must** use corner radii of `3px` for controls and `4px` for panels, windows and dialogs; small marks `2px`.
+- **Must not** use anything rounder. No pills, no circles (the radio is a diamond, the switch is a rectangle).
+- **Must** draw lines 1px and the focus ring 2px accent with a 2px offset.
+
+## Marks
+
+- **Must** use `^` in accent as the brand mark and the "current" marker: for the wordmark, the current nav item, section kickers, row hover and list bullets. **Must not** use it anywhere else.
+- **Must** keep the logo of a site that has its own logo. There `^` is only the "current" marker, not a second wordmark.
+- **Must** separate page sections with the section rule `──┤ LABEL ├──`: one per section, label in Sans.
+- **Must** put registration `+` marks on the corners of at most one or two framed objects per view.
+
+## ASCII
+
+- **Must** draw ASCII in Mono, from glyphs the bundled font actually contains (see the ASCII page under Foundations).
+- **Must** make decorative ASCII `aria-hidden`, and give ASCII that carries data a text alternative.
+- **Must** give animated ASCII a static first frame, pause it off-screen and stop it under `prefers-reduced-motion`.
+
+## Motion
+
+- **Must** keep motion to 140–240 ms, `--mg-ease`, on explicit properties only.
+- **Must** use motion to explain a state change (selection moved, panel opened, row became current). **Must not** loop it for decoration, except ASCII fields.
+- **Must** disable all motion under `prefers-reduced-motion`.
+
+## Accessibility
+
+- **Must** keep text contrast at 4.5:1 or more on the surface it sits on, in every theme. Run `node scripts/contrast.mjs` after touching tokens.
+- **Must** give every interactive element a visible focus state and make it work from the keyboard.
+- **Must** set the theme with `data-theme`, never with `prefers-color-scheme` alone.

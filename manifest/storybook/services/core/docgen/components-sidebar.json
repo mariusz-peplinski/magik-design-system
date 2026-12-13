@@ -1,0 +1,535 @@
+{
+  "components": {
+    "components-sidebar": {
+      "id": "components-sidebar",
+      "path": "./src/components/Sidebar/Sidebar.stories.tsx",
+      "name": "Sidebar",
+      "description": "The app sidebar: the workspace switch at the top, the section links, the signed-in person at\nthe bottom. It sits on the frame layer (`Layer level={0}`), `--mg-rail` wide (216px, adjustable\n200–280px). Only `Window` reads that token: an app with its own shell gives its sidebar\ncolumn `var(--mg-rail)` itself.",
+      "summary": "App sidebar (workspace switch, section links, user) on the frame layer, `--mg-rail` wide.",
+      "jsDocTags": {
+        "summary": [
+          "App sidebar (workspace switch, section links, user) on the frame layer, `--mg-rail` wide."
+        ],
+        "useWhen": [
+          "An app with several sections a person moves between all the time: inbox, tasks, runs, settings."
+        ],
+        "avoidWhen": [
+          "A site with a few pages: use Nav."
+        ],
+        "alternative": [
+          "Nav: the top navigation of a site.",
+          "TabNav: the sections of one object, as link tabs."
+        ],
+        "should": [
+          "Place the sidebar on the frame layer (`Layer level={0}`), as `Window` does.",
+          "Give the sidebar's column `var(--mg-rail)` in an app shell of your own; only `Window` reads it.",
+          "Put the sidebar in a drawer on narrow screens."
+        ],
+        "see": [
+          "docs/components.md#sidebar"
+        ],
+        "import": [
+          "import { Sidebar } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Sidebar",
+        "exportName": "Sidebar",
+        "filePath": "src/components/Sidebar/Sidebar.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the sidebar (`aria-label` on the `aside`), such as \"Workspace\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/components/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/components/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`SidebarWorkspace`, `SidebarNav` and `SidebarUser`, in that order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/components/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/components/Sidebar/Sidebar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "SidebarWorkspace": {
+          "name": "SidebarWorkspace",
+          "path": "./src/components/Sidebar/Sidebar.tsx",
+          "description": "The workspace button at the top of a `Sidebar`: an avatar with initials, the workspace's name\nand a chevron. It is an ordinary button: open your workspace switch from `onClick`.",
+          "summary": "Workspace button at the top of a Sidebar: avatar, name, chevron.",
+          "import": "import { SidebarWorkspace } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Workspace button at the top of a Sidebar: avatar, name, chevron."
+            ],
+            "useWhen": [
+              "The app has workspaces to switch between: the button at the top of the Sidebar."
+            ],
+            "see": [
+              "docs/components.md#sidebar"
+            ],
+            "import": [
+              "import { SidebarWorkspace } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SidebarWorkspace",
+            "exportName": "SidebarWorkspace",
+            "filePath": "src/components/Sidebar/Sidebar.tsx",
+            "props": {
+              "avatar": {
+                "name": "avatar",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "One or two initials in the square avatar (\"PŹ\"). Decorative: the name says it.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarWorkspaceProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarWorkspaceProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              },
+              "chevron": {
+                "name": "chevron",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "The trailing chevron of a button that opens a list of workspaces.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "SidebarWorkspaceProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarWorkspaceProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The workspace's name; cut with an ellipsis when it is too long.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarWorkspaceProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarWorkspaceProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "avatar": {
+              "name": "avatar",
+              "description": "One or two initials in the square avatar (\"PŹ\"). Decorative: the name says it.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "chevron": {
+              "name": "chevron",
+              "description": "The trailing chevron of a button that opens a list of workspaces.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The workspace's name; cut with an ellipsis when it is too long.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "SidebarNav": {
+          "name": "SidebarNav",
+          "path": "./src/components/Sidebar/Sidebar.tsx",
+          "description": "The section links of a `Sidebar` (a `nav` with a list). With js/magik.js one shared box follows\nthe pointer and the focus and returns to the current item (`aria-current`); without the script\nthe current item simply gets the panel tone. The box re-measures by itself when `aria-current`\nmoves, so a router or app state can own the current item.",
+          "summary": "The section links of a Sidebar; the script's box follows hover and focus, then returns to the current item.",
+          "import": "import { SidebarNav } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "The section links of a Sidebar; the script's box follows hover and focus, then returns to the current item."
+            ],
+            "useWhen": [
+              "The sections of an app, listed in its Sidebar."
+            ],
+            "see": [
+              "docs/components.md#sidebar"
+            ],
+            "import": [
+              "import { SidebarNav } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SidebarNav",
+            "exportName": "SidebarNav",
+            "filePath": "src/components/Sidebar/Sidebar.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The accessible name of the section links (`aria-label` on the `nav`), such as \"Workspace sections\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarNavProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarNavProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`SidebarLink` elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarNavProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarNavProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "The accessible name of the section links (`aria-label` on the `nav`), such as \"Workspace sections\".",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "`SidebarLink` elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "SidebarLink": {
+          "name": "SidebarLink",
+          "path": "./src/components/Sidebar/Sidebar.tsx",
+          "description": "One item of a `SidebarNav`, in its own list item. With `href` it is a link; without, a button\n(a view switch in a single-page app) that looks the same. Mark the current one with\n`aria-current` (`\"page\"` for a link, `\"true\"` for a view switch): it gets the accent `^`, and\nthe script's box returns to it.",
+          "summary": "One section link (or view-switch button) of a SidebarNav; the current one has `aria-current`.",
+          "import": "import { SidebarLink } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One section link (or view-switch button) of a SidebarNav; the current one has `aria-current`."
+            ],
+            "useWhen": [
+              "Each section of a SidebarNav: a link, or a button that switches the view in a single-page app."
+            ],
+            "see": [
+              "docs/components.md#sidebar"
+            ],
+            "import": [
+              "import { SidebarLink } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SidebarLink",
+            "exportName": "SidebarLink",
+            "filePath": "src/components/Sidebar/Sidebar.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The section's name, optionally followed by a `Count` (\"Inbox 3\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarLinkOwnProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarLinkOwnProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              },
+              "href": {
+                "name": "href",
+                "required": false,
+                "type": {
+                  "name": "string | undefined"
+                },
+                "description": "The section's address. Without it the item is a `<button>`, a view switch in a single-page app.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AnchorHTMLAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AnchorHTMLAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The section's name, optionally followed by a `Count` (\"Inbox 3\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "href": {
+              "name": "href",
+              "description": "The section's address. Without it the item is a `<button>`, a view switch in a single-page app.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SidebarUser": {
+          "name": "SidebarUser",
+          "path": "./src/components/Sidebar/Sidebar.tsx",
+          "description": "The signed-in person at the bottom of a `Sidebar`, under a line: an avatar with initials and\nthe name.",
+          "summary": "The signed-in person at the bottom of a Sidebar: avatar and name.",
+          "import": "import { SidebarUser } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "The signed-in person at the bottom of a Sidebar: avatar and name."
+            ],
+            "useWhen": [
+              "Showing the signed-in person at the bottom of the Sidebar."
+            ],
+            "see": [
+              "docs/components.md#sidebar"
+            ],
+            "import": [
+              "import { SidebarUser } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SidebarUser",
+            "exportName": "SidebarUser",
+            "filePath": "src/components/Sidebar/Sidebar.tsx",
+            "props": {
+              "avatar": {
+                "name": "avatar",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "One or two initials in the square avatar (\"ZŻ\"). Decorative: the name says it.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarUserProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarUserProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The person's name.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SidebarUserProps",
+                  "fileName": "src/components/Sidebar/Sidebar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SidebarUserProps",
+                    "fileName": "src/components/Sidebar/Sidebar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "avatar": {
+              "name": "avatar",
+              "description": "One or two initials in the square avatar (\"ZŻ\"). Decorative: the name says it.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The person's name.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the sidebar (`aria-label` on the `aside`), such as \"Workspace\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`SidebarWorkspace`, `SidebarNav` and `SidebarUser`, in that order.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

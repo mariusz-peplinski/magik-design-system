@@ -1,0 +1,250 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "path": "./src/components/Tooltip/Tooltip.stories.tsx",
+      "name": "Tooltip",
+      "description": "A short label in inverse ink that CSS shows above its trigger on hover and on keyboard focus\n(`mg-tooltip`). The trigger points at the bubble with `aria-describedby`. js/magik.js hides it\non Escape and flips it to the other side or edge when it would leave the window; it writes\n`data-mg-dismissed`, `data-mg-side` and `data-mg-align` itself, so the tooltip has no open state\nto control or report.",
+      "summary": "Inverse-ink hint on hover and focus for a control, usually an icon button; Escape hides it.",
+      "jsDocTags": {
+        "summary": [
+          "Inverse-ink hint on hover and focus for a control, usually an icon button; Escape hides it."
+        ],
+        "useWhen": [
+          "An icon-only button or a terse control needs its name or shortcut shown on hover and focus."
+        ],
+        "alternative": [
+          "Field (its `hint`): help that must always be visible under a field."
+        ],
+        "must": [
+          "Wrap one focusable trigger, so keyboard users see the bubble on focus."
+        ],
+        "shouldNot": [
+          "Put anything a person needs to act on in the bubble: it cannot be hovered or clicked."
+        ],
+        "see": [
+          "docs/components.md#tooltip"
+        ],
+        "import": [
+          "import { Tooltip } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tooltip",
+        "exportName": "Tooltip",
+        "filePath": "src/components/Tooltip/Tooltip.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the bubble says: the name of the action, a few words (\"Copy link\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "shortcut": {
+            "name": "shortcut",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "The action's keyboard shortcut, shown as key caps after the label, one entry per key: `['L']`. It does not bind the keys.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\r\nbubble below by itself when it would leave the window.",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\r\n`start` bubble to the end by itself when it would leave the window.",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactElement<{ 'aria-describedby'?: string | undefined; }, string | JSXElementConstructor<any>>"
+            },
+            "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\r\npointing at the bubble, kept with any ids it already has.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/Tooltip/Tooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the bubble says: the name of the action, a few words (\"Copy link\").",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "shortcut": {
+          "name": "shortcut",
+          "description": "The action's keyboard shortcut, shown as key caps after the label, one entry per key: `['L']`. It does not bind the keys.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\r\nbubble below by itself when it would leave the window.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\r\n`start` bubble to the end by itself when it would leave the window.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\r\npointing at the bubble, kept with any ids it already has.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<{ 'aria-describedby'?: string | undefined; }, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<{ 'aria-describedby'?: string | undefined; }, string | JSXElementConstructor<any>>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

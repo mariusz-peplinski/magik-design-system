@@ -1,0 +1,1015 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "magik-design-system",
+    "version": "0.4.0"
+  },
+  "$description": "Generic UI names -> Magik. status: component (a React component renders it), classes (only mg-* classes so far), missing (Magik has nothing; compose from what is named, and report the gap). From tools/build/glossary.json, resolved against this manifest; do not edit.",
+  "entries": [
+    {
+      "terms": [
+        "button",
+        "cta",
+        "call to action",
+        "icon button",
+        "action button",
+        "submit button"
+      ],
+      "status": "component",
+      "components": [
+        "Button"
+      ],
+      "classes": [
+        "mg-btn"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "dialog",
+        "drawer",
+        "tooltip",
+        "composer",
+        "window",
+        "pager",
+        "msg",
+        "alerts",
+        "nav",
+        "code",
+        "accent-danger",
+        "print",
+        "empty",
+        "chip",
+        "toast",
+        "card",
+        "palette"
+      ],
+      "note": "Primary is inverse ink, one per view; never fill a button with the accent."
+    },
+    {
+      "terms": [
+        "link",
+        "anchor",
+        "text link",
+        "hyperlink"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-link"
+      ],
+      "demoBlocks": [
+        "links",
+        "accent-danger"
+      ],
+      "note": "Ink with an accent underline. A link that should look like an action is a button with href."
+    },
+    {
+      "terms": [
+        "dropdown",
+        "dropdown menu",
+        "action menu",
+        "kebab menu",
+        "overflow menu",
+        "more menu",
+        "context menu",
+        "popover menu"
+      ],
+      "status": "component",
+      "components": [
+        "Menu"
+      ],
+      "classes": [
+        "mg-menu"
+      ],
+      "demoBlocks": [
+        "menu",
+        "composer",
+        "dialog"
+      ],
+      "note": "A list of actions behind one trigger."
+    },
+    {
+      "terms": [
+        "select",
+        "dropdown select",
+        "picker",
+        "combobox",
+        "listbox",
+        "option list"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-select"
+      ],
+      "demoBlocks": [
+        "select",
+        "chip",
+        "composer",
+        "dialog"
+      ],
+      "note": "A native select wrapped in mg-select; listbox and split menus (mg-menu with role=listbox, mg-menu--split) choose a value such as provider -> model."
+    },
+    {
+      "terms": [
+        "badge",
+        "pill",
+        "tag",
+        "lozenge",
+        "category label",
+        "label chip"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-tag"
+      ],
+      "demoBlocks": [
+        "tags",
+        "msg",
+        "card",
+        "window",
+        "accent-danger",
+        "swatches"
+      ],
+      "note": "A small square from the extended palette, never a pill (radius above 4px is forbidden)."
+    },
+    {
+      "terms": [
+        "counter",
+        "count badge",
+        "notification count",
+        "number badge"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-count"
+      ],
+      "demoBlocks": [
+        "tags",
+        "menu",
+        "sidebar",
+        "tabs",
+        "drawer"
+      ],
+      "note": "Sits next to tabs and nav items."
+    },
+    {
+      "terms": [
+        "status badge",
+        "status pill",
+        "state label",
+        "status indicator",
+        "running indicator"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-status"
+      ],
+      "demoBlocks": [
+        "status",
+        "table",
+        "window",
+        "spinner",
+        "card",
+        "msg",
+        "accent-danger"
+      ],
+      "note": "Outline, glyph and word in the status colour, so it reads without colour; never the accent."
+    },
+    {
+      "terms": [
+        "modal",
+        "dialog",
+        "popup",
+        "lightbox",
+        "confirm dialog",
+        "confirmation modal"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-dialog"
+      ],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "note": "A native <dialog>; opening a modal is the one thing that needs js/magik.js."
+    },
+    {
+      "terms": [
+        "drawer",
+        "sheet",
+        "off-canvas",
+        "side panel",
+        "slide-over"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-drawer"
+      ],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "note": "Off-canvas panel for narrow layouts; works like a dialog."
+    },
+    {
+      "terms": [
+        "toast",
+        "snackbar",
+        "notification",
+        "flash message"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-toast"
+      ],
+      "demoBlocks": [
+        "toast"
+      ],
+      "note": "A raised line of text, bottom right, gone after 4 s: Magik.toast('Saved.', 'ok')."
+    },
+    {
+      "terms": [
+        "alert",
+        "banner",
+        "inline message",
+        "notice",
+        "error message"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-alert"
+      ],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "note": "Rows with a glyph, a key word and the message; role=alert only for errors that need attention now."
+    },
+    {
+      "terms": [
+        "callout",
+        "admonition",
+        "aside",
+        "note box"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-callout"
+      ],
+      "demoBlocks": [
+        "callout"
+      ],
+      "note": "A box inside an article, its label notched into the top edge; mg-alert is for a status the reader has to notice."
+    },
+    {
+      "terms": [
+        "tooltip",
+        "hint",
+        "info popover"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-tooltip"
+      ],
+      "demoBlocks": [
+        "tooltip"
+      ],
+      "note": "Inverse ink, shown by CSS on hover and focus; the trigger points at it with aria-describedby."
+    },
+    {
+      "terms": [
+        "tabs",
+        "tab bar",
+        "tab strip"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-tabs"
+      ],
+      "demoBlocks": [
+        "tabs",
+        "accent-danger"
+      ],
+      "note": "A 2px accent line under the selected tab."
+    },
+    {
+      "terms": [
+        "segmented control",
+        "toggle group",
+        "button group",
+        "radio group buttons"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-seg"
+      ],
+      "demoBlocks": [
+        "seg",
+        "composer"
+      ],
+      "note": "Radios in a frame."
+    },
+    {
+      "terms": [
+        "accordion",
+        "disclosure",
+        "collapsible",
+        "expander",
+        "details"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-disclosure"
+      ],
+      "demoBlocks": [
+        "disclosure"
+      ],
+      "note": "details.mg-disclosure folds away secondary detail; works without the script."
+    },
+    {
+      "terms": [
+        "card",
+        "tile",
+        "panel card"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-card"
+      ],
+      "demoBlocks": [
+        "card"
+      ],
+      "note": "Frames one item of content; a container, not a marketing tile (no icon-title-blurb feature cards)."
+    },
+    {
+      "terms": [
+        "avatar",
+        "user picture",
+        "profile picture",
+        "initials"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-avatar"
+      ],
+      "demoBlocks": [
+        "sidebar",
+        "window"
+      ],
+      "note": "Square initials, as in the sidebar; fully round avatars as decoration are forbidden."
+    },
+    {
+      "terms": [
+        "table",
+        "data table",
+        "data grid",
+        "grid",
+        "list view"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-table"
+      ],
+      "demoBlocks": [
+        "table",
+        "window",
+        "content-table",
+        "contrast"
+      ],
+      "note": "44px rows, lines between rows; --interactive adds row hover, data-mg-select keyboard selection. No sorting or editing grid."
+    },
+    {
+      "terms": [
+        "progress bar",
+        "progress",
+        "loading bar",
+        "percent complete"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-progress",
+        "mg-bar"
+      ],
+      "demoBlocks": [
+        "progress",
+        "bars",
+        "legend",
+        "table",
+        "log"
+      ],
+      "note": "When the share done is known: a 4px line (mg-progress) or a character bar of squares (mg-bar)."
+    },
+    {
+      "terms": [
+        "spinner",
+        "loader",
+        "loading indicator",
+        "activity indicator",
+        "busy indicator"
+      ],
+      "status": "component",
+      "components": [
+        "Spinner"
+      ],
+      "classes": [
+        "mg-spinner"
+      ],
+      "demoBlocks": [
+        "bars",
+        "spinner",
+        "status",
+        "table",
+        "log",
+        "card",
+        "window"
+      ],
+      "note": "Work of unknown length; next to a word that says what is running."
+    },
+    {
+      "terms": [
+        "skeleton",
+        "skeleton loader",
+        "shimmer",
+        "placeholder loader",
+        "content placeholder"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": [],
+      "compose": "a Spinner next to a word, or Progress when the share done is known; looping decorative animation is forbidden"
+    },
+    {
+      "terms": [
+        "sidebar",
+        "side nav",
+        "navigation rail",
+        "left nav",
+        "app navigation"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-sidebar"
+      ],
+      "demoBlocks": [
+        "sidebar",
+        "window",
+        "drawer"
+      ],
+      "note": "Sits on the frame layer, --mg-rail wide; on narrow screens put it in a drawer."
+    },
+    {
+      "terms": [
+        "navbar",
+        "top nav",
+        "header nav",
+        "site header",
+        "navigation bar"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-nav"
+      ],
+      "demoBlocks": [
+        "nav"
+      ],
+      "note": "Wordmark, links, end actions; the current page gets the accent ^."
+    },
+    {
+      "terms": [
+        "breadcrumbs",
+        "breadcrumb",
+        "crumbs"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-crumbs"
+      ],
+      "demoBlocks": [
+        "crumbs",
+        "window"
+      ]
+    },
+    {
+      "terms": [
+        "pagination",
+        "pager",
+        "page numbers"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-pager"
+      ],
+      "demoBlocks": [
+        "pager"
+      ]
+    },
+    {
+      "terms": [
+        "text field",
+        "input",
+        "textbox",
+        "form field",
+        "textarea"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-input",
+        "mg-field"
+      ],
+      "demoBlocks": [
+        "inputs",
+        "select",
+        "chip",
+        "composer",
+        "search",
+        "dialog"
+      ],
+      "note": "mg-field stacks mg-label, the control and mg-hint; errors use aria-invalid plus mg-hint--error."
+    },
+    {
+      "terms": [
+        "checkbox",
+        "check box"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-check"
+      ],
+      "demoBlocks": [
+        "check",
+        "dialog",
+        "drawer"
+      ]
+    },
+    {
+      "terms": [
+        "radio",
+        "radio button"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-radio"
+      ],
+      "demoBlocks": [
+        "radio",
+        "dialog"
+      ],
+      "note": "The radio is a diamond, not a circle."
+    },
+    {
+      "terms": [
+        "switch",
+        "toggle",
+        "toggle switch"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-switch"
+      ],
+      "demoBlocks": [
+        "switch"
+      ],
+      "note": "The switch is a rectangle, not a pill."
+    },
+    {
+      "terms": [
+        "slider",
+        "range slider",
+        "range input"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-range"
+      ],
+      "demoBlocks": [
+        "range"
+      ]
+    },
+    {
+      "terms": [
+        "number input",
+        "stepper",
+        "quantity input",
+        "spin button"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-stepper"
+      ],
+      "demoBlocks": [
+        "stepper",
+        "chip",
+        "dialog"
+      ],
+      "note": "Minus, a mono number input, plus; not a wizard."
+    },
+    {
+      "terms": [
+        "filter chip",
+        "chip",
+        "choice chip"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-chip"
+      ],
+      "demoBlocks": [
+        "chip",
+        "stepper",
+        "composer"
+      ],
+      "note": "A framed item in a row of choices; button.mg-chip with aria-pressed is a toggle."
+    },
+    {
+      "terms": [
+        "search box",
+        "search field",
+        "search input"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-search"
+      ],
+      "demoBlocks": [
+        "search"
+      ]
+    },
+    {
+      "terms": [
+        "command palette",
+        "cmd+k",
+        "launcher",
+        "quick open"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-palette"
+      ],
+      "demoBlocks": [
+        "palette"
+      ]
+    },
+    {
+      "terms": [
+        "empty state",
+        "zero state",
+        "no results"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-empty"
+      ],
+      "demoBlocks": [
+        "empty"
+      ],
+      "note": "A dashed plate, a quiet figure, one sentence and one action."
+    },
+    {
+      "terms": [
+        "code block",
+        "code snippet",
+        "syntax highlighting"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-code"
+      ],
+      "demoBlocks": [
+        "code"
+      ]
+    },
+    {
+      "terms": [
+        "keyboard shortcut",
+        "kbd",
+        "key cap",
+        "hotkey hint"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-kbd"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "kbd",
+        "search",
+        "menu",
+        "palette",
+        "tooltip",
+        "composer",
+        "window"
+      ]
+    },
+    {
+      "terms": [
+        "description list",
+        "key value list",
+        "properties list",
+        "definition list"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-kv"
+      ],
+      "demoBlocks": [
+        "kv",
+        "card",
+        "window"
+      ]
+    },
+    {
+      "terms": [
+        "timeline",
+        "activity feed",
+        "history"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-timeline"
+      ],
+      "demoBlocks": [
+        "timeline"
+      ]
+    },
+    {
+      "terms": [
+        "log",
+        "run log",
+        "console output"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-log"
+      ],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ]
+    },
+    {
+      "terms": [
+        "chat message",
+        "chat bubble",
+        "message"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-msg"
+      ],
+      "demoBlocks": [
+        "msg"
+      ]
+    },
+    {
+      "terms": [
+        "chat input",
+        "composer",
+        "prompt input",
+        "message box"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-composer"
+      ],
+      "demoBlocks": [
+        "composer"
+      ]
+    },
+    {
+      "terms": [
+        "divider",
+        "separator",
+        "section header",
+        "horizontal rule",
+        "hr"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-rule"
+      ],
+      "demoBlocks": [
+        "rule",
+        "window"
+      ],
+      "note": "The section rule ──┤ LABEL ├── separates page sections, one per section."
+    },
+    {
+      "terms": [
+        "sparkline",
+        "mini chart",
+        "trend line"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-spark"
+      ],
+      "demoBlocks": [
+        "spark"
+      ]
+    },
+    {
+      "terms": [
+        "chart",
+        "bar chart",
+        "graph"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-bar",
+        "mg-spark",
+        "mg-legend"
+      ],
+      "demoBlocks": [
+        "bars",
+        "legend",
+        "table",
+        "log",
+        "spark"
+      ],
+      "note": "Character bars, sparklines and block charts (data-mg-blockchart) with a legend; nothing else is drawn."
+    },
+    {
+      "terms": [
+        "icon",
+        "icons",
+        "icon font",
+        "svg icon",
+        "emoji"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": [],
+      "compose": "a glyph from the Mono font (see the glyph grid, mg-glyphs) or a mark drawn in CSS; emoji and icon fonts are forbidden"
+    },
+    {
+      "terms": [
+        "image frame",
+        "figure",
+        "screenshot frame",
+        "media"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-figure",
+        "mg-frame"
+      ],
+      "demoBlocks": [
+        "frame",
+        "dialog",
+        "reg"
+      ]
+    },
+    {
+      "terms": [
+        "app shell",
+        "layout",
+        "window",
+        "dashboard layout"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-window"
+      ],
+      "demoBlocks": [
+        "window"
+      ],
+      "note": "A frame with the sidebar, an inset panel with the list and an inset raised detail panel; the full screen is demo/app.html."
+    },
+    {
+      "terms": [
+        "hero",
+        "landing hero",
+        "headline",
+        "display heading"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-text-display",
+        "mg-text-hero"
+      ],
+      "demoBlocks": [
+        "type"
+      ],
+      "note": "Light weight; no bento grids, feature cards, stat banners or logo strips."
+    },
+    {
+      "terms": [
+        "colour swatch",
+        "color picker",
+        "swatch",
+        "colour choice"
+      ],
+      "status": "classes",
+      "components": [],
+      "classes": [
+        "mg-swatches"
+      ],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "note": "Picks one of the seven palette colours, not a free colour."
+    },
+    {
+      "terms": [
+        "date picker",
+        "calendar",
+        "date input",
+        "time picker"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": []
+    },
+    {
+      "terms": [
+        "carousel",
+        "image slider",
+        "slideshow"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": []
+    },
+    {
+      "terms": [
+        "rating",
+        "stars",
+        "star rating"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": []
+    },
+    {
+      "terms": [
+        "wizard",
+        "multi-step form",
+        "step indicator",
+        "progress steps"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": [],
+      "note": "mg-stepper is a number input, not a wizard."
+    },
+    {
+      "terms": [
+        "file upload",
+        "dropzone",
+        "file input"
+      ],
+      "status": "missing",
+      "components": [],
+      "classes": [],
+      "demoBlocks": []
+    }
+  ]
+}

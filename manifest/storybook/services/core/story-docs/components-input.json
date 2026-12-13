@@ -1,0 +1,237 @@
+{
+  "components": {
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "path": "./src/components/Input/Input.stories.tsx",
+      "import": "import { Field, Input } from 'magik-design-system/react';",
+      "stories": {
+        "components-input--default": {
+          "id": "components-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field label=\"Task name\" hint=\"Shown in the log and in notifications.\">\n  <Input placeholder=\"Migrate database…\" />\n</Field>;",
+          "template": [
+            "const Default = () => <Field label=\"Task name\" hint=\"Shown in the log and in notifications.\">\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Migrate database…\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Field>;"
+          ],
+          "description": "A short text value with its label, inside a Field: the field gives the input its id and\ndescribes it with the hint.",
+          "summary": "Text input in a Field, with a label and a hint."
+        },
+        "components-input--mono": {
+          "id": "components-input--mono",
+          "name": "Mono",
+          "snippet": "const Mono = () => <Field label=\"Command\">\n  <Input\n    mono\n    defaultValue={'claude -p --setting-sources \"\"'}\n    spellCheck={false}\n  />\n</Field>;",
+          "template": [
+            "const Mono = () => <Field label=\"Command\">\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "mono",
+              "text": "\n    mono",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={'claude -p --setting-sources \"\"'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "spellCheck",
+              "text": "\n    spellCheck={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mono",
+                "defaultValue",
+                "spellCheck"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</Field>;"
+          ],
+          "description": "Commands, paths, IDs and JSON: Mono at the Mono size, with spell checking off.",
+          "summary": "Mono input for commands, paths and IDs."
+        },
+        "components-input--invalid": {
+          "id": "components-input--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Field label=\"E-mail\" error=\"Error: the address needs a domain, e.g. zdzblo.pl\">\n  <Input type=\"email\" defaultValue=\"zofia@zdzblo\" />\n</Field>;",
+          "template": [
+            "const Invalid = () => <Field label=\"E-mail\" error=\"Error: the address needs a domain, e.g. zdzblo.pl\">\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"zofia@zdzblo\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Field>;"
+          ],
+          "description": "A value that failed validation: the Field's `error` marks the input invalid (red edge) and\nshows the message with `×`.",
+          "summary": "Invalid input: red edge and the Field's error."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-input": {
+      "components-input--small": {
+        "id": "components-input--small",
+        "name": "Small",
+        "snippet": "const Small = () => <Field label=\"Small\">\n  <Input size=\"sm\" placeholder=\"Filter\" />\n</Field>;",
+        "template": [
+          "const Small = () => <Field label=\"Small\">\n  <Input",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"sm\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "placeholder",
+            "text": " placeholder=\"Filter\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "placeholder"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</Field>;"
+        ],
+        "description": "30px, for filters and toolbars.",
+        "summary": "Small (30px) input for filters and toolbars."
+      },
+      "components-input--disabled": {
+        "id": "components-input--disabled",
+        "name": "Disabled",
+        "snippet": "const Disabled = () => <Field label=\"Disabled\">\n  <Input defaultValue=\"GŻ-412\" disabled />\n</Field>;",
+        "template": [
+          "const Disabled = () => <Field label=\"Disabled\">\n  <Input",
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": " defaultValue=\"GŻ-412\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "disabled",
+            "text": " disabled",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "defaultValue",
+              "disabled"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</Field>;"
+        ],
+        "description": "A value that cannot be changed right now: dashed and greyed.",
+        "summary": "Disabled input: dashed frame."
+      },
+      "components-input--sample": {
+        "id": "components-input--sample",
+        "name": "Sample",
+        "snippet": "const Sample = () => <Field label=\"Heading preview\">\n  <Input sample defaultValue=\"Magik\" spellCheck={false} />\n</Field>;",
+        "template": [
+          "const Sample = () => <Field label=\"Heading preview\">\n  <Input",
+          {
+            "kind": "attr",
+            "arg": "sample",
+            "text": " sample",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": " defaultValue=\"Magik\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "spellCheck",
+            "text": " spellCheck={false}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "sample",
+              "defaultValue",
+              "spellCheck"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</Field>;"
+        ],
+        "description": "A field whose text is the thing on show (a heading preview), in the ornament face at 40px.",
+        "summary": "Sample input: the text on show in the ornament face."
+      },
+      "components-input--controlled-and-uncontrolled": {
+        "id": "components-input--controlled-and-uncontrolled",
+        "name": "Controlled And Uncontrolled",
+        "snippet": "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Free text\">\n      <Input defaultValue=\"a\" />\n    </Field>\n  </>\n);",
+        "template": [
+          "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Free text\">\n      <Input defaultValue=\"a\" />\n    </Field>\n  </>\n);"
+        ],
+        "description": "Proves the input is a plain native control: controlled (`value` + `onChange`) follows the\nparent, uncontrolled (`defaultValue`) keeps its own text, and `ref` reaches the `<input>`.",
+        "summary": "Contract test: controlled and uncontrolled use, keyboard typing."
+      }
+    }
+  }
+}

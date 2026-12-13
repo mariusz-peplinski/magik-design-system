@@ -1,0 +1,142 @@
+{
+  "components": {
+    "components-textarea": {
+      "id": "components-textarea",
+      "name": "Textarea",
+      "path": "./src/components/Textarea/Textarea.stories.tsx",
+      "import": "import { Field, Textarea } from 'magik-design-system/react';",
+      "stories": {
+        "components-textarea--default": {
+          "id": "components-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field label=\"Note\">\n  <Textarea placeholder=\"What should the next person know?\" />\n</Field>;",
+          "template": [
+            "const Default = () => <Field label=\"Note\">\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"What should the next person know?\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Field>;"
+          ],
+          "description": "Text of several lines, with its label: a note, a description, a message to the next person.",
+          "summary": "Multi-line text field in a Field."
+        },
+        "components-textarea--mono": {
+          "id": "components-textarea--mono",
+          "name": "Mono",
+          "snippet": "const Mono = () => <Field label=\"Parameters\">\n  <Textarea\n    mono\n    rows={3}\n    spellCheck={false}\n    defaultValue={'{ \"tables\": 59, \"batch\": 50000 }'}\n  />\n</Field>;",
+          "template": [
+            "const Mono = () => <Field label=\"Parameters\">\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "mono",
+              "text": "\n    mono",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "spellCheck",
+              "text": "\n    spellCheck={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={'{ \"tables\": 59, \"batch\": 50000 }'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mono",
+                "rows",
+                "spellCheck",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</Field>;"
+          ],
+          "description": "Parameters as JSON, a log excerpt, other code: Mono at the Mono size, with spell checking off.",
+          "summary": "Mono textarea for JSON and other code."
+        },
+        "components-textarea--sample": {
+          "id": "components-textarea--sample",
+          "name": "Sample",
+          "snippet": "const Sample = () => <Field label=\"Try the ornament face\">\n  <Textarea\n    sample\n    spellCheck={false}\n    defaultValue=\"Pchnąć w tę łódź jeża lub ośm skrzyń fig.\"\n  />\n</Field>;",
+          "template": [
+            "const Sample = () => <Field label=\"Try the ornament face\">\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "sample",
+              "text": "\n    sample",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "spellCheck",
+              "text": "\n    spellCheck={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Pchnąć w tę łódź jeża lub ośm skrzyń fig.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sample",
+                "spellCheck",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</Field>;"
+          ],
+          "description": "A type tester or a heading preview: the text is the thing on show, in the ornament face at\n40px. Change the face and size with `--mg-sample-font`, `--mg-sample-size` and\n`--mg-sample-leading` on it or on an ancestor.",
+          "summary": "Sample field: the text on show in the ornament face, for a type tester."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-textarea": {
+      "components-textarea--controlled-and-uncontrolled": {
+        "id": "components-textarea--controlled-and-uncontrolled",
+        "name": "Controlled And Uncontrolled",
+        "snippet": "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Parameters\">\n      <Textarea mono defaultValue=\"{}\" />\n    </Field>\n  </>\n);",
+        "template": [
+          "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Parameters\">\n      <Textarea mono defaultValue=\"{}\" />\n    </Field>\n  </>\n);"
+        ],
+        "description": "Proves the textarea is a plain native control: controlled (`value` + `onChange`) follows the\nparent, uncontrolled (`defaultValue`) keeps its own text, Enter adds a line, and the Field\nlabels it.",
+        "summary": "Contract test: controlled and uncontrolled use, typing several lines."
+      }
+    }
+  }
+}

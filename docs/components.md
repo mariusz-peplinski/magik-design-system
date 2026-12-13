@@ -11,6 +11,8 @@ Conventions:
 - Colours, sizes and motion come from `--mg-*` tokens ([`css/tokens.css`](../css/tokens.css), [`tokens/tokens.json`](../tokens/tokens.json)).
 - `data-mg-*` attributes are read by the optional [`js/magik.js`](../js/magik.js). See [install.md](install.md) for the list.
 
+## For agents
+
 ## Foundations
 
 ### Colour

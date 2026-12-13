@@ -1,0 +1,64 @@
+{
+  "components": {
+    "components-keyvaluelist": {
+      "id": "components-keyvaluelist",
+      "name": "KeyValueList",
+      "path": "./src/components/KeyValueList/KeyValueList.stories.tsx",
+      "import": "import { KeyValueItem, KeyValueList } from 'magik-design-system/react';",
+      "stories": {
+        "components-keyvaluelist--default": {
+          "id": "components-keyvaluelist--default",
+          "name": "Default",
+          "snippet": "const Default = () => <KeyValueList style={{ width: '100%', maxWidth: 340 }}>\n  <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n  <KeyValueItem label=\"Requested by\">Łukasz Dąb</KeyValueItem>\n  <KeyValueItem label=\"Time\" mono>00:12:47</KeyValueItem>\n  <KeyValueItem label=\"When\">12 min ago</KeyValueItem>\n  <KeyValueItem label=\"Progress\" mono>64%</KeyValueItem>\n</KeyValueList>;",
+          "template": [
+            "const Default = () => <KeyValueList",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ width: '100%', maxWidth: 340 }}>\n  <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n  <KeyValueItem label=\"Requested by\">Łukasz Dąb</KeyValueItem>\n  <KeyValueItem label=\"Time\" mono>00:12:47</KeyValueItem>\n  <KeyValueItem label=\"When\">12 min ago</KeyValueItem>\n  <KeyValueItem label=\"Progress\" mono>64%</KeyValueItem>\n</KeyValueList>;"
+          ],
+          "description": "The facts of one run in a detail panel. Measured values (time, percent) are in Mono; names and\nrelative times stay in Sans. A value too long for its row is cut with an ellipsis.",
+          "summary": "Facts about one object with dotted leaders; measured values in Mono."
+        },
+        "components-keyvaluelist--wrap": {
+          "id": "components-keyvaluelist--wrap",
+          "name": "Wrap",
+          "snippet": "const Wrap = () => <KeyValueList wrap style={{ width: '100%', maxWidth: 340 }}>\n  <KeyValueItem label=\"Address\">ul. Źdźbłowa 12/4, 00-950 Warszawa</KeyValueItem>\n  <KeyValueItem label=\"Tables\">faktury, klienci, żądania, płatności, zwroty</KeyValueItem>\n  <KeyValueItem label=\"Time\" mono>00:12:47</KeyValueItem>\n</KeyValueList>;",
+          "template": [
+            "const Wrap = () => <KeyValueList",
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": " wrap",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "wrap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ width: '100%', maxWidth: 340 }}>\n  <KeyValueItem label=\"Address\">ul. Źdźbłowa 12/4, 00-950 Warszawa</KeyValueItem>\n  <KeyValueItem label=\"Tables\">faktury, klienci, żądania, płatności, zwroty</KeyValueItem>\n  <KeyValueItem label=\"Time\" mono>00:12:47</KeyValueItem>\n</KeyValueList>;"
+          ],
+          "description": "Values that are addresses, lists or sentences: they wrap onto more lines instead of being cut,\nstill within 62% of the row.",
+          "summary": "Long values (addresses, lists) that wrap instead of being cut."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,504 @@
+{
+  "components": {
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "path": "./src/components/CodeBlock/CodeBlock.stories.tsx",
+      "name": "CodeBlock",
+      "description": "A block of code (`figure.mg-code`) with a caption and a Copy button. Lines given as `CodeLine`s\nare numbered; syntax colours come from the extended palette through `CodeToken`. `compact` has a\n30px caption and tighter text, for chat answers, cards and dialogs; a caption with text only (a\nlabel and a `meta`, no button) keeps the same inset on both ends.\n\nThe copy button is js/magik.js's `data-mg-copy`: it copies the text of the `<code>` element and\nswaps the button's label for \"Copied\" for 1.6 s. The component keeps that label out of React's\nreconciliation, so re-renders do not fight the swap. Without js/magik.js the button does nothing.",
+      "summary": "Code block with caption and Copy button (js/magik.js); `CodeLine` numbers lines, `compact` for chat and cards.",
+      "jsDocTags": {
+        "summary": [
+          "Code block with caption and Copy button (js/magik.js); `CodeLine` numbers lines, `compact` for chat and cards."
+        ],
+        "useWhen": [
+          "Showing code or a command someone will read or copy: docs, a chat answer, a dialog.",
+          "Showing the output of a command, with its exit code and duration in `meta` and no copy button."
+        ],
+        "alternative": [
+          "Prose: inline code and plain fenced code inside rendered Markdown are styled by Prose itself."
+        ],
+        "must": [
+          "Load js/magik.js once in the app (`import 'magik-design-system'`) for the copy button to copy."
+        ],
+        "should": [
+          "Use `compact` inside chat answers, cards and dialogs."
+        ],
+        "see": [
+          "docs/components.md#code-block"
+        ],
+        "import": [
+          "import { CodeBlock } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "CodeBlock",
+        "exportName": "CodeBlock",
+        "filePath": "src/components/CodeBlock/CodeBlock.tsx",
+        "props": {
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption's label, at its start: the language and what the code is (\"JavaScript · query normalisation\", \"shell\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\r\nFor output, in a caption without the copy button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "copy": {
+            "name": "copy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\r\nreads \"Copied\" for 1.6 s after a copy.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "copyLabel": {
+            "name": "copyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The copy button's label.",
+            "defaultValue": {
+              "value": "'Copy'"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "copiedLabel": {
+            "name": "copiedLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the copy button reads for 1.6 s after a copy (`data-mg-copied`). Unset, \"Copied\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\r\ncopy button is then extra small.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "codeId": {
+            "name": "codeId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The `id` of the `<code>` element, which the copy button points at. Generated when unset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\r\nLines given as `CodeLine`s are joined with line breaks for you.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CodeLine": {
+          "name": "CodeLine",
+          "path": "./src/components/CodeBlock/CodeBlock.tsx",
+          "description": "One numbered line of a `CodeBlock` (`span.mg-code__line`). Give the block one `CodeLine` per\nline; it puts the line breaks between them.",
+          "summary": "One numbered line of a CodeBlock.",
+          "import": "import { CodeLine } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One numbered line of a CodeBlock."
+            ],
+            "useWhen": [
+              "A CodeBlock shows line numbers: one CodeLine per line."
+            ],
+            "see": [
+              "docs/components.md#code-block"
+            ],
+            "import": [
+              "import { CodeLine } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "CodeLine",
+            "exportName": "CodeLine",
+            "filePath": "src/components/CodeBlock/CodeBlock.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The line's code: text and `CodeToken`s. Empty for a blank line.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CodeLineProps",
+                  "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CodeLineProps",
+                    "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The line's code: text and `CodeToken`s. Empty for a blank line.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "CodeToken": {
+          "name": "CodeToken",
+          "path": "./src/components/CodeBlock/CodeBlock.tsx",
+          "description": "A syntax-coloured token inside a `CodeLine` (`mg-tk-kw`, `-fn`, `-str`, `-com`, `-var`). Map your\nhighlighter's token types onto these five.",
+          "summary": "Syntax-coloured token (keyword, function, string, comment, variable) in a CodeBlock.",
+          "import": "import { CodeToken } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Syntax-coloured token (keyword, function, string, comment, variable) in a CodeBlock."
+            ],
+            "useWhen": [
+              "Colouring code by syntax: map a highlighter's token types onto the five tokens."
+            ],
+            "see": [
+              "docs/components.md#code-block"
+            ],
+            "import": [
+              "import { CodeToken } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "CodeToken",
+            "exportName": "CodeToken",
+            "filePath": "src/components/CodeBlock/CodeBlock.tsx",
+            "props": {
+              "kind": {
+                "name": "kind",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"keyword\" | \"function\" | \"string\" | \"comment\" | \"variable\"",
+                  "value": [
+                    {
+                      "value": "\"keyword\""
+                    },
+                    {
+                      "value": "\"function\""
+                    },
+                    {
+                      "value": "\"string\""
+                    },
+                    {
+                      "value": "\"comment\""
+                    },
+                    {
+                      "value": "\"variable\""
+                    }
+                  ]
+                },
+                "description": "`keyword` (violet), `function` (cyan), `string` (orange), `comment` (muted), `variable` (ink).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CodeTokenProps",
+                  "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CodeTokenProps",
+                    "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The token's text.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CodeTokenProps",
+                  "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CodeTokenProps",
+                    "fileName": "src/components/CodeBlock/CodeBlock.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "kind": {
+              "name": "kind",
+              "description": "`keyword` (violet), `function` (cyan), `string` (orange), `comment` (muted), `variable` (ink).",
+              "type": {
+                "required": true,
+                "raw": "\"keyword\" | \"function\" | \"string\" | \"comment\" | \"variable\"",
+                "name": "enum",
+                "value": [
+                  "keyword",
+                  "function",
+                  "string",
+                  "comment",
+                  "variable"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"keyword\" | \"function\" | \"string\" | \"comment\" | \"variable\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The token's text.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "caption": {
+          "name": "caption",
+          "description": "The caption's label, at its start: the language and what the code is (\"JavaScript · query normalisation\", \"shell\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\r\nFor output, in a caption without the copy button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "copy": {
+          "name": "copy",
+          "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\r\nreads \"Copied\" for 1.6 s after a copy.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "The copy button's label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Copy'"
+            }
+          }
+        },
+        "copiedLabel": {
+          "name": "copiedLabel",
+          "description": "What the copy button reads for 1.6 s after a copy (`data-mg-copied`). Unset, \"Copied\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\r\ncopy button is then extra small.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "codeId": {
+          "name": "codeId",
+          "description": "The `id` of the `<code>` element, which the copy button points at. Generated when unset.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\r\nLines given as `CodeLine`s are joined with line breaks for you.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

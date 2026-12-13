@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-nav": {
+      "id": "components-nav",
+      "name": "Nav",
+      "path": "./src/components/Nav/Nav.stories.tsx",
+      "import": "import { Button, Nav, NavLangs, NavLink, ThemeToggle, Wordmark } from 'magik-design-system/react';",
+      "stories": {
+        "components-nav--default": {
+          "id": "components-nav--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Nav\n  label=\"Main\"\n  wordmark={<Wordmark href=\"#nav\">gżegżółka</Wordmark>}\n  end={<Button variant=\"primary\" size=\"sm\" href=\"#nav\">\n    Start a log\n  </Button>}\n>\n  <NavLink href=\"#nav\" aria-current=\"page\">\n    Product\n  </NavLink>\n  <NavLink href=\"#nav\">Changelog</NavLink>\n  <NavLink href=\"#nav\">Docs</NavLink>\n  <NavLink href=\"#nav\">Pricing</NavLink>\n</Nav>;",
+          "template": [
+            "const Default = () => <Nav",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Main\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "wordmark",
+              "text": "\n  wordmark={<Wordmark href=\"#nav\">gżegżółka</Wordmark>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "end",
+              "text": "\n  end={<Button variant=\"primary\" size=\"sm\" href=\"#nav\">\n    Start a log\n  </Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "wordmark",
+                "end",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <NavLink href=\"#nav\" aria-current=\"page\">\n    Product\n  </NavLink>\n  <NavLink href=\"#nav\">Changelog</NavLink>\n  <NavLink href=\"#nav\">Docs</NavLink>\n  <NavLink href=\"#nav\">Pricing</NavLink>\n</Nav>;"
+          ],
+          "description": "The top navigation of a site: the wordmark, the pages (the current one marked), and one primary\naction at the end. Below 760px the links collapse behind the Menu toggle.",
+          "summary": "Site navigation: wordmark, pages with the current one marked, a primary action."
+        },
+        "components-nav--inline": {
+          "id": "components-nav--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => <Nav\n  label=\"Site\"\n  inline\n  wordmark={<Wordmark href=\"#nav\">pracownia</Wordmark>}\n  end={<>\n    <NavLangs label=\"Language\">\n      <NavLink href=\"#nav\" hrefLang=\"en\" lang=\"en\" aria-current=\"true\">\n        English\n      </NavLink>\n      <NavLink href=\"#nav\" hrefLang=\"pl\" lang=\"pl\">\n        Polski\n      </NavLink>\n    </NavLangs>\n    <ThemeToggle />\n  </>}\n>\n  <NavLink href=\"#nav\" aria-current=\"true\">\n    Notes\n  </NavLink>\n  <NavLink href=\"#nav\">Projects</NavLink>\n  <NavLink href=\"#nav\">About</NavLink>\n</Nav>;",
+          "template": [
+            "const Inline = () => <Nav",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Site\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "text": "\n  inline",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "wordmark",
+              "text": "\n  wordmark={<Wordmark href=\"#nav\">pracownia</Wordmark>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "end",
+              "text": "\n  end={<>\n    <NavLangs label=\"Language\">\n      <NavLink href=\"#nav\" hrefLang=\"en\" lang=\"en\" aria-current=\"true\">\n        English\n      </NavLink>\n      <NavLink href=\"#nav\" hrefLang=\"pl\" lang=\"pl\">\n        Polski\n      </NavLink>\n    </NavLangs>\n    <ThemeToggle />\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "inline",
+                "wordmark",
+                "end",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <NavLink href=\"#nav\" aria-current=\"true\">\n    Notes\n  </NavLink>\n  <NavLink href=\"#nav\">Projects</NavLink>\n  <NavLink href=\"#nav\">About</NavLink>\n</Nav>;"
+          ],
+          "description": "The short form for a small site: links beside the wordmark at every width, with the two usual\nend patterns, a language switch and a theme toggle.",
+          "summary": "Inline nav for a small site, with a language switch and a theme toggle."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-nav": {
+      "components-nav--survives-rerender": {
+        "id": "components-nav--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ToggleHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <ToggleHarness />;"
+        ],
+        "description": "Proves the React/script contract: the script gives the toggle `aria-expanded` when the nav\nmounts and flips it on click; parent re-renders leave it as the script set it. Below 760px the\nlinks are hidden while it is `false` and shown while it is `true`.",
+        "summary": "Contract test: the script-owned toggle survives re-renders; links collapse below 760px."
+      }
+    }
+  }
+}

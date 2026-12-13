@@ -1,0 +1,306 @@
+{
+  "components": {
+    "components-asciifigure": {
+      "id": "components-asciifigure",
+      "path": "./src/components/AsciiFigure/AsciiFigure.stories.tsx",
+      "name": "AsciiFigure",
+      "description": "A figure of ASCII art with a caption: a `figure` holding the art (`AsciiArt`, `AsciiPiece`,\n`BlockChart`), an optional axis, and the caption under it, or notched into the top edge of a\nframe with `plate`. Art that carries data gets its text alternative in `description`.",
+      "summary": "Captioned ASCII figure; `plate` frames it with the caption notched in the top edge.",
+      "jsDocTags": {
+        "summary": [
+          "Captioned ASCII figure; `plate` frames it with the caption notched in the top edge."
+        ],
+        "useWhen": [
+          "One idea per page deserves a picture: an article figure, a dialog, a 404, a chart of the product's own data."
+        ],
+        "alternative": [
+          "EmptyState: the dashed plate with a quiet figure for a view with nothing in it.",
+          "Plate: a framed, labelled box for text and values rather than art."
+        ],
+        "must": [
+          "Give a figure that carries data a `description`: the art and the axis are hidden from screen readers."
+        ],
+        "should": [
+          "Keep to one plate per app screen (the empty state); a site may have one large plate per page."
+        ],
+        "see": [
+          "docs/components.md#figure",
+          "docs/ascii.md#when-to-use-it",
+          "docs/guidelines.md#ascii"
+        ],
+        "import": [
+          "import { AsciiFigure } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AsciiFigure",
+        "exportName": "AsciiFigure",
+        "filePath": "src/components/AsciiFigure/AsciiFigure.tsx",
+        "props": {
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption (`figcaption`): \"Fig. 1 — density toward the source\". On a `plate` it is the\nlabel notched into the top edge, so keep it to a few words.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "captionMeta": {
+            "name": "captionMeta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A Mono note after the caption, such as the range of a chart (\"0–59\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "plate": {
+            "name": "plate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Frame the figure and notch the caption into its top edge (`mg-ascii--plate`). The notch\nmasks the border with the surface colour of the layer it sits on.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "`md` 12/14 by default; `sm` 10/12 for small plates and dense pieces (`mg-ascii--sm`).",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "axis": {
+            "name": "axis",
+            "required": false,
+            "type": {
+              "name": "readonly ReactNode[]",
+              "element": {
+                "name": "ReactNode"
+              }
+            },
+            "description": "Labels along a rule under the art (`mg-ascii__axis`), spread from start to end: `['0', 't']`\nor the first and last time. Hidden from screen readers: put what they say in `description`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The text alternative of art that carries data, read by screen readers only (`mg-sr`):\n\"47 of 59 tables migrated; the 2.1 GB backup is complete.\" Leave it out for decoration.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The art: an `AsciiArt`, an `AsciiPiece`, a `BlockChart`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFigureProps",
+              "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFigureProps",
+                "fileName": "src/components/AsciiFigure/AsciiFigure.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "caption": {
+          "name": "caption",
+          "description": "The caption (`figcaption`): \"Fig. 1 — density toward the source\". On a `plate` it is the\nlabel notched into the top edge, so keep it to a few words.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "captionMeta": {
+          "name": "captionMeta",
+          "description": "A Mono note after the caption, such as the range of a chart (\"0–59\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "plate": {
+          "name": "plate",
+          "description": "Frame the figure and notch the caption into its top edge (`mg-ascii--plate`). The notch\nmasks the border with the surface colour of the layer it sits on.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` 12/14 by default; `sm` 10/12 for small plates and dense pieces (`mg-ascii--sm`).",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "axis": {
+          "name": "axis",
+          "description": "Labels along a rule under the art (`mg-ascii__axis`), spread from start to end: `['0', 't']`\nor the first and last time. Hidden from screen readers: put what they say in `description`.",
+          "type": {
+            "required": false,
+            "raw": "readonly ReactNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReactNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ReactNode[]"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The text alternative of art that carries data, read by screen readers only (`mg-sr`):\n\"47 of 59 tables migrated; the 2.1 GB backup is complete.\" Leave it out for decoration.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The art: an `AsciiArt`, an `AsciiPiece`, a `BlockChart`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

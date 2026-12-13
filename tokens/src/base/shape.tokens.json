@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "shape": {
+    "$type": "dimension",
+    "$description": "Corner radii: 2px marks, 3px controls, 4px panels. No pills, no circles.",
+    "radius": {
+      "$description": "Corner radii.",
+      "mark": {
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "2px corners of small marks: kbd, checkbox, status label; also plates, callouts, inline code, switch track, segment items."
+      },
+      "control": {
+        "$value": { "value": 3, "unit": "px" },
+        "$description": "3px corners of controls: buttons, fields, menus, segments; also nav links, chips, steppers, scrollbar thumbs."
+      },
+      "panel": {
+        "$value": { "value": 4, "unit": "px" },
+        "$description": "4px corners of panels: window, dialog, palette, menu lists, cards, code blocks, toasts. Nothing in the system is rounder."
+      }
+    }
+  }
+}

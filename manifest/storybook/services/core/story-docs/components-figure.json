@@ -1,0 +1,128 @@
+{
+  "components": {
+    "components-figure": {
+      "id": "components-figure",
+      "name": "Figure",
+      "path": "./src/components/Figure/Figure.stories.tsx",
+      "import": "import { Figure, Frame } from 'magik-design-system/react';",
+      "stories": {
+        "components-figure--screenshot": {
+          "id": "components-figure--screenshot",
+          "name": "Screenshot",
+          "snippet": "const Screenshot = () => <Figure\n  number=\"Fig. 2\"\n  caption=\"The run list in the app example\"\n>\n  <Frame>\n    <img src={appDark} alt=\"The app example: a sidebar, a list of runs and a detail panel\" width={1440} height={900} />\n  </Frame>\n</Figure>;",
+          "template": [
+            "const Screenshot = () => <Figure",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n  number=\"Fig. 2\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"The run list in the app example\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "caption",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Frame>\n    <img src={appDark} alt=\"The app example: a sidebar, a list of runs and a detail panel\" width={1440} height={900} />\n  </Frame>\n</Figure>;"
+          ],
+          "description": "A screenshot with its number and caption, framed by a 1px line and the panel radius.",
+          "summary": "Screenshot with a number and caption."
+        },
+        "components-figure--terminal-output": {
+          "id": "components-figure--terminal-output",
+          "name": "Terminal Output",
+          "snippet": "const TerminalOutput = () => <Figure\n  number=\"Fig. 4\"\n  caption=\"Terminal output in a mono frame\"\n>\n  <Frame variant=\"mono\">{'$ npm run build\\n69 components documented'}</Frame>\n</Figure>;",
+          "template": [
+            "const TerminalOutput = () => <Figure",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n  number=\"Fig. 4\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"Terminal output in a mono frame\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "caption",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Frame variant=\"mono\">{'$ npm run build\\n69 components documented'}</Frame>\n</Figure>;"
+          ],
+          "description": "Terminal output or a log excerpt in Mono (`variant=\"mono\"`): it keeps its line breaks and scrolls\nsideways instead of wrapping.",
+          "summary": "Terminal output in a Mono frame that keeps line breaks and scrolls sideways."
+        },
+        "components-figure--cropped-row": {
+          "id": "components-figure--cropped-row",
+          "name": "Cropped Row",
+          "snippet": "const CroppedRow = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '24px 28px', alignItems: 'start' }}>\n    <Figure caption=\"A portrait shot, cut to 16 / 10\">\n      <Frame crop href={appMobile}>\n        <img src={appMobile} alt=\"The app example at phone width\" width={390} height={844} loading=\"lazy\" />\n      </Frame>\n    </Figure>\n    <Figure caption=\"A landscape one, the same shape\">\n      <Frame crop href={siteDark}>\n        <img src={siteDark} alt=\"The site example, dark theme\" width={1440} height={900} loading=\"lazy\" />\n      </Frame>\n    </Figure>\n    <Figure caption=\"Terminal output, cropped to the same shape\">\n      <Frame variant=\"mono\" crop>\n        {'$ npm run build\\n69 components documented\\ndist/magik.css      164 KB\\ndist/magik.min.css  113 KB'}\n      </Frame>\n    </Figure>\n  </div>\n);",
+          "template": [
+            "const CroppedRow = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '24px 28px', alignItems: 'start' }}>\n    <Figure caption=\"A portrait shot, cut to 16 / 10\">\n      <Frame crop href={appMobile}>\n        <img src={appMobile} alt=\"The app example at phone width\" width={390} height={844} loading=\"lazy\" />\n      </Frame>\n    </Figure>\n    <Figure caption=\"A landscape one, the same shape\">\n      <Frame crop href={siteDark}>\n        <img src={siteDark} alt=\"The site example, dark theme\" width={1440} height={900} loading=\"lazy\" />\n      </Frame>\n    </Figure>\n    <Figure caption=\"Terminal output, cropped to the same shape\">\n      <Frame variant=\"mono\" crop>\n        {'$ npm run build\\n69 components documented\\ndist/magik.css      164 KB\\ndist/magik.min.css  113 KB'}\n      </Frame>\n    </Figure>\n  </div>\n);"
+          ],
+          "description": "A row of shots of different shapes cut to one ratio (`crop`, 16 / 10 from the top left), each a\nlink to the full picture (`href`). A cropped Mono excerpt gets the same shape.",
+          "summary": "Cropped linked shots (and a cropped Mono excerpt) that line up in a row."
+        },
+        "components-figure--text-sample": {
+          "id": "components-figure--text-sample",
+          "name": "Text Sample",
+          "snippet": "const TextSample = () => <Figure\n  number=\"Fig. 3\"\n  caption=\"IBM Plex Sans 16/27, the reading size\"\n>\n  <Frame variant=\"sample\">Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Frame>\n</Figure>;",
+          "template": [
+            "const TextSample = () => <Figure",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n  number=\"Fig. 3\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"IBM Plex Sans 16/27, the reading size\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "caption",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Frame variant=\"sample\">Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Frame>\n</Figure>;"
+          ],
+          "description": "A type specimen, a quoted message or UI copy, framed with padding on the panel plane in the\nreading size (`variant=\"sample\"`).",
+          "summary": "Text sample (specimen, quoted copy) in a padded frame."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

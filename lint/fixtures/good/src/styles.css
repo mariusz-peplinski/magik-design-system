@@ -1,0 +1,43 @@
+/* The app's own stylesheet: its own classes, Magik tokens, density inside the Adjustable range. */
+
+:root {
+  --mg-row: 40px;
+  --mg-control-md: 30px;
+}
+
+.deploys {
+  background: var(--mg-panel);
+  border: var(--mg-line-w) solid var(--mg-line);
+  border-radius: var(--mg-radius-panel);
+  padding: var(--mg-space-5);
+  font-family: var(--mg-font-sans);
+}
+
+.deploys__head {
+  display: flex;
+  gap: var(--mg-space-3);
+  color: var(--mg-ink);
+  font-size: var(--mg-text-heading);
+}
+
+.deploys__actions {
+  display: flex;
+  gap: var(--mg-space-2);
+  transition: opacity var(--mg-dur-base) var(--mg-ease);
+}
+
+.deploys__runs li[aria-current="true"] {
+  border-left: var(--mg-focus-w) solid var(--mg-accent);
+}
+
+.mg .deploys {
+  z-index: var(--mg-z-menu);
+}
+
+[data-theme="light"] .deploys {
+  background: var(--mg-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deploys__actions { transition-duration: 0s !important; }
+}

@@ -1,0 +1,239 @@
+{
+  "components": {
+    "components-disclosure": {
+      "id": "components-disclosure",
+      "path": "./src/components/Disclosure/Disclosure.stories.tsx",
+      "name": "Disclosure",
+      "description": "A native `<details class=\"mg-disclosure\">` that folds away a log or a secondary detail. It works\nwithout the script: the summary toggles it with a click, Enter or Space, and the CSS chevron\nturns down when it is open.",
+      "summary": "Native details/summary that folds away a log or detail; a meta count or duration on the right.",
+      "jsDocTags": {
+        "summary": [
+          "Native details/summary that folds away a log or detail; a meta count or duration on the right."
+        ],
+        "useWhen": [
+          "Secondary detail (tool calls, raw output, a long log) would crowd the view but must stay one click away."
+        ],
+        "alternative": [
+          "Tabs: switching between sibling views of the same size.",
+          "Dialog: content that needs a decision before going on."
+        ],
+        "see": [
+          "docs/components.md#disclosure"
+        ],
+        "import": [
+          "import { Disclosure } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Disclosure",
+        "exportName": "Disclosure",
+        "filePath": "src/components/Disclosure/Disclosure.tsx",
+        "props": {
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The summary line that opens and closes it: what is folded away (\"Tool calls\", \"Raw output\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A count or a duration on the right of the summary (`mg-disclosure__meta`): `\"3 · 4.2 s\"`, `\"212 lines\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether it is open, when your code keeps that state. A person's toggle is reported through\n`onOpenChange`; if you do not take it into `open`, it is put back. Leave it undefined (and use\n`defaultOpen`) to let the element keep its own state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether it starts open, when `open` is not given.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when a person opens or closes it (the native `toggle` event), not when `open` changes it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The folded content (`mg-disclosure__body`): a run log, a table, a paragraph.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "src/components/Disclosure/Disclosure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "src/components/Disclosure/Disclosure.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "summary": {
+          "name": "summary",
+          "description": "The summary line that opens and closes it: what is folded away (\"Tool calls\", \"Raw output\").",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "A count or a duration on the right of the summary (`mg-disclosure__meta`): `\"3 · 4.2 s\"`, `\"212 lines\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether it is open, when your code keeps that state. A person's toggle is reported through\n`onOpenChange`; if you do not take it into `open`, it is put back. Leave it undefined (and use\n`defaultOpen`) to let the element keep its own state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether it starts open, when `open` is not given.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when a person opens or closes it (the native `toggle` event), not when `open` changes it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The folded content (`mg-disclosure__body`): a run log, a table, a paragraph.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

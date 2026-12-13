@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Colour"
+  summary="Magik colour rules: greys plus one accent moment (#ff0066) per view, primary button is inverse ink not accent, dark text on accent, status in palette colours as glyph + word, danger is outlined red, extended colours for data and status only, all colour through --mg-* tokens. Token values are on the Tokens/Colour page."
+/>
+
+# Colour
+
+A Magik screen is greys plus, at most, one accent moment and a few status marks. Every colour is a `--mg-*` custom property; product code never writes a hex value and never re-declares a colour token.
+
+Literal values of every colour token in all four themes: **Foundations / Tokens / Colour** (generated from the token source).
+
+## Rules
+
+- **Must** take every colour from a `--mg-*` token. **Must not** write a literal hex in product CSS.
+- **Must** keep a screen monochrome first: greys plus, at most, one accent moment and a few status marks.
+- **Must** use the accent `#ff0066` (`--mg-accent`) for "look here / this is current": focus ring, current item, selected tab, selection, link underline, the `^` mark, one highlight per view.
+- **Must not** use the accent as a status, or as the fill of the primary button.
+- **Must** make the primary action inverse ink: `--mg-ink` background, `--mg-bg` text. One primary action per view.
+- **Must** put dark text on an accent fill (`--mg-on-accent`): white on `#ff0066` fails contrast.
+- **Must** show status in the extended palette (`--mg-ok`, `--mg-warn`, `--mg-danger`, `--mg-info`) as glyph + word, never colour alone.
+- **Must** draw danger as palette red, outlined: a destructive button is an outline with a `×` and a verb. **Must not** fill it and **must not** make it accent.
+- **Must not** use extended colours for chrome, section backgrounds or decoration: they are for data and status only (tags, status labels, charts, syntax).
+- **Should** keep to about one accent moment per view. **May (range)**: zero to three; a site hero may use a little more, an app screen should sit near one.
+- **May (range)**: use any step of the accent ramp `--mg-accent-100…900` for hover/pressed, soft backgrounds and charts. Same hue only.
+- **May (range)**: choose which 2–4 extended palette colours a product uses. Fewer is better.
+- **Must not** add a second accent colour, ad-hoc greys, or tinted greys outside the two temperatures.
+
+## Which token for what
+
+| Token | Use |
+|---|---|
+| `--mg-bg` | page background (layer 0); also the text of the primary button (inverse ink) |
+| `--mg-surface` | panel (layer 1), code blocks, inline code |
+| `--mg-surface-2` | raised (layer 2) in dark; checked segment |
+| `--mg-paper` | highest plane; in light themes lighter than the page, for raised panels, dialogs, menus and fields |
+| `--mg-line` | 1px dividers |
+| `--mg-line-strong` | outlines of controls, plates, frames; the far tone of ASCII fields |
+| `--mg-ink` | strongest text, headings and values; the primary button's fill |
+| `--mg-ink-2` | body text; the near tone of ASCII fields |
+| `--mg-mute` | meta, labels, hints, captions; the mid tone of ASCII fields |
+| `--mg-accent` | focus, current, selection, `^` |
+| `--mg-accent-text` | the accent as text at 4.5:1 on every surface: the `^` caret, current-item markers, link hover |
+| `--mg-on-accent` | text on an accent fill (dark) |
+| `--mg-ok` `--mg-warn` `--mg-danger` `--mg-info` | status, with a glyph and a word |
+| `--mg-c-*` (red, orange, yellow, green, cyan, blue, violet, neutral) | categorical palette: tags, chart segments, legend swatches |
+| `--mg-on-fill` | text on any `--mg-c-*-fill` (dark) |
+
+## Themes
+
+Dark and cool is the reference theme (no attribute on `<html>`). Light is `data-theme="light"`, warm greys are `data-mg-temp="warm"`; they combine, giving four themes. Use the Theme switch in the toolbar to see all four. Set the theme with `data-theme`, never with `prefers-color-scheme` alone.
+
+The browser's toolbar colour follows the theme: with a `<meta name="theme-color">` that has no `media` attribute, `magik.js` sets it to `--mg-bg` on load and on every theme change.
+
+## Accent against danger
+
+The accent means "look here / this is current" and is rare: the caret, the selected tab line, link underlines, the focus ring. It is never a status and never a button. Danger is the palette red, always with a glyph and a word, and destructive buttons are outlined.
+
+See also: Contrast (the 4.5:1 rule), Layers, Guidelines / Fixed.

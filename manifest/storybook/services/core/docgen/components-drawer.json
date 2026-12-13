@@ -1,0 +1,533 @@
+{
+  "components": {
+    "components-drawer": {
+      "id": "components-drawer",
+      "path": "./src/components/Drawer/Drawer.stories.tsx",
+      "name": "Drawer",
+      "description": "An off-canvas panel for narrow layouts (`<dialog class=\"mg-drawer\">`) on the frame layer,\nsliding in from the left over the scrim, or from the right with `side=\"end\"`. It works like a\nDialog: js/magik.js opens it as a modal; the `×` button, Escape and a click on the scrim close\nit; focus starts inside (`data-mg-autofocus` or the first control) and goes back to the opener.\nWidth `--mg-drawer` (320px), never wider than the window minus 48px. The head stays, the body\nscrolls.",
+      "summary": "Off-canvas modal panel (sidebar, filters) for narrow layouts, from the left or right; opened and closed through `open`.",
+      "jsDocTags": {
+        "summary": [
+          "Off-canvas modal panel (sidebar, filters) for narrow layouts, from the left or right; opened and closed through `open`."
+        ],
+        "useWhen": [
+          "The layout drops the sidebar at a narrow width: put the sidebar in a drawer.",
+          "Filters or a detail panel need the side of a narrow screen."
+        ],
+        "alternative": [
+          "Dialog: a decision or a short form in the middle of the screen.",
+          "Sidebar: the same navigation in place, at full width."
+        ],
+        "must": [
+          "Load js/magik.js once in the app (`import 'magik-design-system'`): it opens it as a modal, slides it and returns focus.",
+          "Update your `open` state in `onOpenChange`: the drawer closes itself on Escape, the scrim and the `×` button."
+        ],
+        "mustNot": [
+          "Render it with the HTML `open` attribute: that opens it without the scrim, focus trap or slide."
+        ],
+        "see": [
+          "docs/components.md#drawer",
+          "docs/install.md#dialogs-controlled-by-a-framework"
+        ],
+        "import": [
+          "import { Drawer } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "src/components/Drawer/Drawer.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title in the head (`mg-drawer__title`): the workspace name, \"Filters\". It is the drawer's accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "The edge it slides in from: `start` (left) or `end` (right, `mg-drawer--end`).",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the `×` button in the head, which closes the drawer (`data-mg-close`).",
+            "defaultValue": {
+              "value": "'Close'"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the drawer is open. Changing it opens it as a modal (`Magik.dialog.open`) or closes it\nwith the slide (`Magik.dialog.close`). Leave it undefined for a drawer opened only by\n`data-mg-open` openers or a `hotkey`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "OpenChangeHandler"
+            },
+            "description": "Called when the drawer opens or closes by anything other than the `open` prop: the `×` button,\nEscape, a click on the scrim, a submit button, an opener with `data-mg-open`. Set your `open`\nstate here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "busy": {
+            "name": "busy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A request is in flight (`data-mg-busy`): the `×` button, Escape and the scrim do not close it.\nSetting `open` to false still closes it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "backdrop": {
+            "name": "backdrop",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"close\" | \"static\"",
+              "value": [
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"static\""
+                }
+              ]
+            },
+            "description": "`static` keeps the drawer open on a click on the scrim (`data-mg-backdrop=\"static\"`).",
+            "defaultValue": {
+              "value": "'close'"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "scroll": {
+            "name": "scroll",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"reveal\" | \"start\"",
+              "value": [
+                {
+                  "value": "\"reveal\""
+                },
+                {
+                  "value": "\"start\""
+                }
+              ]
+            },
+            "description": "`start` opens the body at its top even when the focused control is further down (`data-mg-scroll=\"start\"`).",
+            "defaultValue": {
+              "value": "'reveal'"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "hotkey": {
+            "name": "hotkey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A shortcut that opens and closes it (`data-mg-hotkey`), such as `\"mod+b\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "static": {
+            "name": "static",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draw the panel in place (`mg-drawer--static`, `role=\"presentation\"`), for documentation. The\n`×` button does nothing then.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "titleAs": {
+            "name": "titleAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"p\""
+                }
+              ]
+            },
+            "description": "The element of the title.",
+            "defaultValue": {
+              "value": "'h2' ('p' when static)"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The body (`mg-drawer__body`), which scrolls: a sidebar, a list of filters, a detail panel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/Drawer/Drawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title in the head (`mg-drawer__title`): the workspace name, \"Filters\". It is the drawer's accessible name.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "The edge it slides in from: `start` (left) or `end` (right, `mg-drawer--end`).",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The accessible name of the `×` button in the head, which closes the drawer (`data-mg-close`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Close'"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the drawer is open. Changing it opens it as a modal (`Magik.dialog.open`) or closes it\nwith the slide (`Magik.dialog.close`). Leave it undefined for a drawer opened only by\n`data-mg-open` openers or a `hotkey`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the drawer opens or closes by anything other than the `open` prop: the `×` button,\nEscape, a click on the scrim, a submit button, an opener with `data-mg-open`. Set your `open`\nstate here.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OpenChangeHandler"
+          },
+          "table": {
+            "type": {
+              "summary": "OpenChangeHandler"
+            }
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "A request is in flight (`data-mg-busy`): the `×` button, Escape and the scrim do not close it.\nSetting `open` to false still closes it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "backdrop": {
+          "name": "backdrop",
+          "description": "`static` keeps the drawer open on a click on the scrim (`data-mg-backdrop=\"static\"`).",
+          "type": {
+            "required": false,
+            "raw": "\"close\" | \"static\"",
+            "name": "enum",
+            "value": [
+              "close",
+              "static"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"close\" | \"static\""
+            },
+            "defaultValue": {
+              "summary": "'close'"
+            }
+          }
+        },
+        "scroll": {
+          "name": "scroll",
+          "description": "`start` opens the body at its top even when the focused control is further down (`data-mg-scroll=\"start\"`).",
+          "type": {
+            "required": false,
+            "raw": "\"reveal\" | \"start\"",
+            "name": "enum",
+            "value": [
+              "reveal",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"reveal\" | \"start\""
+            },
+            "defaultValue": {
+              "summary": "'reveal'"
+            }
+          }
+        },
+        "hotkey": {
+          "name": "hotkey",
+          "description": "A shortcut that opens and closes it (`data-mg-hotkey`), such as `\"mod+b\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "static": {
+          "name": "static",
+          "description": "Draw the panel in place (`mg-drawer--static`, `role=\"presentation\"`), for documentation. The\n`×` button does nothing then.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "titleAs": {
+          "name": "titleAs",
+          "description": "The element of the title.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "p"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"p\""
+            },
+            "defaultValue": {
+              "summary": "'h2' ('p' when static)"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The body (`mg-drawer__body`), which scrolls: a sidebar, a list of filters, a detail panel.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

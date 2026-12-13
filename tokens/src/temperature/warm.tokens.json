@@ -1,0 +1,152 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "neutral": {
+    "$type": "color",
+    "$description": "Warm greys: the primitives behind the per-theme neutrals. Private: never emitted as CSS; use the --mg-* properties (color.*, role.*).",
+    "$extensions": { "magik-design-system": { "private": true } },
+    "dark": {
+      "$description": "Dark, warm.",
+      "bg": {
+        "$value": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "hex": "#111110" },
+        "$description": "--mg-bg in dark warm."
+      },
+      "surface": {
+        "$value": { "colorSpace": "srgb", "components": [0.102, 0.102, 0.098], "hex": "#1a1a19" },
+        "$description": "--mg-surface in dark warm."
+      },
+      "surface-2": {
+        "$value": { "colorSpace": "srgb", "components": [0.1373, 0.1373, 0.1294], "hex": "#232321" },
+        "$description": "--mg-surface-2 in dark warm."
+      },
+      "line": {
+        "$value": { "colorSpace": "srgb", "components": [0.1725, 0.1725, 0.1647], "hex": "#2c2c2a" },
+        "$description": "--mg-line in dark warm."
+      },
+      "line-strong": {
+        "$value": { "colorSpace": "srgb", "components": [0.2706, 0.2706, 0.2471], "hex": "#45453f" },
+        "$description": "--mg-line-strong in dark warm."
+      },
+      "ink": {
+        "$value": { "colorSpace": "srgb", "components": [0.9294, 0.9294, 0.9176], "hex": "#ededea" },
+        "$description": "--mg-ink in dark warm."
+      },
+      "ink-2": {
+        "$value": { "colorSpace": "srgb", "components": [0.7882, 0.7882, 0.7725], "hex": "#c9c9c5" },
+        "$description": "--mg-ink-2 in dark warm."
+      },
+      "mute": {
+        "$value": { "colorSpace": "srgb", "components": [0.5529, 0.5529, 0.5373], "hex": "#8d8d89" },
+        "$description": "--mg-mute in dark warm."
+      },
+      "surface-3": {
+        "$value": { "colorSpace": "srgb", "components": [0.1843, 0.1843, 0.1765], "hex": "#2f2f2d" },
+        "$description": "--mg-surface-3 in dark warm, precomputed: color-mix(in oklab, --mg-raised, --mg-ink 7%).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.surface-3" } }
+      },
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9294, 0.9294, 0.9176],
+          "alpha": 0.05,
+          "hex": "#ededea"
+        },
+        "$description": "--mg-hover in dark warm, precomputed: color-mix(in oklab, --mg-ink 5%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.hover" } }
+      },
+      "press": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9294, 0.9294, 0.9176],
+          "alpha": 0.09,
+          "hex": "#ededea"
+        },
+        "$description": "--mg-press in dark warm, precomputed: color-mix(in oklab, --mg-ink 9%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.press" } }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.0667, 0.0627],
+          "alpha": 0.72,
+          "hex": "#111110"
+        },
+        "$description": "--mg-scrim in dark warm, precomputed: color-mix(in oklab, --mg-bg 72%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.scrim" } }
+      }
+    },
+    "light": {
+      "$description": "Light, warm.",
+      "bg": {
+        "$value": { "colorSpace": "srgb", "components": [0.9686, 0.9686, 0.9608], "hex": "#f7f7f5" },
+        "$description": "--mg-bg in light warm."
+      },
+      "surface": {
+        "$value": { "colorSpace": "srgb", "components": [0.9373, 0.9373, 0.9255], "hex": "#efefec" },
+        "$description": "--mg-surface in light warm."
+      },
+      "surface-2": {
+        "$value": { "colorSpace": "srgb", "components": [0.902, 0.902, 0.8863], "hex": "#e6e6e2" },
+        "$description": "--mg-surface-2 in light warm."
+      },
+      "paper": {
+        "$value": { "colorSpace": "srgb", "components": [0.9961, 0.9961, 0.9882], "hex": "#fefefc" },
+        "$description": "--mg-paper in light warm."
+      },
+      "line": {
+        "$value": { "colorSpace": "srgb", "components": [0.8353, 0.8353, 0.8235], "hex": "#d5d5d2" },
+        "$description": "--mg-line in light warm."
+      },
+      "line-strong": {
+        "$value": { "colorSpace": "srgb", "components": [0.6627, 0.6627, 0.6431], "hex": "#a9a9a4" },
+        "$description": "--mg-line-strong in light warm."
+      },
+      "ink": {
+        "$value": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0667], "hex": "#111111" },
+        "$description": "--mg-ink in light warm."
+      },
+      "ink-2": {
+        "$value": { "colorSpace": "srgb", "components": [0.2275, 0.2275, 0.2196], "hex": "#3a3a38" },
+        "$description": "--mg-ink-2 in light warm."
+      },
+      "mute": {
+        "$value": { "colorSpace": "srgb", "components": [0.4, 0.4, 0.3882], "hex": "#666663" },
+        "$description": "--mg-mute in light warm."
+      },
+      "surface-3": {
+        "$value": { "colorSpace": "srgb", "components": [0.9333, 0.9333, 0.9255], "hex": "#eeeeec" },
+        "$description": "--mg-surface-3 in light warm, precomputed: color-mix(in oklab, --mg-raised, --mg-ink 6%).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.surface-3" } }
+      },
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.0667, 0.0667],
+          "alpha": 0.04,
+          "hex": "#111111"
+        },
+        "$description": "--mg-hover in light warm, precomputed: color-mix(in oklab, --mg-ink 4%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.hover" } }
+      },
+      "press": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.0667, 0.0667],
+          "alpha": 0.08,
+          "hex": "#111111"
+        },
+        "$description": "--mg-press in light warm, precomputed: color-mix(in oklab, --mg-ink 8%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.press" } }
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.0667, 0.0667],
+          "alpha": 0.24,
+          "hex": "#111111"
+        },
+        "$description": "--mg-scrim in light warm, precomputed: color-mix(in oklab, --mg-ink 24%, transparent).",
+        "$extensions": { "magik-design-system": { "derive": "mix", "of": "role.scrim" } }
+      }
+    }
+  }
+}

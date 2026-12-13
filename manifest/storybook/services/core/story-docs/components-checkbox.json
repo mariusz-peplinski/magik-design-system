@@ -1,0 +1,207 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/Checkbox/Checkbox.stories.tsx",
+      "import": "import { Checkbox } from 'magik-design-system/react';",
+      "stories": {
+        "components-checkbox--default": {
+          "id": "components-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Checkbox>Notify me</Checkbox>;",
+          "template": [
+            "const Default = () => <Checkbox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Notify me"
+            },
+            "</Checkbox>;"
+          ],
+          "description": "An option a person turns on or off, with its label: clicking the label toggles the box.",
+          "summary": "Unchecked checkbox with its label."
+        },
+        "components-checkbox--checked": {
+          "id": "components-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => <Checkbox defaultChecked>Keep backup</Checkbox>;",
+          "template": [
+            "const Checked = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultChecked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Keep backup"
+            },
+            "</Checkbox>;"
+          ],
+          "description": "An option that starts on (`defaultChecked`, or `checked` with `onChange` when the parent keeps\nthe state). Checked is inverse ink.",
+          "summary": "Checked checkbox: inverse ink with a tick."
+        },
+        "components-checkbox--indeterminate": {
+          "id": "components-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => <Checkbox indeterminate>Some tables</Checkbox>;",
+          "template": [
+            "const Indeterminate = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "indeterminate",
+              "text": " indeterminate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "indeterminate",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Some tables"
+            },
+            "</Checkbox>;"
+          ],
+          "description": "A \"select all\" whose items are partly chosen: the box shows a dash. The parent keeps the mixed\nstate and passes `indeterminate`; the component sets the DOM property HTML has no attribute for.",
+          "summary": "Mixed state (a dash) for a partly chosen select-all."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-checkbox": {
+      "components-checkbox--disabled": {
+        "id": "components-checkbox--disabled",
+        "name": "Disabled",
+        "snippet": "const Disabled = () => <Checkbox disabled>Disabled</Checkbox>;",
+        "template": [
+          "const Disabled = () => <Checkbox",
+          {
+            "kind": "attr",
+            "arg": "disabled",
+            "text": " disabled",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "disabled",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Disabled"
+          },
+          "</Checkbox>;"
+        ],
+        "description": "An option that cannot be changed right now: the box turns dashed and the label grey.",
+        "summary": "Disabled checkbox: dashed box, grey label."
+      },
+      "components-checkbox--disabled-checked": {
+        "id": "components-checkbox--disabled-checked",
+        "name": "Disabled Checked",
+        "snippet": "const DisabledChecked = () => (\n  <Checkbox disabled defaultChecked>\n    Disabled, on\n  </Checkbox>\n);",
+        "template": [
+          "const DisabledChecked = () => (\n  <Checkbox",
+          {
+            "kind": "attr",
+            "arg": "disabled",
+            "text": " disabled",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultChecked",
+            "text": " defaultChecked",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "disabled",
+              "defaultChecked",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Disabled, on",
+            "space": "\n    "
+          },
+          "\n  </Checkbox>\n);"
+        ],
+        "description": "An option that is on and cannot be changed right now.",
+        "summary": "Disabled and checked: a grey filled box."
+      },
+      "components-checkbox--keyboard-navigation": {
+        "id": "components-checkbox--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => {\n  changed.mockClear();\n  return <Checkbox onChange={changed}>Notify me</Checkbox>;\n};",
+        "template": [
+          "const KeyboardNavigation = () => {\n  changed.mockClear();\n  return <Checkbox onChange={changed}>Notify me</Checkbox>;\n};"
+        ],
+        "description": "The box is a real checkbox: Tab reaches it and Space toggles it, with `onChange` each time.",
+        "summary": "Keyboard contract: Space toggles the native checkbox and fires onChange."
+      },
+      "components-checkbox--controlled-select-all": {
+        "id": "components-checkbox--controlled-select-all",
+        "name": "Controlled Select All",
+        "snippet": "const ControlledSelectAll = () => <SelectAllHarness />;",
+        "template": [
+          "const ControlledSelectAll = () => <SelectAllHarness />;"
+        ],
+        "description": "Proves controlled use and the mixed state: the parent's `checked` and `indeterminate` drive\nthe boxes, a click on the mixed box clears the dash and checks all, and re-renders keep the\ndash while some items are chosen.",
+        "summary": "Contract test: controlled select-all with the indeterminate property."
+      }
+    }
+  }
+}

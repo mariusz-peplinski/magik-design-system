@@ -1,0 +1,197 @@
+{
+  "components": {
+    "components-sparkline": {
+      "id": "components-sparkline",
+      "path": "./src/components/Sparkline/Sparkline.stories.tsx",
+      "name": "Sparkline",
+      "description": "A sparkline: a series of samples as one line of eighth blocks `▁▂▃▄▅▆▇`, in Mono. It is text,\nso it sits inside a sentence, a table cell or a status line.\n\nThe component writes the blocks itself, so the line is there on the server and without the\nscript; js/magik.js redraws the same text when `values` change. Changing `min` or `max` mounts a\nfresh element, because the script does not watch them. The line is `aria-hidden`: the figure it\nstands for goes next to it as text.",
+      "summary": "Inline trend of samples as eighth blocks ▁▂▃▅▇ (aria-hidden), next to its current value as text.",
+      "jsDocTags": {
+        "summary": [
+          "Inline trend of samples as eighth blocks ▁▂▃▅▇ (aria-hidden), next to its current value as text."
+        ],
+        "useWhen": [
+          "A trend fits in one line next to its figure: pace, throughput, uptime, latency."
+        ],
+        "alternative": [
+          "BlockChart: a trend that deserves a figure of its own, several rows high.",
+          "CharacterBar: one share of a whole, not a series."
+        ],
+        "must": [
+          "Put the figure it stands for next to it as text (\"4/min\"): the sparkline is aria-hidden."
+        ],
+        "see": [
+          "docs/components.md#sparklines",
+          "docs/ascii.md#when-to-use-it",
+          "docs/guidelines.md#ascii"
+        ],
+        "import": [
+          "import { Sparkline } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Sparkline",
+        "exportName": "Sparkline",
+        "filePath": "src/components/Sparkline/Sparkline.tsx",
+        "props": {
+          "values": {
+            "name": "values",
+            "required": true,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "The samples, oldest first (`data-mg-spark`). One block per sample.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value drawn as the lowest block (`data-mg-min`). Defaults to the smallest sample. A fixed\nscale (90–100 for uptime) keeps a nearly flat series from looking like a swing.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value drawn as the highest block (`data-mg-max`). Defaults to the largest sample.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "`md` (13px, ink-2) for a figure in a row or panel; `sm` (micro size, mute) for a quiet trend\nnext to a label, such as uptime.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/Sparkline/Sparkline.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "values": {
+          "name": "values",
+          "description": "The samples, oldest first (`data-mg-spark`). One block per sample.",
+          "type": {
+            "required": true,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The value drawn as the lowest block (`data-mg-min`). Defaults to the smallest sample. A fixed\nscale (90–100 for uptime) keeps a nearly flat series from looking like a swing.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The value drawn as the highest block (`data-mg-max`). Defaults to the largest sample.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` (13px, ink-2) for a figure in a row or panel; `sm` (micro size, mute) for a quiet trend\nnext to a label, such as uptime.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-window": {
+      "id": "components-window",
+      "name": "Window",
+      "path": "./src/components/Window/Window.stories.tsx",
+      "import": "import {\n  BreadcrumbItem,\n  Breadcrumbs,\n  Button,\n  Detail,\n  DetailGroup,\n  DetailNote,\n  DetailRow,\n  Kbd,\n  Keys,\n  KeyValueItem,\n  KeyValueList,\n  SectionRule,\n  Sidebar,\n  SidebarLink,\n  SidebarNav,\n  SidebarUser,\n  SidebarWorkspace,\n  Status,\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeaderCell,\n  TableRow,\n  TableRowButton,\n  Tag,\n  Window,\n} from 'magik-design-system/react';",
+      "stories": {
+        "components-window--runs": {
+          "id": "components-window--runs",
+          "name": "Runs",
+          "snippet": "const Runs = () => (\n  <Window\n    sidebar={<Sidebar label=\"Workspace\">\n      <SidebarWorkspace avatar=\"PŹ\" chevron={false}>\n        Pracownia Źdźbło\n      </SidebarWorkspace>\n      <SidebarNav label=\"Workspace sections\">\n        <SidebarLink href=\"#window\">Tasks</SidebarLink>\n        <SidebarLink href=\"#window\" aria-current=\"page\">\n          Runs\n        </SidebarLink>\n        <SidebarLink href=\"#window\">Agents</SidebarLink>\n      </SidebarNav>\n      <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n    </Sidebar>}\n    top={<>\n      <Breadcrumbs label=\"Breadcrumbs\">\n        <BreadcrumbItem href=\"#window\">Pracownia Źdźbło</BreadcrumbItem>\n        <BreadcrumbItem>Runs</BreadcrumbItem>\n      </Breadcrumbs>\n      <Button variant=\"primary\" size=\"sm\" glyph=\"+\">\n        New task\n      </Button>\n    </>}\n    foot={<>\n      <span>2 runs</span>\n      <Keys aria-hidden=\"true\">\n        <Kbd>↑</Kbd>\n        <Kbd>↓</Kbd> select\n      </Keys>\n    </>}\n    detail={<Detail\n      aria-label=\"Run details\"\n      itemId=\"GŻ-412\"\n      title=\"Migrate database to Postgres 17\"\n      titleAs=\"h4\"\n      badges={\n        <>\n          <Status tone=\"run\" size=\"lg\">\n            Running\n          </Status>\n          <Tag color=\"cyan\">database</Tag>\n        </>\n      }\n      actions={\n        <>\n          <Button size=\"sm\">Pause</Button>\n          <Button variant=\"danger\" size=\"sm\">\n            Abort run\n          </Button>\n        </>\n      }\n      style={{ minHeight: 360 }}\n    >\n      <DetailGroup>\n        <SectionRule sub level={5}>\n          Parameters\n        </SectionRule>\n        <KeyValueList>\n          <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n          <KeyValueItem label=\"Progress\" mono>\n            64%\n          </KeyValueItem>\n        </KeyValueList>\n      </DetailGroup>\n    </Detail>}\n  >\n    <Table caption=\"Runs\" interactive cards select>\n      <TableHead>\n        <TableRow>\n          <TableHeaderCell>ID</TableHeaderCell>\n          <TableHeaderCell>Task</TableHeaderCell>\n          <TableHeaderCell>Status</TableHeaderCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow defaultCurrent>\n          <TableCell variant=\"id\">GŻ-412</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Migrate database to Postgres 17</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"run\">Running</Status>\n          </TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell variant=\"id\">GŻ-409</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Night invoice export</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"error\">Error</Status>\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </Window>\n);",
+          "template": [
+            "const Runs = () => (\n  <Window",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<Sidebar label=\"Workspace\">\n      <SidebarWorkspace avatar=\"PŹ\" chevron={false}>\n        Pracownia Źdźbło\n      </SidebarWorkspace>\n      <SidebarNav label=\"Workspace sections\">\n        <SidebarLink href=\"#window\">Tasks</SidebarLink>\n        <SidebarLink href=\"#window\" aria-current=\"page\">\n          Runs\n        </SidebarLink>\n        <SidebarLink href=\"#window\">Agents</SidebarLink>\n      </SidebarNav>\n      <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n    </Sidebar>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "top",
+              "text": "\n    top={<>\n      <Breadcrumbs label=\"Breadcrumbs\">\n        <BreadcrumbItem href=\"#window\">Pracownia Źdźbło</BreadcrumbItem>\n        <BreadcrumbItem>Runs</BreadcrumbItem>\n      </Breadcrumbs>\n      <Button variant=\"primary\" size=\"sm\" glyph=\"+\">\n        New task\n      </Button>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "foot",
+              "text": "\n    foot={<>\n      <span>2 runs</span>\n      <Keys aria-hidden=\"true\">\n        <Kbd>↑</Kbd>\n        <Kbd>↓</Kbd> select\n      </Keys>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "detail",
+              "text": "\n    detail={<Detail\n      aria-label=\"Run details\"\n      itemId=\"GŻ-412\"\n      title=\"Migrate database to Postgres 17\"\n      titleAs=\"h4\"\n      badges={\n        <>\n          <Status tone=\"run\" size=\"lg\">\n            Running\n          </Status>\n          <Tag color=\"cyan\">database</Tag>\n        </>\n      }\n      actions={\n        <>\n          <Button size=\"sm\">Pause</Button>\n          <Button variant=\"danger\" size=\"sm\">\n            Abort run\n          </Button>\n        </>\n      }\n      style={{ minHeight: 360 }}\n    >\n      <DetailGroup>\n        <SectionRule sub level={5}>\n          Parameters\n        </SectionRule>\n        <KeyValueList>\n          <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n          <KeyValueItem label=\"Progress\" mono>\n            64%\n          </KeyValueItem>\n        </KeyValueList>\n      </DetailGroup>\n    </Detail>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "top",
+                "foot",
+                "detail",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Table caption=\"Runs\" interactive cards select>\n      <TableHead>\n        <TableRow>\n          <TableHeaderCell>ID</TableHeaderCell>\n          <TableHeaderCell>Task</TableHeaderCell>\n          <TableHeaderCell>Status</TableHeaderCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow defaultCurrent>\n          <TableCell variant=\"id\">GŻ-412</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Migrate database to Postgres 17</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"run\">Running</Status>\n          </TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell variant=\"id\">GŻ-409</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Night invoice export</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"error\">Error</Status>\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>",
+              "space": "\n    "
+            },
+            "\n  </Window>\n);"
+          ],
+          "description": "The app screen: workspace navigation on the frame, the runs on the panel with the view's one\nprimary button in the top row, and the selected run's detail raised beside them. Narrow the\ncanvas to watch the window answer to its own width.",
+          "summary": "App screen: sidebar on the frame, list panel with top row and foot, raised detail of the selected run."
+        },
+        "components-window--detail-panel": {
+          "id": "components-window--detail-panel",
+          "name": "Detail Panel",
+          "snippet": "const DetailPanel = () => (\n  <div style={{ maxWidth: 360 }}>\n    <Detail\n      itemId=\"GŻ-409\"\n      title=\"Night invoice export\"\n      tools={<Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />}\n      actions={<Button size=\"sm\">Retry</Button>}\n    >\n      <DetailGroup>\n        <DetailRow>Last run 02:00 · 4 min 12 s</DetailRow>\n      </DetailGroup>\n      <DetailNote>The run log is kept for 30 days.</DetailNote>\n    </Detail>\n  </div>\n);",
+          "template": [
+            "const DetailPanel = () => (\n  <div style={{ maxWidth: 360 }}>\n    <Detail\n      itemId=\"GŻ-409\"\n      title=\"Night invoice export\"\n      tools={<Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />}\n      actions={<Button size=\"sm\">Retry</Button>}\n    >\n      <DetailGroup>\n        <DetailRow>Last run 02:00 · 4 min 12 s</DetailRow>\n      </DetailGroup>\n      <DetailNote>The run log is kept for 30 days.</DetailNote>\n    </Detail>\n  </div>\n);"
+          ],
+          "description": "The selected item's detail on its own, beside a list of your own layout: ID and tools at the\ntop, title, badges, groups of fields, a note, actions at the foot.",
+          "summary": "A Detail panel on its own: ID, title, badges, a group, a row, a note, actions."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-window": {
+      "components-window--list-only": {
+        "id": "components-window--list-only",
+        "name": "List Only",
+        "snippet": "const ListOnly = () => (\n  <Window\n    sidebar={<Sidebar label=\"Workspace\">\n      <SidebarWorkspace avatar=\"PŹ\" chevron={false}>\n        Pracownia Źdźbło\n      </SidebarWorkspace>\n      <SidebarNav label=\"Workspace sections\">\n        <SidebarLink href=\"#window\">Tasks</SidebarLink>\n        <SidebarLink href=\"#window\" aria-current=\"page\">\n          Runs\n        </SidebarLink>\n        <SidebarLink href=\"#window\">Agents</SidebarLink>\n      </SidebarNav>\n      <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n    </Sidebar>}\n    top={<Breadcrumbs label=\"Breadcrumbs\">\n      <BreadcrumbItem href=\"#window\">Pracownia Źdźbło</BreadcrumbItem>\n      <BreadcrumbItem>Runs</BreadcrumbItem>\n    </Breadcrumbs>}\n    foot={<span>2 runs</span>}\n  >\n    <Table caption=\"Runs\" interactive cards select>\n      <TableHead>\n        <TableRow>\n          <TableHeaderCell>ID</TableHeaderCell>\n          <TableHeaderCell>Task</TableHeaderCell>\n          <TableHeaderCell>Status</TableHeaderCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow defaultCurrent>\n          <TableCell variant=\"id\">GŻ-412</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Migrate database to Postgres 17</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"run\">Running</Status>\n          </TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell variant=\"id\">GŻ-409</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Night invoice export</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"error\">Error</Status>\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </Window>\n);",
+        "template": [
+          "const ListOnly = () => (\n  <Window",
+          {
+            "kind": "attr",
+            "arg": "sidebar",
+            "text": "\n    sidebar={<Sidebar label=\"Workspace\">\n      <SidebarWorkspace avatar=\"PŹ\" chevron={false}>\n        Pracownia Źdźbło\n      </SidebarWorkspace>\n      <SidebarNav label=\"Workspace sections\">\n        <SidebarLink href=\"#window\">Tasks</SidebarLink>\n        <SidebarLink href=\"#window\" aria-current=\"page\">\n          Runs\n        </SidebarLink>\n        <SidebarLink href=\"#window\">Agents</SidebarLink>\n      </SidebarNav>\n      <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n    </Sidebar>}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "top",
+            "text": "\n    top={<Breadcrumbs label=\"Breadcrumbs\">\n      <BreadcrumbItem href=\"#window\">Pracownia Źdźbło</BreadcrumbItem>\n      <BreadcrumbItem>Runs</BreadcrumbItem>\n    </Breadcrumbs>}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "foot",
+            "text": "\n    foot={<span>2 runs</span>}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "sidebar",
+              "top",
+              "foot",
+              "children"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  >",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    <Table caption=\"Runs\" interactive cards select>\n      <TableHead>\n        <TableRow>\n          <TableHeaderCell>ID</TableHeaderCell>\n          <TableHeaderCell>Task</TableHeaderCell>\n          <TableHeaderCell>Status</TableHeaderCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow defaultCurrent>\n          <TableCell variant=\"id\">GŻ-412</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Migrate database to Postgres 17</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"run\">Running</Status>\n          </TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell variant=\"id\">GŻ-409</TableCell>\n          <TableCell card=\"title\">\n            <TableRowButton>Night invoice export</TableRowButton>\n          </TableCell>\n          <TableCell card=\"end\">\n            <Status tone=\"error\">Error</Status>\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>",
+            "space": "\n    "
+          },
+          "\n  </Window>\n);"
+        ],
+        "description": "A window without a detail panel, for a view that is only a list; the list keeps the whole panel.",
+        "summary": "List-only window: no detail panel."
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "path": "./src/components/Card/Card.stories.tsx",
+      "import": "import {\n  Button,\n  Card,\n  CardActions,\n  CardBody,\n  CardHead,\n  CardMeta,\n  CardTitle,\n  KeyValueItem,\n  KeyValueList,\n  Prose,\n  Status,\n  Tag,\n} from 'magik-design-system/react';",
+      "stories": {
+        "components-card--answer": {
+          "id": "components-card--answer",
+          "name": "Answer",
+          "snippet": "const Answer = () => <Card>\n  <CardHead>\n    <CardTitle as=\"h4\">Answer · migration plan</CardTitle>\n    <CardMeta>sójka-2 · 14:03</CardMeta>\n  </CardHead>\n  <CardBody>\n    <Prose dense>\n      <p>\n        Copy <code>faktury</code> in batches of 50 000, then swap the view. About 15 minutes, no downtime.\n      </p>\n    </Prose>\n  </CardBody>\n  <CardActions>\n    <Button variant=\"ghost\" size=\"sm\">\n      Copy\n    </Button>\n    <Button variant=\"ghost\" size=\"sm\">\n      Retry\n    </Button>\n  </CardActions>\n</Card>;",
+          "template": [
+            "const Answer = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <CardHead>\n    <CardTitle as=\"h4\">Answer · migration plan</CardTitle>\n    <CardMeta>sójka-2 · 14:03</CardMeta>\n  </CardHead>\n  <CardBody>\n    <Prose dense>\n      <p>\n        Copy <code>faktury</code> in batches of 50 000, then swap the view. About 15 minutes, no downtime.\n      </p>\n    </Prose>\n  </CardBody>\n  <CardActions>\n    <Button variant=\"ghost\" size=\"sm\">\n      Copy\n    </Button>\n    <Button variant=\"ghost\" size=\"sm\">\n      Retry\n    </Button>\n  </CardActions>\n</Card>;"
+          ],
+          "description": "An agent's answer as one item: title and who answered when, the answer as dense prose, and two\nsmall ghost actions on the rule at the foot.",
+          "summary": "An answer: title, meta, prose body, small ghost actions on a rule."
+        },
+        "components-card--record": {
+          "id": "components-card--record",
+          "name": "Record",
+          "snippet": "const Record = () => <Card raised>\n  <CardHead>\n    <CardTitle as=\"h4\">GŻ-412</CardTitle>\n    <Status tone=\"run\">Running</Status>\n  </CardHead>\n  <CardBody>\n    <KeyValueList>\n      <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n      <KeyValueItem label=\"Requested by\">Łukasz Dąb</KeyValueItem>\n      <KeyValueItem label=\"Progress\" mono>\n        47/59\n      </KeyValueItem>\n    </KeyValueList>\n  </CardBody>\n</Card>;",
+          "template": [
+            "const Record = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "raised",
+              "text": " raised",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "raised",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <CardHead>\n    <CardTitle as=\"h4\">GŻ-412</CardTitle>\n    <Status tone=\"run\">Running</Status>\n  </CardHead>\n  <CardBody>\n    <KeyValueList>\n      <KeyValueItem label=\"Executor\">agent · sójka-2</KeyValueItem>\n      <KeyValueItem label=\"Requested by\">Łukasz Dąb</KeyValueItem>\n      <KeyValueItem label=\"Progress\" mono>\n        47/59\n      </KeyValueItem>\n    </KeyValueList>\n  </CardBody>\n</Card>;"
+          ],
+          "description": "A record lifted onto the raised plane (`raised`), with its state as a status label in the head\nand its fields as a key–value list.",
+          "summary": "A record on the raised plane: status in the head, fields as a key–value list."
+        },
+        "components-card--review": {
+          "id": "components-card--review",
+          "name": "Review",
+          "snippet": "const Review = () => <Card>\n  <CardHead>\n    <CardTitle as=\"h4\">\n      Review by{' '}\n      <Tag inline color=\"cyan\">\n        Zofia Żak\n      </Tag>\n    </CardTitle>\n    <CardMeta mono>GŻ-411 · 13:58</CardMeta>\n  </CardHead>\n  <CardBody>Two tables still use the old collation; the rest can ship.</CardBody>\n</Card>;",
+          "template": [
+            "const Review = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <CardHead>\n    <CardTitle as=\"h4\">\n      Review by{' '}\n      <Tag inline color=\"cyan\">\n        Zofia Żak\n      </Tag>\n    </CardTitle>\n    <CardMeta mono>GŻ-411 · 13:58</CardMeta>\n  </CardHead>\n  <CardBody>Two tables still use the old collation; the rest can ship.</CardBody>\n</Card>;"
+          ],
+          "description": "A person in the title as an inline tag, and an ID and time in Mono (`mono` on the meta).",
+          "summary": "A person as an inline tag in the title; ID and time in Mono."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,36 @@
+{
+  "components": {
+    "components-radio": {
+      "id": "components-radio",
+      "name": "Radio",
+      "path": "./src/components/Radio/Radio.stories.tsx",
+      "import": "import { Fieldset, Radio } from 'magik-design-system/react';",
+      "stories": {
+        "components-radio--group": {
+          "id": "components-radio--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n  <Fieldset legend=\"When the run fails\">\n    <Radio name=\"on-fail\" value=\"stop\" defaultChecked>\n      Stop and keep the backup\n    </Radio>\n    <Radio name=\"on-fail\" value=\"retry\">\n      Retry once\n    </Radio>\n    <Radio name=\"on-fail\" value=\"agent\" disabled>\n      Ask an agent (disabled)\n    </Radio>\n  </Fieldset>\n);",
+          "template": [
+            "const Group = () => (\n  <Fieldset legend=\"When the run fails\">\n    <Radio name=\"on-fail\" value=\"stop\" defaultChecked>\n      Stop and keep the backup\n    </Radio>\n    <Radio name=\"on-fail\" value=\"retry\">\n      Retry once\n    </Radio>\n    <Radio name=\"on-fail\" value=\"agent\" disabled>\n      Ask an agent (disabled)\n    </Radio>\n  </Fieldset>\n);"
+          ],
+          "description": "One answer to one question: radios with the same `name` in a Fieldset whose legend asks the\nquestion. A choice that is not available stays visible, disabled, with the reason in its label.",
+          "summary": "Radio group in a Fieldset with a legend, one choice disabled."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-radio": {
+      "components-radio--keyboard-navigation": {
+        "id": "components-radio--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => (\n  <>\n    <Fieldset legend=\"When the run fails\">\n      <Radio name=\"kb-fail\" value=\"stop\" defaultChecked>\n        Stop and keep the backup\n      </Radio>\n      <Radio name=\"kb-fail\" value=\"retry\">\n        Retry once\n      </Radio>\n      <Radio name=\"kb-fail\" value=\"agent\" disabled>\n        Ask an agent (disabled)\n      </Radio>\n    </Fieldset>\n    <ControlledHarness />\n  </>\n);",
+        "template": [
+          "const KeyboardNavigation = () => (\n  <>\n    <Fieldset legend=\"When the run fails\">\n      <Radio name=\"kb-fail\" value=\"stop\" defaultChecked>\n        Stop and keep the backup\n      </Radio>\n      <Radio name=\"kb-fail\" value=\"retry\">\n        Retry once\n      </Radio>\n      <Radio name=\"kb-fail\" value=\"agent\" disabled>\n        Ask an agent (disabled)\n      </Radio>\n    </Fieldset>\n    <ControlledHarness />\n  </>\n);"
+        ],
+        "description": "The radios of a group are one stop in the tab order; the arrow keys move the choice and skip\ndisabled ones. Controlled use (`checked` + `onChange`) follows the parent.",
+        "summary": "Keyboard contract: arrows move the choice inside the group; controlled use."
+      }
+    }
+  }
+}

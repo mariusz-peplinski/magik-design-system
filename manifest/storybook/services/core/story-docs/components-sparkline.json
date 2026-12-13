@@ -1,0 +1,111 @@
+{
+  "components": {
+    "components-sparkline": {
+      "id": "components-sparkline",
+      "name": "Sparkline",
+      "path": "./src/components/Sparkline/Sparkline.stories.tsx",
+      "import": "import { Sparkline } from 'magik-design-system/react';",
+      "stories": {
+        "components-sparkline--default": {
+          "id": "components-sparkline--default",
+          "name": "Default",
+          "snippet": "const Default = () => <p style={{ display: 'flex', alignItems: 'baseline', gap: 12, margin: 0 }}>\n  <span>Pace, tables/min</span>\n  <Sparkline values={[3, 4, 4, 6, 5, 7, 6, 8, 5, 6, 7, 4]} />\n  <span>4/min</span>\n</p>;",
+          "template": [
+            "const Default = () => <p style={{ display: 'flex', alignItems: 'baseline', gap: 12, margin: 0 }}>\n  <span>Pace, tables/min</span>\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": " values={[3, 4, 4, 6, 5, 7, 6, 8, 5, 6, 7, 4]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n  <span>4/min</span>\n</p>;"
+          ],
+          "description": "A trend in one line between its label and its current value: the value is the text a screen\nreader gets, the blocks are a picture of how it got there.",
+          "summary": "Trend between its label and its current value as text."
+        },
+        "components-sparkline--fixed-scale": {
+          "id": "components-sparkline--fixed-scale",
+          "name": "Fixed Scale",
+          "snippet": "const FixedScale = () => <p style={{ display: 'flex', alignItems: 'baseline', gap: 12, margin: 0 }}>\n  <Sparkline\n    values={[100, 100, 100, 99, 100, 100, 100, 96, 100, 100, 100, 100, 100, 100, 98, 100, 100, 100, 100, 100]}\n    min={90}\n    max={100}\n    size=\"sm\"\n  />\n  <span>uptime, 20 days: 99.6%</span>\n</p>;",
+          "template": [
+            "const FixedScale = () => <p style={{ display: 'flex', alignItems: 'baseline', gap: 12, margin: 0 }}>\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={[100, 100, 100, 99, 100, 100, 100, 96, 100, 100, 100, 100, 100, 100, 98, 100, 100, 100, 100, 100]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={90}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values",
+                "min",
+                "max",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <span>uptime, 20 days: 99.6%</span>\n</p>;"
+          ],
+          "description": "A scale with a meaning: uptime only matters between 90 and 100, so `min` and `max` are fixed and\na dip to 96 shows as one. The small size is a quiet trend next to a label.",
+          "summary": "Fixed scale (uptime 90–100), small and quiet."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-sparkline": {
+      "components-sparkline--matches-script": {
+        "id": "components-sparkline--matches-script",
+        "name": "Matches Script",
+        "snippet": "const MatchesScript = () => <div data-testid=\"lab\" />;",
+        "template": [
+          "const MatchesScript = () => <div data-testid=\"lab\" />;"
+        ],
+        "description": "The text js/magik.js draws equals the text the component renders before the script runs.",
+        "summary": "Contract test: the component's blocks equal the script's for the same samples."
+      },
+      "components-sparkline--survives-rerender": {
+        "id": "components-sparkline--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: re-renders keep the element, new samples\nredraw it in place (React and the script write the same text), a new scale mounts a fresh one,\nand no samples draw nothing (the script would draw one block for an empty attribute).",
+        "summary": "Contract test: survives re-renders; new samples redraw in place; a new scale remounts; no samples, no blocks."
+      }
+    }
+  }
+}

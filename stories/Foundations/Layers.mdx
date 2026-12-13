@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Layers"
+  summary="Magik depth is tone plus a 1px line, never shadows: three planes (.mg-layer-0 frame, .mg-layer-1 panel, .mg-layer-2 raised), --mg-plate-bg for plate notches, the dialog scrim as the only translucency."
+/>
+
+# Layers
+
+Depth is **surface tone plus a 1px line**. There is no light source: a thing that is "above" another is one step lighter and has a 1px edge. Three layers are enough for any screen.
+
+- **Must** build depth from `bg` → `surface` → `surface-2`, each step one layer up, with a 1px line.
+- **Must not** use shadows, gradients, blur, glow or translucency. The dialog scrim is the single exception.
+
+## The three planes
+
+| Class | Plane | Role token | Used for |
+|---|---|---|---|
+| `.mg-layer-0` | frame | `--mg-frame` | window, sidebar |
+| `.mg-layer-1` | panel | `--mg-panel` | lists |
+| `.mg-layer-2` | raised | `--mg-raised` | detail, dialog, menu, toast |
+
+In light themes the raised plane is paper (`--mg-paper`), lighter than the page, so the three stay apart. Each layer class also sets `--mg-plate-bg` for plate notches (a plate's label masks the border with it).
+
+```html
+<div class="mg-layer-0 demo-layers">
+  <span class="mg-text-label">Layer 0 · frame</span>
+  <div class="mg-layer-1">
+    <span class="mg-text-label">Layer 1 · panel</span>
+    <div class="mg-layer-2">
+      <span class="mg-text-label">Layer 2 · raised</span>
+      <p class="mg-text-ui" style="margin:6px 0 0;color:var(--mg-ink-2)">Detail panel, dialog, menu, toast.</p>
+    </div>
+  </div>
+</div>
+```
+
+## Live
+
+<div className="mg-layer-0" style={{ padding: 14, border: '1px solid var(--mg-line)', display: 'grid', gap: 10 }}>
+  <span className="mg-text-label">Layer 0 · frame</span>
+  <div className="mg-layer-1" style={{ padding: 14, border: '1px solid var(--mg-line)', display: 'grid', gap: 10 }}>
+    <span className="mg-text-label">Layer 1 · panel</span>
+    <div className="mg-layer-2" style={{ padding: 14, border: '1px solid var(--mg-line)' }}>
+      <span className="mg-text-label">Layer 2 · raised</span>
+    </div>
+  </div>
+</div>
+
+Literal values of the layer role tokens in all four themes: Foundations / Tokens / Colour, section "Derived roles".
+
+## Layered window
+
+`.mg-window` is a frame with the sidebar, an inset panel with the list, and an inset raised detail panel. It answers to its own width through container queries (detail below the list under 1150px, sidebar on top under 980px, cards under 680px). The full screen is `demo/app.html`.

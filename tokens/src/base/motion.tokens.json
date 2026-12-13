@@ -1,0 +1,37 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "motion": {
+    "$description": "Motion: short (140–240ms), ease-in-out; the switch knob overshoots a little. Everything stops under prefers-reduced-motion.",
+    "dur": {
+      "$type": "duration",
+      "$description": "Durations.",
+      "fast": {
+        "$value": { "value": 140, "unit": "ms" },
+        "$description": "140ms: hover and colour transitions of links, buttons, fields, checks, chips and menu items."
+      },
+      "base": {
+        "$value": { "value": 180, "unit": "ms" },
+        "$description": "180ms: indicators, switch knob, check marks and current-item markers; closing of toasts, dialogs, drawers and palette; tab panels."
+      },
+      "slow": {
+        "$value": { "value": 240, "unit": "ms" },
+        "$description": "240ms: opening of dialogs, drawers, palette and toasts; sliding indicators, progress fill, registration marks."
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [0.45, 0, 0.25, 1],
+      "$description": "The ease-in-out curve of every transition (motion is short and ease-in-out); the default for anything new."
+    },
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.7, 0.3, 1],
+      "$description": "Ease-out for things that arrive: dialog, drawer, palette, menu and toast entrances, new log entries, registration marks."
+    },
+    "ease-back": {
+      "$type": "cubicBezier",
+      "$value": [0.3, 1.45, 0.55, 1],
+      "$description": "A small overshoot for the switch knob and the check and radio marks; the only springy curve."
+    }
+  }
+}

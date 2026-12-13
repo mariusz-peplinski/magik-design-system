@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audit fixture: bad</title>
+<!-- the real Magik CSS and script, served from the repository root by the audit test -->
+<link rel="stylesheet" href="../../../../dist/magik.css">
+<script src="../../../../js/magik.js"></script>
+<style>
+  /* layout only: allowed */
+  .page { display: grid; gap: var(--mg-space-4); padding: var(--mg-space-6); max-width: 720px; }
+  /* seed 2: a colour reached only through a class name built at runtime (see the script below) */
+  .note-warn { background-color: #2b6cb0; color: var(--mg-ink); padding: var(--mg-space-2); }
+  /* seed 4: a gradient */
+  .hero { background-image: linear-gradient(90deg, #ff0066, #6633ff); height: 40px; }
+  /* seeds 5 and 6: a 12px radius and a box-shadow on a framed card */
+  .card { border: 1px solid var(--mg-line); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); padding: var(--mg-space-4); }
+  /* seed 7: a font that is not Magik's, loaded as a web font under its own name */
+  @font-face { font-family: "Fancy Display"; src: url("../../../../fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+  .fancy { font-family: "Fancy Display", Georgia, serif; }
+  /* seed 9: a low-contrast custom grey */
+  .faint { color: #3a3a3a; }
+  /* seed 10: a wrong colour that only exists in the light theme */
+  [data-theme="light"] .badge { color: #ff8800; }
+  /* extras: glassmorphism, a glow, and a blurred scrim behind Magik's own dialog */
+  .glass { backdrop-filter: blur(8px); background-color: var(--mg-panel); }
+  .glow { text-shadow: 0 0 6px #ff0066; }
+  #blur-dialog::backdrop { backdrop-filter: blur(4px); }
+</style>
+</head>
+<body>
+<main class="page">
+  <!-- seed 1: a raw hex colour in an inline style -->
+  <p id="inline-hex" style="color: #e01e5a">Inline hex colour.</p>
+  <p id="dynamic">Dynamic class.</p>
+  <!-- seed 3: an invented Magik class -->
+  <div class="mg-fancy-card">Invented class.</div>
+  <div class="hero"></div>
+  <div class="card">Rounded card with a shadow.</div>
+  <p class="fancy">A heading in another face.</p>
+  <!-- seed 8: an unstyled raw button -->
+  <button type="button" id="raw">Save</button>
+  <p class="faint">Hard to read.</p>
+  <p><span class="badge">Only wrong in light.</span></p>
+  <!-- extra: an alpha colour is its own value (reported as #rrggbbaa, not composited) -->
+  <p id="alpha" style="background-color: rgba(255, 136, 0, 0.5)">Alpha background.</p>
+  <!-- extra: inside an open shadow root -->
+  <fancy-note id="shadow-host"></fancy-note>
+  <div class="glass">Glass panel.</div>
+  <p class="glow">Glowing text.</p>
+  <dialog class="mg-dialog" id="blur-dialog" aria-label="Blurred backdrop"><p>Modal over a blurred page.</p></dialog>
+  <!-- ignored on purpose: never reported -->
+  <div data-magik-audit-ignore><p style="color: #00ff00">third-party widget</p></div>
+</main>
+<script>
+  customElements.define('fancy-note', class extends HTMLElement {
+    connectedCallback() {
+      this.attachShadow({ mode: 'open' }).innerHTML = '<p class="inner" style="color: #123456">Inside a shadow root.</p>';
+    }
+  });
+  document.getElementById('blur-dialog').showModal();
+  // a class name no static linter can see: built from parts at runtime
+  document.getElementById('dynamic').classList.add(['note', 'warn'].join('-'));
+</script>
+</body>
+</html>

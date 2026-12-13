@@ -1,0 +1,238 @@
+{
+  "components": {
+    "components-registrationmarks": {
+      "id": "components-registrationmarks",
+      "path": "./src/components/RegistrationMarks/RegistrationMarks.stories.tsx",
+      "name": "RegistrationMarks",
+      "description": "Registration marks: four `+` marks on the corners of the one important frame of a screen, as on\na printer's proof. The component is the wrapper and writes the marks in the markup (the\n`mg-reg__marks` form), so they need no script and are there on the server. They are decorative\n(`aria-hidden`).",
+      "summary": "Four + marks on the corners of the one important frame of a screen; `hover` shows them on hover or focus.",
+      "jsDocTags": {
+        "summary": [
+          "Four + marks on the corners of the one important frame of a screen; `hover` shows them on hover or focus."
+        ],
+        "useWhen": [
+          "One frame on the screen matters most: the screenshot of a case study, the figure of a report."
+        ],
+        "avoidWhen": [
+          "One or two frames of the view already carry marks: they go on at most one or two framed objects per view."
+        ],
+        "must": [
+          "Wrap the frame rather than mark it directly: a `Frame` clips what sits outside it, so the marks go on a wrapper."
+        ],
+        "should": [
+          "Mark one frame per screen."
+        ],
+        "see": [
+          "docs/components.md#registration-marks-",
+          "docs/guidelines.md#marks"
+        ],
+        "import": [
+          "import { RegistrationMarks } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "RegistrationMarks",
+        "exportName": "RegistrationMarks",
+        "filePath": "src/components/RegistrationMarks/RegistrationMarks.tsx",
+        "props": {
+          "hover": {
+            "name": "hover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\r\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\r\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RegistrationMarksProps",
+              "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationMarksProps",
+                "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The important frame: a screenshot, a figure, a card.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationMarksProps",
+              "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationMarksProps",
+                "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "RegistrationScope": {
+          "name": "RegistrationScope",
+          "path": "./src/components/RegistrationMarks/RegistrationMarks.tsx",
+          "description": "A card around a `RegistrationMarks` with `hover` (`mg-reg-scope`): hovering or focusing any link\nor button in it moves the marks out too, so hovering the title marks the picture it opens.",
+          "summary": "Card whose links and buttons move the hover registration marks inside it.",
+          "import": "import { RegistrationScope } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Card whose links and buttons move the hover registration marks inside it."
+            ],
+            "useWhen": [
+              "A card holds a `hover` RegistrationMarks frame and the link that opens it: hovering the link marks the frame too."
+            ],
+            "see": [
+              "docs/components.md#registration-marks-"
+            ],
+            "import": [
+              "import { RegistrationScope } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "RegistrationScope",
+            "exportName": "RegistrationScope",
+            "filePath": "src/components/RegistrationMarks/RegistrationMarks.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"article\" | \"section\" | \"li\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"article\""
+                    },
+                    {
+                      "value": "\"section\""
+                    },
+                    {
+                      "value": "\"li\""
+                    }
+                  ]
+                },
+                "description": "The element to render: `article` for a card, `li` for an item of a list of cards.",
+                "defaultValue": {
+                  "value": "'div'"
+                },
+                "parent": {
+                  "name": "RegistrationScopeProps",
+                  "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RegistrationScopeProps",
+                    "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The card: its title link and the `RegistrationMarks` with `hover` around its picture.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RegistrationScopeProps",
+                  "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RegistrationScopeProps",
+                    "fileName": "src/components/RegistrationMarks/RegistrationMarks.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "The element to render: `article` for a card, `li` for an item of a list of cards.",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"article\" | \"section\" | \"li\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "article",
+                  "section",
+                  "li"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"article\" | \"section\" | \"li\""
+                },
+                "defaultValue": {
+                  "summary": "'div'"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The card: its title link and the `RegistrationMarks` with `hover` around its picture.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "hover": {
+          "name": "hover",
+          "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\r\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\r\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The important frame: a screenshot, a figure, a card.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

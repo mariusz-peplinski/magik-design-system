@@ -1,0 +1,266 @@
+{
+  "components": {
+    "components-glyphgrid": {
+      "id": "components-glyphgrid",
+      "path": "./src/components/GlyphGrid/GlyphGrid.stories.tsx",
+      "name": "GlyphGrid",
+      "description": "Shows the characters of a font, one per cell, each with a mono caption under it: the code point,\na name or a key. Cells share 1px lines and an unfinished last row leaves no filler. Renders\n`ul.mg-glyphs`; the face, glyph size and least cell width are its custom properties.",
+      "summary": "Specimen grid of a font's characters, one per cell with a mono code point or name under it.",
+      "jsDocTags": {
+        "summary": [
+          "Specimen grid of a font's characters, one per cell with a mono code point or name under it."
+        ],
+        "useWhen": [
+          "Documenting which characters a face has: a font specimen, a glyph set, a key map."
+        ],
+        "alternative": [
+          "KeyValueList: named facts, not characters to look at."
+        ],
+        "see": [
+          "docs/components.md#glyph-grid"
+        ],
+        "import": [
+          "import { GlyphGrid } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "GlyphGrid",
+        "exportName": "GlyphGrid",
+        "filePath": "src/components/GlyphGrid/GlyphGrid.tsx",
+        "props": {
+          "font": {
+            "name": "font",
+            "required": false,
+            "type": {
+              "name": "GlyphGridFont | undefined"
+            },
+            "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\r\nCSS `font-family` value. Unset, the grid shows Mono.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GlyphGridProps",
+              "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlyphGridProps",
+                "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Glyph size (`--mg-glyphs-size`); a number is in pixels. Unset, 40px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GlyphGridProps",
+              "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlyphGridProps",
+                "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+              }
+            ]
+          },
+          "cellWidth": {
+            "name": "cellWidth",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The least width of a cell (`--mg-glyphs-cell`); a number is in pixels. Unset, 96px.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GlyphGridProps",
+              "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlyphGridProps",
+                "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`GlyphGridItem` elements, one per character.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GlyphGridProps",
+              "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GlyphGridProps",
+                "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "GlyphGridItem": {
+          "name": "GlyphGridItem",
+          "path": "./src/components/GlyphGrid/GlyphGrid.tsx",
+          "description": "One cell of a `GlyphGrid`: the glyph, and its code point (or the `code` you give) under it.",
+          "summary": "One character of a GlyphGrid, with its code point (or a name) under it.",
+          "import": "import { GlyphGridItem } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One character of a GlyphGrid, with its code point (or a name) under it."
+            ],
+            "useWhen": [
+              "Each character a GlyphGrid shows, with its code point or a name."
+            ],
+            "see": [
+              "docs/components.md#glyph-grid"
+            ],
+            "import": [
+              "import { GlyphGridItem } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "GlyphGridItem",
+            "exportName": "GlyphGridItem",
+            "filePath": "src/components/GlyphGrid/GlyphGrid.tsx",
+            "props": {
+              "glyph": {
+                "name": "glyph",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The character shown large.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "GlyphGridItemProps",
+                  "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "GlyphGridItemProps",
+                    "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+                  }
+                ]
+              },
+              "code": {
+                "name": "code",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\r\npoint (`U+0105`).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "GlyphGridItemProps",
+                  "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "GlyphGridItemProps",
+                    "fileName": "src/components/GlyphGrid/GlyphGrid.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "glyph": {
+              "name": "glyph",
+              "description": "The character shown large.",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "code": {
+              "name": "code",
+              "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\r\npoint (`U+0105`).",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "font": {
+          "name": "font",
+          "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\r\nCSS `font-family` value. Unset, the grid shows Mono.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "GlyphGridFont | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "GlyphGridFont | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Glyph size (`--mg-glyphs-size`); a number is in pixels. Unset, 40px.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "cellWidth": {
+          "name": "cellWidth",
+          "description": "The least width of a cell (`--mg-glyphs-cell`); a number is in pixels. Unset, 96px.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`GlyphGridItem` elements, one per character.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

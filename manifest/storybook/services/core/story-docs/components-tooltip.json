@@ -1,0 +1,194 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "path": "./src/components/Tooltip/Tooltip.stories.tsx",
+      "import": "import { Button, Tooltip } from 'magik-design-system/react';",
+      "stories": {
+        "components-tooltip--icon-button": {
+          "id": "components-tooltip--icon-button",
+          "name": "Icon Button",
+          "snippet": "const IconButton = () => (\n  <Tooltip label=\"Copy link\" shortcut={['L']}>\n    <Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />\n  </Tooltip>\n);",
+          "template": [
+            "const IconButton = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Copy link\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shortcut",
+              "text": " shortcut={['L']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "shortcut",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ],
+          "description": "The name and shortcut of an icon-only button, shown on hover and on keyboard focus. The button\nkeeps its own `aria-label`; the bubble becomes its description.",
+          "summary": "Name and shortcut of an icon-only button, on hover and focus."
+        },
+        "components-tooltip--below": {
+          "id": "components-tooltip--below",
+          "name": "Below",
+          "snippet": "const Below = () => (\n  <Tooltip label=\"Opens below the trigger\" side=\"bottom\">\n    <Button size=\"sm\">Below</Button>\n  </Tooltip>\n);",
+          "template": [
+            "const Below = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Opens below the trigger\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button size=\"sm\">Below</Button>",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ],
+          "description": "A bubble below its trigger, for a control at the top of a window or panel where there is no room\nabove. The script flips a bubble below by itself when it would leave the window.",
+          "summary": "Opens below the trigger (`side=\"bottom\"`), for controls at the top of a window."
+        },
+        "components-tooltip--end-aligned": {
+          "id": "components-tooltip--end-aligned",
+          "name": "End Aligned",
+          "snippet": "const EndAligned = () => (\n  <Tooltip label=\"Aligned to the right edge\" align=\"end\">\n    <Button size=\"sm\">End-aligned</Button>\n  </Tooltip>\n);",
+          "template": [
+            "const EndAligned = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Aligned to the right edge\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"end\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button size=\"sm\">End-aligned</Button>",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ],
+          "description": "A bubble aligned to the trigger's right edge, for a control at the right of a row or window.",
+          "summary": "Aligned to the trigger's right edge (`align=\"end\"`), for controls at the end of a row."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-tooltip": {
+      "components-tooltip--keyboard-contract": {
+        "id": "components-tooltip--keyboard-contract",
+        "name": "Keyboard Contract",
+        "snippet": "const KeyboardContract = () => (\n  <Tooltip label=\"Copy link\" shortcut={['L']}>\n    <Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />\n  </Tooltip>\n);",
+        "template": [
+          "const KeyboardContract = () => (\n  <Tooltip",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Copy link\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "shortcut",
+            "text": " shortcut={['L']}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "shortcut",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    <Button variant=\"ghost\" size=\"sm\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />",
+            "space": "\n    "
+          },
+          "\n  </Tooltip>\n);"
+        ],
+        "description": "Proves the keyboard contract: focus shows the bubble and the trigger is described by it; Escape\n(js/magik.js) hides it while focus stays; leaving and coming back shows it again.",
+        "summary": "Contract test: focus shows it, Escape hides it, focusing again shows it."
+      },
+      "components-tooltip--survives-rerender": {
+        "id": "components-tooltip--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <EdgeHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <EdgeHarness />;"
+        ],
+        "description": "Proves that the script's edge flip and React agree: a bubble that would leave the window gets\n`data-mg-align=\"end\"` from the script on focus, and parent re-renders keep it, because the\ntooltip renders `data-mg-align` only when the prop sets it.",
+        "summary": "Contract test: the script's flip at the window edge survives re-renders."
+      }
+    }
+  }
+}

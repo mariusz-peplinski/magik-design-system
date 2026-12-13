@@ -1,0 +1,50 @@
+{
+  "components": {
+    "components-leader": {
+      "id": "components-leader",
+      "name": "Leader",
+      "path": "./src/components/Leader/Leader.stories.tsx",
+      "import": "import { Leader } from 'magik-design-system/react';",
+      "stories": {
+        "components-leader--default": {
+          "id": "components-leader--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ display: 'grid', gap: 4, maxWidth: 380 }}>\n  <div style={row}>\n    <span>Executor</span>\n    <Leader />\n    <span>agent · sójka-2</span>\n  </div>\n  <div style={row}>\n    <span>Requested by</span>\n    <Leader />\n    <span>Łukasz Dąb</span>\n  </div>\n  <div style={row}>\n    <span>Time</span>\n    <Leader />\n    <span>00:12:47</span>\n  </div>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ display: 'grid', gap: 4, maxWidth: 380 }}>\n  <div style={row}>\n    <span>Executor</span>\n    <Leader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    <span>agent · sójka-2</span>\n  </div>\n  <div style={row}>\n    <span>Requested by</span>\n    <Leader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    <span>Łukasz Dąb</span>\n  </div>\n  <div style={row}>\n    <span>Time</span>\n    <Leader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    <span>00:12:47</span>\n  </div>\n</div>;"
+          ],
+          "description": "Key–value rows of your own layout: the leader fills the space between each key and its value.",
+          "summary": "Dots between keys and values in flex rows."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Introduction"
+  summary="What Magik is (a monochrome, dark-first design system of mg-* CSS classes, --mg-* tokens, one optional script and a React component library), the three imports for a React app, the class mg root, the four themes and how to switch them, and where the rules and tokens are."
+/>
+
+# Magik
+
+Magik is a design system for small tools and the sites that explain them. It is monochrome, dark first, typographic, and fond of ASCII: IBM Plex Sans for words, Source Code Pro for what is measured, one accent (`#ff0066`), 3–4px corners, depth by surface tone and a 1px line, and ASCII as ornament.
+
+It has three layers:
+
+- **CSS**: classes `mg-block`, `mg-block__part`, `mg-block--modifier` and custom properties `--mg-*` (tokens). Everything is prefixed: classes `mg-`, custom properties `--mg-`, events `magik:`. Nothing else leaks.
+- **Behaviours**: one optional script, `js/magik.js` (`window.Magik`). Behaviours are delegated from `document`; without the script everything still renders, except opening dialogs and drawers, filtering the palette and drawing animated ASCII pieces.
+- **React components**: typed components in `magik-design-system/react` that render exactly the canonical markup. A consumer never has to write an `mg-*` class by hand.
+
+## Use it in a React app
+
+Install from GitHub, pinned to a release tag:
+
+```sh
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+```
+
+Three imports:
+
+```tsx
+// main.tsx
+import 'magik-design-system/dist/magik.css';             // 1. the stylesheet (also the package's `style` field)
+import 'magik-design-system';                            // 2. the optional behaviours (window.Magik)
+import { Button } from 'magik-design-system/react';      // 3. components
+```
+
+- **Must** import `dist/magik.css` in every bundler. Some bundlers do not follow the `@import url(…)` chain inside `magik.css` and drop it without an error.
+- Fonts are bundled woff2 files referenced relatively: nothing is fetched from a CDN, so it works offline and under a strict CSP.
+- Components call `window.Magik` themselves where they need it; pieces that are measured or drawn once call `Magik.init(element)` when they mount later.
+
+## The root
+
+```html
+<html lang="en" class="mg">
+```
+
+- **Must** put `class="mg"` on the root. It turns on the base layer: body font and colour, headings, links, selection, scrollbars, print. Without it you still get tokens and every `.mg-*` component, which is the way to adopt Magik gradually inside an existing app.
+- Add `mg-reading` (on the root or a subtree) on a site or document for 16/27 text and a wider measure. Running text under `.mg` is 14px for apps.
+- The root font size stays the visitor's.
+
+## Four themes
+
+| Attribute on `<html>` (or any subtree) | Result |
+|---|---|
+| none | dark, cool greys (the reference theme) |
+| `data-theme="light"` | light |
+| `data-mg-temp="warm"` | warm greys |
+| `data-theme="light"` + `data-mg-temp="warm"` | light, warm greys |
+| `data-mg-remember` | `magik.js` stores and restores the user's choice (`localStorage`: `magik.theme`, `magik.temp`) |
+
+Switch them with attributes, with buttons or from code:
+
+```html
+<button data-mg-set-theme="light">Light</button>
+<button data-mg-set-theme="dark">Dark</button>
+<button data-mg-set-temp="warm">Warm</button>
+```
+
+```js
+Magik.theme.set({ theme: 'light', temp: 'cool' })
+Magik.theme.toggle()
+```
+
+- **Must** set the theme with `data-theme`; the CSS never reads `prefers-color-scheme`. To start from the OS setting on the first visit, set `data-theme` before `magik.js` runs, and only when nothing is stored.
+- Theme buttons get `aria-pressed="true"` when they match. Hide script-only controls with `.mg-js-only`.
+- With `data-mg-remember`, load `magik.js` in `<head>` without `defer` to avoid a flash of the wrong theme.
+- In this Storybook the Theme switch in the toolbar shows all four.
+
+## Where to go next
+
+- **Guidelines**: Fixed (the brand, Must / Must not), Adjustable (ranges you may change), Forbidden, and Bending (how to make a product feel like itself).
+- **Foundations**: Colour, Layers, Type, Spacing, Shape, Motion, Contrast, Print, Marks, ASCII.
+- **Foundations / Tokens**: every token with its literal value in each theme: Colour, Type, Spacing, Shape, Motion, Size.
+- **Components**: every component with its props, usage rules and stories.
+- **Philosophy**: why it looks the way it does.
+
+If a product needs something the system cannot express, do not improvise a one-off: say so, so the system can grow.

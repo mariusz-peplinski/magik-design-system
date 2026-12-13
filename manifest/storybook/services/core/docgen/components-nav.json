@@ -1,0 +1,413 @@
+{
+  "components": {
+    "components-nav": {
+      "id": "components-nav",
+      "path": "./src/components/Nav/Nav.stories.tsx",
+      "name": "Nav",
+      "description": "The site navigation: the wordmark, the links, and actions at the end. A muted `^` rises on\nhover; the current page's link (`aria-current` with any value but `false`) gets it in accent.\n\nBelow 760px js/magik.js collapses the links behind a \"Menu\" toggle, which the component renders\nand the script owns: the script gives it `aria-expanded` when the nav mounts and flips it on\nclick, and React never writes it. Without the script the toggle stays hidden and the links stay\nvisible and scroll. `inline` is the short form for small sites, with no toggle.",
+      "summary": "Site navigation: wordmark, page links (current one marked with `aria-current`), end actions; collapses below 760px.",
+      "jsDocTags": {
+        "summary": [
+          "Site navigation: wordmark, page links (current one marked with `aria-current`), end actions; collapses below 760px."
+        ],
+        "useWhen": [
+          "The top navigation of a site or a documentation page: a wordmark, a few pages, one or two actions.",
+          "A small site with a few links, a language switch and a theme toggle: add `inline`."
+        ],
+        "avoidWhen": [
+          "Navigating the sections of an app: use Sidebar."
+        ],
+        "alternative": [
+          "Sidebar: the sections of an app, in a column.",
+          "TabNav: the sections of one object, as link tabs."
+        ],
+        "must": [
+          "Mark the current page's link with `aria-current` (`\"page\"`, or `\"true\"`)."
+        ],
+        "should": [
+          "Keep a site's own logo in place of the wordmark."
+        ],
+        "see": [
+          "docs/components.md#site-nav"
+        ],
+        "import": [
+          "import { Nav } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Nav",
+        "exportName": "Nav",
+        "filePath": "src/components/Nav/Nav.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the navigation (`aria-label` on the `nav`), such as \"Main\" or \"Site\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\r\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          },
+          "wordmark": {
+            "name": "wordmark",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\r\nits place.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          },
+          "end": {
+            "name": "end",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\r\nlanguage switch, a `ThemeToggle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          },
+          "toggleLabel": {
+            "name": "toggleLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The label of the toggle that shows and hides the links below 760px. Not rendered when `inline`.",
+            "defaultValue": {
+              "value": "'Menu'"
+            },
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`NavLink` elements: the site's pages.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavProps",
+              "fileName": "src/components/Nav/Nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavProps",
+                "fileName": "src/components/Nav/Nav.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "NavLink": {
+          "name": "NavLink",
+          "path": "./src/components/Nav/Nav.tsx",
+          "description": "One page link of a `Nav` or a `NavLangs`, in its own list item. Mark the current page with\n`aria-current=\"page\"` (or `\"true\"`): it gets the accent `^`. In a `NavLangs`, give each link\n`hrefLang` and `lang`, and mark the current language the same way.",
+          "summary": "One link of a Nav or NavLangs; the current page or language has `aria-current`.",
+          "import": "import { NavLink } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One link of a Nav or NavLangs; the current page or language has `aria-current`."
+            ],
+            "useWhen": [
+              "Each page link of a Nav, or each language of a NavLangs."
+            ],
+            "see": [
+              "docs/components.md#site-nav"
+            ],
+            "import": [
+              "import { NavLink } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "NavLink",
+            "exportName": "NavLink",
+            "filePath": "src/components/Nav/Nav.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The page's name, in Sans.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NavLinkProps",
+                  "fileName": "src/components/Nav/Nav.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NavLinkProps",
+                    "fileName": "src/components/Nav/Nav.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The page's name, in Sans.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "NavLangs": {
+          "name": "NavLangs",
+          "path": "./src/components/Nav/Nav.tsx",
+          "description": "A language switch for the end of a `Nav`: links to the same page in other languages, with the\nlanguage names in the same Sans as the other links and the current language marked like the\ncurrent page. It never collapses behind the toggle.",
+          "summary": "Language switch for the end of a Nav: one NavLink per language, the current one marked.",
+          "import": "import { NavLangs } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Language switch for the end of a Nav: one NavLink per language, the current one marked."
+            ],
+            "useWhen": [
+              "A site is in more than one language: the switch at the end of its Nav."
+            ],
+            "see": [
+              "docs/components.md#site-nav"
+            ],
+            "import": [
+              "import { NavLangs } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "NavLangs",
+            "exportName": "NavLangs",
+            "filePath": "src/components/Nav/Nav.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The accessible name of the switch (`aria-label`), such as \"Language\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NavLangsProps",
+                  "fileName": "src/components/Nav/Nav.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NavLangsProps",
+                    "fileName": "src/components/Nav/Nav.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`NavLink` elements, one per language, with `hrefLang` and `lang`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NavLangsProps",
+                  "fileName": "src/components/Nav/Nav.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NavLangsProps",
+                    "fileName": "src/components/Nav/Nav.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "The accessible name of the switch (`aria-label`), such as \"Language\".",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "`NavLink` elements, one per language, with `hrefLang` and `lang`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the navigation (`aria-label` on the `nav`), such as \"Main\" or \"Site\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\r\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "wordmark": {
+          "name": "wordmark",
+          "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\r\nits place.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "end": {
+          "name": "end",
+          "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\r\nlanguage switch, a `ThemeToggle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "toggleLabel": {
+          "name": "toggleLabel",
+          "description": "The label of the toggle that shows and hides the links below 760px. Not rendered when `inline`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Menu'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`NavLink` elements: the site's pages.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

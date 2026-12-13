@@ -1,0 +1,200 @@
+{
+  "components": {
+    "components-ornament": {
+      "id": "components-ornament",
+      "path": "./src/components/Ornament/Ornament.stories.tsx",
+      "name": "Ornament",
+      "description": "A heading in the ornament face (`mg-text-ornament`): Old English Gothic Pixel PL, a pixel\nblackletter with Polish letters, the one very decorative voice in the system. For a masthead, a\nchapter opening, a 404 or the name on a poster. One font pixel is 1/20 em, so it is sharp only\nat its three fixed sizes; operating-system scaling of 125% or 150% softens the edges.\n\nThe font has printable ASCII, the Polish letters, the en and em dash, the ellipsis, curly and\nPolish quotes and guillemets; any other character (`€ § © ×`, other accents) falls back to Plex\nSans inside the word. The font file is fetched only on pages that use it.",
+      "summary": "Pixel-blackletter heading (40/60/80px) for one masthead or chapter heading per page, on sites and documents only.",
+      "jsDocTags": {
+        "summary": [
+          "Pixel-blackletter heading (40/60/80px) for one masthead or chapter heading per page, on sites and documents only."
+        ],
+        "useWhen": [
+          "A site or document wants one decorative heading: a masthead, a chapter opening, a 404, a poster name."
+        ],
+        "avoidWhen": [
+          "The page is an app screen: the ornament face never appears in an app."
+        ],
+        "alternative": [
+          "Text: every other heading, with `variant=\"display\"` or `\"hero\"` for a large one."
+        ],
+        "must": [
+          "Use it for one heading per page, a few short words.",
+          "Use it on sites and documents only."
+        ],
+        "mustNot": [
+          "Use it in an app, for interface, labels, buttons or running text.",
+          "Set it in capitals only: blackletter in capitals is unreadable.",
+          "Add tracking, weight or italic, or a size other than the three fixed ones."
+        ],
+        "should": [
+          "Keep to ASCII, Polish letters, dashes, the ellipsis and Polish quotes: other characters fall back to Plex Sans."
+        ],
+        "see": [
+          "docs/components.md#ornament-face",
+          "docs/guidelines.md#adjustable",
+          "AGENTS.md (the rules that matter most)"
+        ],
+        "import": [
+          "import { Ornament } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Ornament",
+        "exportName": "Ornament",
+        "filePath": "src/components/Ornament/Ornament.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"p\""
+                }
+              ]
+            },
+            "description": "The heading element. There is no default: the ornament is always the one heading of its page or\nsection, so its level is yours to choose (`h1` for a masthead or a 404).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrnamentProps",
+              "fileName": "src/components/Ornament/Ornament.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrnamentProps",
+                "fileName": "src/components/Ornament/Ornament.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "One of the three fixed sizes, multiples of the font's 20px pixel grid: `sm` 40px\n(`mg-text-ornament--sm`), `md` 60px, `lg` 80px (`mg-text-ornament--lg`). Below 640px each drops\none step. There is nothing in between.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "OrnamentProps",
+              "fileName": "src/components/Ornament/Ornament.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrnamentProps",
+                "fileName": "src/components/Ornament/Ornament.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A few short words in mixed case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrnamentProps",
+              "fileName": "src/components/Ornament/Ornament.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrnamentProps",
+                "fileName": "src/components/Ornament/Ornament.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "The heading element. There is no default: the ornament is always the one heading of its page or\nsection, so its level is yours to choose (`h1` for a masthead or a 404).",
+          "type": {
+            "required": true,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "p"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "One of the three fixed sizes, multiples of the font's 20px pixel grid: `sm` 40px\n(`mg-text-ornament--sm`), `md` 60px, `lg` 80px (`mg-text-ornament--lg`). Below 640px each drops\none step. There is nothing in between.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "A few short words in mixed case.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

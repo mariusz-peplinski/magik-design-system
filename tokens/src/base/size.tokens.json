@@ -1,0 +1,66 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "size": {
+    "$type": "dimension",
+    "$description": "Sizes: control and row heights (density), layout widths, line and focus-ring widths.",
+    "control": {
+      "$description": "Control heights; re-declare on a product root to change density.",
+      "xs": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "24px controls, only inside chips and dense rows (.mg-btn--xs, .mg-input--xs, xs segments and steppers, swatches)."
+      },
+      "sm": {
+        "$value": { "value": 28, "unit": "px" },
+        "$description": "28px small controls (.mg-btn--sm, segment items, small chips, range, small stepper, disclosure summary)."
+      },
+      "md": {
+        "$value": { "value": 34, "unit": "px" },
+        "$description": "34px default control height (.mg-btn, .mg-chip, stepper, small tabs). A product may re-declare it on its root, 28–36px."
+      }
+    },
+    "input-h": {
+      "$value": { "value": 36, "unit": "px" },
+      "$description": "36px height of text fields (.mg-input)."
+    },
+    "row": {
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "44px table row height (.mg-table td). A product may re-declare it on its root, 36–48px."
+    },
+    "row-head": {
+      "$value": { "value": 38, "unit": "px" },
+      "$description": "38px table header row height (.mg-table th)."
+    },
+    "tab-h": {
+      "$value": { "value": 46, "unit": "px" },
+      "$description": "46px height of a tab (.mg-tabs__tab)."
+    },
+    "rail": {
+      "$value": { "value": 216, "unit": "px" },
+      "$description": "Sidebar width, adjustable 200–280px. Only .mg-window reads it; an app with its own shell uses var(--mg-rail) for its sidebar column."
+    },
+    "drawer": {
+      "$value": { "value": 320, "unit": "px" },
+      "$description": "Off-canvas drawer width (.mg-drawer), capped at the viewport minus 48px."
+    },
+    "detail": {
+      "$value": { "value": 360, "unit": "px" },
+      "$description": "Detail panel width: the last column of .mg-window__body."
+    },
+    "inset": {
+      "$value": { "value": 10, "unit": "px" },
+      "$description": "Gap between a layer and its parent's edge (margins of the window main area and the detail panel)."
+    },
+    "wrap": {
+      "$value": { "value": 1232, "unit": "px" },
+      "$description": "Page content width of a site; no component uses it (demo/site.html does)."
+    },
+    "line-w": {
+      "$value": { "value": 1, "unit": "px" },
+      "$description": "Width of every line: borders, rules, dividers, <hr>, outlines of swatches and glyph cells, the range track. Lines are 1px."
+    },
+    "focus-w": {
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "Width of the focus ring on every interactive element (2px outline with a 2px offset)."
+    }
+  }
+}

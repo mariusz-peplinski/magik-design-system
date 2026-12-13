@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "path": "./src/components/Tabs/Tabs.stories.tsx",
+      "import": "import { Count, Tab, TabLink, TabList, TabNav, TabPanel, Tabs } from 'magik-design-system/react';",
+      "stories": {
+        "components-tabs--default": {
+          "id": "components-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Tabs defaultValue=\"all\">\n  <TabList label=\"Run filter\" rule>\n    <Tab value=\"all\">\n      All <Count>6</Count>\n    </Tab>\n    <Tab value=\"run\">\n      Running <Count>1</Count>\n    </Tab>\n    <Tab value=\"human\">\n      Need a human <Count>2</Count>\n    </Tab>\n    <Tab value=\"archived\" disabled>\n      Archived\n    </Tab>\n  </TabList>\n  <TabPanel value=\"all\">Six runs in Pracownia Źdźbło, newest first.</TabPanel>\n  <TabPanel value=\"run\">GŻ-412 · Migrate database to Postgres 17 · 64%.</TabPanel>\n  <TabPanel value=\"human\">GŻ-411 waits for review; GŻ-409 failed at 03:12.</TabPanel>\n</Tabs>;",
+          "template": [
+            "const Default = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"all\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TabList label=\"Run filter\" rule>\n    <Tab value=\"all\">\n      All <Count>6</Count>\n    </Tab>\n    <Tab value=\"run\">\n      Running <Count>1</Count>\n    </Tab>\n    <Tab value=\"human\">\n      Need a human <Count>2</Count>\n    </Tab>\n    <Tab value=\"archived\" disabled>\n      Archived\n    </Tab>\n  </TabList>\n  <TabPanel value=\"all\">Six runs in Pracownia Źdźbło, newest first.</TabPanel>\n  <TabPanel value=\"run\">GŻ-412 · Migrate database to Postgres 17 · 64%.</TabPanel>\n  <TabPanel value=\"human\">GŻ-411 waits for review; GŻ-409 failed at 03:12.</TabPanel>\n</Tabs>;"
+          ],
+          "description": "Filters of a list, each with its own panel: the selected tab has the accent line, the counts say\nhow many items each holds, and a tab with nothing to show yet is disabled.",
+          "summary": "Tabs over panels (filters of a list), with counts and a disabled tab."
+        },
+        "components-tabs--link-tabs": {
+          "id": "components-tabs--link-tabs",
+          "name": "Link Tabs",
+          "snippet": "const LinkTabs = () => (\n  <TabNav label=\"Run sections\" size=\"sm\">\n    <TabLink href=\"#tabs\" aria-current=\"page\">\n      Overview\n    </TabLink>\n    <TabLink href=\"#tabs\">Log</TabLink>\n    <TabLink href=\"#tabs\">Files</TabLink>\n  </TabNav>\n);",
+          "template": [
+            "const LinkTabs = () => (\n  <TabNav label=\"Run sections\" size=\"sm\">\n    <TabLink href=\"#tabs\" aria-current=\"page\">\n      Overview\n    </TabLink>\n    <TabLink href=\"#tabs\">Log</TabLink>\n    <TabLink href=\"#tabs\">Files</TabLink>\n  </TabNav>\n);"
+          ],
+          "description": "Sections of one object that are pages of their own (Overview, Log, Files): links styled as\ntabs, the current page marked with `aria-current=\"page\"`.",
+          "summary": "Link tabs (TabNav): each tab a page; the current one has `aria-current=\"page\"`."
+        },
+        "components-tabs--controlled": {
+          "id": "components-tabs--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function Render() {\n  const [tab, setTab] = useState('run');\n  return (\n    <Tabs value={tab} onValueChange={setTab}>\n      <TabList label=\"Run filter\" rule>\n        <Tab value=\"all\">All</Tab>\n        <Tab value=\"run\">Running</Tab>\n      </TabList>\n      <TabPanel value=\"all\">Six runs, newest first.</TabPanel>\n      <TabPanel value=\"run\">GŻ-412 · 64%.</TabPanel>\n    </Tabs>\n  );\n};",
+          "template": [
+            "const Controlled = function Render() {\n  const [tab, setTab] = useState('run');\n  return (\n    <Tabs value={tab} onValueChange={setTab}>\n      <TabList label=\"Run filter\" rule>\n        <Tab value=\"all\">All</Tab>\n        <Tab value=\"run\">Running</Tab>\n      </TabList>\n      <TabPanel value=\"all\">Six runs, newest first.</TabPanel>\n      <TabPanel value=\"run\">GŻ-412 · 64%.</TabPanel>\n    </Tabs>\n  );\n};"
+          ],
+          "description": "The selected tab kept in the app's state (`value` and `onValueChange`), for example in the\naddress or a store, so other parts of the app can switch it.",
+          "summary": "Controlled tabs: `value` + `onValueChange`, switchable from elsewhere in the app."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-tabs": {
+      "components-tabs--keyboard-navigation": {
+        "id": "components-tabs--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Tabs/Tabs.stories.tsx: (114:10)\n> 114 |   render: Default.input.render,\n      |           ^"
+        }
+      },
+      "components-tabs--survives-rerender": {
+        "id": "components-tabs--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ControlledHarness accept />;",
+        "template": [
+          "const SurvivesRerender = () => <ControlledHarness accept />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode with a controlled parent: a click selects\nthrough React (the script's own write is reconciled), a value set from outside moves the tab,\npanel and line (the attribute change alone re-measures the line), and re-renders or a tab added\nin front keep the selection and the one line.",
+        "summary": "Contract test: controlled tabs survive clicks, outside changes, re-renders and new tabs."
+      },
+      "components-tabs--refused-change": {
+        "id": "components-tabs--refused-change",
+        "name": "Refused Change",
+        "snippet": "const RefusedChange = () => <ControlledHarness accept={false} />;",
+        "template": [
+          "const RefusedChange = () => <ControlledHarness accept={false} />;"
+        ],
+        "description": "A controlled parent that refuses a change keeps its tab: js/magik.js selects the clicked tab on\nits own, and the component writes back the tab, panel and focus order React holds, even though\nthe parent re-renders with the same value.",
+        "summary": "Contract test: a refused change leaves the old tab, panel and line in place."
+      }
+    }
+  }
+}

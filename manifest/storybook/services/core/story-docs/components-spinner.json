@@ -1,0 +1,268 @@
+{
+  "components": {
+    "components-spinner": {
+      "id": "components-spinner",
+      "name": "Spinner",
+      "path": "./src/components/Spinner/Spinner.stories.tsx",
+      "import": "import { Spinner } from 'magik-design-system/react';",
+      "stories": {
+        "components-spinner--default": {
+          "id": "components-spinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <span>\n  <Spinner /> Loading\n</span>;",
+          "template": [
+            "const Default = () => <span>\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " /> Loading\n</span>;"
+          ],
+          "description": "Work in progress of unknown length, next to the word that names it. Sand, a braille fill at\n12 fps, is the default preset.",
+          "summary": "Default activity mark (sand preset) next to a word that says what is running."
+        },
+        "components-spinner--preset": {
+          "id": "components-spinner--preset",
+          "name": "Preset",
+          "snippet": "const Preset = () => <span>\n  <Spinner preset=\"braille\" /> Loading\n</span>;",
+          "template": [
+            "const Preset = () => <span>\n  <Spinner",
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "text": " preset=\"braille\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "preset"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " /> Loading\n</span>;"
+          ],
+          "description": "A built-in preset other than the default, picked by name: `braille`, `line`, `arrows`,\n`letters`, `eq` or `dots`. Every preset stays at or under 12 fps.",
+          "summary": "A named built-in preset instead of the default sand (here `braille`)."
+        },
+        "components-spinner--paused": {
+          "id": "components-spinner--paused",
+          "name": "Paused",
+          "snippet": "const Paused = () => <span>\n  <Spinner paused /> Loading\n</span>;",
+          "template": [
+            "const Paused = () => <span>\n  <Spinner",
+            {
+              "kind": "attr",
+              "arg": "paused",
+              "text": " paused",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "paused"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " /> Loading\n</span>;"
+          ],
+          "description": "A spinner whose work is on hold: it keeps its current frame. Pausing a whole region works the\nsame way with `data-mg-paused` on an ancestor.",
+          "summary": "Held on its frame while the work it stands for is paused."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-spinner": {
+      "components-spinner--custom-frames": {
+        "id": "components-spinner--custom-frames",
+        "name": "Custom Frames",
+        "snippet": "const CustomFrames = () => <span>\n  <Spinner frames=\"▖▘▝▗\" interval={160} /> Loading\n</span>;",
+        "template": [
+          "const CustomFrames = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "frames",
+            "text": " frames=\"▖▘▝▗\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "interval",
+            "text": " interval={160}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "frames",
+              "interval"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "Frames of your own, one character per frame, when no preset fits the subject.",
+        "summary": "Own frames (one glyph each) when no preset fits."
+      },
+      "components-spinner--line": {
+        "id": "components-spinner--line",
+        "name": "Line",
+        "snippet": "const Line = () => <span>\n  <Spinner preset=\"line\" /> Loading\n</span>;",
+        "template": [
+          "const Line = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "preset",
+            "text": " preset=\"line\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "preset"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "",
+        "summary": "The `line` preset: `| / - \\`."
+      },
+      "components-spinner--arrows": {
+        "id": "components-spinner--arrows",
+        "name": "Arrows",
+        "snippet": "const Arrows = () => <span>\n  <Spinner preset=\"arrows\" /> Loading\n</span>;",
+        "template": [
+          "const Arrows = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "preset",
+            "text": " preset=\"arrows\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "preset"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "",
+        "summary": "The `arrows` preset."
+      },
+      "components-spinner--letters": {
+        "id": "components-spinner--letters",
+        "name": "Letters",
+        "snippet": "const Letters = () => <span>\n  <Spinner preset=\"letters\" /> Loading\n</span>;",
+        "template": [
+          "const Letters = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "preset",
+            "text": " preset=\"letters\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "preset"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "",
+        "summary": "The `letters` preset."
+      },
+      "components-spinner--eq": {
+        "id": "components-spinner--eq",
+        "name": "Eq",
+        "snippet": "const Eq = () => <span>\n  <Spinner preset=\"eq\" /> Loading\n</span>;",
+        "template": [
+          "const Eq = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "preset",
+            "text": " preset=\"eq\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "preset"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "",
+        "summary": "The three-cell `eq` preset."
+      },
+      "components-spinner--dots": {
+        "id": "components-spinner--dots",
+        "name": "Dots",
+        "snippet": "const Dots = () => <span>\n  <Spinner preset=\"dots\" /> Loading\n</span>;",
+        "template": [
+          "const Dots = () => <span>\n  <Spinner",
+          {
+            "kind": "attr",
+            "arg": "preset",
+            "text": " preset=\"dots\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "preset"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> Loading\n</span>;"
+        ],
+        "description": "",
+        "summary": "The three-cell `dots` preset."
+      },
+      "components-spinner--survives-rerender": {
+        "id": "components-spinner--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => {\n  harnessMounts.count = 0;\n  return <RerenderHarness />;\n};",
+        "template": [
+          "const SurvivesRerender = () => {\n  harnessMounts.count = 0;\n  return <RerenderHarness />;\n};"
+        ],
+        "description": "Proves the React/script contract under StrictMode (on for every story): re-renders keep the element the script\nanimates, and a new preset mounts a fresh element that the script animates with the new frames.",
+        "summary": "Contract test: survives re-renders and StrictMode; a new preset mounts a fresh element."
+      }
+    }
+  }
+}

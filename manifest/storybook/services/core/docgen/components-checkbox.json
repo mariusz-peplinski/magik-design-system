@@ -1,0 +1,174 @@
+{
+  "components": {
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "path": "./src/components/Checkbox/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "A checkbox: a square drawn in CSS over a real, invisible `<input type=\"checkbox\">`, with its\nlabel. Checked is inverse ink, mixed is a dash, disabled is dashed. The input is native, so\nthe keyboard (Space), forms and `checked` + `onChange` (controlled) or `defaultChecked`\n(uncontrolled) work as usual.",
+      "summary": "Native checkbox with a CSS-drawn square box and its label; `indeterminate` for a partial select-all.",
+      "jsDocTags": {
+        "summary": [
+          "Native checkbox with a CSS-drawn square box and its label; `indeterminate` for a partial select-all."
+        ],
+        "useWhen": [
+          "A person turns an option on or off that takes effect when the form is saved, or picks several items of a list."
+        ],
+        "alternative": [
+          "Switch: a setting that takes effect at once.",
+          "Radio: exactly one choice of a few.",
+          "Fieldset: groups several checkboxes under one legend."
+        ],
+        "see": [
+          "docs/components.md#checkbox"
+        ],
+        "import": [
+          "import { Checkbox } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/components/Checkbox/Checkbox.tsx",
+        "props": {
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the mixed state (a dash), as on a \"select all\" whose items are partly chosen. HTML has\nno attribute for it, so the component sets the `indeterminate` property after every render.\nA click clears it in the browser; keep it in your state and clear or set it in `onChange`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label, after the box. Clicking it toggles the box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the `<label class=\"mg-check\">` that wraps the box and its text. Every other prop,\nand `ref`, go to the native `<input type=\"checkbox\">`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of the label, like `className`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/Checkbox/Checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "Show the mixed state (a dash), as on a \"select all\" whose items are partly chosen. HTML has\nno attribute for it, so the component sets the `indeterminate` property after every render.\nA click clears it in the browser; keep it in your state and clear or set it in `onChange`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The label, after the box. Clicking it toggles the box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the `<label class=\"mg-check\">` that wraps the box and its text. Every other prop,\nand `ref`, go to the native `<input type=\"checkbox\">`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline style of the label, like `className`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

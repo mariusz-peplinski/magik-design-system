@@ -1,0 +1,146 @@
+{
+  "components": {
+    "components-callout": {
+      "id": "components-callout",
+      "path": "./src/components/Callout/Callout.stories.tsx",
+      "name": "Callout",
+      "description": "A box inside an article (`aside.mg-callout`) with its label notched into the top edge like a\nplate: \"In brief\" over a summary, \"Disclaimer\" at the end of a legal text, \"Method\" over a note on\nhow the piece was made. It is part of the text and reads in the text's size; in `Prose` it gets\nroom above and below. The label is repeated as the aside's `aria-label`, so it is a named\nlandmark.",
+      "summary": "Labelled box inside an article (\"In brief\", \"Disclaimer\"); `quiet` for a disclaimer or side note.",
+      "jsDocTags": {
+        "summary": [
+          "Labelled box inside an article (\"In brief\", \"Disclaimer\"); `quiet` for a disclaimer or side note."
+        ],
+        "useWhen": [
+          "A summary, a method note or a disclaimer that belongs to the text of an article."
+        ],
+        "avoidWhen": [
+          "A status the reader has to notice: that is an `Alert`; a callout is part of the text."
+        ],
+        "alternative": [
+          "Alert: a status the reader has to notice."
+        ],
+        "should": [
+          "Keep the label to a word or two: it stays on one line.",
+          "Use `quiet` for a disclaimer or a side note."
+        ],
+        "see": [
+          "docs/components.md#callout"
+        ],
+        "import": [
+          "import { Callout } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Callout",
+        "exportName": "Callout",
+        "filePath": "src/components/Callout/Callout.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\r\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "quiet": {
+            "name": "quiet",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Dashed edge and mute text (`mg-callout--quiet`), for a disclaimer or a side note.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content: paragraphs and lists, read in the text's size.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/Callout/Callout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\r\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "quiet": {
+          "name": "quiet",
+          "description": "Dashed edge and mute text (`mg-callout--quiet`), for a disclaimer or a side note.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content: paragraphs and lists, read in the text's size.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

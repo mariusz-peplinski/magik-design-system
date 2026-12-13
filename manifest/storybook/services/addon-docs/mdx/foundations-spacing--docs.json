@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "foundations-spacing--docs",
+      "docs": {
+        "foundations-spacing--docs": {
+          "id": "foundations-spacing--docs",
+          "name": "Docs",
+          "path": "./stories/Foundations/Spacing.mdx",
+          "title": "Foundations/Spacing",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Foundations/Spacing\"\n  summary=\"Magik spacing: a 4px base, the scale --mg-space-1 to 9 (4 to 128px), the fine steps (6, 10, 14, 18, 20, 22, 28px), controls 28/34/36px high, table rows 44px, --mg-section 136px (72-160px on a site). Spacing goes through tokens where a step exists.\"\n/>\n\n# Spacing\n\nA 4px base: the scale `--mg-space-1…9` (4 to 128px), then the fine steps the components use inside controls and rows: `--mg-space-fine-6`, `-10`, `-14`, `-18`, `-20`, `-22`, `-28`. Literal values of each step: **Foundations / Tokens / Spacing**.\n\n## Rules\n\n- **Must** use spacing tokens where a step exists. A value between steps (a 1px nudge, an optical offset) may stay literal.\n- **May (range)**: re-declare density and spacing tokens on your root: rows 36–48px (default 44px), controls 28–36px (default 34px; 28px small; 24px only inside chips and dense rows), `--mg-section` 72–160px (default 136px, sites only), `--mg-rail` 200–280px (default 216px), `--mg-measure` 560–840px.\n- **Must not** re-declare colour tokens.\n- **Must** change density on the tokens, on your root, not sizes on individual components.\n\n## Control and row heights\n\nControls are 28/34/36px high (small, default, input), table rows 44px; sections are separated by `--mg-section` (136px). Tools go denser, sites go looser. See Tokens / Size.\n",
+          "summary": "Magik spacing: a 4px base, the scale --mg-space-1 to 9 (4 to 128px), the fine steps (6, 10, 14, 18, 20, 22, 28px), controls 28/34/36px high, table rows 44px, --mg-section 136px (72-160px on a site). Spacing goes through tokens where a step exists."
+        }
+      }
+    }
+  }
+}

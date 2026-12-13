@@ -1,0 +1,123 @@
+{
+  "components": {
+    "components-asciitrace": {
+      "id": "components-asciitrace",
+      "name": "AsciiTrace",
+      "path": "./src/components/AsciiTrace/AsciiTrace.stories.tsx",
+      "import": "import { AsciiTrace } from 'magik-design-system/react';",
+      "stories": {
+        "components-asciitrace--default": {
+          "id": "components-asciitrace--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AsciiTrace />;",
+          "template": [
+            "const Default = () => <AsciiTrace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A quiet signature at the foot of a site or an article: a static ridge as wide as its box,\ndrawn by the script.",
+          "summary": "Static ridge as wide as its box (footer signature)."
+        },
+        "components-asciitrace--live": {
+          "id": "components-asciitrace--live",
+          "name": "Live",
+          "snippet": "const Live = () => <AsciiTrace live peak={0.3} rows={3} />;",
+          "template": [
+            "const Live = () => <AsciiTrace",
+            {
+              "kind": "attr",
+              "arg": "live",
+              "text": " live",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "peak",
+              "text": " peak={0.3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "live",
+                "peak",
+                "rows"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A ridge that drifts slowly, with its peak moved and three rows: for a page where the signature\nmay be a little alive. It pauses off screen and holds still under reduced motion.",
+          "summary": "Drifting ridge (6 fps), peak and height set."
+        },
+        "components-asciitrace--first-frame-in-markup": {
+          "id": "components-asciitrace--first-frame-in-markup",
+          "name": "First Frame In Markup",
+          "snippet": "const FirstFrameInMarkup = () => <AsciiTrace columns={50} />;",
+          "template": [
+            "const FirstFrameInMarkup = () => <AsciiTrace",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={50}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A trace that must be there without the script (a footer rendered on the server): a fixed\nnumber of columns puts the first frame in the markup, and the script keeps it while it fits.",
+          "summary": "First frame in the markup at a fixed width, for pages that must work without the script."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-asciitrace": {
+      "components-asciitrace--matches-script": {
+        "id": "components-asciitrace--matches-script",
+        "name": "Matches Script",
+        "snippet": "const MatchesScript = () => <div data-testid=\"lab\" style={{ width: 600 }} />;",
+        "template": [
+          "const MatchesScript = () => <div data-testid=\"lab\" style={{ width: 600 }} />;"
+        ],
+        "description": "The first frame the component renders equals what js/magik.js draws for the same width and\nsettings, and the demo's pre-rendered 50-column trace.",
+        "summary": "Contract test: the component's first frame equals the script's."
+      },
+      "components-asciitrace--survives-rerender": {
+        "id": "components-asciitrace--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: React writes the first frame once, the script\ntakes the trace over and drifts it, re-renders do not reset it, and a new setting mounts a\nfresh element.",
+        "summary": "Contract test: the live trace keeps drifting through re-renders; a new setting remounts."
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "magik-design-system",
+  "version": "0.4.0",
+  "description": "Test fixture: the manifest of Button, Menu and Spinner, frozen. Refresh with tools/test/fixtures/refresh.mjs.",
+  "repository": "github:example/magik-design-system"
+}

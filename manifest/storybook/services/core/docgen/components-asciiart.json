@@ -1,0 +1,249 @@
+{
+  "components": {
+    "components-asciiart": {
+      "id": "components-asciiart",
+      "path": "./src/components/AsciiArt/AsciiArt.stories.tsx",
+      "name": "AsciiArt",
+      "description": "Static ASCII art: a `pre` in Mono at the ASCII size (12/14, or 10/12 inside a small figure),\nwith no wrapping, ligatures or letter spacing, cut off by its box rather than reflowed. Colour\nparts of it with `AsciiTone`; frame it with `AsciiFigure`.",
+      "summary": "Static ASCII art (`pre`), aria-hidden by default; colour it with AsciiTone, frame it with AsciiFigure.",
+      "jsDocTags": {
+        "summary": [
+          "Static ASCII art (`pre`), aria-hidden by default; colour it with AsciiTone, frame it with AsciiFigure."
+        ],
+        "useWhen": [
+          "A figure of the product's own subject, where another system would use an illustration."
+        ],
+        "alternative": [
+          "AsciiPiece: art that moves (a pure `frame(t)` animated by js/magik.js).",
+          "AsciiTrace or AsciiField: the ready-made ridge and living field."
+        ],
+        "must": [
+          "Use only glyphs Source Code Pro or Magik Glyphs contain (the ramp ` .:-=+*#%@`, blocks `▁▂▃▄▅▆▇█`, squares `▪▫`, braille, box drawing, `← ↑ → ↓ ✓ × » · …`).",
+          "Give art that carries data a text alternative: AsciiFigure's `description`."
+        ],
+        "mustNot": [
+          "Use the shades `░▒▓`, `✕`, `⋯`, `◇` or emoji."
+        ],
+        "should": [
+          "Keep one ramp per piece; do not mix the character ramp with block glyphs in one field."
+        ],
+        "see": [
+          "docs/components.md#ramp-and-glyphs",
+          "docs/ascii.md#glyphs",
+          "docs/guidelines.md#ascii"
+        ],
+        "import": [
+          "import { AsciiArt } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AsciiArt",
+        "exportName": "AsciiArt",
+        "filePath": "src/components/AsciiArt/AsciiArt.tsx",
+        "props": {
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hide the art from screen readers (`aria-hidden`). Art is decorative by default; when it\r\ncarries data, keep it hidden and give the figure a text alternative (`AsciiFigure`'s\r\n`description`). Set `false` only when the characters themselves are the content, as in a\r\nreference of the glyphs.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AsciiArtProps",
+              "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiArtProps",
+                "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The art: text and `AsciiTone` spans. Write lines as string literals (`{'line one\\n'}`), since\r\nJSX collapses line breaks in plain text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiArtProps",
+              "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiArtProps",
+                "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "AsciiTone": {
+          "name": "AsciiTone",
+          "path": "./src/components/AsciiArt/AsciiArt.tsx",
+          "description": "A run of characters in one tone of an `AsciiArt` (`mg-ascii__far`, `__mid`, `__near`, `__ink`,\n`__accent`). The tones follow the theme, so the art recolours in dark and light, cool and warm\nwithout a redraw.",
+          "summary": "A run of ASCII art in one of the three greys, ink or the single accent.",
+          "import": "import { AsciiTone } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "A run of ASCII art in one of the three greys, ink or the single accent."
+            ],
+            "useWhen": [
+              "Static ASCII art needs depth: far, mid and near greys, ink for the subject, the accent for at most one glyph."
+            ],
+            "must": [
+              "Use `accent` for at most one glyph or one short run per piece, on the subject."
+            ],
+            "mustNot": [
+              "Colour by position, as a rainbow or a gradient across the piece."
+            ],
+            "see": [
+              "docs/ascii.md#colour"
+            ],
+            "import": [
+              "import { AsciiTone } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "AsciiTone",
+            "exportName": "AsciiTone",
+            "filePath": "src/components/AsciiArt/AsciiArt.tsx",
+            "props": {
+              "tone": {
+                "name": "tone",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"far\" | \"mid\" | \"near\" | \"ink\" | \"accent\"",
+                  "value": [
+                    {
+                      "value": "\"far\""
+                    },
+                    {
+                      "value": "\"mid\""
+                    },
+                    {
+                      "value": "\"near\""
+                    },
+                    {
+                      "value": "\"ink\""
+                    },
+                    {
+                      "value": "\"accent\""
+                    }
+                  ]
+                },
+                "description": "The tone: `far` for the bulk of a texture, `mid` for structure and trails, `near` for the few\r\nbrightest cells, `ink` for a value in full ink, `accent` for at most one glyph or short run\r\nthat marks the subject.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AsciiToneProps",
+                  "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "AsciiToneProps",
+                    "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The characters in this tone.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AsciiToneProps",
+                  "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "AsciiToneProps",
+                    "fileName": "src/components/AsciiArt/AsciiArt.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "tone": {
+              "name": "tone",
+              "description": "The tone: `far` for the bulk of a texture, `mid` for structure and trails, `near` for the few\r\nbrightest cells, `ink` for a value in full ink, `accent` for at most one glyph or short run\r\nthat marks the subject.",
+              "type": {
+                "required": true,
+                "raw": "\"far\" | \"mid\" | \"near\" | \"ink\" | \"accent\"",
+                "name": "enum",
+                "value": [
+                  "far",
+                  "mid",
+                  "near",
+                  "ink",
+                  "accent"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"far\" | \"mid\" | \"near\" | \"ink\" | \"accent\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The characters in this tone.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "decorative": {
+          "name": "decorative",
+          "description": "Hide the art from screen readers (`aria-hidden`). Art is decorative by default; when it\r\ncarries data, keep it hidden and give the figure a text alternative (`AsciiFigure`'s\r\n`description`). Set `false` only when the characters themselves are the content, as in a\r\nreference of the glyphs.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The art: text and `AsciiTone` spans. Write lines as string literals (`{'line one\\n'}`), since\r\nJSX collapses line breaks in plain text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

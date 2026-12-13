@@ -1,0 +1,132 @@
+{
+  "$comment": "Stable ids of every Magik lint rule. enforces: guideline rule ids from manifest/rules.json (docs/guidelines.md as records). level: severity in the default presets (the agent presets raise warn to error). fixable: false, or \"suggestion\" when an editor can offer the fix. lint/eslint-plugin/test/rules-json.test.mjs keeps this file, lint/levels.mjs, the plugins and manifest/rules.json in step.",
+  "rules": [
+    {
+      "id": "magik/no-raw-color",
+      "linter": "oxlint+eslint",
+      "enforces": ["fixed.colour.all-colour-comes-from-tokens", "fixed.tokens.colour-always-through-tokens-spacing", "forbidden.hard-coded-hex-values"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-unknown-token",
+      "linter": "oxlint+eslint",
+      "enforces": ["fixed.tokens.colour-always-through-tokens-spacing"],
+      "level": "error",
+      "fixable": "suggestion"
+    },
+    {
+      "id": "magik/no-mg-class",
+      "linter": "oxlint+eslint",
+      "enforces": ["adjustable.new-components"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/prefer-component",
+      "linter": "oxlint+eslint",
+      "enforces": ["adjustable.new-components", "fixed.accessibility.every-interactive-element-has-a"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-forbidden-style",
+      "linter": "oxlint+eslint",
+      "enforces": [
+        "fixed.depth.no-shadows-gradients-blur-glow", "forbidden.shadows-gradients-glassmorphism-blur",
+        "fixed.shape.controls-3px-panels-windows-dialogs", "forbidden.pills-fully-round-avatars",
+        "fixed.motion.140-240-ms-mg-ease", "forbidden.transition-all-bouncy-springs",
+        "fixed.type.ibm-plex-sans-speaks-source", "fixed.type.use-the-type-scale-tokens",
+        "fixed.tokens.change-density-on-the-tokens", "adjustable.density", "adjustable.page-whitespace",
+        "adjustable.sidebar-width", "adjustable.line-length"
+      ],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/one-primary-action",
+      "linter": "oxlint+eslint",
+      "enforces": ["fixed.colour.primary-action-is-inverse-ink", "forbidden.more-than-one-primary"],
+      "level": "warn",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-accent-misuse",
+      "linter": "oxlint+eslint",
+      "enforces": ["fixed.colour.accent-means-look-here", "forbidden.accent-filled-primary-buttons", "fixed.colour.status-uses-the-extended-palette"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-emoji-icon",
+      "linter": "oxlint+eslint",
+      "enforces": ["forbidden.emoji-or-icon-fonts", "fixed.ascii.ascii-is-drawn-in-mono"],
+      "level": "warn",
+      "fixable": false
+    },
+    {
+      "id": "no-restricted-imports",
+      "linter": "oxlint+eslint",
+      "enforces": ["forbidden.emoji-or-icon-fonts"],
+      "level": "warn",
+      "fixable": false
+    },
+    {
+      "id": "react/forbid-component-props",
+      "linter": "oxlint",
+      "enforces": ["adjustable.new-components"],
+      "level": "warn",
+      "fixable": false
+    },
+    {
+      "id": "typescript/ban-ts-comment",
+      "linter": "oxlint+eslint",
+      "enforces": ["Every lint and type check stays on: no @ts-ignore or @ts-nocheck; @ts-expect-error only with a reason (oxlint native; in the ESLint preset the typescript-eslint rule under the id magik-ts/ban-ts-comment)"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/only-tokens",
+      "linter": "stylelint",
+      "enforces": [
+        "fixed.colour.all-colour-comes-from-tokens", "fixed.tokens.colour-always-through-tokens-spacing", "forbidden.hard-coded-hex-values",
+        "fixed.type.ibm-plex-sans-speaks-source", "fixed.type.use-the-type-scale-tokens", "fixed.shape.controls-3px-panels-windows-dialogs",
+        "fixed.motion.140-240-ms-mg-ease"
+      ],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/known-token",
+      "linter": "stylelint",
+      "enforces": ["fixed.tokens.colour-always-through-tokens-spacing"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-ds-override",
+      "linter": "stylelint",
+      "enforces": ["fixed.tokens.change-density-on-the-tokens", "adjustable.density", "adjustable.page-whitespace", "adjustable.sidebar-width", "adjustable.line-length", "adjustable.new-components"],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "magik/no-forbidden",
+      "linter": "stylelint",
+      "enforces": [
+        "fixed.depth.no-shadows-gradients-blur-glow", "forbidden.shadows-gradients-glassmorphism-blur", "forbidden.pills-fully-round-avatars",
+        "forbidden.transition-all-bouncy-springs", "forbidden.prefers-color-scheme-as", "fixed.accessibility.theme-is-set-with-data",
+        "forbidden.accent-filled-primary-buttons", "fixed.colour.accent-means-look-here", "forbidden.emoji-or-icon-fonts"
+      ],
+      "level": "error",
+      "fixable": false
+    },
+    {
+      "id": "scan-disables",
+      "linter": "node",
+      "enforces": ["Every lint and type check stays on: a disable comment needs an approved entry with a reason in .magik-disables.json"],
+      "level": "error",
+      "fixable": false
+    }
+  ]
+}

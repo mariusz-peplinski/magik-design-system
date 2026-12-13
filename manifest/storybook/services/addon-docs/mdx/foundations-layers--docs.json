@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-layers--docs": {
+      "id": "foundations-layers--docs",
+      "name": "foundations-layers--docs",
+      "docs": {
+        "foundations-layers--docs": {
+          "id": "foundations-layers--docs",
+          "name": "Docs",
+          "path": "./stories/Foundations/Layers.mdx",
+          "title": "Foundations/Layers",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Foundations/Layers\"\n  summary=\"Magik depth is tone plus a 1px line, never shadows: three planes (.mg-layer-0 frame, .mg-layer-1 panel, .mg-layer-2 raised), --mg-plate-bg for plate notches, the dialog scrim as the only translucency.\"\n/>\n\n# Layers\n\nDepth is **surface tone plus a 1px line**. There is no light source: a thing that is \"above\" another is one step lighter and has a 1px edge. Three layers are enough for any screen.\n\n- **Must** build depth from `bg` → `surface` → `surface-2`, each step one layer up, with a 1px line.\n- **Must not** use shadows, gradients, blur, glow or translucency. The dialog scrim is the single exception.\n\n## The three planes\n\n| Class | Plane | Role token | Used for |\n|---|---|---|---|\n| `.mg-layer-0` | frame | `--mg-frame` | window, sidebar |\n| `.mg-layer-1` | panel | `--mg-panel` | lists |\n| `.mg-layer-2` | raised | `--mg-raised` | detail, dialog, menu, toast |\n\nIn light themes the raised plane is paper (`--mg-paper`), lighter than the page, so the three stay apart. Each layer class also sets `--mg-plate-bg` for plate notches (a plate's label masks the border with it).\n\n```html\n<div class=\"mg-layer-0 demo-layers\">\n  <span class=\"mg-text-label\">Layer 0 · frame</span>\n  <div class=\"mg-layer-1\">\n    <span class=\"mg-text-label\">Layer 1 · panel</span>\n    <div class=\"mg-layer-2\">\n      <span class=\"mg-text-label\">Layer 2 · raised</span>\n      <p class=\"mg-text-ui\" style=\"margin:6px 0 0;color:var(--mg-ink-2)\">Detail panel, dialog, menu, toast.</p>\n    </div>\n  </div>\n</div>\n```\n\n## Live\n\n<div className=\"mg-layer-0\" style={{ padding: 14, border: '1px solid var(--mg-line)', display: 'grid', gap: 10 }}>\n  <span className=\"mg-text-label\">Layer 0 · frame</span>\n  <div className=\"mg-layer-1\" style={{ padding: 14, border: '1px solid var(--mg-line)', display: 'grid', gap: 10 }}>\n    <span className=\"mg-text-label\">Layer 1 · panel</span>\n    <div className=\"mg-layer-2\" style={{ padding: 14, border: '1px solid var(--mg-line)' }}>\n      <span className=\"mg-text-label\">Layer 2 · raised</span>\n    </div>\n  </div>\n</div>\n\nLiteral values of the layer role tokens in all four themes: Foundations / Tokens / Colour, section \"Derived roles\".\n\n## Layered window\n\n`.mg-window` is a frame with the sidebar, an inset panel with the list, and an inset raised detail panel. It answers to its own width through container queries (detail below the list under 1150px, sidebar on top under 980px, cards under 680px). The full screen is `demo/app.html`.\n",
+          "summary": "Magik depth is tone plus a 1px line, never shadows: three planes (.mg-layer-0 frame, .mg-layer-1 panel, .mg-layer-2 raised), --mg-plate-bg for plate notches, the dialog scrim as the only translucency."
+        }
+      }
+    }
+  }
+}

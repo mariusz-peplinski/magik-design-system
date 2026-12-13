@@ -1,0 +1,86 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "Per-theme colours, dark: the neutrals (from the temperature greys) and the text colours fitted to 4.5:1 on every dark surface.",
+    "bg": {
+      "$value": "{neutral.dark.bg}",
+      "$description": "Page background (.mg, body). Also the text of the primary button and tooltips (inverse ink); meta theme-color follows it."
+    },
+    "surface": {
+      "$value": "{neutral.dark.surface}",
+      "$description": "First surface above the page: the panel layer (--mg-panel), code blocks, fields in dark, inline code and avatars."
+    },
+    "surface-2": {
+      "$value": "{neutral.dark.surface-2}",
+      "$description": "Second surface: the raised layer in dark, the frame in light; the checked segment and the segment indicator."
+    },
+    "paper": {
+      "$value": "{color.surface-2}",
+      "$description": "Highest plane: equals surface-2 in dark; in light it is lighter than the page and carries the raised layer and fields."
+    },
+    "line": {
+      "$value": "{neutral.dark.line}",
+      "$description": "Divider: 1px lines between rows, around fields, cards and code, under tables, <hr>, the progress track."
+    },
+    "line-strong": {
+      "$value": "{neutral.dark.line-strong}",
+      "$description": "Stronger line: control, plate and frame borders, rules, scrollbar thumbs, range track; the far tone of ASCII fields."
+    },
+    "ink": {
+      "$value": "{neutral.dark.ink}",
+      "$description": "Strongest text: headings and values. Fill of the primary button, checked controls and tooltips (inverse ink)."
+    },
+    "ink-2": {
+      "$value": "{neutral.dark.ink-2}",
+      "$description": "Body text: the default text colour under .mg, lead and body copy, control labels; the near tone of ASCII fields."
+    },
+    "mute": {
+      "$value": "{neutral.dark.mute}",
+      "$description": "Meta, labels and hints: small text, captions, counts, field underlines, neutral tags and status; the mid tone of ASCII fields."
+    },
+    "accent-text": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0.3725, 0.5098], "hex": "#ff5f82" },
+      "$description": "The accent as text, moved in lightness to 4.5:1 on every surface: the ^ caret, current-item markers, link hover, prose bullets.",
+      "$extensions": { "magik-design-system": { "derive": "text" } }
+    },
+    "c": {
+      "$description": "Extended palette colours as text, fitted to this theme's surfaces (written by scripts/tokens-derive.mjs).",
+      "red": {
+        "$value": { "colorSpace": "srgb", "components": [0.9451, 0.4549, 0.5333], "hex": "#f17488" },
+        "$description": "Red as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-danger.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "orange": {
+        "$value": { "colorSpace": "srgb", "components": [0.898, 0.5922, 0.298], "hex": "#e5974c" },
+        "$description": "Orange as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code strings.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "yellow": {
+        "$value": { "colorSpace": "srgb", "components": [0.8784, 0.7216, 0.3608], "hex": "#e0b85c" },
+        "$description": "Yellow as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-warn.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "green": {
+        "$value": { "colorSpace": "srgb", "components": [0.5529, 0.7059, 0.3373], "hex": "#8db456" },
+        "$description": "Green as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-ok.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "cyan": {
+        "$value": { "colorSpace": "srgb", "components": [0.4235, 0.7804, 0.8431], "hex": "#6cc7d7" },
+        "$description": "Cyan as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code functions.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "blue": {
+        "$value": { "colorSpace": "srgb", "components": [0.3725, 0.6471, 0.8745], "hex": "#5fa5df" },
+        "$description": "Blue as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-info.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "violet": {
+        "$value": { "colorSpace": "srgb", "components": [0.8314, 0.5294, 0.7608], "hex": "#d487c2" },
+        "$description": "Violet as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code keywords, the review status.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-shape--docs": {
+      "id": "foundations-shape--docs",
+      "name": "foundations-shape--docs",
+      "docs": {
+        "foundations-shape--docs": {
+          "id": "foundations-shape--docs",
+          "name": "Docs",
+          "path": "./stories/Foundations/Shape.mdx",
+          "title": "Foundations/Shape",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Foundations/Shape\"\n  summary=\"Magik shape rules: radii 2px marks, 3px controls, 4px panels and nothing rounder, no pills or circles; lines 1px; focus ring 2px accent with a 2px offset.\"\n/>\n\n# Shape\n\nSmall and square. No pills anywhere. Literal values: **Foundations / Tokens / Shape**.\n\n## Radii\n\n- **Must** round controls `3px` (`--mg-radius-control`: buttons, fields, menus, segments, nav links, chips, steppers).\n- **Must** round panels, windows, dialogs, palette, menu lists, cards, code blocks and toasts `4px` (`--mg-radius-panel`).\n- **Must** round small marks `2px` (`--mg-radius-mark`: kbd, checkbox, status label, plates, callouts, inline code, switch track).\n- **Must not** use anything rounder: no pills, no circles, no radius above 4px, no fully round avatars as decoration. The radio is a diamond, the switch is a rectangle.\n\n## Lines\n\n- **Must** draw every line 1px (`--mg-line-w`): borders, rules, dividers, `<hr>`, outlines of swatches and glyph cells, the range track.\n\n## Focus ring\n\n- **Must** give every interactive element a visible focus state: a 2px accent outline (`--mg-focus-w`) with a 2px offset.\n- **Must** keep the focus ring working from the keyboard on every interactive element.\n",
+          "summary": "Magik shape rules: radii 2px marks, 3px controls, 4px panels and nothing rounder, no pills or circles; lines 1px; focus ring 2px accent with a 2px offset."
+        }
+      }
+    }
+  }
+}

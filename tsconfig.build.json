@@ -1,0 +1,14 @@
+{
+  // The library build: src/ -> dist/react/ as unbundled ESM (.js) plus declarations (.d.ts).
+  //   npm run build:react   (node scripts/react-build.mjs, which runs tsc -p tsconfig.build.json)
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist/react",
+    "declaration": true,
+    "types": []
+  },
+  "include": ["src", "types/magik.d.ts"],
+  "exclude": ["src/**/*.stories.tsx", "src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.mdx"]
+}

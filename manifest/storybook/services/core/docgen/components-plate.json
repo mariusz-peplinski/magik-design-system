@@ -1,0 +1,137 @@
+{
+  "components": {
+    "components-plate": {
+      "id": "components-plate",
+      "path": "./src/components/Plate/Plate.stories.tsx",
+      "name": "Plate",
+      "description": "A plate: a framed box with its label notched into the top edge (`──┤ LABEL ├──`). The notch\nmasks the border with the surface colour of the layer the plate sits on, which the layer\nclasses set (`--mg-plate-bg`).",
+      "summary": "Framed box with its label notched into the top edge, for a short record or a few values.",
+      "jsDocTags": {
+        "summary": [
+          "Framed box with its label notched into the top edge, for a short record or a few values."
+        ],
+        "useWhen": [
+          "A short record or a few values deserve a frame and a name: an entry, a run, a parameter set."
+        ],
+        "alternative": [
+          "AsciiFigure: a framed figure of ASCII art (`plate`).",
+          "SectionRule: a heading that opens a section, without a frame."
+        ],
+        "see": [
+          "docs/components.md#plate"
+        ],
+        "import": [
+          "import { Plate } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Plate",
+        "exportName": "Plate",
+        "filePath": "src/components/Plate/Plate.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label notched into the top edge: a word or two, in Sans capitals (\"entry\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A Mono note after the label, such as an ID (\"GŻ-412\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the plate frames: values, a short record, a figure.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PlateProps",
+              "fileName": "src/components/Plate/Plate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PlateProps",
+                "fileName": "src/components/Plate/Plate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The label notched into the top edge: a word or two, in Sans capitals (\"entry\").",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "A Mono note after the label, such as an ID (\"GŻ-412\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "What the plate frames: values, a short record, a figure.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

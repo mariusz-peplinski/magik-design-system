@@ -1,0 +1,13 @@
+# Written by `magik init --ci` ({{package}} {{version}}); yours now.
+# The guard files of the Magik checks: a change to any of them needs a review by a human owner,
+# so an agent cannot loosen the rules it is checked against and approve that itself.
+# Replace {{owner}} with a real GitHub user or team.
+/oxlint.config.mts           {{owner}}
+/stylelint.config.mjs        {{owner}}
+/.magik-disables.json        {{owner}}
+/magik-audit-baseline.json   {{owner}}
+/.github/                    {{owner}}
+/.claude/                    {{owner}}
+/.mcp.json                   {{owner}}
+/AGENTS.md                   {{owner}}
+/CLAUDE.md                   {{owner}}

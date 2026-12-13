@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Print"
+  summary="How Magik prints: under .mg every theme prints black on white (the one place colour tokens are re-declared), .mg-noprint hides navigation and toolbars, ASCII fields are left off, .mg-print-flow lets a long list or chat log break across pages."
+/>
+
+# Print
+
+Under `.mg` every theme prints black on white: the base re-declares the colour tokens inside `@media print` (the one place the system does that), keeps headings with their text and figures, code and rows in one piece, and wraps long code.
+
+- **Must not** re-declare colour tokens in product CSS; the print block in `base.css` is the single exception.
+- `.mg-noprint` hides navigation, toolbars and composers on paper.
+- ASCII fields, being decoration, are left off on paper.
+- Lists, figures, cards and messages are kept whole on one page.
+- `.mg-print-flow` on a long one (a chat log, a long list) lets it break across pages.
+- `.mg-text-hero` prints at the display size.
+
+```html
+<div class="mg-noprint" style="display:flex;align-items:center;gap:14px">
+  <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button">Print this page</button>
+  <span class="mg-text-small">This row has .mg-noprint, so it is not on the paper.</span>
+</div>
+<ol class="mg-print-flow mg-text-small" style="margin:0;padding-left:20px;color:var(--mg-ink-2)"><li>A long list with .mg-print-flow may break between pages; its items too.</li></ol>
+```

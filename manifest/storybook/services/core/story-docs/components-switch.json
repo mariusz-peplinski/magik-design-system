@@ -1,0 +1,163 @@
+{
+  "components": {
+    "components-switch": {
+      "id": "components-switch",
+      "name": "Switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "import": "import { Switch, SwitchButton } from 'magik-design-system/react';",
+      "stories": {
+        "components-switch--default": {
+          "id": "components-switch--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Switch defaultChecked>E-mail on failure</Switch>;",
+          "template": [
+            "const Default = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultChecked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "E-mail on failure"
+            },
+            "</Switch>;"
+          ],
+          "description": "A setting that takes effect at once. The checkbox form works with CSS alone; the state word\nafter the label says on or off.",
+          "summary": "Switch (native checkbox, role=\"switch\") with its label and on/off word."
+        },
+        "components-switch--button-form": {
+          "id": "components-switch--button-form",
+          "name": "Button Form",
+          "snippet": "const ButtonForm = () => <SwitchButton>Night export</SwitchButton>;",
+          "template": [
+            "const ButtonForm = () => <SwitchButton>Night export</SwitchButton>;"
+          ],
+          "description": "The button form, toggled by js/magik.js, which fires `magik:toggle`. Its state belongs to the\nscript: start it with `defaultChecked` and follow it with `onCheckedChange`.",
+          "summary": "Button form (SwitchButton): toggled by the script, fires magik:toggle."
+        },
+        "components-switch--disabled": {
+          "id": "components-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Switch disabled>Disabled</Switch>;",
+          "template": [
+            "const Disabled = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Disabled"
+            },
+            "</Switch>;"
+          ],
+          "description": "A setting that cannot be changed right now: the track turns dashed and the label grey.",
+          "summary": "Disabled switch: dashed track, grey label."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-switch": {
+      "components-switch--state-words": {
+        "id": "components-switch--state-words",
+        "name": "State Words",
+        "snippet": "const StateWords = () => (\n  <Switch on=\"live\" off=\"paused\" defaultChecked>\n    Sync\n  </Switch>\n);",
+        "template": [
+          "const StateWords = () => (\n  <Switch",
+          {
+            "kind": "attr",
+            "arg": "on",
+            "text": " on=\"live\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "off",
+            "text": " off=\"paused\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultChecked",
+            "text": " defaultChecked",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "on",
+              "off",
+              "defaultChecked",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Sync",
+            "space": "\n    "
+          },
+          "\n  </Switch>\n);"
+        ],
+        "description": "Other state words, for a language or a setting where on and off do not fit.",
+        "summary": "Own state words (`on`, `off` props)."
+      },
+      "components-switch--keyboard-navigation": {
+        "id": "components-switch--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => {\n  switched.mockClear();\n  return <ControlledHarness onChange={switched} />;\n};",
+        "template": [
+          "const KeyboardNavigation = () => {\n  switched.mockClear();\n  return <ControlledHarness onChange={switched} />;\n};"
+        ],
+        "description": "The checkbox form is a real control: Tab reaches it, Space toggles it, the state word follows,\nand controlled use (`checked` + `onChange`) works.",
+        "summary": "Keyboard contract: Space toggles the checkbox switch; the state word follows."
+      },
+      "components-switch--survives-rerender": {
+        "id": "components-switch--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => {\n  toggles.length = 0;\n  return <ButtonHarness />;\n};",
+        "template": [
+          "const SurvivesRerender = () => {\n  toggles.length = 0;\n  return <ButtonHarness />;\n};"
+        ],
+        "description": "Proves the React/script contract of the button form under StrictMode: the script toggles\n`aria-checked` on click and Enter and fires `magik:toggle`; `onCheckedChange` reports it; a\nparent that re-renders (even with a new `defaultChecked`) does not reset it.",
+        "summary": "Contract test: the script owns aria-checked; onCheckedChange follows; re-renders keep it."
+      }
+    }
+  }
+}

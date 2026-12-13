@@ -1,0 +1,4 @@
+{
+  "//": "Not a package (npm rejects this name, so it cannot be published). Storybook writes the import line of every component a story renders as `from '<name of the nearest package.json>'`, and skips a private one without an entry point; this file makes that line 'magik-design-system/react', the entry point consumers use.",
+  "name": "magik-design-system/react"
+}

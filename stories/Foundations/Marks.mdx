@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Marks"
+  summary="Magik marks and where each is allowed: the ^ caret (wordmark, current item, kickers, row hover, list bullets only), the section rule ──┤ LABEL ├── (one per section), registration + marks (one or two framed objects per view), the plate."
+/>
+
+# Marks
+
+Three marks carry orientation and brand: the caret `^`, the section rule and registration `+`.
+
+## The `^` mark
+
+The brand mark and the "current" marker, in accent: in the wordmark, before a kicker, before the current nav item, table row or palette option. It is decorative (`aria-hidden`). `.mg-caret--mute` is the hover form.
+
+- **Must** use it only for: the wordmark, the current nav item, section kickers, row hover and list bullets. **Must not** use it anywhere else.
+- **Must** keep a site's own logo. There `^` is only the "current" marker, not a second wordmark.
+
+```html
+<a class="mg-wordmark" href="#caret"><span class="mg-caret" aria-hidden="true">^</span>gżegżółka</a>
+<p class="mg-kicker"><span class="mg-caret" aria-hidden="true">^</span><a href="#caret">Logbook · version 0.9</a></p>
+<span class="mg-text-ui"><span class="mg-caret mg-caret--mute" aria-hidden="true">^</span> hover marker</span>
+```
+
+## Section rule
+
+`.mg-rule` opens a page section: `──┤ LABEL ├──── meta ──`. The lines are CSS borders; the box-drawing glyphs only notch the label. `.mg-rule--sub` is the small group heading inside panels.
+
+- **Must** separate page sections with it: one per section, label in Sans.
+- Below 860px the meta stays in a compact form, without its notches: keep it short (a section number, a count), since a long one is cut with an ellipsis. A label too long for the line wraps.
+
+```html
+<header class="mg-rule"><h2 class="mg-rule__label">Projects</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">02</span></header>
+<header class="mg-rule"><h2 class="mg-rule__label">Changelog</h2></header>
+<h4 class="mg-rule mg-rule--sub">Parameters</h4>
+```
+
+## Registration marks `+`
+
+Four `+` marks on the corners of one important frame per screen. Add `data-mg-reg` and the script inserts them, or write the `.mg-reg__marks` yourself.
+
+- **Must** put them on the corners of at most one or two framed objects per view.
+- **Should** put the marks on a wrapper rather than on an `.mg-frame`, which clips what sits outside it.
+- `.mg-reg--hover` keeps the marks hidden and tucked in (`--mg-reg-rest`, 3px) until the frame is hovered or holds keyboard focus; then they move out to `--mg-reg-offset`. `.mg-reg-scope` on a card around it makes any link or button in the card move them too. On touch screens the marks stay out; under reduced motion they only fade.
+
+```html
+<div class="demo-box" data-mg-reg>Marked by the script</div>
+<div class="demo-box mg-reg">Marked in markup
+  <span class="mg-reg__marks" aria-hidden="true"><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span><span class="mg-reg__mark">+</span></span>
+</div>
+```
+
+## Plate
+
+A framed figure with a notched label on its top edge. The notch masks the border with `--mg-plate-bg`, which the layer classes set for you.
+
+```html
+<div class="mg-plate" style="display:grid;gap:4px;min-width:240px">
+  <span class="mg-plate__label">entry<span class="mg-plate__meta">&nbsp;GŻ-412</span></span>
+  <span class="mg-mono" style="color:var(--mg-ink)">GŻ-412</span>
+  <span style="color:var(--mg-ink-2);font-size:13px">agent · sójka-2</span>
+</div>
+```

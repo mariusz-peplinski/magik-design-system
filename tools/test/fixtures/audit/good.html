@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audit fixture: good</title>
+<link rel="stylesheet" href="../../../../dist/magik.css">
+<script src="../../../../js/magik.js"></script>
+<style>
+  /* layout only: grid, gaps, widths and spacing tokens; every look comes from Magik */
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mg-space-5); padding: var(--mg-space-6); max-width: 960px; margin: 0 auto; }
+  .stack { display: flex; flex-direction: column; gap: var(--mg-space-3); }
+  .row { display: flex; align-items: center; gap: var(--mg-space-2); }
+</style>
+</head>
+<body>
+<main class="layout">
+  <section class="stack">
+    <h1 class="mg-text-title">Settings</h1>
+    <p>Plain text in the body face, on the page background.</p>
+    <div class="row">
+      <button type="button" class="mg-btn mg-btn--primary">Save</button>
+      <button type="button" class="mg-btn">Cancel</button>
+      <button type="button" class="mg-btn mg-btn--ghost mg-btn--sm">More</button>
+    </div>
+  </section>
+  <section class="stack">
+    <p class="mg-text-small">Status</p>
+    <div class="row"><span class="mg-tag">draft</span><code>run-0042</code></div>
+    <a class="mg-link" href="#top">Back to top</a>
+  </section>
+</main>
+<!-- tolerances: none of these paints, so none is reported (each would be a finding if it did) -->
+<div id="tolerances">
+  <p hidden style="color: #e01e5a">hidden attribute</p>
+  <p style="display: none; color: #e01e5a">display none</p>
+  <p style="visibility: hidden; color: #e01e5a; border-radius: 20px; background: #123456">visibility hidden</p>
+  <div style="opacity: 0"><p style="color: #e01e5a; box-shadow: 0 0 8px red">opacity 0, whole subtree</p></div>
+  <div style="width: 0; height: 0; overflow: hidden; background: #123456; border-radius: 20px"></div>
+  <p style="background-color: transparent; border: 0 solid #e01e5a">fully transparent background, border of width 0</p>
+  <span class="mg-sr" style="color: #e01e5a; background: #123456">visually hidden for screen readers</span>
+  <div data-magik-audit-ignore><p style="color: #00ff00; font-family: Georgia">a third-party widget, ignored on purpose</p></div>
+</div>
+</body>
+</html>

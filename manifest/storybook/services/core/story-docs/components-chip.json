@@ -1,0 +1,86 @@
+{
+  "components": {
+    "components-chip": {
+      "id": "components-chip",
+      "name": "Chip",
+      "path": "./src/components/Chip/Chip.stories.tsx",
+      "import": "import { Button, Chip, Select, Stepper } from 'magik-design-system/react';",
+      "stories": {
+        "components-chip--removable": {
+          "id": "components-chip--removable",
+          "name": "Removable",
+          "snippet": "const Removable = () => (\n  <>\n    <Chip color=\"cyan\" label=\"database\" meta=\"12\" onRemove={() => {}} />\n    <Chip color=\"violet\" label=\"schema.sql\" meta=\"4.2 kB\" onRemove={() => {}} />\n  </>\n);",
+          "template": [
+            "const Removable = () => (\n  <>\n    <Chip color=\"cyan\" label=\"database\" meta=\"12\" onRemove={() => {}} />\n    <Chip color=\"violet\" label=\"schema.sql\" meta=\"4.2 kB\" onRemove={() => {}} />\n  </>\n);"
+          ],
+          "description": "Items attached to a task or a message (files, tables), each with a count or a size and a\nremove `×`. Remove the item from your list in `onRemove`.",
+          "summary": "Attached items with meta and a remove ×."
+        },
+        "components-chip--toggle": {
+          "id": "components-chip--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => (\n  <>\n    <Chip color=\"yellow\" label=\"Needs review\" meta=\"2\" pressed onClick={() => {}} />\n    <Chip color=\"blue\" label=\"api\" meta=\"5\" pressed={false} onClick={() => {}} />\n    <Chip color=\"red\" label=\"blocked\" pressed={false} onClick={() => {}} />\n  </>\n);",
+          "template": [
+            "const Toggle = () => (\n  <>\n    <Chip color=\"yellow\" label=\"Needs review\" meta=\"2\" pressed onClick={() => {}} />\n    <Chip color=\"blue\" label=\"api\" meta=\"5\" pressed={false} onClick={() => {}} />\n    <Chip color=\"red\" label=\"blocked\" pressed={false} onClick={() => {}} />\n  </>\n);"
+          ],
+          "description": "A row of filters that toggle on and off: each chip is a button with `aria-pressed`. Flip\n`pressed` in `onClick`.",
+          "summary": "Toggle chips (`pressed`) for a row of filters."
+        },
+        "components-chip--with-controls": {
+          "id": "components-chip--with-controls",
+          "name": "With Controls",
+          "snippet": "const WithControls = () => (\n  <>\n    <Chip color=\"orange\" label=\"Model\">\n      <Select size=\"xs\" aria-label=\"Model\">\n        <option>large</option>\n        <option>small</option>\n      </Select>\n    </Chip>\n    <Chip color=\"green\" label=\"Retries\">\n      <Stepper size=\"xs\" label=\"Retries\" decrementLabel=\"Fewer retries\" incrementLabel=\"More retries\" defaultValue={3} min={0} max={9} />\n    </Chip>\n    <Chip label=\"Context\">\n      <Button variant=\"ghost\" size=\"xs\">\n        Edit\n      </Button>\n    </Chip>\n  </>\n);",
+          "template": [
+            "const WithControls = () => (\n  <>\n    <Chip color=\"orange\" label=\"Model\">\n      <Select size=\"xs\" aria-label=\"Model\">\n        <option>large</option>\n        <option>small</option>\n      </Select>\n    </Chip>\n    <Chip color=\"green\" label=\"Retries\">\n      <Stepper size=\"xs\" label=\"Retries\" decrementLabel=\"Fewer retries\" incrementLabel=\"More retries\" defaultValue={3} min={0} max={9} />\n    </Chip>\n    <Chip label=\"Context\">\n      <Button variant=\"ghost\" size=\"xs\">\n        Edit\n      </Button>\n    </Chip>\n  </>\n);"
+          ],
+          "description": "Settings tuned in place: an extra-small select, stepper or button after the label. Each\ncontrol is named by its own `aria-label`, since the chip's label is not a `<label>`.",
+          "summary": "Chips with inline xs controls: a select, a stepper, a button."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-chip": {
+      "components-chip--disabled": {
+        "id": "components-chip--disabled",
+        "name": "Disabled",
+        "snippet": "const Disabled = () => (\n  <>\n    <Chip color=\"green\" label=\"Disabled\" meta=\"0\" pressed={false} disabled />\n    <Chip color=\"violet\" label=\"archive.sql (locked)\" disabled onRemove={() => {}} />\n  </>\n);",
+        "template": [
+          "const Disabled = () => (\n  <>\n    <Chip color=\"green\" label=\"Disabled\" meta=\"0\" pressed={false} disabled />\n    <Chip color=\"violet\" label=\"archive.sql (locked)\" disabled onRemove={() => {}} />\n  </>\n);"
+        ],
+        "description": "Chips that cannot be changed right now: grey, never dashed. A disabled toggle is a disabled\nbutton; a chip with controls takes `aria-disabled`, and a remove button inside keeps working.",
+        "summary": "Disabled chips: grey, a remove button inside still works."
+      },
+      "components-chip--colours": {
+        "id": "components-chip--colours",
+        "name": "Colours",
+        "snippet": "const Colours = () => (\n  <>\n    {(['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet'] as const).map((c) => (\n      <Chip key={c} color={c} label={c} />\n    ))}\n    <Chip label=\"neutral\" />\n  </>\n);",
+        "template": [
+          "const Colours = () => (\n  <>\n    {(['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet'] as const).map((c) => (\n      <Chip key={c} color={c} label={c} />\n    ))}\n    <Chip label=\"neutral\" />\n  </>\n);"
+        ],
+        "description": "Every palette colour of the tag square, and the neutral grey without `color`.",
+        "summary": "The seven palette colours and the neutral tag."
+      },
+      "components-chip--small": {
+        "id": "components-chip--small",
+        "name": "Small",
+        "snippet": "const Small = () => (\n  <>\n    <Chip size=\"sm\" color=\"green\" label=\"Agents\">\n      <Stepper\n        size=\"xs\"\n        label=\"Agents\"\n        inputLabel=\"Agents (times)\"\n        decrementLabel=\"Fewer agents\"\n        incrementLabel=\"More agents\"\n        prefix=\"×\"\n        defaultValue={2}\n        min={1}\n        max={8}\n      />\n    </Chip>\n    <Chip size=\"sm\" color=\"cyan\" label=\"notes.md\" onRemove={() => {}} />\n  </>\n);",
+        "template": [
+          "const Small = () => (\n  <>\n    <Chip size=\"sm\" color=\"green\" label=\"Agents\">\n      <Stepper\n        size=\"xs\"\n        label=\"Agents\"\n        inputLabel=\"Agents (times)\"\n        decrementLabel=\"Fewer agents\"\n        incrementLabel=\"More agents\"\n        prefix=\"×\"\n        defaultValue={2}\n        min={1}\n        max={8}\n      />\n    </Chip>\n    <Chip size=\"sm\" color=\"cyan\" label=\"notes.md\" onRemove={() => {}} />\n  </>\n);"
+        ],
+        "description": "28px, as in a composer's row of attachments and settings.",
+        "summary": "Small (28px) chips, as in the composer."
+      },
+      "components-chip--keyboard-navigation": {
+        "id": "components-chip--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => {\n  removed.mockClear();\n  return <Harness onRemove={removed} />;\n};",
+        "template": [
+          "const KeyboardNavigation = () => {\n  removed.mockClear();\n  return <Harness onRemove={removed} />;\n};"
+        ],
+        "description": "The toggle is a button (Space or Enter flips it) and the remove `×` is a button named after\nthe chip.",
+        "summary": "Keyboard contract: Space toggles a filter chip, Enter on × removes a chip."
+      }
+    }
+  }
+}

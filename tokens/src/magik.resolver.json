@@ -1,0 +1,66 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Magik Design System",
+  "version": "2025.10",
+  "description": "Four themes from two modifiers: theme (dark is the reference, light) and temperature (cool greys, warm greys). The temperature contexts hold private grey primitives for both themes; the theme contexts alias them, so every pair resolves without a context per pair. Token path to CSS: drop the category (first segment) and join the rest with \"-\" after --mg-. css/tokens.css is generated from this by scripts/tokens-build.mjs.",
+  "sets": {
+    "base": {
+      "description": "Constants: type, spacing, radii, sizes, motion, stacking, the accent and the extended palette.",
+      "sources": [
+        { "$ref": "base/typography.tokens.json" },
+        { "$ref": "base/spacing.tokens.json" },
+        { "$ref": "base/shape.tokens.json" },
+        { "$ref": "base/size.tokens.json" },
+        { "$ref": "base/motion.tokens.json" },
+        { "$ref": "base/layer.tokens.json" },
+        { "$ref": "base/color.tokens.json" }
+      ]
+    },
+    "role": {
+      "description": "Roles (status, layers, states, focus, selection) with their dark defaults.",
+      "sources": [
+        { "$ref": "role.tokens.json" }
+      ]
+    }
+  },
+  "modifiers": {
+    "temperature": {
+      "description": "Grey temperature: data-mg-temp=\"warm\" on <html> (or on any element) for warm greys; cool by default. One temperature per product.",
+      "contexts": {
+        "cool": [
+          { "$ref": "temperature/cool.tokens.json" }
+        ],
+        "warm": [
+          { "$ref": "temperature/warm.tokens.json" }
+        ]
+      },
+      "default": "cool"
+    },
+    "theme": {
+      "description": "Theme: data-theme=\"light\" on <html> (or on any element, an island) for light; dark by default and with data-theme=\"dark\". prefers-color-scheme is deliberately not used.",
+      "contexts": {
+        "dark": [
+          { "$ref": "theme/dark.tokens.json" }
+        ],
+        "light": [
+          { "$ref": "theme/light.tokens.json" }
+        ]
+      },
+      "default": "dark",
+      "$extensions": {
+        "magik-design-system": {
+          "cssScheme": {
+            "property": "--mg-scheme",
+            "description": "color-scheme of the theme (dark or light), read by .mg and by fields, menus, dialogs, drawers and the palette so native controls and scrollbars match. Not a token: the value of the theme modifier."
+          }
+        }
+      }
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/base" },
+    { "$ref": "#/sets/role" },
+    { "$ref": "#/modifiers/temperature" },
+    { "$ref": "#/modifiers/theme" }
+  ]
+}

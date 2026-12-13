@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-themetoggle": {
+      "id": "components-themetoggle",
+      "name": "ThemeToggle",
+      "path": "./src/components/ThemeToggle/ThemeToggle.stories.tsx",
+      "import": "import { ThemeToggle } from 'magik-design-system/react';",
+      "stories": {
+        "components-themetoggle--default": {
+          "id": "components-themetoggle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ThemeToggle />;",
+          "template": [
+            "const Default = () => <ThemeToggle",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The light-theme switch at the end of a nav or an app header. Pressed while the theme is light.",
+          "summary": "Light-theme switch, pressed while the theme is light."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-themetoggle": {
+      "components-themetoggle--survives-rerender": {
+        "id": "components-themetoggle--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ThemeHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <ThemeHarness />;"
+        ],
+        "description": "Proves the React/script contract: js/magik.js switches the theme and owns `aria-pressed`; a\nparent re-render leaves it as the script set it.",
+        "summary": "Contract test: the script switches the theme and owns `aria-pressed` across re-renders."
+      }
+    }
+  }
+}

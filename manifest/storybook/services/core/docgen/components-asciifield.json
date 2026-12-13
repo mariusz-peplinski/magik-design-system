@@ -1,0 +1,297 @@
+{
+  "components": {
+    "components-asciifield": {
+      "id": "components-asciifield",
+      "path": "./src/components/AsciiField/AsciiField.stories.tsx",
+      "name": "AsciiField",
+      "description": "A field: a large living texture whose density rises toward the element named by `target` (or\nthe centre), with ripples running outward. Give it a size; js/magik.js fills it with one `pre`\nper tone, at most about 6000 cells and 8 fps, and pauses it off screen, in hidden tabs and under\nreduced motion, where it keeps its first frame. It is decoration (`aria-hidden`, no pointer\nevents).\n\nThe script owns what it draws. React renders the box (and the `firstFrame` layers, once) and\nnever writes into it again; the script reads every setting once, so changing any prop mounts a\nfresh field.",
+      "summary": "Living ASCII texture for a site hero or boot screen, density rising toward a target; drawn by js/magik.js.",
+      "jsDocTags": {
+        "summary": [
+          "Living ASCII texture for a site hero or boot screen, density rising toward a target; drawn by js/magik.js."
+        ],
+        "useWhen": [
+          "The first screen of a site, a login or boot screen, a section break: one per page."
+        ],
+        "avoidWhen": [
+          "The screen is a working app view: fields compete with the data; apps get marks and micro-texture."
+        ],
+        "alternative": [
+          "AsciiTrace: a quiet ridge for a footer.",
+          "AsciiPiece: a piece of the product's own subject."
+        ],
+        "must": [
+          "Give the field a size (height and width, or `inset` in a positioned box): it fills its box and has no height of its own.",
+          "Load js/magik.js (`import 'magik-design-system'`): it draws the field; without it the box stays empty unless it has a `firstFrame`."
+        ],
+        "mustNot": [
+          "Put a field behind working UI (an app's lists, tables or forms)."
+        ],
+        "should": [
+          "Keep to one field (or one large plate) per page, usually in the hero."
+        ],
+        "see": [
+          "docs/components.md#field",
+          "docs/ascii.md#when-to-use-it",
+          "docs/ascii.md#frame-0-in-the-markup"
+        ],
+        "import": [
+          "import { AsciiField } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AsciiField",
+        "exportName": "AsciiField",
+        "filePath": "src/components/AsciiField/AsciiField.tsx",
+        "props": {
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the element the density rises toward (`data-mg-target`), such as the card of the\nhero; without it the field rises toward its centre. Pass the bare id (from `useId()` too),\nnot `#id`. The element must be in the document when the field mounts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "fps": {
+            "name": "fps",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Frames per second (`data-mg-fps`), 1–10; the script's default is 8.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "cells": {
+            "name": "cells",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Most cells drawn (`data-mg-cells`); the script's default is 6000, its floor 500.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Speed of time (`data-mg-speed`), 0.05–4; the script's default is 0.4 (3–5% of cells change per frame).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "seed": {
+            "name": "seed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Seed of the noise (`data-mg-seed`): the same seed draws the same first frame at the same size. The script's default is 412.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "`md` 12/14 by default; `sm` 10/12 for a denser field (`mg-ascii--sm`).",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          },
+          "firstFrame": {
+            "name": "firstFrame",
+            "required": false,
+            "type": {
+              "name": "readonly [far: string, mid: string, near: string]"
+            },
+            "description": "Frame 0 in the markup, one string per tone (far, mid, near; lines joined with `\\n`), copied\nfrom what the script drew at the size the field will have. The field then shows it on the\nserver, without the script and under reduced motion; the script keeps it until its first tick.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiFieldProps",
+              "fileName": "src/components/AsciiField/AsciiField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiFieldProps",
+                "fileName": "src/components/AsciiField/AsciiField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "target": {
+          "name": "target",
+          "description": "The id of the element the density rises toward (`data-mg-target`), such as the card of the\nhero; without it the field rises toward its centre. Pass the bare id (from `useId()` too),\nnot `#id`. The element must be in the document when the field mounts.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fps": {
+          "name": "fps",
+          "description": "Frames per second (`data-mg-fps`), 1–10; the script's default is 8.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "cells": {
+          "name": "cells",
+          "description": "Most cells drawn (`data-mg-cells`); the script's default is 6000, its floor 500.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "Speed of time (`data-mg-speed`), 0.05–4; the script's default is 0.4 (3–5% of cells change per frame).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "seed": {
+          "name": "seed",
+          "description": "Seed of the noise (`data-mg-seed`): the same seed draws the same first frame at the same size. The script's default is 412.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`md` 12/14 by default; `sm` 10/12 for a denser field (`mg-ascii--sm`).",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "firstFrame": {
+          "name": "firstFrame",
+          "description": "Frame 0 in the markup, one string per tone (far, mid, near; lines joined with `\\n`), copied\nfrom what the script drew at the size the field will have. The field then shows it on the\nserver, without the script and under reduced motion; the script keeps it until its first tick.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "readonly [far: string, mid: string, near: string]"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly [far: string, mid: string, near: string]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Contrast"
+  summary="Magik contrast rule: text is at least 4.5:1 on the surface it sits on, in all four themes; white on #ff0066 fails so text on accent is dark; check with node scripts/contrast.mjs after touching tokens."
+/>
+
+# Contrast
+
+WCAG ratios of the text tokens on the surfaces they sit on. Every pair is at least 4.5:1 in all four neutral sets (dark-cool, light-cool, dark-warm, light-warm); `node scripts/contrast.mjs` checks them, including hover and tinted rows.
+
+## Rules
+
+- **Must** keep text contrast at 4.5:1 or more on the surface it sits on, in every theme.
+- **Must** run `node scripts/contrast.mjs` after touching tokens.
+- **Must** put dark text on an accent fill (`--mg-on-accent`): white on `#ff0066` fails contrast.
+- `--mg-accent-text` is the accent as text, moved in lightness to 4.5:1 on every surface.
+- `--mg-on-fill` is the text on any `--mg-c-*-fill`: always dark.
+- **Must not** let colour be the only carrier of meaning: status is glyph + word.

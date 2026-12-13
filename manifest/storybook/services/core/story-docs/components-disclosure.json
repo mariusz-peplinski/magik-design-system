@@ -1,0 +1,152 @@
+{
+  "components": {
+    "components-disclosure": {
+      "id": "components-disclosure",
+      "name": "Disclosure",
+      "path": "./src/components/Disclosure/Disclosure.stories.tsx",
+      "import": "import { Disclosure, RunLog, RunLogEntry, RunLogMark, Text } from 'magik-design-system/react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-disclosure--tool-calls": {
+          "id": "components-disclosure--tool-calls",
+          "name": "Tool Calls",
+          "snippet": "const ToolCalls = () => <Disclosure\n  summary=\"Tool calls\"\n  meta=\"3 · 4.2 s\"\n  defaultOpen\n>\n  <RunLog>\n    <RunLogEntry time=\"14:02:11\" kind=\"read\">\n      schema/faktury.sql\n    </RunLogEntry>\n    <RunLogEntry time=\"14:02:13\" kind=\"query\">\n      SELECT count(*) FROM faktury <RunLogMark tone=\"ok\">✓</RunLogMark>\n    </RunLogEntry>\n    <RunLogEntry time=\"14:02:15\" kind=\"note\" tone=\"warn\">\n      index “żądania_idx” is 1.4 GB\n    </RunLogEntry>\n  </RunLog>\n</Disclosure>;",
+          "template": [
+            "const ToolCalls = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n  summary=\"Tool calls\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n  meta=\"3 · 4.2 s\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n  defaultOpen",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "summary",
+                "meta",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <RunLog>\n    <RunLogEntry time=\"14:02:11\" kind=\"read\">\n      schema/faktury.sql\n    </RunLogEntry>\n    <RunLogEntry time=\"14:02:13\" kind=\"query\">\n      SELECT count(*) FROM faktury <RunLogMark tone=\"ok\">✓</RunLogMark>\n    </RunLogEntry>\n    <RunLogEntry time=\"14:02:15\" kind=\"note\" tone=\"warn\">\n      index “żądania_idx” is 1.4 GB\n    </RunLogEntry>\n  </RunLog>\n</Disclosure>;"
+          ],
+          "description": "The tool calls behind an agent's answer, open by default, with the count and the time on the\nright of the summary. The log inside is the run log.",
+          "summary": "Open by default: a log of tool calls with a count and duration in the summary."
+        },
+        "components-disclosure--collapsed": {
+          "id": "components-disclosure--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => <Disclosure summary=\"Raw output\" meta=\"212 lines\">\n  <Text variant=\"small\" as=\"p\">\n    The full output of the last run.\n  </Text>\n</Disclosure>;",
+          "template": [
+            "const Collapsed = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": " summary=\"Raw output\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": " meta=\"212 lines\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "summary",
+                "meta",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Text variant=\"small\" as=\"p\">\n    The full output of the last run.\n  </Text>\n</Disclosure>;"
+          ],
+          "description": "Secondary detail folded away until someone asks for it; the summary says how much is inside.",
+          "summary": "Closed by default: secondary detail one click away, its size in the summary."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-disclosure": {
+      "components-disclosure--keyboard-contract": {
+        "id": "components-disclosure--keyboard-contract",
+        "name": "Keyboard Contract",
+        "snippet": "const KeyboardContract = () => (\n  <Disclosure summary=\"Raw output\" meta=\"212 lines\" onOpenChange={fn()}>\n    The full output of the last run.\n  </Disclosure>\n);",
+        "template": [
+          "const KeyboardContract = () => (\n  <Disclosure",
+          {
+            "kind": "attr",
+            "arg": "summary",
+            "text": " summary=\"Raw output\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "meta",
+            "text": " meta=\"212 lines\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onOpenChange",
+            "text": " onOpenChange={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "summary",
+              "meta",
+              "onOpenChange",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    The full output of the last run.",
+            "space": "\n    "
+          },
+          "\n  </Disclosure>\n);"
+        ],
+        "description": "Proves the keyboard and reporting contract: the summary is a Tab stop, activating it toggles the\nnative element, and each toggle by a person reaches `onOpenChange`.",
+        "summary": "Contract test: Tab reaches the summary; toggling it is reported."
+      },
+      "components-disclosure--controlled": {
+        "id": "components-disclosure--controlled",
+        "name": "Controlled",
+        "snippet": "const Controlled = (args) => <ControlledHarness onOpenChange={args.onOpenChange!} />;",
+        "template": [
+          "const Controlled = (args) => <ControlledHarness onOpenChange={args.onOpenChange!} />;"
+        ],
+        "description": "Proves the controlled contract: `open` from the parent opens and closes it without a report; a\nperson's toggle is reported and kept when the parent takes it; when the parent does not take it\n(a disclosure locked open), the element is put back.",
+        "summary": "Contract test: controlled `open` follows the parent; a toggle the parent ignores is put back."
+      }
+    }
+  }
+}

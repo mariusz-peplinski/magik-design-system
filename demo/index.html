@@ -39,6 +39,9 @@
 .demo-intro { max-width: 720px; margin-bottom: 88px; }
 .demo-intro p { margin-top: 16px; }
 .demo-group { margin-bottom: 104px; scroll-margin-top: 72px; }
+.demo-agents { max-width: 920px; margin-bottom: 104px; scroll-margin-top: 72px; }
+.demo-agents > .mg-prose { max-width: 720px; margin: var(--mg-space-5) 0; }
+.demo-agents > .mg-table-wrap { margin: var(--mg-space-4) 0 var(--mg-space-6); }
 .demo-comp { margin: 0 0 64px; scroll-margin-top: 72px; }
 .demo-comp > h3 { margin: 0; }
 .demo-comp > p { max-width: 720px; margin: 6px 0 16px; color: var(--mg-ink-2); font-size: 14px; line-height: 21px; }
@@ -116,7 +119,7 @@
 
 <header class="demo-top">
   <a class="mg-wordmark" href="#main"><span class="mg-caret" aria-hidden="true">^</span>magik</a>
-  <span class="demo-top__title">Design system 0.4 · components</span>
+  <span class="demo-top__title">Design system 0.5 · components</span>
   <div class="demo-top__group" role="group" aria-label="Theme">
     <span>Theme</span>
     <button class="mg-btn mg-btn--ghost mg-btn--sm" type="button" data-mg-set-theme="dark">Dark</button>
@@ -136,6 +139,10 @@
 
 <div class="demo-shell">
 <nav class="demo-nav" aria-label="Components">
+  <h2>Start</h2>
+  <ul>
+    <li><a href="#agents">For agents</a></li>
+  </ul>
   <h2>Foundations</h2>
   <ul>
     <li><a href="#colour">Colour</a></li>
@@ -249,6 +256,71 @@
   <p class="mg-text-lead">Monochrome, dense, and quiet. Depth comes from surface tone and one-pixel lines; the accent marks what is current and nothing else. Every example below is live markup, and the HTML under it is generated from that markup.</p>
   <p class="mg-text-small">Load <code class="mg-icode">magik.css</code> for everything and <code class="mg-icode">js/magik.js</code> for the optional behaviours. Add <code class="mg-icode">class="mg"</code> to the root for the base styles. Theme: <code class="mg-icode">data-theme="light"</code>, greys: <code class="mg-icode">data-mg-temp="warm"</code>, both on <code class="mg-icode">&lt;html&gt;</code>. <span class="mg-keys"><kbd class="mg-kbd">Ctrl</kbd><kbd class="mg-kbd">J</kbd></span> switches the theme here.</p>
 </div>
+
+<!-- ================================================================ FOR AGENTS -->
+<section class="demo-agents" id="agents" aria-labelledby="g-agents">
+  <header class="mg-rule"><h2 class="mg-rule__label" id="g-agents">For agents</h2><span class="mg-rule__line"></span><span class="mg-rule__meta" aria-hidden="true">look up · write · get checked · report</span></header>
+
+  <div class="mg-prose">
+    <p>No model has Magik in its training data. An agent that builds a screen with it will, by default, invent props, classes and tokens that look plausible, rebuild by hand what already exists, and improvise when something is missing. The package ships the parts below against that. All of them are generated from the components, their stories, the guidelines and the tokens, so they cannot drift apart.</p>
+
+    <h3>What is in the package</h3>
+  </div>
+  <div class="mg-table-wrap">
+    <table class="mg-table mg-table--wrap">
+      <thead><tr><th scope="col">Part</th><th scope="col">What it is</th><th scope="col">What it tells an agent</th></tr></thead>
+      <tbody>
+            <tr><th scope="row">React components</th><td data-label="What it is">70 typed components in <code>magik-design-system/react</code> that render the markup on this page.</td><td data-label="What it tells an agent">Which props exist. A product never writes an <code>mg-*</code> class by hand.</td></tr>
+            <tr><th scope="row">Usage metadata</th><td data-label="What it is">JSDoc tags on every component: <code>@useWhen</code>, <code>@avoidWhen</code>, <code>@alternative</code>, <code>@must</code>, <code>@mustNot</code>.</td><td data-label="What it tells an agent">When to use a component, when not, and what to use instead.</td></tr>
+            <tr><th scope="row">Manifest</th><td data-label="What it is"><code>manifest/</code>: components, classes, tokens, 58 rules with a level, generic UI names mapped to Magik.</td><td data-label="What it tells an agent">The same facts as data, for tools.</td></tr>
+            <tr><th scope="row"><a class="mg-link" href="../llms.txt">llms.txt</a></th><td data-label="What it is">11 KB: the hard rules, a component index, the token families. <code>llms-full.txt</code> holds everything.</td><td data-label="What it tells an agent">Enough to start, small enough to load whole.</td></tr>
+            <tr><th scope="row"><code>AGENTS.md</code> block</th><td data-label="What it is">Written into a project by <code>npx magik init</code>: a four-step protocol, the hard rules, a line per component.</td><td data-label="What it tells an agent">The rules and where to look, always in its context.</td></tr>
+            <tr><th scope="row">Command line</th><td data-label="What it is"><code>npx magik search</code>, <code>show</code>, <code>token nearest</code>, <code>rules</code>, <code>gap</code>; every command takes <code>--json</code>.</td><td data-label="What it tells an agent">The answer to one question: which component for this intent, which token for this value.</td></tr>
+            <tr><th scope="row">MCP server</th><td data-label="What it is"><code>npx magik mcp</code>: nine tools over stdio, about 2,400 tokens of definitions, no dev server.</td><td data-label="What it tells an agent">The same answers as tools, and Storybook’s docs tools served from the package.</td></tr>
+            <tr><th scope="row">Lint</th><td data-label="What it is">8 <code>magik/*</code> rules for JS and TSX (oxlint or ESLint), 4 for CSS (stylelint), a scanner for disable comments.</td><td data-label="What it tells an agent">What is wrong in a file and the replacement, in the message.</td></tr>
+            <tr><th scope="row"><code>magik doctor</code></th><td data-label="What it is">Every deterministic check in one command, with the rule config that ships in the package.</td><td data-label="What it tells an agent">Whether the project still follows Magik. The project cannot weaken it.</td></tr>
+            <tr><th scope="row"><code>magik audit</code></th><td data-label="What it is">Opens the running app in Chromium in all four themes.</td><td data-label="What it tells an agent">What is rendered outside Magik: colours, fonts, radii, shadows, classes.</td></tr>
+            <tr><th scope="row"><a class="mg-link" href="../storybook/">Storybook</a></th><td data-label="What it is">Every component with its states, the guidelines and the tokens.</td><td data-label="What it tells an agent">In development it serves its own MCP endpoint for people who work on Magik itself.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mg-prose">
+    <h3>How an agent uses it</h3>
+    <ol>
+      <li><strong>Look it up.</strong> <code>npx magik search "confirm deleting a run"</code>, or the MCP tool <code>magik_plan</code>. The answer starts with a verdict: use this component, read these candidates, only classes exist, or Magik has nothing.</li>
+      <li><strong>Read the entry.</strong> <code>npx magik show Dialog</code>: the import, the props, the rules, the code of each example.</li>
+      <li><strong>Write with components and tokens only.</strong> For a raw value, <code>npx magik token nearest "#ff0055"</code> names the closest token in each theme.</li>
+      <li><strong>Get checked after each edit.</strong> A hook lints the edited file in under a second and hands the findings back, with the fix in the message.</li>
+      <li><strong>Report what is missing.</strong> <code>npx magik gap "date picker"</code> records it in the project’s <code>MAGIK-GAPS.md</code>. The agent uses the closest component and does not build a look-alike.</li>
+      <li><strong>Finish with <code>npx magik doctor</code>.</strong> CI runs it again from a clean install, and <code>npx magik audit</code> on the built app.</li>
+    </ol>
+
+    <h3>What each layer catches</h3>
+  </div>
+  <div class="mg-table-wrap">
+    <table class="mg-table mg-table--wrap">
+      <thead><tr><th scope="col">Layer</th><th scope="col">When</th><th scope="col">Catches</th><th scope="col">Cannot see</th></tr></thead>
+      <tbody>
+            <tr><th scope="row"><code>AGENTS.md</code> block</th><td data-label="When">Always in context</td><td data-label="Catches">Nothing: it prevents.</td><td data-label="Cannot see">Whether it was followed.</td></tr>
+            <tr><th scope="row">Lookups</th><td data-label="When">When the agent asks</td><td data-label="Catches">Invented props and components, at the source.</td><td data-label="Cannot see">An agent that does not ask.</td></tr>
+            <tr><th scope="row">Edit hook</th><td data-label="When">After each edit</td><td data-label="Catches">Raw colours, unknown tokens, hand-written classes, raw elements, forbidden styles, disable comments.</td><td data-label="Cannot see">Other files; anything at run time.</td></tr>
+            <tr><th scope="row"><code>magik doctor</code> in CI</th><td data-label="When">Every pull request</td><td data-label="Catches">The same across the project, plus look-alike components, an edited package, unapproved disables.</td><td data-label="Cannot see">Layout; run-time values.</td></tr>
+            <tr><th scope="row"><code>magik audit</code> in CI</th><td data-label="When">Every pull request</td><td data-label="Catches">Rendered colours, fonts, radii, shadows and classes in four themes.</td><td data-label="Cannot see">Pages and states it did not open.</td></tr>
+            <tr><th scope="row">Review</th><td data-label="When">Before merge</td><td data-label="Catches">Hierarchy, density, whether the accent is earned.</td><td data-label="Cannot see">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mg-prose">
+    <p>Hooks are feedback, not a barrier: the gate is CI on a clean install, with the workflow and the lint configs behind a human review. A deterministic check covers 15 of the 30 Fixed rules, 5 of the 16 Adjustable ones and 8 of the 12 Forbidden ones. The rest need a reviewer.</p>
+
+    <h3>Start a project</h3>
+    <pre><code>npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+npx magik init --all</code></pre>
+    <p><code>init</code> writes the <code>AGENTS.md</code> block, <code>CLAUDE.md</code>, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own. The full guide is <a href="https://github.com/mariusz-peplinski/magik-design-system/blob/main/docs/agents.md">docs/agents.md</a>; an empty project with all of it in place is <a href="https://github.com/mariusz-peplinski/magik-starter">magik-starter</a>.</p>
+  </div>
+</section>
 
 <!-- ================================================================ FOUNDATIONS -->
 <section class="demo-group" id="foundations" aria-labelledby="g-foundations">

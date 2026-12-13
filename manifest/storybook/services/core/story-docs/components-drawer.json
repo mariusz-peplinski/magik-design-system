@@ -1,0 +1,164 @@
+{
+  "components": {
+    "components-drawer": {
+      "id": "components-drawer",
+      "name": "Drawer",
+      "path": "./src/components/Drawer/Drawer.stories.tsx",
+      "import": "import { Button, Checkbox, Count, Drawer, Fieldset, Sidebar, SidebarLink, SidebarNav } from 'magik-design-system/react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-drawer--navigation": {
+          "id": "components-drawer--navigation",
+          "name": "Navigation",
+          "snippet": "const Navigation = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button aria-haspopup=\"dialog\" onClick={() => setOpen(true)}>\n        Menu\n      </Button>\n      <Drawer title=\"Pracownia Źdźbło\" open={open} onOpenChange={setOpen}>\n        <Sidebar label=\"Workspace\">\n          <SidebarNav label=\"Workspace sections\">\n            <SidebarLink href=\"#drawer\">\n              Inbox <Count hiddenLabel=\"new\">3</Count>\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\" aria-current=\"page\">\n              Runs\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\">Agents</SidebarLink>\n            <SidebarLink>Archive</SidebarLink>\n          </SidebarNav>\n        </Sidebar>\n      </Drawer>\n    </>\n  );\n};",
+          "template": [
+            "const Navigation = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button aria-haspopup=\"dialog\" onClick={() => setOpen(true)}>\n        Menu\n      </Button>\n      <Drawer",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Pracownia Źdźbło\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " open={open} onOpenChange={setOpen}>\n        <Sidebar label=\"Workspace\">\n          <SidebarNav label=\"Workspace sections\">\n            <SidebarLink href=\"#drawer\">\n              Inbox <Count hiddenLabel=\"new\">3</Count>\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\" aria-current=\"page\">\n              Runs\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\">Agents</SidebarLink>\n            <SidebarLink>Archive</SidebarLink>\n          </SidebarNav>\n        </Sidebar>\n      </Drawer>\n    </>\n  );\n};"
+          ],
+          "description": "The sidebar of a narrow layout, behind a \"Menu\" button: the drawer slides in from the left over\nthe scrim, focus moves into it, and Escape, the scrim or `×` close it and return focus to the\nbutton.",
+          "summary": "Sidebar navigation in a drawer from the left, for a layout too narrow for the sidebar."
+        },
+        "components-drawer--filters": {
+          "id": "components-drawer--filters",
+          "name": "Filters",
+          "snippet": "const Filters = () => {\n  const id = useId();\n  return (\n    <>\n      <Button variant=\"ghost\" data-mg-open={id}>\n        Filters\n      </Button>\n      <Drawer title=\"Filters\" side=\"end\" id={id}>\n        <Fieldset legend=\"Status\">\n          <Checkbox defaultChecked>Running</Checkbox>\n          <Checkbox>Failed</Checkbox>\n          <Checkbox>Done</Checkbox>\n        </Fieldset>\n      </Drawer>\n    </>\n  );\n};",
+          "template": [
+            "const Filters = () => {\n  const id = useId();\n  return (\n    <>\n      <Button variant=\"ghost\" data-mg-open={id}>\n        Filters\n      </Button>\n      <Drawer",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Filters\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"end\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "title",
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " id={id}>\n        <Fieldset legend=\"Status\">\n          <Checkbox defaultChecked>Running</Checkbox>\n          <Checkbox>Failed</Checkbox>\n          <Checkbox>Done</Checkbox>\n        </Fieldset>\n      </Drawer>\n    </>\n  );\n};"
+          ],
+          "description": "Filters at the right edge (`side=\"end\"`), opened by a button with `data-mg-open` set to the\ndrawer's id, with no React state. The filters apply as they change; `×` closes it.",
+          "summary": "Filters in a drawer from the right, opened by a `data-mg-open` button without state."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-drawer": {
+      "components-drawer--static": {
+        "id": "components-drawer--static",
+        "name": "Static",
+        "snippet": "const Static = () => (\n  <Drawer title=\"Static preview\" static>\n    The panel drawn in place. The head stays; the body scrolls.\n  </Drawer>\n);",
+        "template": [
+          "const Static = () => (\n  <Drawer",
+          {
+            "kind": "attr",
+            "arg": "title",
+            "text": " title=\"Static preview\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "static",
+            "text": " static",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "title",
+              "static",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    The panel drawn in place. The head stays; the body scrolls.",
+            "space": "\n    "
+          },
+          "\n  </Drawer>\n);"
+        ],
+        "description": "The panel drawn in place, for documentation: no `<dialog>`, no modal behaviour. The head stays;\nthe body scrolls.",
+        "summary": "Static preview (`static`) for documentation pages; never for a real drawer."
+      },
+      "components-drawer--navigation-open": {
+        "id": "components-drawer--navigation-open",
+        "name": "Navigation Open",
+        "snippet": "const NavigationOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button aria-haspopup=\"dialog\" onClick={() => setOpen(true)}>\n        Menu\n      </Button>\n      <Drawer title=\"Pracownia Źdźbło\" open={open} onOpenChange={setOpen}>\n        <Sidebar label=\"Workspace\">\n          <SidebarNav label=\"Workspace sections\">\n            <SidebarLink href=\"#drawer\">\n              Inbox <Count hiddenLabel=\"new\">3</Count>\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\" aria-current=\"page\">\n              Runs\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\">Agents</SidebarLink>\n            <SidebarLink>Archive</SidebarLink>\n          </SidebarNav>\n        </Sidebar>\n      </Drawer>\n    </>\n  );\n};",
+        "template": [
+          "const NavigationOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button aria-haspopup=\"dialog\" onClick={() => setOpen(true)}>\n        Menu\n      </Button>\n      <Drawer",
+          {
+            "kind": "attr",
+            "arg": "title",
+            "text": " title=\"Pracownia Źdźbło\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "open",
+              "onOpenChange",
+              "title",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " open={open} onOpenChange={setOpen}>\n        <Sidebar label=\"Workspace\">\n          <SidebarNav label=\"Workspace sections\">\n            <SidebarLink href=\"#drawer\">\n              Inbox <Count hiddenLabel=\"new\">3</Count>\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\" aria-current=\"page\">\n              Runs\n            </SidebarLink>\n            <SidebarLink href=\"#drawer\">Agents</SidebarLink>\n            <SidebarLink>Archive</SidebarLink>\n          </SidebarNav>\n        </Sidebar>\n      </Drawer>\n    </>\n  );\n};"
+        ],
+        "description": "",
+        "summary": "The Navigation drawer, open, for the accessibility check."
+      },
+      "components-drawer--keyboard-and-close": {
+        "id": "components-drawer--keyboard-and-close",
+        "name": "Keyboard And Close",
+        "snippet": "const KeyboardAndClose = (args) => <Harness onOpenChange={args.onOpenChange!} />;",
+        "template": [
+          "const KeyboardAndClose = (args) => <Harness onOpenChange={args.onOpenChange!} />;"
+        ],
+        "description": "Proves the drawer's keyboard and close contract: opened by prop it moves focus to the first\ntext field, Tab stays inside, `×` and the cancel event (Escape) close it and are reported, focus\nreturns to the opener, `busy` holds it open, and StrictMode opens it once.",
+        "summary": "Contract test: focus in and back, Tab inside, × and Escape close it, busy holds it."
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-commandpalette": {
+      "id": "components-commandpalette",
+      "name": "CommandPalette",
+      "path": "./src/components/CommandPalette/CommandPalette.stories.tsx",
+      "import": "import { Button, CommandPalette, CommandPaletteOption } from 'magik-design-system/react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-commandpalette--commands": {
+          "id": "components-commandpalette--commands",
+          "name": "Commands",
+          "snippet": "const Commands = () => {\n  const id = useId();\n  const [last, setLast] = useState('none');\n  return (\n    <>\n      <Button data-mg-open={id} shortcut={['Ctrl', 'K']}>\n        Open palette\n      </Button>\n      <p>Last command: {last}</p>\n      <CommandPalette\n        label=\"Command palette\"\n        hotkey=\"mod+k\"\n        id={id}\n        onCommand={setLast}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']} data-mg-toast=\"Draft GŻ-413 is waiting for a description.\">\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']} data-mg-toast=\"This would open Runs.\">\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"workspace\" data-mg-toast=\"Switched to Pracownia Łąka.\">\n          Switch to Pracownia Łąka\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"theme\" shortcut={['Ctrl', 'J']} data-mg-set-theme=\"toggle\">\n          Toggle theme\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\" data-mg-toast=\"Exported the log as a numbered text file.\" data-mg-toast-tone=\"ok\">\n          Export log…\n        </CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};",
+          "template": [
+            "const Commands = () => {\n  const id = useId();\n  const [last, setLast] = useState('none');\n  return (\n    <>\n      <Button data-mg-open={id} shortcut={['Ctrl', 'K']}>\n        Open palette\n      </Button>\n      <p>Last command: {last}</p>\n      <CommandPalette",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Command palette\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "hotkey",
+              "text": "\n        hotkey=\"mod+k\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "onCommand",
+                "label",
+                "hotkey",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        id={id}\n        onCommand={setLast}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']} data-mg-toast=\"Draft GŻ-413 is waiting for a description.\">\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']} data-mg-toast=\"This would open Runs.\">\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"workspace\" data-mg-toast=\"Switched to Pracownia Łąka.\">\n          Switch to Pracownia Łąka\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"theme\" shortcut={['Ctrl', 'J']} data-mg-set-theme=\"toggle\">\n          Toggle theme\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\" data-mg-toast=\"Exported the log as a numbered text file.\" data-mg-toast-tone=\"ok\">\n          Export log…\n        </CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};"
+          ],
+          "description": "The app's commands behind Ctrl K (⌘ K on a Mac) and an opener button with `data-mg-open`.\nTyping filters without case or diacritics, arrows move, Enter runs; `onCommand` gets the\ncommand, and options with a `data-mg-toast` or `data-mg-set-theme` run that action too.",
+          "summary": "Commands behind Ctrl K and an opener; `onCommand` receives the command that ran."
+        },
+        "components-commandpalette--controlled": {
+          "id": "components-commandpalette--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Commands…</Button>\n      <CommandPalette\n        label=\"Command palette\"\n        hotkey=\"mod+k\"\n        open={open}\n        onOpenChange={setOpen}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']}>\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']}>\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\">Export log…</CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Commands…</Button>\n      <CommandPalette",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Command palette\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "hotkey",
+              "text": "\n        hotkey=\"mod+k\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "label",
+                "hotkey",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        open={open}\n        onOpenChange={setOpen}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']}>\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']}>\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\">Export log…</CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};"
+          ],
+          "description": "A palette whose open state lives in React, for an app that opens it from its own code (a menu\nitem, a toolbar). The hotkey, Escape and running a command still close it and report it.",
+          "summary": "Open state in React: `open` opens it, `onOpenChange` follows the hotkey, Escape and runs."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-commandpalette": {
+      "components-commandpalette--static": {
+        "id": "components-commandpalette--static",
+        "name": "Static",
+        "snippet": "const Static = () => <CommandPalette\n  label=\"Command palette\"\n  static\n  placeholder=\"Static preview\"\n>\n  <CommandPaletteOption shortcut={['N']}>New task</CommandPaletteOption>\n  <CommandPaletteOption shortcut={['G', 'P']}>Go to runs</CommandPaletteOption>\n  <CommandPaletteOption>Export log…</CommandPaletteOption>\n</CommandPalette>;",
+        "template": [
+          "const Static = () => <CommandPalette",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n  label=\"Command palette\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "static",
+            "text": "\n  static",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "placeholder",
+            "text": "\n  placeholder=\"Static preview\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "static",
+              "placeholder",
+              "children"
+            ],
+            "separator": "\n  ",
+            "text": "",
+            "space": "\n  "
+          },
+          "\n>\n  <CommandPaletteOption shortcut={['N']}>New task</CommandPaletteOption>\n  <CommandPaletteOption shortcut={['G', 'P']}>Go to runs</CommandPaletteOption>\n  <CommandPaletteOption>Export log…</CommandPaletteOption>\n</CommandPalette>;"
+        ],
+        "description": "The palette drawn in place, for documentation: the placeholder is plain text, nothing filters.",
+        "summary": "Static preview (`static`) for documentation pages; never for a real palette."
+      },
+      "components-commandpalette--keyboard-contract": {
+        "id": "components-commandpalette--keyboard-contract",
+        "name": "Keyboard Contract",
+        "snippet": "const KeyboardContract = (args) => <Harness onOpenChange={args.onOpenChange!} onCommand={args.onCommand!} />;",
+        "template": [
+          "const KeyboardContract = (args) => <Harness onOpenChange={args.onOpenChange!} onCommand={args.onCommand!} />;"
+        ],
+        "description": "Proves the keyboard contract: open by prop with focus in the field; typing filters without case\nor diacritics; arrows move the selection; Enter runs it, closes the palette and reports the\ncommand; the next open starts empty.",
+        "summary": "Contract test: type to filter (\"laka\" finds \"Łąka\"), arrows move, Enter runs and closes."
+      },
+      "components-commandpalette--commands-open": {
+        "id": "components-commandpalette--commands-open",
+        "name": "Commands Open",
+        "snippet": "const CommandsOpen = () => {\n  const id = useId();\n  const [last, setLast] = useState('none');\n  return (\n    <>\n      <Button data-mg-open={id} shortcut={['Ctrl', 'K']}>\n        Open palette\n      </Button>\n      <p>Last command: {last}</p>\n      <CommandPalette\n        label=\"Command palette\"\n        hotkey=\"mod+k\"\n        id={id}\n        onCommand={setLast}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']} data-mg-toast=\"Draft GŻ-413 is waiting for a description.\">\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']} data-mg-toast=\"This would open Runs.\">\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"workspace\" data-mg-toast=\"Switched to Pracownia Łąka.\">\n          Switch to Pracownia Łąka\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"theme\" shortcut={['Ctrl', 'J']} data-mg-set-theme=\"toggle\">\n          Toggle theme\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\" data-mg-toast=\"Exported the log as a numbered text file.\" data-mg-toast-tone=\"ok\">\n          Export log…\n        </CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};",
+        "template": [
+          "const CommandsOpen = () => {\n  const id = useId();\n  const [last, setLast] = useState('none');\n  return (\n    <>\n      <Button data-mg-open={id} shortcut={['Ctrl', 'K']}>\n        Open palette\n      </Button>\n      <p>Last command: {last}</p>\n      <CommandPalette",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n        label=\"Command palette\"",
+            "space": "\n        "
+          },
+          {
+            "kind": "attr",
+            "arg": "hotkey",
+            "text": "\n        hotkey=\"mod+k\"",
+            "space": "\n        "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "id",
+              "onCommand",
+              "label",
+              "hotkey",
+              "children"
+            ],
+            "separator": "\n        ",
+            "text": "",
+            "space": "\n        "
+          },
+          "\n        id={id}\n        onCommand={setLast}\n      >\n        <CommandPaletteOption command=\"new\" shortcut={['N']} data-mg-toast=\"Draft GŻ-413 is waiting for a description.\">\n          New task\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"goto-runs\" shortcut={['G', 'P']} data-mg-toast=\"This would open Runs.\">\n          Go to runs\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"workspace\" data-mg-toast=\"Switched to Pracownia Łąka.\">\n          Switch to Pracownia Łąka\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"theme\" shortcut={['Ctrl', 'J']} data-mg-set-theme=\"toggle\">\n          Toggle theme\n        </CommandPaletteOption>\n        <CommandPaletteOption command=\"export\" data-mg-toast=\"Exported the log as a numbered text file.\" data-mg-toast-tone=\"ok\">\n          Export log…\n        </CommandPaletteOption>\n      </CommandPalette>\n    </>\n  );\n};"
+        ],
+        "description": "",
+        "summary": "The Commands palette, open, for the accessibility check."
+      },
+      "components-commandpalette--survives-rerender": {
+        "id": "components-commandpalette--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ChangingHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <ChangingHarness />;"
+        ],
+        "description": "Proves the React/script contract while open: re-renders of the palette (a changing placeholder\nevery 100ms) keep the script's filter and selection; an option React adds is filtered against\nthe current query at once.",
+        "summary": "Contract test: re-renders keep filter and selection; options added while open are filtered."
+      }
+    }
+  }
+}

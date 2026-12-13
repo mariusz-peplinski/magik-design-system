@@ -1,0 +1,139 @@
+{
+  "components": {
+    "components-range": {
+      "id": "components-range",
+      "name": "Range",
+      "path": "./src/components/Range/Range.stories.tsx",
+      "import": "import { Field, Range } from 'magik-design-system/react';",
+      "stories": {
+        "components-range--with-readout": {
+          "id": "components-range--with-readout",
+          "name": "With Readout",
+          "snippet": "const WithReadout = function WithReadout() {\n  const [size, setSize] = useState(60);\n  return (\n    <>\n      <Range\n        min={20}\n        max={120}\n        step={20}\n        value={size}\n        onChange={(e) => setSize(e.target.valueAsNumber)}\n        aria-label=\"Sample size\"\n        style={{ maxWidth: 280 }}\n      />{' '}\n      <span className=\"mg-mono\">{size} px</span>\n    </>\n  );\n};",
+          "template": [
+            "const WithReadout = function WithReadout() {\n  const [size, setSize] = useState(60);\n  return (\n    <>\n      <Range\n        min={20}\n        max={120}\n        step={20}\n        value={size}\n        onChange={(e) => setSize(e.target.valueAsNumber)}\n        aria-label=\"Sample size\"\n        style={{ maxWidth: 280 }}\n      />{' '}\n      <span className=\"mg-mono\">{size} px</span>\n    </>\n  );\n};"
+          ],
+          "description": "A value picked by feel, with a Mono readout next to it because the number matters here: the\nparent keeps the value and shows it.",
+          "summary": "Slider with a Mono readout kept in step by the parent."
+        },
+        "components-range--disabled": {
+          "id": "components-range--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Range\n    min={0}\n    max={100}\n    defaultValue={30}\n    aria-label=\"Volume (locked)\"\n    disabled\n    style={{ maxWidth: 160 }}\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Range",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={30}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Volume (locked)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style={{ maxWidth: 160 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "min",
+                "max",
+                "defaultValue",
+                "aria-label",
+                "disabled",
+                "style"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A slider that cannot be moved right now: the name says why, the slider fades.",
+          "summary": "Disabled slider, the reason in its name."
+        },
+        "components-range--in-field": {
+          "id": "components-range--in-field",
+          "name": "In Field",
+          "snippet": "const InField = () => <Field label=\"Zoom\" hint=\"Percent of the original size.\">\n  <Range min={0} max={200} defaultValue={100} />\n</Field>;",
+          "template": [
+            "const InField = () => <Field label=\"Zoom\" hint=\"Percent of the original size.\">\n  <Range",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={100}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "min",
+                "max",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Field>;"
+          ],
+          "description": "A slider with a visible label above it, inside a Field.",
+          "summary": "Slider in a Field, with a visible label."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-range": {
+      "components-range--controlled-and-uncontrolled": {
+        "id": "components-range--controlled-and-uncontrolled",
+        "name": "Controlled And Uncontrolled",
+        "snippet": "const ControlledAndUncontrolled = () => {\n  moved.mockClear();\n  return (\n    <>\n      <ReadoutHarness />\n      <Field label=\"Zoom\">\n        <Range min={0} max={200} defaultValue={100} onChange={moved} />\n      </Field>\n    </>\n  );\n};",
+        "template": [
+          "const ControlledAndUncontrolled = () => {\n  moved.mockClear();\n  return (\n    <>\n      <ReadoutHarness />\n      <Field label=\"Zoom\">\n        <Range min={0} max={200} defaultValue={100} onChange={moved} />\n      </Field>\n    </>\n  );\n};"
+        ],
+        "description": "Proves the slider is a plain native control: `onChange` runs on every move and a controlled\nreadout follows, `defaultValue` works uncontrolled, and the Field labels it. (Story events are\nuntrusted, so they cannot press the native arrow keys; the move is dispatched as an input event.)",
+        "summary": "Contract test: controlled and uncontrolled use, onChange on every move."
+      }
+    }
+  }
+}

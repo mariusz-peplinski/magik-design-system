@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-print--docs": {
+      "id": "foundations-print--docs",
+      "name": "foundations-print--docs",
+      "docs": {
+        "foundations-print--docs": {
+          "id": "foundations-print--docs",
+          "name": "Docs",
+          "path": "./stories/Foundations/Print.mdx",
+          "title": "Foundations/Print",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Foundations/Print\"\n  summary=\"How Magik prints: under .mg every theme prints black on white (the one place colour tokens are re-declared), .mg-noprint hides navigation and toolbars, ASCII fields are left off, .mg-print-flow lets a long list or chat log break across pages.\"\n/>\n\n# Print\n\nUnder `.mg` every theme prints black on white: the base re-declares the colour tokens inside `@media print` (the one place the system does that), keeps headings with their text and figures, code and rows in one piece, and wraps long code.\n\n- **Must not** re-declare colour tokens in product CSS; the print block in `base.css` is the single exception.\n- `.mg-noprint` hides navigation, toolbars and composers on paper.\n- ASCII fields, being decoration, are left off on paper.\n- Lists, figures, cards and messages are kept whole on one page.\n- `.mg-print-flow` on a long one (a chat log, a long list) lets it break across pages.\n- `.mg-text-hero` prints at the display size.\n\n```html\n<div class=\"mg-noprint\" style=\"display:flex;align-items:center;gap:14px\">\n  <button class=\"mg-btn mg-btn--secondary mg-btn--sm\" type=\"button\">Print this page</button>\n  <span class=\"mg-text-small\">This row has .mg-noprint, so it is not on the paper.</span>\n</div>\n<ol class=\"mg-print-flow mg-text-small\" style=\"margin:0;padding-left:20px;color:var(--mg-ink-2)\"><li>A long list with .mg-print-flow may break between pages; its items too.</li></ol>\n```\n",
+          "summary": "How Magik prints: under .mg every theme prints black on white (the one place colour tokens are re-declared), .mg-noprint hides navigation and toolbars, ASCII fields are left off, .mg-print-flow lets a long list or chat log break across pages."
+        }
+      }
+    }
+  }
+}

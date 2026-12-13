@@ -1,0 +1,81 @@
+{
+  "components": {
+    "components-plate": {
+      "id": "components-plate",
+      "name": "Plate",
+      "path": "./src/components/Plate/Plate.stories.tsx",
+      "import": "import { Plate } from 'magik-design-system/react';",
+      "stories": {
+        "components-plate--default": {
+          "id": "components-plate--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Plate\n  label=\"entry\"\n  meta=\"GŻ-412\"\n  style={{ display: 'grid', gap: 4, minWidth: 240 }}\n>\n  <span>Migrate database to Postgres 17</span>\n  <span>agent · sójka-2</span>\n  <span>queue 1/3</span>\n</Plate>;",
+          "template": [
+            "const Default = () => <Plate",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"entry\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n  meta=\"GŻ-412\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "label",
+                "meta",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={{ display: 'grid', gap: 4, minWidth: 240 }}\n>\n  <span>Migrate database to Postgres 17</span>\n  <span>agent · sójka-2</span>\n  <span>queue 1/3</span>\n</Plate>;"
+          ],
+          "description": "A short record in a frame, named by its notched label with its ID beside it.",
+          "summary": "Framed record with a notched label and an ID."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-plate": {
+      "components-plate--label-only": {
+        "id": "components-plate--label-only",
+        "name": "Label Only",
+        "snippet": "const LabelOnly = () => <Plate label=\"parameters\" style={{ minWidth: 240 }}>\n  <span>timeout 30 s · retries 3</span>\n</Plate>;",
+        "template": [
+          "const LabelOnly = () => <Plate",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"parameters\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "style",
+              "label",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " style={{ minWidth: 240 }}>\n  <span>timeout 30 s · retries 3</span>\n</Plate>;"
+        ],
+        "description": "A plate with a label alone, for a few values that need a frame but no reference.",
+        "summary": "Label only."
+      }
+    }
+  }
+}

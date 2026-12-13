@@ -1,0 +1,207 @@
+{
+  "components": {
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "path": "./src/components/Breadcrumbs/Breadcrumbs.stories.tsx",
+      "name": "Breadcrumbs",
+      "description": "Breadcrumbs: the path from the top level to the current page, as an ordered list in a labelled\n`nav`, with `/` between the steps. The last item is the current page.",
+      "summary": "Path to the current page: an ordered list of links in a labelled nav; the last item is the current page.",
+      "jsDocTags": {
+        "summary": [
+          "Path to the current page: an ordered list of links in a labelled nav; the last item is the current page."
+        ],
+        "useWhen": [
+          "A page deep in a hierarchy (workspace → runs → one run) needs a way back up."
+        ],
+        "alternative": [
+          "TabNav: switching between sections at the same level."
+        ],
+        "must": [
+          "End with the current page, as a `BreadcrumbItem` without `href` (it carries `aria-current=\"page\"`)."
+        ],
+        "see": [
+          "docs/components.md#breadcrumbs"
+        ],
+        "import": [
+          "import { Breadcrumbs } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Breadcrumbs",
+        "exportName": "Breadcrumbs",
+        "filePath": "src/components/Breadcrumbs/Breadcrumbs.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the navigation (`aria-label` on the `nav`), such as \"Breadcrumbs\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`BreadcrumbItem` elements, from the top level down to the current page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "BreadcrumbItem": {
+          "name": "BreadcrumbItem",
+          "path": "./src/components/Breadcrumbs/Breadcrumbs.tsx",
+          "description": "One step of `Breadcrumbs`, in its own list item. With `href` it is a link to a level above;\nwithout, it is the current page: plain text with `aria-current=\"page\"`.",
+          "summary": "One step of Breadcrumbs: a link, or (without `href`) the current page.",
+          "import": "import { BreadcrumbItem } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One step of Breadcrumbs: a link, or (without `href`) the current page."
+            ],
+            "useWhen": [
+              "Each level of the path in Breadcrumbs: links to the levels above, the current page last."
+            ],
+            "see": [
+              "docs/components.md#breadcrumbs"
+            ],
+            "import": [
+              "import { BreadcrumbItem } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbItem",
+            "exportName": "BreadcrumbItem",
+            "filePath": "src/components/Breadcrumbs/Breadcrumbs.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The step's name.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BreadcrumbItemOwnProps",
+                  "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "BreadcrumbItemOwnProps",
+                    "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+                  }
+                ]
+              },
+              "href": {
+                "name": "href",
+                "required": false,
+                "type": {
+                  "name": "string | undefined"
+                },
+                "description": "The step's address. Leave it out on the last item, the current page.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AnchorHTMLAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AnchorHTMLAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/Breadcrumbs/Breadcrumbs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The step's name.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "href": {
+              "name": "href",
+              "description": "The step's address. Leave it out on the last item, the current page.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The accessible name of the navigation (`aria-label` on the `nav`), such as \"Breadcrumbs\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`BreadcrumbItem` elements, from the top level down to the current page.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

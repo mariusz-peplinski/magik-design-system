@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Type"
+  summary="Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
+/>
+
+# Type
+
+IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the `.mg-text-*` classes or the tokens. Literal sizes, line heights and tracking: **Foundations / Tokens / Type**.
+
+## Rules
+
+- **Must** use Sans for labels, buttons, headings and prose.
+- **Must** use Mono for IDs, numbers, times, shortcuts, code, token names and ASCII. **Must not** use Mono for prose, labels or buttons "because it looks technical".
+- **Must** use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
+- **Must** use tabular numerals wherever numbers align in a column.
+- **Must not** use any bundled face other than Plex Sans, Source Code Pro (with the bundled Magik Glyphs) and the ornament face.
+- **Must not** set `font-size` on `<html>`. The base never does: the root keeps the visitor's font size, so `rem` follows their setting. Running text under `.mg` gets 14/20 on `body` from `--mg-text-base` and `--mg-leading-base`.
+
+## The scale
+
+| Class | Token | Used for |
+|---|---|---|
+| `.mg-text-hero` | `--mg-text-hero` | one statement on a site's first screen; exactly 1.5× display; once per page |
+| `.mg-text-display` | `--mg-text-display` | hero h1, weight 300, fluid |
+| `.mg-text-title` | `--mg-text-title` | article h2 and page titles, base h1, weight 400 |
+| `.mg-text-quote` | `--mg-text-quote` | blockquote, prose h2, base h2, weight 300 |
+| `.mg-text-heading` | `--mg-text-heading` | h3, weight 500, timeline titles |
+| `.mg-text-lead` | `--mg-text-lead` | lead paragraph, weight 400, in `--mg-ink-2` |
+| `.mg-text-body` | `--mg-text-body` | long text, `.mg-prose`, reading tables; the running size under `.mg-reading` |
+| `.mg-text-subhead` | `--mg-text-subhead` | small headings in panels, h4, card and drawer titles, weight 500 |
+| `.mg-text-ui` | `--mg-text-ui` | interface text: fields, checks, switches, sidebar, tables, menus, dialogs; the running size under `.mg` |
+| (token only) | `--mg-text-control` | text in buttons, tabs and menus; table cells, disclosure summaries, message names |
+| `.mg-text-small` | `--mg-text-small` | hints and meta: field labels and hints, tags, table IDs, captions, `<small>` |
+| `.mg-text-label` | `--mg-text-label` | section rules and caps labels, kickers, status labels, base h5/h6 |
+| (token only) | `--mg-text-micro` | `.mg-kbd`, `.mg-count`, plate and callout labels, ASCII captions, menu group labels |
+| `.mg-text-mono` | `--mg-text-mono` | IDs, times and numbers in Mono; stepper and progress values, `.mg-input--mono` |
+
+Weights: light 300 (`--mg-weight-light`: display, hero, quotes), regular 400 (default), medium 500 (h3–h6, table headers, labels, kickers, buttons), semibold 600 (`<b>`, `<strong>`, the wordmark, avatars, prose h4).
+
+## Hero
+
+A site's first screen may carry one statement larger than display: `.mg-text-hero` is exactly 1.5× display, 66px on a phone to 132px on a wide screen, with the same leading, tracking and light weight.
+
+- **Must** use it once per page, for a name or a masthead line of a few short words. Everything else stays at display or below.
+- On paper it prints at the display size.
+
+```html
+<h1 class="mg-text-hero">Każdy ślad</h1>
+```
+
+## Ornament face
+
+`.mg-text-ornament` sets a heading in Old English Gothic Pixel PL (`--mg-font-ornament`), a pixel blackletter with Polish letters. It is the one very decorative voice in the system: a masthead, a chapter opening, a 404, the name on a poster.
+
+- **May (range)**: use it for one heading per page, a few short words, on sites and documents only.
+- **Must not** use it for interface, labels, buttons or running text, and **must not** set it in capitals only, which blackletter makes unreadable.
+- **Must** use one of three fixed sizes, not fluid: `.mg-text-ornament--sm` 40px, the default 60px, `.mg-text-ornament--lg` 80px (`--mg-text-ornament-sm`, `--mg-text-ornament`, `--mg-text-ornament-lg`). Below 640px each drops one step. One font pixel is 1/20 em, so the face is sharp only at multiples of 20px.
+- **Must not** add tracking, weight or italic.
+- The font has all of printable ASCII, the Polish letters, the en and em dash, the ellipsis, curly and Polish quotes (`„ ”`) and guillemets. It has no other accents and no symbols such as `€ § © ×`: a missing character falls back to Plex Sans inside the word. The file is fetched only on pages that use the class.
+- Operating-system scaling of 125% or 150% softens the pixel edges, and CSS cannot prevent that.
+
+```html
+<h1 class="mg-text-ornament mg-text-ornament--lg">Księga śladów</h1>
+<h2 class="mg-text-ornament">Zażółć gęślą jaźń</h2>
+<h3 class="mg-text-ornament mg-text-ornament--sm">Rozdział 4: „Żadnych cieni”</h3>
+```
+
+## Reading mode
+
+`.mg-reading` on the root (`<html class="mg mg-reading">`) or on one section turns running text into body 16/27 and gives `.mg-prose` the wider reading measure (`--mg-measure-reading`, 760px instead of 680px).
+
+- **Should** use it for sites and documents. Components keep their own sizes.
+- **May (range)**: line length 560–840px (`--mg-measure` 680px by default, 760px under `.mg-reading`).
+
+```html
+<div class="mg-reading">
+  <p>Every run leaves a trace: who asked, which agent worked, what changed and what is still open.</p>
+</div>
+```
+
+## Display face
+
+**May (range)**: a serif display face for long-form editorial sites, for headings and pull quotes only; UI stays Plex Sans. Ask first if unsure.

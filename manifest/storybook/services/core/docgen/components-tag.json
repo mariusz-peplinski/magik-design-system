@@ -1,0 +1,226 @@
+{
+  "components": {
+    "components-tag": {
+      "id": "components-tag",
+      "path": "./src/components/Tag/Tag.stories.tsx",
+      "name": "Tag",
+      "description": "A category tag: a small CSS square from the extended palette and a word. Never a pill. `inline`\nputs it inside a title, a heading, a speaker line or an",
+      "summary": "Category marker: a small palette square + word (never a pill); `inline` inside headings and text.",
+      "jsDocTags": {
+        "mention": [
+          ", where it takes the text's font\r\nand colour.",
+          "."
+        ],
+        "summary": [
+          "Category marker: a small palette square + word (never a pill); `inline` inside headings and text."
+        ],
+        "useWhen": [
+          "Marking the category, project, area or owner of an item: \"database\", \"billing\", \"@sójka-2\"."
+        ],
+        "avoidWhen": [
+          "Showing the state of a run or task: use Status, which reads as glyph + word."
+        ],
+        "alternative": [
+          "Status: the state of a run or task (running, failed, done), not a category.",
+          "Count: a number next to a tab or nav item.",
+          "Chip: a framed, removable or selectable item in a row of choices."
+        ],
+        "mustNot": [
+          "Draw a tag as a pill: it is a small square and a word."
+        ],
+        "should": [
+          "Add `inline` to a tag inside a title, a heading, a speaker line or an"
+        ],
+        "see": [
+          "docs/components.md#tags-and-counts",
+          "AGENTS.md (the rules that matter most)"
+        ],
+        "import": [
+          "import { Tag } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tag",
+        "exportName": "Tag",
+        "filePath": "src/components/Tag/Tag.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\"",
+              "value": [
+                {
+                  "value": "\"red\""
+                },
+                {
+                  "value": "\"orange\""
+                },
+                {
+                  "value": "\"yellow\""
+                },
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"cyan\""
+                },
+                {
+                  "value": "\"blue\""
+                },
+                {
+                  "value": "\"violet\""
+                }
+              ]
+            },
+            "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\r\ncategory that needs no colour of its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "outline": {
+            "name": "outline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\r\nthe place of `color`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Inside a title, a heading, a speaker line or an",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The category name, in Sans (\"database\", \"@sójka-2\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/Tag/Tag.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\r\ncategory that needs no colour of its own.",
+          "type": {
+            "required": false,
+            "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\"",
+            "name": "enum",
+            "value": [
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "cyan",
+              "blue",
+              "violet"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\""
+            }
+          }
+        },
+        "outline": {
+          "name": "outline",
+          "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\r\nthe place of `color`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Inside a title, a heading, a speaker line or an",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The category name, in Sans (\"database\", \"@sójka-2\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

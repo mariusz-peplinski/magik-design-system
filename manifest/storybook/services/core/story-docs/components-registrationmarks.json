@@ -1,0 +1,75 @@
+{
+  "components": {
+    "components-registrationmarks": {
+      "id": "components-registrationmarks",
+      "name": "RegistrationMarks",
+      "path": "./src/components/RegistrationMarks/RegistrationMarks.stories.tsx",
+      "import": "import { Frame, RegistrationMarks, RegistrationScope, Text } from 'magik-design-system/react';",
+      "stories": {
+        "components-registrationmarks--default": {
+          "id": "components-registrationmarks--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RegistrationMarks style={box}>\n  Marked in markup\n</RegistrationMarks>;",
+          "template": [
+            "const Default = () => <RegistrationMarks",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={box}>\n  Marked in markup\n</RegistrationMarks>;"
+          ],
+          "description": "The one frame that matters most on the screen, marked on its four corners.",
+          "summary": "Four + marks around the one important frame."
+        },
+        "components-registrationmarks--on-hover": {
+          "id": "components-registrationmarks--on-hover",
+          "name": "On Hover",
+          "snippet": "const OnHover = () => <RegistrationMarks hover style={box} tabIndex={0}>\n  Hover or focus me\n</RegistrationMarks>;",
+          "template": [
+            "const OnHover = () => <RegistrationMarks",
+            {
+              "kind": "attr",
+              "arg": "hover",
+              "text": " hover",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "tabIndex",
+                "hover",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={box} tabIndex={0}>\n  Hover or focus me\n</RegistrationMarks>;"
+          ],
+          "description": "A frame that opens something: the marks wait tucked in and move out when it is hovered or holds\nkeyboard focus.",
+          "summary": "Marks that appear on hover or keyboard focus."
+        },
+        "components-registrationmarks--in-card": {
+          "id": "components-registrationmarks--in-card",
+          "name": "In Card",
+          "snippet": "const InCard = () => (\n  <RegistrationScope as=\"article\" style={{ display: 'grid', gap: 12, alignContent: 'start', width: 220 }}>\n    <Text as=\"h4\" variant=\"subhead\" style={{ margin: 0 }}>\n      <a href=\"#reg\">Run list, phone width</a>\n    </Text>\n    <RegistrationMarks hover>\n      <Frame crop href=\"#reg\" tabIndex={-1} aria-hidden=\"true\">\n        <div style={{ height: 300, background: 'var(--mg-line)' }} />\n      </Frame>\n    </RegistrationMarks>\n  </RegistrationScope>\n);",
+          "template": [
+            "const InCard = () => (\n  <RegistrationScope as=\"article\" style={{ display: 'grid', gap: 12, alignContent: 'start', width: 220 }}>\n    <Text as=\"h4\" variant=\"subhead\" style={{ margin: 0 }}>\n      <a href=\"#reg\">Run list, phone width</a>\n    </Text>\n    <RegistrationMarks hover>\n      <Frame crop href=\"#reg\" tabIndex={-1} aria-hidden=\"true\">\n        <div style={{ height: 300, background: 'var(--mg-line)' }} />\n      </Frame>\n    </RegistrationMarks>\n  </RegistrationScope>\n);"
+          ],
+          "description": "A card whose title links to the framed picture: hovering or focusing the title marks the\npicture it opens. The picture is a cropped, linked `Frame` (out of the tab order\nsince the title is the link), wrapped by the marks because a frame clips what sits outside it.",
+          "summary": "Card (RegistrationScope) whose title link moves the marks of its picture."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

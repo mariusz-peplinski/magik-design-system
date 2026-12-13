@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-layer": {
+      "id": "components-layer",
+      "name": "Layer",
+      "path": "./src/components/Layer/Layer.stories.tsx",
+      "import": "import { Layer, Text } from 'magik-design-system/react';",
+      "stories": {
+        "components-layer--nested": {
+          "id": "components-layer--nested",
+          "name": "Nested",
+          "snippet": "const Nested = () => <Layer level={0} style={{ padding: 14 }}>\n  <Text variant=\"label\">Layer 0 · frame</Text>\n  <Layer level={1} style={{ marginTop: 10, padding: 14 }}>\n    <Text variant=\"label\">Layer 1 · panel</Text>\n    <Layer level={2} style={{ marginTop: 10, padding: '14px 16px' }}>\n      <Text variant=\"label\">Layer 2 · raised</Text>\n      <Text variant=\"ui\" as=\"p\" style={{ margin: '6px 0 0', color: 'var(--mg-ink-2)' }}>\n        Detail panel, dialog, menu, toast.\n      </Text>\n    </Layer>\n  </Layer>\n</Layer>;",
+          "template": [
+            "const Nested = () => <Layer",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ padding: 14 }}>\n  <Text variant=\"label\">Layer 0 · frame</Text>\n  <Layer level={1} style={{ marginTop: 10, padding: 14 }}>\n    <Text variant=\"label\">Layer 1 · panel</Text>\n    <Layer level={2} style={{ marginTop: 10, padding: '14px 16px' }}>\n      <Text variant=\"label\">Layer 2 · raised</Text>\n      <Text variant=\"ui\" as=\"p\" style={{ margin: '6px 0 0', color: 'var(--mg-ink-2)' }}>\n        Detail panel, dialog, menu, toast.\n      </Text>\n    </Layer>\n  </Layer>\n</Layer>;"
+          ],
+          "description": "The three planes nested as an app uses them: the frame holds the panel, the panel holds the\nraised detail. Tone and a 1px line set them apart; the padding is the layout's own.",
+          "summary": "Frame → panel → raised, nested as in an app; tone and 1px lines, no shadows."
+        },
+        "components-layer--panel": {
+          "id": "components-layer--panel",
+          "name": "Panel",
+          "snippet": "const Panel = () => (\n  <Layer level={1} as=\"section\" aria-label=\"Runs\" style={{ padding: 16 }}>\n    A list of runs sits on the panel plane.\n  </Layer>\n);",
+          "template": [
+            "const Panel = () => (\n  <Layer",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"section\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Runs\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: 16 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "as",
+                "aria-label",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    A list of runs sits on the panel plane.",
+              "space": "\n    "
+            },
+            "\n  </Layer>\n);"
+          ],
+          "description": "The panel plane on its own, for a list or a group of controls inside a frame of your own.",
+          "summary": "Panel plane (level 1) for a list inside your own layout."
+        },
+        "components-layer--raised": {
+          "id": "components-layer--raised",
+          "name": "Raised",
+          "snippet": "const Raised = () => (\n  <Layer level={2} as=\"aside\" aria-label=\"Run details\" style={{ padding: 16 }}>\n    The detail of the selected run.\n  </Layer>\n);",
+          "template": [
+            "const Raised = () => (\n  <Layer",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"aside\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Run details\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: 16 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "as",
+                "aria-label",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    The detail of the selected run.",
+              "space": "\n    "
+            },
+            "\n  </Layer>\n);"
+          ],
+          "description": "The raised plane on its own, for a detail panel of your own beside a list.",
+          "summary": "Raised plane (level 2) for a detail panel of your own."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,241 @@
+{
+  "components": {
+    "components-status": {
+      "id": "components-status",
+      "path": "./src/components/Status/Status.stories.tsx",
+      "name": "Status",
+      "description": "A status label: an outline with a glyph and a word in the status colour, so it reads without\ncolour. The component adds the glyph of the `tone`; the running glyph is a spinner (js/magik.js\nanimates it; without the script it stays on its first frame). `plain` drops the outline for a\nstatus inside a sentence.",
+      "summary": "Status of a run or task: glyph + word in the status colour (run, review, error, done, wait, warn, paused, stopped).",
+      "jsDocTags": {
+        "summary": [
+          "Status of a run or task: glyph + word in the status colour (run, review, error, done, wait, warn, paused, stopped)."
+        ],
+        "useWhen": [
+          "Showing the state of a run, task, job or check: running, in review, failed, done, waiting, warning, paused, aborted.",
+          "A state inside a sentence (\"Night export × failed at 03:12\"): add `plain`."
+        ],
+        "avoidWhen": [
+          "Marking a category such as a project or label: use Tag."
+        ],
+        "alternative": [
+          "Tag: a category (a small palette square and a word), not a state.",
+          "Alert: a message about a state that the person should read, with an optional action.",
+          "Spinner: activity without a state label, next to a word of your own."
+        ],
+        "must": [
+          "Give every status a word: glyph + word, never colour alone."
+        ],
+        "mustNot": [
+          "Use the accent colour for a status: accent means \"current / look here\"."
+        ],
+        "see": [
+          "docs/components.md#status-labels",
+          "AGENTS.md (the rules that matter most)"
+        ],
+        "import": [
+          "import { Status } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Status",
+        "exportName": "Status",
+        "filePath": "src/components/Status/Status.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"run\" | \"review\" | \"error\" | \"done\" | \"wait\" | \"warn\" | \"paused\" | \"stopped\"",
+              "value": [
+                {
+                  "value": "\"run\""
+                },
+                {
+                  "value": "\"review\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"wait\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"paused\""
+                },
+                {
+                  "value": "\"stopped\""
+                }
+              ]
+            },
+            "description": "The state. It picks the colour and the glyph: running `⣶` (a spinner that js/magik.js\nanimates), review `?`, error `×`, done `✓`, waiting `…`, warning `!`; paused (two bars) and\nstopped (a square) are drawn in CSS. The accent is never a status.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/components/Status/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/components/Status/Status.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Height: `md` 22px, `lg` 24px.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/components/Status/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/components/Status/Status.tsx"
+              }
+            ]
+          },
+          "plain": {
+            "name": "plain",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "For running text: no outline, only the glyph is coloured and the word stays neutral.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/components/Status/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/components/Status/Status.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The word that names the state (\"Running\", \"In review\", \"Failed\"). Required: a status reads as\nglyph + word, never by colour alone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusProps",
+              "fileName": "src/components/Status/Status.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusProps",
+                "fileName": "src/components/Status/Status.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "The state. It picks the colour and the glyph: running `⣶` (a spinner that js/magik.js\nanimates), review `?`, error `×`, done `✓`, waiting `…`, warning `!`; paused (two bars) and\nstopped (a square) are drawn in CSS. The accent is never a status.",
+          "type": {
+            "required": true,
+            "raw": "\"run\" | \"review\" | \"error\" | \"done\" | \"wait\" | \"warn\" | \"paused\" | \"stopped\"",
+            "name": "enum",
+            "value": [
+              "run",
+              "review",
+              "error",
+              "done",
+              "wait",
+              "warn",
+              "paused",
+              "stopped"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"run\" | \"review\" | \"error\" | \"done\" | \"wait\" | \"warn\" | \"paused\" | \"stopped\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height: `md` 22px, `lg` 24px.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "plain": {
+          "name": "plain",
+          "description": "For running text: no outline, only the glyph is coloured and the word stays neutral.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The word that names the state (\"Running\", \"In review\", \"Failed\"). Required: a status reads as\nglyph + word, never by colour alone.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

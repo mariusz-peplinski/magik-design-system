@@ -1,0 +1,380 @@
+{
+  "components": {
+    "components-status": {
+      "id": "components-status",
+      "name": "Status",
+      "path": "./src/components/Status/Status.stories.tsx",
+      "import": "import { Status, Text } from 'magik-design-system/react';",
+      "stories": {
+        "components-status--running": {
+          "id": "components-status--running",
+          "name": "Running",
+          "snippet": "const Running = () => <Status tone=\"run\">Running</Status>;",
+          "template": [
+            "const Running = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"run\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Running"
+            },
+            "</Status>;"
+          ],
+          "description": "A run or task that is in progress. The glyph is a spinner that js/magik.js animates; the word\nsays what is happening.",
+          "summary": "A run in progress: animated spinner glyph + word."
+        },
+        "components-status--done": {
+          "id": "components-status--done",
+          "name": "Done",
+          "snippet": "const Done = () => <Status tone=\"done\">Done</Status>;",
+          "template": [
+            "const Done = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"done\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Done"
+            },
+            "</Status>;"
+          ],
+          "description": "Work that finished without problems.",
+          "summary": "Finished work: ✓ + word in the ok colour."
+        },
+        "components-status--in-running-text": {
+          "id": "components-status--in-running-text",
+          "name": "In Running Text",
+          "snippet": "const InRunningText = () => <Text variant=\"ui\">\n  Night export <Status tone=\"error\" plain>failed</Status> at 03:12.\n</Text>;",
+          "template": [
+            "const InRunningText = () => <Text variant=\"ui\">\n  Night export <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "plain",
+              "text": " plain",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "plain",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "failed"
+            },
+            "</Status> at 03:12.\n</Text>;"
+          ],
+          "description": "A state inside a sentence, such as a log line or a notification: only the glyph is coloured,\nthe word stays in the text colour, and there is no outline.",
+          "summary": "Status inside running text (`plain`): coloured glyph, neutral word, no outline."
+        },
+        "components-status--error-state": {
+          "id": "components-status--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => <Status tone=\"error\">Error</Status>;",
+          "template": [
+            "const ErrorState = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Error"
+            },
+            "</Status>;"
+          ],
+          "description": "Work that failed. Name what failed in the word when the row does not say it already.",
+          "summary": "Failed work: × + word in the danger colour."
+        },
+        "components-status--in-review": {
+          "id": "components-status--in-review",
+          "name": "In Review",
+          "snippet": "const InReview = () => <Status tone=\"review\">In review</Status>;",
+          "template": [
+            "const InReview = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"review\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "In review"
+            },
+            "</Status>;"
+          ],
+          "description": "Work that waits for a person to review it.",
+          "summary": "Waiting for a person's review: ? + word."
+        },
+        "components-status--warning": {
+          "id": "components-status--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <Status tone=\"warn\">Warning</Status>;",
+          "template": [
+            "const Warning = () => <Status",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warn\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Warning"
+            },
+            "</Status>;"
+          ],
+          "description": "Work that finished or runs with a problem the person should know about.",
+          "summary": "A warning: ! + word in the warning colour."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-status": {
+      "components-status--waiting": {
+        "id": "components-status--waiting",
+        "name": "Waiting",
+        "snippet": "const Waiting = () => <Status tone=\"wait\">Waiting</Status>;",
+        "template": [
+          "const Waiting = () => <Status",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"wait\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Waiting"
+          },
+          "</Status>;"
+        ],
+        "description": "Work queued behind something else.",
+        "summary": "Queued or waiting: … + word, muted."
+      },
+      "components-status--paused": {
+        "id": "components-status--paused",
+        "name": "Paused",
+        "snippet": "const Paused = () => <Status tone=\"paused\">Paused</Status>;",
+        "template": [
+          "const Paused = () => <Status",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"paused\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Paused"
+          },
+          "</Status>;"
+        ],
+        "description": "Work put on hold by a person; the two bars are drawn in CSS.",
+        "summary": "On hold: two bars drawn in CSS + word."
+      },
+      "components-status--stopped": {
+        "id": "components-status--stopped",
+        "name": "Stopped",
+        "snippet": "const Stopped = () => <Status tone=\"stopped\">Aborted</Status>;",
+        "template": [
+          "const Stopped = () => <Status",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"stopped\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Aborted"
+          },
+          "</Status>;"
+        ],
+        "description": "Work that was aborted; the square is drawn in CSS.",
+        "summary": "Aborted: a square drawn in CSS + word."
+      },
+      "components-status--large": {
+        "id": "components-status--large",
+        "name": "Large",
+        "snippet": "const Large = () => <Status tone=\"done\" size=\"lg\">Large</Status>;",
+        "template": [
+          "const Large = () => <Status",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"done\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"lg\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "size",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Large"
+          },
+          "</Status>;"
+        ],
+        "description": "The 24px label, for a page header or a detail view where the status is the main fact.",
+        "summary": "24px label for a header or detail view."
+      },
+      "components-status--survives-rerender": {
+        "id": "components-status--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ToneHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <ToneHarness />;"
+        ],
+        "description": "Proves the React/script contract: the running glyph is a spinner the script animates; re-renders\nkeep it animating, and a change of `tone` swaps the glyph (run → done → run) with a fresh spinner.",
+        "summary": "Contract test: the running glyph keeps animating across re-renders and tone changes."
+      }
+    }
+  }
+}

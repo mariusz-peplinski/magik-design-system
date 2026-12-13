@@ -1,0 +1,15 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "layer": {
+    "$type": "number",
+    "$description": "Stacking (z-index) levels.",
+    "z": {
+      "$description": "z-index values.",
+      "menu": {
+        "$value": 30,
+        "$description": "Stacking level of popover menus and tooltips (.mg-menu__list, .mg-tooltip__bubble)."
+      },
+      "toast": { "$value": 60, "$description": "Stacking level of the toast stack (.mg-toasts), above menus." }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "components": {
+    "components-field": {
+      "id": "components-field",
+      "path": "./src/components/Field/Field.stories.tsx",
+      "name": "Field",
+      "description": "A form field: a label, one control and an optional hint or error, stacked. It wires the label\nto the control (`for` and `id`) and the hint and error to it (`aria-describedby`), and marks\nthe control invalid while there is an error. Inputs are filled with a stronger bottom edge;\nerrors add a red edge and a red hint with `×`; disabled is dashed.",
+      "summary": "Label + control + hint or error, wired for screen readers; wrap every Input, Textarea or Select in one.",
+      "jsDocTags": {
+        "summary": [
+          "Label + control + hint or error, wired for screen readers; wrap every Input, Textarea or Select in one."
+        ],
+        "useWhen": [
+          "A form control needs a visible label, and maybe a hint or an error."
+        ],
+        "avoidWhen": [
+          "The control has no visible label by design (a search field, a select inside a chip): give the control `aria-label` instead."
+        ],
+        "alternative": [
+          "Fieldset: a group of checkboxes or radios under one legend."
+        ],
+        "must": [
+          "Show an error as `error` (red hint with `×` and a word, plus `aria-invalid`), never as colour alone."
+        ],
+        "see": [
+          "docs/components.md#inputs-and-field-states",
+          "docs/guidelines.md#colour"
+        ],
+        "import": [
+          "import { Field } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Field",
+        "exportName": "Field",
+        "filePath": "src/components/Field/Field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The visible label above the control, in Sans: what to enter (\"Task name\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A hint under the control, in muted text: what the value is for or what format it takes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\r\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\r\naddress needs a domain\"), so the error never rests on colour alone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "controlId": {
+            "name": "controlId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The control's id, which the label points at. By default an id is generated and passed to the\r\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\r\ncontrol of your own, set the same id on it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\r\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\r\n`Range` goes beside the field, with its own `label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/Field/Field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The visible label above the control, in Sans: what to enter (\"Task name\").",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "A hint under the control, in muted text: what the value is for or what format it takes.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\r\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\r\naddress needs a domain\"), so the error never rests on colour alone.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "controlId": {
+          "name": "controlId",
+          "description": "The control's id, which the label points at. By default an id is generated and passed to the\r\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\r\ncontrol of your own, set the same id on it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\r\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\r\n`Range` goes beside the field, with its own `label`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

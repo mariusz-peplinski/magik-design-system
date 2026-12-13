@@ -1,0 +1,321 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "path": "./src/components/Alert/Alert.stories.tsx",
+      "name": "Alert",
+      "description": "An alert: a row with a glyph in an outlined square, a key word, the message and optional\nactions, divided from the next by lines. Stack several in an `AlertList`. The glyph and the key\nword carry the meaning, so it reads without colour.",
+      "summary": "Message row: glyph in a square, key word, message, optional actions; role=\"alert\" only for urgent errors.",
+      "jsDocTags": {
+        "summary": [
+          "Message row: glyph in a square, key word, message, optional actions; role=\"alert\" only for urgent errors."
+        ],
+        "useWhen": [
+          "Telling the person about something that happened or needs them, in place: a failed export, a rate limit, a new version."
+        ],
+        "avoidWhen": [
+          "Confirming an action that just succeeded and needs nothing more: use a toast."
+        ],
+        "alternative": [
+          "toast: a short confirmation that leaves by itself, bottom right.",
+          "Status: the state of one run or task, inline."
+        ],
+        "must": [
+          "Use `role=\"status\"` for information and `role=\"alert\"` only for errors that need attention now."
+        ],
+        "should": [
+          "Keep actions to small buttons at the end of the row."
+        ],
+        "see": [
+          "docs/components.md#alerts"
+        ],
+        "import": [
+          "import { Alert } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/components/Alert/Alert.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"ok\" | \"warn\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"ok\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\r\n`×`) and the default key word.",
+            "defaultValue": {
+              "value": "'info'"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\r\ndefault. Give your own in the product's language.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\r\n\"Retry\", \"Dismiss\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"status\" | \"alert\"",
+              "value": [
+                {
+                  "value": "\"status\""
+                },
+                {
+                  "value": "\"alert\""
+                }
+              ]
+            },
+            "description": "`status` for information; `alert` only for an error that needs attention now, as screen\r\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
+            "defaultValue": {
+              "value": "tone === 'error' ? 'alert' : 'status'"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The message: one sentence that says what happened and what is still fine.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/Alert/Alert.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "AlertList": {
+          "name": "AlertList",
+          "path": "./src/components/Alert/Alert.tsx",
+          "description": "A stack of `Alert` rows, divided by lines.",
+          "summary": "Stack of Alert rows, divided by lines.",
+          "import": "import { AlertList } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Stack of Alert rows, divided by lines."
+            ],
+            "useWhen": [
+              "Several alerts show at once: one stack, divided by lines."
+            ],
+            "see": [
+              "docs/components.md#alerts"
+            ],
+            "import": [
+              "import { AlertList } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "AlertList",
+            "exportName": "AlertList",
+            "filePath": "src/components/Alert/Alert.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`Alert` elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AlertListProps",
+                  "fileName": "src/components/Alert/Alert.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "AlertListProps",
+                    "fileName": "src/components/Alert/Alert.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "`Alert` elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\r\n`×`) and the default key word.",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"ok\" | \"warn\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "ok",
+              "warn",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"ok\" | \"warn\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\r\ndefault. Give your own in the product's language.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\r\n\"Retry\", \"Dismiss\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "`status` for information; `alert` only for an error that needs attention now, as screen\r\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
+          "type": {
+            "required": false,
+            "raw": "\"status\" | \"alert\"",
+            "name": "enum",
+            "value": [
+              "status",
+              "alert"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"status\" | \"alert\""
+            },
+            "defaultValue": {
+              "summary": "tone === 'error' ? 'alert' : 'status'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The message: one sentence that says what happened and what is still fine.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

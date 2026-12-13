@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-radio": {
+      "id": "components-radio",
+      "path": "./src/components/Radio/Radio.stories.tsx",
+      "name": "Radio",
+      "description": "One choice of a group: a diamond drawn in CSS (no glyph) over a real, invisible\n`<input type=\"radio\">`, with its label. Radios with the same `name` form a group: the arrow\nkeys move the choice inside it. Use `checked` + `onChange` (controlled) or `defaultChecked`\n(uncontrolled), as on any radio.",
+      "summary": "Native radio with a CSS-drawn diamond and its label; group them in a Fieldset with one name.",
+      "jsDocTags": {
+        "summary": [
+          "Native radio with a CSS-drawn diamond and its label; group them in a Fieldset with one name."
+        ],
+        "useWhen": [
+          "A person picks exactly one of a few choices that should all stay visible."
+        ],
+        "alternative": [
+          "Select: a longer list, or a choice that does not need to stay visible.",
+          "Checkbox: choices that can be combined.",
+          "Swatches: one of the palette colours."
+        ],
+        "must": [
+          "Group radios in a Fieldset with a legend, and give the radios of a group the same `name`."
+        ],
+        "see": [
+          "docs/components.md#radio"
+        ],
+        "import": [
+          "import { Radio } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Radio",
+        "exportName": "Radio",
+        "filePath": "src/components/Radio/Radio.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label, after the diamond. Clicking it chooses the radio.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the `<label class=\"mg-radio\">` that wraps the diamond and its text. Every other\nprop, and `ref`, go to the native `<input type=\"radio\">`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of the label, like `className`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/Radio/Radio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The label, after the diamond. Clicking it chooses the radio.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the `<label class=\"mg-radio\">` that wraps the diamond and its text. Every other\nprop, and `ref`, go to the native `<input type=\"radio\">`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline style of the label, like `className`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

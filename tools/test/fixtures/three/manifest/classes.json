@@ -1,0 +1,5633 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "magik-design-system",
+    "version": "0.4.0"
+  },
+  "$description": "Every mg-* class in css/*.css: its BEM block, the React component that owns the block (null when none does yet), the components that render it and the demo blocks that show it. stateClasses are is-* classes: demo-only unless listed as an exception or set by js/magik.js. Generated; do not edit.",
+  "classes": [
+    {
+      "name": "mg",
+      "kind": "root",
+      "block": "mg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "base.css"
+      ]
+    },
+    {
+      "name": "mg-alert",
+      "kind": "block",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert__actions",
+      "kind": "element",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert__body",
+      "kind": "element",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert__glyph",
+      "kind": "element",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert__key",
+      "kind": "element",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert--error",
+      "kind": "modifier",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert--info",
+      "kind": "modifier",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert--ok",
+      "kind": "modifier",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alert--warn",
+      "kind": "modifier",
+      "block": "mg-alert",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-alerts",
+      "kind": "block",
+      "block": "mg-alerts",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "alerts"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii",
+      "kind": "block",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "blockchart",
+        "field"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__accent",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__art",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "blockchart",
+        "ramp",
+        "trace",
+        "empty"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__axis",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "blockchart"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__cap",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "blockchart"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__far",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "ramp",
+        "trace"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__ink",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__layers",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "ascii-own"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__mid",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "ramp",
+        "trace"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii__near",
+      "kind": "element",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ramp"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii--field",
+      "kind": "modifier",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "field"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii--md",
+      "kind": "modifier",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii--plate",
+      "kind": "modifier",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "dialog",
+        "ascii-own",
+        "blockchart"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-ascii--sm",
+      "kind": "modifier",
+      "block": "mg-ascii",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-avatar",
+      "kind": "block",
+      "block": "mg-avatar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar",
+      "kind": "block",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend",
+        "table",
+        "log"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__empty",
+      "kind": "element",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend",
+        "table",
+        "log"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill",
+      "kind": "element",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend",
+        "table",
+        "log"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--blue",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--cyan",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--green",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--ink",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--mute",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--orange",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--red",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--violet",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars",
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__fill--yellow",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar__plan",
+      "kind": "element",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar--danger",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar--warn",
+      "kind": "modifier",
+      "block": "mg-bar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-bar-row",
+      "kind": "block",
+      "block": "mg-bar-row",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "bars"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn",
+      "kind": "block",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "dialog",
+        "drawer",
+        "tooltip",
+        "composer",
+        "window",
+        "pager",
+        "msg",
+        "alerts",
+        "nav",
+        "code",
+        "accent-danger",
+        "print",
+        "empty",
+        "chip",
+        "toast",
+        "card",
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn__glyph",
+      "kind": "element",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "dialog",
+        "drawer",
+        "tooltip",
+        "composer",
+        "window",
+        "pager",
+        "msg",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--danger",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "dialog",
+        "window",
+        "msg",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--ghost",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "dialog",
+        "drawer",
+        "tooltip",
+        "composer",
+        "msg",
+        "alerts",
+        "nav",
+        "code",
+        "chip",
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--icon",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "drawer",
+        "tooltip",
+        "pager"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--primary",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "dialog",
+        "composer",
+        "window",
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--secondary",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "dialog",
+        "drawer",
+        "tooltip",
+        "window",
+        "pager",
+        "alerts",
+        "accent-danger",
+        "print",
+        "empty",
+        "toast",
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--sm",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "menu",
+        "drawer",
+        "tooltip",
+        "composer",
+        "window",
+        "pager",
+        "alerts",
+        "nav",
+        "code",
+        "print",
+        "empty",
+        "toast",
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-btn--xs",
+      "kind": "modifier",
+      "block": "mg-btn",
+      "owner": "Button",
+      "usedBy": [
+        "Button"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "composer",
+        "msg",
+        "code",
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-callout",
+      "kind": "block",
+      "block": "mg-callout",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "callout"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-callout__label",
+      "kind": "element",
+      "block": "mg-callout",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "callout"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-callout--quiet",
+      "kind": "modifier",
+      "block": "mg-callout",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "callout"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card",
+      "kind": "block",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__actions",
+      "kind": "element",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__body",
+      "kind": "element",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__head",
+      "kind": "element",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__meta",
+      "kind": "element",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__meta--mono",
+      "kind": "modifier",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card__title",
+      "kind": "element",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-card--raised",
+      "kind": "modifier",
+      "block": "mg-card",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-caret",
+      "kind": "block",
+      "block": "mg-caret",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "caret",
+        "nav",
+        "palette",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-caret--mute",
+      "kind": "modifier",
+      "block": "mg-caret",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "caret"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-check",
+      "kind": "block",
+      "block": "mg-check",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "check",
+        "dialog",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-check__box",
+      "kind": "element",
+      "block": "mg-check",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "check",
+        "dialog",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chevron",
+      "kind": "block",
+      "block": "mg-chevron",
+      "owner": null,
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu",
+        "buttons",
+        "sidebar",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chevron--right",
+      "kind": "modifier",
+      "block": "mg-chevron",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip",
+      "kind": "block",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "stepper",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip__label",
+      "kind": "element",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "stepper",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip__meta",
+      "kind": "element",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip__remove",
+      "kind": "element",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip__tag",
+      "kind": "element",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "stepper",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--blue",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--cyan",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--green",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "stepper"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--orange",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--red",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--sm",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--violet",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "stepper",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-chip--yellow",
+      "kind": "modifier",
+      "block": "mg-chip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-code",
+      "kind": "block",
+      "block": "mg-code",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-code__caption",
+      "kind": "element",
+      "block": "mg-code",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-code__line",
+      "kind": "element",
+      "block": "mg-code",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-code__pre",
+      "kind": "element",
+      "block": "mg-code",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-code--compact",
+      "kind": "modifier",
+      "block": "mg-code",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-composer",
+      "kind": "block",
+      "block": "mg-composer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-composer__bar",
+      "kind": "element",
+      "block": "mg-composer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-composer__input",
+      "kind": "element",
+      "block": "mg-composer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-composer__options",
+      "kind": "element",
+      "block": "mg-composer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-composer__send",
+      "kind": "element",
+      "block": "mg-composer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-count",
+      "kind": "block",
+      "block": "mg-count",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "menu",
+        "sidebar",
+        "tabs",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-count--plain",
+      "kind": "modifier",
+      "block": "mg-count",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-crumbs",
+      "kind": "block",
+      "block": "mg-crumbs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "crumbs",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail",
+      "kind": "block",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__actions",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__badges",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__group",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__head",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__id",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__inner",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__note",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__row",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__title",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-detail__tools",
+      "kind": "element",
+      "block": "mg-detail",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog",
+      "kind": "block",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog__body",
+      "kind": "element",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog__figure",
+      "kind": "element",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog__footer",
+      "kind": "element",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog__text",
+      "kind": "element",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog__title",
+      "kind": "element",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog--lg",
+      "kind": "modifier",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog--md",
+      "kind": "modifier",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog--overflow",
+      "kind": "modifier",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog--static",
+      "kind": "modifier",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-dialog--xl",
+      "kind": "modifier",
+      "block": "mg-dialog",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-disclosure",
+      "kind": "block",
+      "block": "mg-disclosure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-disclosure__body",
+      "kind": "element",
+      "block": "mg-disclosure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-disclosure__meta",
+      "kind": "element",
+      "block": "mg-disclosure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-disclosure__summary",
+      "kind": "element",
+      "block": "mg-disclosure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer",
+      "kind": "block",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer__body",
+      "kind": "element",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer__head",
+      "kind": "element",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer__title",
+      "kind": "element",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer--end",
+      "kind": "modifier",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-drawer--static",
+      "kind": "modifier",
+      "block": "mg-drawer",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-empty",
+      "kind": "block",
+      "block": "mg-empty",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "empty"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-empty__art",
+      "kind": "element",
+      "block": "mg-empty",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "empty"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-empty__text",
+      "kind": "element",
+      "block": "mg-empty",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "empty"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-field",
+      "kind": "block",
+      "block": "mg-field",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "select",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-fieldset",
+      "kind": "block",
+      "block": "mg-fieldset",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "radio",
+        "dialog",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-figure",
+      "kind": "block",
+      "block": "mg-figure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame",
+        "dialog"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-figure__cap",
+      "kind": "element",
+      "block": "mg-figure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-figure__num",
+      "kind": "element",
+      "block": "mg-figure",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-fine",
+      "kind": "block",
+      "block": "mg-fine",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "prose"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-frame",
+      "kind": "block",
+      "block": "mg-frame",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame",
+        "reg",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-frame--crop",
+      "kind": "modifier",
+      "block": "mg-frame",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame",
+        "reg"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-frame--link",
+      "kind": "modifier",
+      "block": "mg-frame",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame",
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-frame--mono",
+      "kind": "modifier",
+      "block": "mg-frame",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-frame--sample",
+      "kind": "modifier",
+      "block": "mg-frame",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "frame"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-glyphs",
+      "kind": "block",
+      "block": "mg-glyphs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "glyphs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-glyphs__code",
+      "kind": "element",
+      "block": "mg-glyphs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "glyphs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-glyphs__glyph",
+      "kind": "element",
+      "block": "mg-glyphs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "glyphs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-hint",
+      "kind": "block",
+      "block": "mg-hint",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-hint--error",
+      "kind": "modifier",
+      "block": "mg-hint",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-icode",
+      "kind": "block",
+      "block": "mg-icode",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "kbd",
+        "dialog",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-indicator",
+      "kind": "block",
+      "block": "mg-indicator",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input",
+      "kind": "block",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "select",
+        "chip",
+        "composer",
+        "search",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input--mono",
+      "kind": "modifier",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input--sample",
+      "kind": "modifier",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "select"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input--sm",
+      "kind": "modifier",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "select"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input--textarea",
+      "kind": "modifier",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "select"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-input--xs",
+      "kind": "modifier",
+      "block": "mg-input",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-js",
+      "kind": "block",
+      "block": "mg-js",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-js-only",
+      "kind": "block",
+      "block": "mg-js-only",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-kbd",
+      "kind": "block",
+      "block": "mg-kbd",
+      "owner": null,
+      "usedBy": [
+        "Button",
+        "Menu"
+      ],
+      "demoBlocks": [
+        "buttons",
+        "kbd",
+        "search",
+        "menu",
+        "palette",
+        "tooltip",
+        "composer",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-keys",
+      "kind": "block",
+      "block": "mg-keys",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "kbd",
+        "palette",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-kicker",
+      "kind": "block",
+      "block": "mg-kicker",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "caret"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-kv",
+      "kind": "block",
+      "block": "mg-kv",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "kv",
+        "card",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-kv--wrap",
+      "kind": "modifier",
+      "block": "mg-kv",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "kv"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-label",
+      "kind": "block",
+      "block": "mg-label",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "inputs",
+        "select",
+        "radio",
+        "dialog",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-layer-0",
+      "kind": "block",
+      "block": "mg-layer-0",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "layers",
+        "sidebar"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-layer-1",
+      "kind": "block",
+      "block": "mg-layer-1",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "layers"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-layer-2",
+      "kind": "block",
+      "block": "mg-layer-2",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "layers",
+        "field"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-leader",
+      "kind": "block",
+      "block": "mg-leader",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "leaders"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend",
+      "kind": "block",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__item",
+      "kind": "element",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch",
+      "kind": "element",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--blue",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--cyan",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--green",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--ink",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--mute",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--orange",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--red",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--violet",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__swatch--yellow",
+      "kind": "modifier",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-legend__value",
+      "kind": "element",
+      "block": "mg-legend",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "legend"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-link",
+      "kind": "block",
+      "block": "mg-link",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "links",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-link--quiet",
+      "kind": "modifier",
+      "block": "mg-link",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "links"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log",
+      "kind": "block",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__entry--new",
+      "kind": "modifier",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__error",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__info",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__kind",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__msg",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__ok",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__time",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-log__warn",
+      "kind": "element",
+      "block": "mg-log",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "log",
+        "disclosure"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-mention",
+      "kind": "block",
+      "block": "mg-mention",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu",
+      "kind": "block",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu",
+        "composer",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__hint",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__item",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu",
+        "composer",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__item--danger",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__label",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__list",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu",
+        "composer",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__list--end",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__list--split",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__list--up",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__pane",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__pane--groups",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu__sep",
+      "kind": "element",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu--split",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-menu--static",
+      "kind": "modifier",
+      "block": "mg-menu",
+      "owner": "Menu",
+      "usedBy": [
+        "Menu"
+      ],
+      "demoBlocks": [
+        "menu"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-mono",
+      "kind": "block",
+      "block": "mg-mono",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "plate",
+        "field",
+        "spark",
+        "leaders",
+        "inputs",
+        "range",
+        "kv",
+        "code",
+        "frame",
+        "card",
+        "window",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg",
+      "kind": "block",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__actions",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__actions--reveal",
+      "kind": "modifier",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__body",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__label",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__meta",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__name",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg__speaker",
+      "kind": "element",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg--agent",
+      "kind": "modifier",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg--system",
+      "kind": "modifier",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-msg--user",
+      "kind": "modifier",
+      "block": "mg-msg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav",
+      "kind": "block",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav__end",
+      "kind": "element",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav__langs",
+      "kind": "element",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav__link",
+      "kind": "element",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav__links",
+      "kind": "element",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav__toggle",
+      "kind": "element",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-nav--inline",
+      "kind": "modifier",
+      "block": "mg-nav",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "nav"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-noprint",
+      "kind": "block",
+      "block": "mg-noprint",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "print"
+      ],
+      "files": [
+        "base.css"
+      ]
+    },
+    {
+      "name": "mg-pager",
+      "kind": "block",
+      "block": "mg-pager",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "pager"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-pager__label",
+      "kind": "element",
+      "block": "mg-pager",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "pager"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette",
+      "kind": "block",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__empty",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__foot",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__input",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__keys",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__label",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__list",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__option",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__placeholder",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette__search",
+      "kind": "element",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-palette--static",
+      "kind": "modifier",
+      "block": "mg-palette",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "palette"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-plate",
+      "kind": "block",
+      "block": "mg-plate",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "plate"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-plate__label",
+      "kind": "element",
+      "block": "mg-plate",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "plate"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-plate__meta",
+      "kind": "element",
+      "block": "mg-plate",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "plate",
+        "blockchart"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-print-flow",
+      "kind": "block",
+      "block": "mg-print-flow",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "print"
+      ],
+      "files": [
+        "base.css"
+      ]
+    },
+    {
+      "name": "mg-progress",
+      "kind": "block",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress__fill",
+      "kind": "element",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress__head",
+      "kind": "element",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress__track",
+      "kind": "element",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress__value",
+      "kind": "element",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress--danger",
+      "kind": "modifier",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress--indeterminate",
+      "kind": "modifier",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-progress--warn",
+      "kind": "modifier",
+      "block": "mg-progress",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "progress"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-prose",
+      "kind": "block",
+      "block": "mg-prose",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "prose",
+        "dense",
+        "card",
+        "msg",
+        "callout"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-prose__meta",
+      "kind": "element",
+      "block": "mg-prose",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "prose"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-prose__meta--mono",
+      "kind": "modifier",
+      "block": "mg-prose",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-prose__title",
+      "kind": "element",
+      "block": "mg-prose",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "prose"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-prose--dense",
+      "kind": "modifier",
+      "block": "mg-prose",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "dense",
+        "card",
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-radio",
+      "kind": "block",
+      "block": "mg-radio",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "radio",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-radio__box",
+      "kind": "element",
+      "block": "mg-radio",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "radio",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-range",
+      "kind": "block",
+      "block": "mg-range",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "range"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reading",
+      "kind": "block",
+      "block": "mg-reading",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reading",
+        "callout"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reg",
+      "kind": "block",
+      "block": "mg-reg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reg__mark",
+      "kind": "element",
+      "block": "mg-reg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reg__marks",
+      "kind": "element",
+      "block": "mg-reg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reg--hover",
+      "kind": "modifier",
+      "block": "mg-reg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-reg-scope",
+      "kind": "block",
+      "block": "mg-reg-scope",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-rule",
+      "kind": "block",
+      "block": "mg-rule",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "rule",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-rule__label",
+      "kind": "element",
+      "block": "mg-rule",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "rule"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-rule__line",
+      "kind": "element",
+      "block": "mg-rule",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "rule"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-rule__meta",
+      "kind": "element",
+      "block": "mg-rule",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "rule"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-rule--sub",
+      "kind": "modifier",
+      "block": "mg-rule",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "rule",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-search",
+      "kind": "block",
+      "block": "mg-search",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "search"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-search-trigger",
+      "kind": "block",
+      "block": "mg-search-trigger",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "search"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-search-trigger__text",
+      "kind": "element",
+      "block": "mg-search-trigger",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "search"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-seg",
+      "kind": "block",
+      "block": "mg-seg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "seg",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-seg__item",
+      "kind": "element",
+      "block": "mg-seg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "seg",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-seg__label",
+      "kind": "element",
+      "block": "mg-seg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "seg",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-seg--sm",
+      "kind": "modifier",
+      "block": "mg-seg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "seg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-seg--xs",
+      "kind": "modifier",
+      "block": "mg-seg",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "seg",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-select",
+      "kind": "block",
+      "block": "mg-select",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "select",
+        "chip",
+        "composer",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-select--sm",
+      "kind": "modifier",
+      "block": "mg-select",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "select"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-select--xs",
+      "kind": "modifier",
+      "block": "mg-select",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "chip",
+        "composer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar",
+      "kind": "block",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__link",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__list",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__name",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__nav",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window",
+        "drawer"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__user",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sidebar__workspace",
+      "kind": "element",
+      "block": "mg-sidebar",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "sidebar",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-skip-link",
+      "kind": "block",
+      "block": "mg-skip-link",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-spark",
+      "kind": "block",
+      "block": "mg-spark",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "spark"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-spark--sm",
+      "kind": "modifier",
+      "block": "mg-spark",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "spark"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-spinner",
+      "kind": "block",
+      "block": "mg-spinner",
+      "owner": "Spinner",
+      "usedBy": [
+        "Spinner"
+      ],
+      "demoBlocks": [
+        "bars",
+        "spinner",
+        "status",
+        "table",
+        "log",
+        "card",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-sr",
+      "kind": "block",
+      "block": "mg-sr",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "figure",
+        "blockchart",
+        "swatches",
+        "sidebar",
+        "table",
+        "drawer",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status",
+      "kind": "block",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table",
+        "window",
+        "spinner",
+        "card",
+        "msg",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status__glyph",
+      "kind": "element",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table",
+        "window",
+        "spinner",
+        "card",
+        "msg",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--done",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--error",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table",
+        "window",
+        "msg",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--lg",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--paused",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--plain",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--review",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--run",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status",
+        "table",
+        "window",
+        "spinner",
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--stopped",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--wait",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-status--warn",
+      "kind": "modifier",
+      "block": "mg-status",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "status"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper",
+      "kind": "block",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper",
+        "chip",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper__btn",
+      "kind": "element",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper",
+        "chip",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper__unit",
+      "kind": "element",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper__value",
+      "kind": "element",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper",
+        "chip",
+        "dialog"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper--narrow",
+      "kind": "modifier",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper--sm",
+      "kind": "modifier",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-stepper--xs",
+      "kind": "modifier",
+      "block": "mg-stepper",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "stepper",
+        "chip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch",
+      "kind": "block",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch__box",
+      "kind": "element",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--blue",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--cyan",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--green",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--neutral",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--none",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--orange",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--red",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--violet",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatch--yellow",
+      "kind": "modifier",
+      "block": "mg-swatch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-swatches",
+      "kind": "block",
+      "block": "mg-swatches",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-switch",
+      "kind": "block",
+      "block": "mg-switch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "switch"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-switch__state",
+      "kind": "element",
+      "block": "mg-switch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "switch"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-switch__track",
+      "kind": "element",
+      "block": "mg-switch",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "switch"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table",
+      "kind": "block",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window",
+        "content-table",
+        "contrast"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__cell--end",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__cell--meta",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__cell--title",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__id",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__meta",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__mono",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "content-table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__num",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__rowbtn",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__sub",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "content-table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table__title",
+      "kind": "element",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "content-table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table--cards",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table--fixed",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table--interactive",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table--reading",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "content-table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table--wrap",
+      "kind": "modifier",
+      "block": "mg-table",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "content-table"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table-empty",
+      "kind": "block",
+      "block": "mg-table-empty",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-table-wrap",
+      "kind": "block",
+      "block": "mg-table-wrap",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "contrast",
+        "table",
+        "content-table",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tabpanel",
+      "kind": "block",
+      "block": "mg-tabpanel",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tabs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tabs",
+      "kind": "block",
+      "block": "mg-tabs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tabs",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tabs__tab",
+      "kind": "element",
+      "block": "mg-tabs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tabs",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tabs--rule",
+      "kind": "modifier",
+      "block": "mg-tabs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tabs",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tabs--sm",
+      "kind": "modifier",
+      "block": "mg-tabs",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tabs"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag",
+      "kind": "block",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "msg",
+        "card",
+        "window",
+        "accent-danger",
+        "swatches"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--blue",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--cyan",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "msg",
+        "card",
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--green",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--inline",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "msg",
+        "card"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--orange",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--outline",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--red",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--violet",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags",
+        "msg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tag--yellow",
+      "kind": "modifier",
+      "block": "mg-tag",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-body",
+      "kind": "block",
+      "block": "mg-text-body",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-display",
+      "kind": "block",
+      "block": "mg-text-display",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-heading",
+      "kind": "block",
+      "block": "mg-text-heading",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type",
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-hero",
+      "kind": "block",
+      "block": "mg-text-hero",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-label",
+      "kind": "block",
+      "block": "mg-text-label",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "layers",
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-lead",
+      "kind": "block",
+      "block": "mg-text-lead",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-mono",
+      "kind": "block",
+      "block": "mg-text-mono",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-ornament",
+      "kind": "block",
+      "block": "mg-text-ornament",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "ornament"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-ornament--lg",
+      "kind": "modifier",
+      "block": "mg-text-ornament",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "ornament"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-ornament--sm",
+      "kind": "modifier",
+      "block": "mg-text-ornament",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "ornament"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-quote",
+      "kind": "block",
+      "block": "mg-text-quote",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-small",
+      "kind": "block",
+      "block": "mg-text-small",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "colour",
+        "type",
+        "print",
+        "spark",
+        "swatches",
+        "menu",
+        "disclosure",
+        "drawer",
+        "tooltip",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-subhead",
+      "kind": "block",
+      "block": "mg-text-subhead",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type",
+        "reg"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-title",
+      "kind": "block",
+      "block": "mg-text-title",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-text-ui",
+      "kind": "block",
+      "block": "mg-text-ui",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "layers",
+        "type",
+        "caret",
+        "links",
+        "kbd",
+        "status",
+        "tags"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-timeline",
+      "kind": "block",
+      "block": "mg-timeline",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "timeline"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-timeline__item",
+      "kind": "element",
+      "block": "mg-timeline",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "timeline"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-timeline__text",
+      "kind": "element",
+      "block": "mg-timeline",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "timeline"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-timeline__title",
+      "kind": "element",
+      "block": "mg-timeline",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "timeline"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-timeline__when",
+      "kind": "element",
+      "block": "mg-timeline",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "timeline"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tk-com",
+      "kind": "block",
+      "block": "mg-tk-com",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tk-fn",
+      "kind": "block",
+      "block": "mg-tk-fn",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tk-kw",
+      "kind": "block",
+      "block": "mg-tk-kw",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tk-str",
+      "kind": "block",
+      "block": "mg-tk-str",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tk-var",
+      "kind": "block",
+      "block": "mg-tk-var",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "code"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast",
+      "kind": "block",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "toast"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast__glyph",
+      "kind": "element",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "toast"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast--error",
+      "kind": "modifier",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "toast"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast--info",
+      "kind": "modifier",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast--ok",
+      "kind": "modifier",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "toast"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toast--warn",
+      "kind": "modifier",
+      "block": "mg-toast",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-toasts",
+      "kind": "block",
+      "block": "mg-toasts",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "base.css",
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tooltip",
+      "kind": "block",
+      "block": "mg-tooltip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tooltip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tooltip__bubble",
+      "kind": "element",
+      "block": "mg-tooltip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "tooltip"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-tooltip__bubble--end",
+      "kind": "modifier",
+      "block": "mg-tooltip",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window",
+      "kind": "block",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__bar",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__body",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__foot",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__list",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__main",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-window__top",
+      "kind": "element",
+      "block": "mg-window",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "window"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
+      "name": "mg-wordmark",
+      "kind": "block",
+      "block": "mg-wordmark",
+      "owner": null,
+      "usedBy": [],
+      "demoBlocks": [
+        "caret",
+        "nav",
+        "accent-danger"
+      ],
+      "files": [
+        "components.css"
+      ]
+    }
+  ],
+  "stateClasses": [
+    {
+      "name": "is-active",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-btn--danger.is-active",
+        ".mg-btn--ghost.is-active",
+        ".mg-btn--primary.is-active",
+        ".mg-btn--secondary.is-active",
+        ".mg-btn.is-active",
+        ".mg-menu__item.is-active"
+      ],
+      "exceptions": [
+        {
+          "selector": ".mg-menu__item.is-active",
+          "text": "in a listbox or combobox popup it marks the option the keyboard is on (`aria-activedescendant`), so set it from your code."
+        }
+      ]
+    },
+    {
+      "name": "is-disabled",
+      "demoOnly": true,
+      "selectors": [
+        ".is-disabled",
+        ".mg-btn--danger.is-disabled",
+        ".mg-btn--ghost.is-disabled",
+        ".mg-btn--icon.is-disabled",
+        ".mg-btn.is-disabled",
+        ".mg-chip.is-disabled",
+        ".mg-input.is-disabled"
+      ]
+    },
+    {
+      "name": "is-error",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-input.is-error"
+      ]
+    },
+    {
+      "name": "is-focus",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-btn.is-focus",
+        ".mg-chip.is-focus",
+        ".mg-composer.is-focus",
+        ".mg-disclosure__summary.is-focus",
+        ".mg-input.is-focus"
+      ]
+    },
+    {
+      "name": "is-hover",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-btn--danger.is-hover",
+        ".mg-btn--ghost.is-hover",
+        ".mg-btn--primary.is-hover",
+        ".mg-btn--secondary.is-hover",
+        ".mg-chip.is-hover",
+        ".mg-chip__remove.is-hover",
+        ".mg-disclosure__summary.is-hover",
+        ".mg-input.is-hover",
+        ".mg-link.is-hover",
+        ".mg-menu__item.is-hover",
+        ".mg-stepper__btn.is-hover"
+      ]
+    },
+    {
+      "name": "is-leaving",
+      "demoOnly": false,
+      "setByScript": true,
+      "selectors": [
+        ".mg-toast.is-leaving"
+      ]
+    },
+    {
+      "name": "is-open",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-tooltip__bubble.is-open"
+      ]
+    },
+    {
+      "name": "is-selected",
+      "demoOnly": true,
+      "selectors": [
+        ".mg-chip.is-selected",
+        ".mg-palette__option.is-selected",
+        ".mg-tabs__tab.is-selected"
+      ]
+    }
+  ]
+}

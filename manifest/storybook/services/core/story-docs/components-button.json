@@ -1,0 +1,587 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "import": "import { Button } from 'magik-design-system/react';",
+      "stories": {
+        "components-button--primary": {
+          "id": "components-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\" glyph=\"+\">New task</Button>;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glyph",
+              "text": " glyph=\"+\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "glyph",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "New task"
+            },
+            "</Button>;"
+          ],
+          "description": "The single main action of a view (create, save, run). Inverse ink, never the accent; use it\nonce per view and make every other action secondary or ghost.",
+          "summary": "The one main action of a view; inverse ink, at most one per view."
+        },
+        "components-button--secondary": {
+          "id": "components-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Pause</Button>;",
+          "template": [
+            "const Secondary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Pause"
+            },
+            "</Button>;"
+          ],
+          "description": "The default weight for actions next to the primary one, or for every action of a view that has\nno single main action.",
+          "summary": "Default weight for every action that is not the one primary action."
+        },
+        "components-button--danger": {
+          "id": "components-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"danger\">Abort run</Button>;",
+          "template": [
+            "const Danger = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Abort run"
+            },
+            "</Button>;"
+          ],
+          "description": "An action that destroys or stops something. Outlined in palette red, with `×` added by the\ncomponent and a verb that names what is destroyed.",
+          "summary": "Destructive action (abort, delete): red outline, `×` and a verb."
+        },
+        "components-button--ghost": {
+          "id": "components-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Cancel</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Cancel"
+            },
+            "</Button>;"
+          ],
+          "description": "A quiet action that should not compete with the content: Cancel in a footer, actions in a dense\nrow or toolbar.",
+          "summary": "Quiet action (Cancel, toolbar actions) that should not compete with content."
+        },
+        "components-button--icon-only": {
+          "id": "components-button--icon-only",
+          "name": "Icon Only",
+          "snippet": "const IconOnly = () => (\n  <Button variant=\"ghost\" iconOnly glyph=\"#\" aria-label=\"Copy link\" />\n);",
+          "template": [
+            "const IconOnly = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconOnly",
+              "text": " iconOnly",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glyph",
+              "text": " glyph=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Copy link\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "iconOnly",
+                "glyph",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A square button with only a glyph, for toolbars and rows where a word does not fit. The\n`aria-label` is its name for screen readers.",
+          "summary": "Glyph-only square button for toolbars; needs `aria-label`."
+        },
+        "components-button--confirm-once": {
+          "id": "components-button--confirm-once",
+          "name": "Confirm Once",
+          "snippet": "const ConfirmOnce = () => (\n  <Button\n    variant=\"danger\"\n    size=\"xs\"\n    confirm=\"Click again to delete the message\"\n  >\n    Delete\n  </Button>\n);",
+          "template": [
+            "const ConfirmOnce = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"danger\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"xs\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirm",
+              "text": "\n    confirm=\"Click again to delete the message\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "confirm",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Delete",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ],
+          "description": "A Delete revealed where the pointer rests (row or message actions): the first click arms it and\nannounces the `confirm` text, the second click acts. Keep no armed state of your own.",
+          "summary": "Delete that sits under a resting pointer: acts on the second click."
+        },
+        "components-button--as-link": {
+          "id": "components-button--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <Button href=\"#buttons\" size=\"sm\">\n    Link as button →\n  </Button>\n);",
+          "template": [
+            "const AsLink = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#buttons\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Link as button →",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ],
+          "description": "Navigation that should look like an action, such as \"Open the report\" in a card. It renders an\n`<a>`, so it keeps link behaviour (open in a new tab, copy the address).",
+          "summary": "Link that looks like a button, for navigation styled as an action."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-button": {
+      "components-button--with-shortcut": {
+        "id": "components-button--with-shortcut",
+        "name": "With Shortcut",
+        "snippet": "const WithShortcut = () => (\n  <Button variant=\"primary\" size=\"sm\" shortcut={['Ctrl', 'S']}>\n    Save\n  </Button>\n);",
+        "template": [
+          "const WithShortcut = () => (\n  <Button",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"primary\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"sm\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "shortcut",
+            "text": " shortcut={['Ctrl', 'S']}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "size",
+              "shortcut",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Save",
+            "space": "\n    "
+          },
+          "\n  </Button>\n);"
+        ],
+        "description": "Shows the keyboard shortcut of a frequent action inside the button.",
+        "summary": "Button that shows its keyboard shortcut as key caps."
+      },
+      "components-button--disabled": {
+        "id": "components-button--disabled",
+        "name": "Disabled",
+        "snippet": "const Disabled = () => (\n  <Button variant=\"primary\" size=\"sm\" shortcut={['Ctrl', 'S']} disabled>\n    Save\n  </Button>\n);",
+        "template": [
+          "const Disabled = () => (\n  <Button",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"primary\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"sm\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "shortcut",
+            "text": " shortcut={['Ctrl', 'S']}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "disabled",
+            "text": " disabled",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "size",
+              "shortcut",
+              "disabled",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Save",
+            "space": "\n    "
+          },
+          "\n  </Button>\n);"
+        ],
+        "description": "An action that cannot run yet. Framed buttons turn dashed; a shortcut greys out with them.",
+        "summary": "Unavailable action: dashed frame, muted label."
+      },
+      "components-button--pressed": {
+        "id": "components-button--pressed",
+        "name": "Pressed",
+        "snippet": "const Pressed = () => <Button size=\"sm\" pressed>Pressed</Button>;",
+        "template": [
+          "const Pressed = () => <Button",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"sm\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "pressed",
+            "text": " pressed",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "pressed",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Pressed"
+          },
+          "</Button>;"
+        ],
+        "description": "A toggle that stays pressed while its mode is on.",
+        "summary": "Toggle button held down while its mode is on (`aria-pressed`)."
+      },
+      "components-button--pressed-ignored-on-link": {
+        "id": "components-button--pressed-ignored-on-link",
+        "name": "Pressed Ignored On Link",
+        "snippet": "const PressedIgnoredOnLink = () => <Button href=\"#button\" pressed>Docs</Button>;",
+        "template": [
+          "const PressedIgnoredOnLink = () => <Button",
+          {
+            "kind": "attr",
+            "arg": "href",
+            "text": " href=\"#button\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "pressed",
+            "text": " pressed",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "href",
+              "pressed",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Docs"
+          },
+          "</Button>;"
+        ],
+        "description": "`pressed` with `href`: a link cannot be pressed, so the link form leaves `aria-pressed` out\n(a toggle is always a `<button>`).",
+        "summary": "Contract test: `pressed` is ignored on the link form, which gets no `aria-pressed`."
+      },
+      "components-button--with-chevron": {
+        "id": "components-button--with-chevron",
+        "name": "With Chevron",
+        "snippet": "const WithChevron = () => <Button chevron>Actions</Button>;",
+        "template": [
+          "const WithChevron = () => <Button",
+          {
+            "kind": "attr",
+            "arg": "chevron",
+            "text": " chevron",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "chevron",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Actions"
+          },
+          "</Button>;"
+        ],
+        "description": "The trigger of a menu or a list. Prefer the `Menu` component, which renders this trigger for you.",
+        "summary": "Trigger with a chevron, for a menu or list (Menu renders it for you)."
+      },
+      "components-button--small": {
+        "id": "components-button--small",
+        "name": "Small",
+        "snippet": "const Small = () => <Button size=\"sm\">Retry</Button>;",
+        "template": [
+          "const Small = () => <Button",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"sm\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Retry"
+          },
+          "</Button>;"
+        ],
+        "description": "28px, for toolbars, table rows and secondary panels.",
+        "summary": "28px button for toolbars, table rows and panels."
+      },
+      "components-button--extra-small": {
+        "id": "components-button--extra-small",
+        "name": "Extra Small",
+        "snippet": "const ExtraSmall = () => <Button size=\"xs\">Retry</Button>;",
+        "template": [
+          "const ExtraSmall = () => <Button",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"xs\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Retry"
+          },
+          "</Button>;"
+        ],
+        "description": "24px, only inside chips, tight toolbars and dense rows.",
+        "summary": "24px button, only inside chips, tight toolbars and dense rows."
+      }
+    }
+  }
+}

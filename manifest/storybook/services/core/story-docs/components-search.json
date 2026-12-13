@@ -1,0 +1,87 @@
+{
+  "components": {
+    "components-search": {
+      "id": "components-search",
+      "name": "Search",
+      "path": "./src/components/Search/Search.stories.tsx",
+      "import": "import { Dialog, Search, SearchTrigger } from 'magik-design-system/react';",
+      "stories": {
+        "components-search--default": {
+          "id": "components-search--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Search label=\"Search runs\" shortcut=\"/\" style={{ width: 280 }} />\n);",
+          "template": [
+            "const Default = () => (\n  <Search",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search runs\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shortcut",
+              "text": " shortcut=\"/\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: 280 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "shortcut",
+                "style"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Filtering a list, a table or a log in place. The label is the field's name for screen readers\nand its placeholder; the `/` is only a hint of the key that focuses it.",
+          "summary": "Search field with a key hint, named by its label."
+        },
+        "components-search--trigger": {
+          "id": "components-search--trigger",
+          "name": "Trigger",
+          "snippet": "const Trigger = () => <SearchTrigger opens=\"palette\" shortcut={['Ctrl', 'K']} />;",
+          "template": [
+            "const Trigger = () => <SearchTrigger opens=\"palette\" shortcut={['Ctrl', 'K']} />;"
+          ],
+          "description": "The entry to the command palette in an app header or sidebar: a button that looks like a search\nfield, with the palette's shortcut. The script opens the palette named in `opens` (a bare id).",
+          "summary": "Button styled as a search field that opens the command palette."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-search": {
+      "components-search--filtering": {
+        "id": "components-search--filtering",
+        "name": "Filtering",
+        "snippet": "const Filtering = () => <FilterHarness />;",
+        "template": [
+          "const Filtering = () => <FilterHarness />;"
+        ],
+        "description": "A controlled search that filters a list as you type.",
+        "summary": "Controlled search (`value` + `onChange`) filtering a list in place."
+      },
+      "components-search--opens-palette": {
+        "id": "components-search--opens-palette",
+        "name": "Opens Palette",
+        "snippet": "const OpensPalette = () => (\n  <>\n    <SearchTrigger opens=\"search-story-palette\" shortcut={['Ctrl', 'K']} />\n    <Dialog\n      id=\"search-story-palette\"\n      title=\"Command palette\"\n      footer={\n        <button type=\"button\" className=\"mg-btn mg-btn--secondary mg-btn--sm\" data-mg-close=\"\">\n          Close\n        </button>\n      }\n    />\n  </>\n);",
+        "template": [
+          "const OpensPalette = () => (\n  <>\n    <SearchTrigger opens=\"search-story-palette\" shortcut={['Ctrl', 'K']} />\n    <Dialog\n      id=\"search-story-palette\"\n      title=\"Command palette\"\n      footer={\n        <button type=\"button\" className=\"mg-btn mg-btn--secondary mg-btn--sm\" data-mg-close=\"\">\n          Close\n        </button>\n      }\n    />\n  </>\n);"
+        ],
+        "description": "Proves the delegated opener: js/magik.js opens the dialog named in `opens` on a click or on\nEnter, and returns focus to the trigger when it closes. A `Dialog` stands in for the command\npalette here, as it has a Close button a test can click (the palette closes on Escape, which\na test's untrusted events cannot fire).",
+        "summary": "Contract test: the trigger opens its dialog through the script; focus returns on close."
+      }
+    }
+  }
+}

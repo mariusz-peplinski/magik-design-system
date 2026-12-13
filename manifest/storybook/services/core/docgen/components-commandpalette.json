@@ -1,0 +1,599 @@
+{
+  "components": {
+    "components-commandpalette": {
+      "id": "components-commandpalette",
+      "path": "./src/components/CommandPalette/CommandPalette.stories.tsx",
+      "name": "CommandPalette",
+      "description": "A command palette: a modal dialog with a search field and a listbox of commands\n(`<dialog class=\"mg-palette\">`). js/magik.js filters the options as you type, ignoring case and\ndiacritics (\"laka\" finds \"Łąka\"); ArrowUp and ArrowDown move, Enter runs the option, Escape\ncloses it. Running an option closes the palette and fires `onCommand`.\n\nThe filtering state belongs to the script: the field is uncontrolled and emptied on every open,\noptions get `hidden` and `aria-selected` from the script, and React never writes them. Options\nadded or removed while it is open are filtered again.",
+      "summary": "Searchable list of commands in a modal (Ctrl K); the script filters ignoring diacritics, arrows move, Enter runs.",
+      "jsDocTags": {
+        "summary": [
+          "Searchable list of commands in a modal (Ctrl K); the script filters ignoring diacritics, arrows move, Enter runs."
+        ],
+        "useWhen": [
+          "An app has many commands or places to go, and people who know them want to reach them from the keyboard."
+        ],
+        "alternative": [
+          "Menu: a few actions on one object, behind a button.",
+          "Search: searching content, not running commands."
+        ],
+        "must": [
+          "Load js/magik.js once in the app (`import 'magik-design-system'`): it filters, moves, runs and supplies the hotkey; without it the palette cannot even open."
+        ],
+        "mustNot": [
+          "Control the search text or the selected option from React: the script owns them."
+        ],
+        "see": [
+          "docs/components.md#command-palette"
+        ],
+        "import": [
+          "import { CommandPalette } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "CommandPalette",
+        "exportName": "CommandPalette",
+        "filePath": "src/components/CommandPalette/CommandPalette.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The palette's accessible name (`aria-label` on the dialog): \"Command palette\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\r\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\r\nopened only by its `hotkey` or by `data-mg-open` openers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "OpenChangeHandler"
+            },
+            "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\r\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\r\n`open` state here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "onCommand": {
+            "name": "onCommand",
+            "required": false,
+            "type": {
+              "name": "(command: string, option: HTMLElement) => void"
+            },
+            "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\r\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\r\ntheme switch, `data-mg-open`) run it as well.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "hotkey": {
+            "name": "hotkey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\r\nIt works anywhere on the page while no other modal is open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The search field's placeholder.",
+            "defaultValue": {
+              "value": "'Type a command or search…'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "inputLabel": {
+            "name": "inputLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The search field's accessible name.",
+            "defaultValue": {
+              "value": "'Command'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "listLabel": {
+            "name": "listLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The list's accessible name.",
+            "defaultValue": {
+              "value": "'Commands'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the palette says when no option matches (`mg-palette__empty`).",
+            "defaultValue": {
+              "value": "'No commands match.'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\r\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
+            "defaultValue": {
+              "value": "(\r\n  <>\r\n    <span>\r\n      <Kbd>↑</Kbd>\r\n      <Kbd>↓</Kbd> select\r\n    </span>\r\n    <span>\r\n      <Kbd>Enter</Kbd> run\r\n    </span>\r\n  </>\r\n)"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "static": {
+            "name": "static",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\r\ninstead of a field, for documentation. No filtering, no keys.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`CommandPaletteOption` elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CommandPaletteOption": {
+          "name": "CommandPaletteOption",
+          "path": "./src/components/CommandPalette/CommandPalette.tsx",
+          "description": "One command in a `CommandPalette` (`role=\"option\"`). The search matches its label; Enter or a\nclick runs it. A `data-mg-*` action on it (`data-mg-toast`, `data-mg-set-theme`, `data-mg-open`)\nruns too.",
+          "summary": "One command row of a CommandPalette: a label, an optional shortcut, a `command` name.",
+          "import": "import { CommandPaletteOption } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One command row of a CommandPalette: a label, an optional shortcut, a `command` name."
+            ],
+            "useWhen": [
+              "Each command a CommandPalette offers: a label, an optional shortcut, a command name."
+            ],
+            "see": [
+              "docs/components.md#command-palette"
+            ],
+            "import": [
+              "import { CommandPaletteOption } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "CommandPaletteOption",
+            "exportName": "CommandPaletteOption",
+            "filePath": "src/components/CommandPalette/CommandPalette.tsx",
+            "props": {
+              "command": {
+                "name": "command",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\r\nand the palette's `returnValue`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CommandPaletteOptionProps",
+                  "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CommandPaletteOptionProps",
+                    "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                  }
+                ]
+              },
+              "shortcut": {
+                "name": "shortcut",
+                "required": false,
+                "type": {
+                  "name": "readonly string[]",
+                  "element": {
+                    "name": "string"
+                  }
+                },
+                "description": "Its keyboard shortcut, shown as key caps at the end of the row, one entry per key: `['G', 'P']`. It does not bind the keys.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CommandPaletteOptionProps",
+                  "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CommandPaletteOptionProps",
+                    "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The label the search matches, a verb or a place: \"New task\", \"Go to runs\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CommandPaletteOptionProps",
+                  "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CommandPaletteOptionProps",
+                    "fileName": "src/components/CommandPalette/CommandPalette.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "command": {
+              "name": "command",
+              "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\r\nand the palette's `returnValue`.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "shortcut": {
+              "name": "shortcut",
+              "description": "Its keyboard shortcut, shown as key caps at the end of the row, one entry per key: `['G', 'P']`. It does not bind the keys.",
+              "type": {
+                "required": false,
+                "raw": "readonly string[]",
+                "name": "array",
+                "value": {
+                  "name": "string"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly string[]"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The label the search matches, a verb or a place: \"New task\", \"Go to runs\".",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The palette's accessible name (`aria-label` on the dialog): \"Command palette\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\r\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\r\nopened only by its `hotkey` or by `data-mg-open` openers.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\r\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\r\n`open` state here.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OpenChangeHandler"
+          },
+          "table": {
+            "type": {
+              "summary": "OpenChangeHandler"
+            }
+          }
+        },
+        "onCommand": {
+          "name": "onCommand",
+          "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\r\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\r\ntheme switch, `data-mg-open`) run it as well.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(command: string, option: HTMLElement) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(command: string, option: HTMLElement) => void"
+            }
+          }
+        },
+        "hotkey": {
+          "name": "hotkey",
+          "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\r\nIt works anywhere on the page while no other modal is open.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "The search field's placeholder.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Type a command or search…'"
+            }
+          }
+        },
+        "inputLabel": {
+          "name": "inputLabel",
+          "description": "The search field's accessible name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Command'"
+            }
+          }
+        },
+        "listLabel": {
+          "name": "listLabel",
+          "description": "The list's accessible name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Commands'"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "What the palette says when no option matches (`mg-palette__empty`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'No commands match.'"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\r\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "(\r\n  <>\r\n    <span>\r\n      <Kbd>↑</Kbd>\r\n      <Kbd>↓</Kbd> select\r\n    </span>\r\n    <span>\r\n      <Kbd>Enter</Kbd> run\r\n    </span>\r\n  </>\r\n)"
+            }
+          }
+        },
+        "static": {
+          "name": "static",
+          "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\r\ninstead of a field, for documentation. No filtering, no keys.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`CommandPaletteOption` elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "components": {
+    "components-emptystate": {
+      "id": "components-emptystate",
+      "name": "EmptyState",
+      "path": "./src/components/EmptyState/EmptyState.stories.tsx",
+      "import": "import { Button, EmptyState } from 'magik-design-system/react';",
+      "stories": {
+        "components-emptystate--default": {
+          "id": "components-emptystate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EmptyState\n    action={<Button variant=\"secondary\" size=\"sm\">\n      Show all runs\n    </Button>}\n  >\n    No runs in this view yet.\n  </EmptyState>\n);",
+          "template": [
+            "const Default = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button variant=\"secondary\" size=\"sm\">\n      Show all runs\n    </Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    No runs in this view yet.",
+              "space": "\n    "
+            },
+            "\n  </EmptyState>\n);"
+          ],
+          "description": "A view with nothing in it yet: one sentence that says why, and the one action that changes\nthat (here, widening a filter).",
+          "summary": "Empty view: why it is empty, and the one action that fills it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-emptystate": {
+      "components-emptystate--without-action": {
+        "id": "components-emptystate--without-action",
+        "name": "Without Action",
+        "snippet": "const WithoutAction = () => (\n  <EmptyState>\n    Nothing was logged in this run.\n  </EmptyState>\n);",
+        "template": [
+          "const WithoutAction = () => (\n  <EmptyState",
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Nothing was logged in this run.",
+            "space": "\n    "
+          },
+          "\n  </EmptyState>\n);"
+        ],
+        "description": "An empty view the reader cannot change from here: only the sentence.",
+        "summary": "Empty view without an action."
+      },
+      "components-emptystate--survives-rerender": {
+        "id": "components-emptystate--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: the script draws the figure into the empty\n`pre`, re-renders of the sentence leave the drawing alone, and a narrower box redraws it.",
+        "summary": "Contract test: the drawn figure survives re-renders and is redrawn to a new width."
+      }
+    }
+  }
+}

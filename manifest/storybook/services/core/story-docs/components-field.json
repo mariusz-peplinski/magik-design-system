@@ -1,0 +1,152 @@
+{
+  "components": {
+    "components-field": {
+      "id": "components-field",
+      "name": "Field",
+      "path": "./src/components/Field/Field.stories.tsx",
+      "import": "import { Field, Input } from 'magik-design-system/react';",
+      "stories": {
+        "components-field--with-hint": {
+          "id": "components-field--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => <Field\n  label=\"Task name\"\n  hint=\"Shown in the log and in notifications.\"\n>\n  <Input placeholder=\"Migrate database…\" />\n</Field>;",
+          "template": [
+            "const WithHint = () => <Field",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Task name\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n  hint=\"Shown in the log and in notifications.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "hint",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Input placeholder=\"Migrate database…\" />\n</Field>;"
+          ],
+          "description": "The usual field: a label above the control and a hint below it that says what the value is\nfor. The field wires the label and the hint to the input.",
+          "summary": "Label, input and hint, wired to each other."
+        },
+        "components-field--invalid": {
+          "id": "components-field--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Field\n  label=\"E-mail\"\n  error=\"Error: the address needs a domain, e.g. zdzblo.pl\"\n>\n  <Input type=\"email\" defaultValue=\"zofia@zdzblo\" />\n</Field>;",
+          "template": [
+            "const Invalid = () => <Field",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"E-mail\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"Error: the address needs a domain, e.g. zdzblo.pl\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "error",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Input type=\"email\" defaultValue=\"zofia@zdzblo\" />\n</Field>;"
+          ],
+          "description": "A value that failed validation. The error replaces colour-only signals with a glyph and a\nword, and the input is marked invalid for screen readers.",
+          "summary": "Invalid value: red edge, red hint with × and a word, aria-invalid."
+        },
+        "components-field--disabled": {
+          "id": "components-field--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Field label=\"Disabled\">\n  <Input defaultValue=\"GŻ-412\" disabled />\n</Field>;",
+          "template": [
+            "const Disabled = () => <Field",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disabled\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Input defaultValue=\"GŻ-412\" disabled />\n</Field>;"
+          ],
+          "description": "A field that cannot be changed right now. The input is dashed and greyed; the label stays.",
+          "summary": "Disabled field: dashed input, label kept."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-field": {
+      "components-field--label-only": {
+        "id": "components-field--label-only",
+        "name": "Label Only",
+        "snippet": "const LabelOnly = () => <Field label=\"Hover\">\n  <Input defaultValue=\"Zofia Żak\" />\n</Field>;",
+        "template": [
+          "const LabelOnly = () => <Field",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Hover\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">\n  <Input defaultValue=\"Zofia Żak\" />\n</Field>;"
+        ],
+        "description": "A field with only a label: the common case when the label says it all.",
+        "summary": "Label and input, no hint."
+      },
+      "components-field--wiring": {
+        "id": "components-field--wiring",
+        "name": "Wiring",
+        "snippet": "const Wiring = () => (\n  <>\n    <Field label=\"Task name\" hint=\"Shown in the log.\">\n      <Input />\n    </Field>\n    <Field label=\"E-mail\" hint=\"Work address.\" error=\"Error: the address needs a domain\">\n      <Input type=\"email\" aria-describedby=\"extra\" />\n    </Field>\n    <p id=\"extra\">Extra description.</p>\n    <Field label=\"Own id\" controlId=\"own-id\">\n      <Input />\n    </Field>\n  </>\n);",
+        "template": [
+          "const Wiring = () => (\n  <>\n    <Field label=\"Task name\" hint=\"Shown in the log.\">\n      <Input />\n    </Field>\n    <Field label=\"E-mail\" hint=\"Work address.\" error=\"Error: the address needs a domain\">\n      <Input type=\"email\" aria-describedby=\"extra\" />\n    </Field>\n    <p id=\"extra\">Extra description.</p>\n    <Field label=\"Own id\" controlId=\"own-id\">\n      <Input />\n    </Field>\n  </>\n);"
+        ],
+        "description": "Proves the wiring: the label names the input, the hint and the error describe it, and an\nerror marks it invalid.",
+        "summary": "Contract test: label, hint and error are wired to the control."
+      }
+    }
+  }
+}

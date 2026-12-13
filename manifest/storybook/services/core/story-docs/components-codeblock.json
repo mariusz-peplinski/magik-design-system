@@ -1,0 +1,152 @@
+{
+  "components": {
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "name": "CodeBlock",
+      "path": "./src/components/CodeBlock/CodeBlock.stories.tsx",
+      "import": "import { CodeBlock, CodeLine, CodeToken } from 'magik-design-system/react';",
+      "stories": {
+        "components-codeblock--numbered": {
+          "id": "components-codeblock--numbered",
+          "name": "Numbered",
+          "snippet": "const Numbered = () => <CodeBlock caption=\"JavaScript · query normalisation\">\n  <CodeLine><CodeToken kind=\"comment\">// fold a query before comparing</CodeToken></CodeLine>\n  <CodeLine>\n    <CodeToken kind=\"keyword\">const</CodeToken> <CodeToken kind=\"function\">fold</CodeToken> = (<CodeToken kind=\"variable\">text</CodeToken>){' '}\n    <CodeToken kind=\"keyword\">=&gt;</CodeToken> <CodeToken kind=\"variable\">text</CodeToken>\n  </CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">normalize</CodeToken>(<CodeToken kind=\"string\">\"NFD\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">replace</CodeToken>(<CodeToken kind=\"string\">{'/[\\\\u0300-\\\\u036f]/g'}</CodeToken>, <CodeToken kind=\"string\">\"\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">replace</CodeToken>(<CodeToken kind=\"string\">/ł/g</CodeToken>, <CodeToken kind=\"string\">\"l\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">toLowerCase</CodeToken>();</CodeLine>\n  <CodeLine />\n  <CodeLine>\n    <CodeToken kind=\"function\">fold</CodeToken>(<CodeToken kind=\"string\">\"Zażółć gęślą jaźń\"</CodeToken>);{' '}\n    <CodeToken kind=\"comment\">// → \"zazolc gesla jazn\"</CodeToken>\n  </CodeLine>\n</CodeBlock>;",
+          "template": [
+            "const Numbered = () => <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": " caption=\"JavaScript · query normalisation\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <CodeLine><CodeToken kind=\"comment\">// fold a query before comparing</CodeToken></CodeLine>\n  <CodeLine>\n    <CodeToken kind=\"keyword\">const</CodeToken> <CodeToken kind=\"function\">fold</CodeToken> = (<CodeToken kind=\"variable\">text</CodeToken>){' '}\n    <CodeToken kind=\"keyword\">=&gt;</CodeToken> <CodeToken kind=\"variable\">text</CodeToken>\n  </CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">normalize</CodeToken>(<CodeToken kind=\"string\">\"NFD\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">replace</CodeToken>(<CodeToken kind=\"string\">{'/[\\\\u0300-\\\\u036f]/g'}</CodeToken>, <CodeToken kind=\"string\">\"\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">replace</CodeToken>(<CodeToken kind=\"string\">/ł/g</CodeToken>, <CodeToken kind=\"string\">\"l\"</CodeToken>)</CodeLine>\n  <CodeLine>  .<CodeToken kind=\"function\">toLowerCase</CodeToken>();</CodeLine>\n  <CodeLine />\n  <CodeLine>\n    <CodeToken kind=\"function\">fold</CodeToken>(<CodeToken kind=\"string\">\"Zażółć gęślą jaźń\"</CodeToken>);{' '}\n    <CodeToken kind=\"comment\">// → \"zazolc gesla jazn\"</CodeToken>\n  </CodeLine>\n</CodeBlock>;"
+          ],
+          "description": "Code someone will read and copy, in documentation or a long answer: a caption with the language\nand what the code does, numbered lines, syntax colours and a Copy button.",
+          "summary": "Numbered, coloured code with a caption and a Copy button."
+        },
+        "components-codeblock--compact": {
+          "id": "components-codeblock--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n  <CodeBlock caption=\"shell\" compact>\n    npm run build\n  </CodeBlock>\n);",
+          "template": [
+            "const Compact = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": " caption=\"shell\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "compact",
+              "text": " compact",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "compact",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    npm run build",
+              "space": "\n    "
+            },
+            "\n  </CodeBlock>\n);"
+          ],
+          "description": "A command inside a chat answer, card or dialog: the compact block with a 30px caption, tighter\ntext and an extra-small Copy button.",
+          "summary": "Compact block for a command in a chat answer, card or dialog."
+        },
+        "components-codeblock--output": {
+          "id": "components-codeblock--output",
+          "name": "Output",
+          "snippet": "const Output = () => (\n  <CodeBlock\n    caption=\"stdout · sójka-2\"\n    meta=\"exit 0 · 1.4 s\"\n    copy={false}\n    compact\n  >\n    59 tables copied, 0 skipped\n  </CodeBlock>\n);",
+          "template": [
+            "const Output = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n    caption=\"stdout · sójka-2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta=\"exit 0 · 1.4 s\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "copy",
+              "text": "\n    copy={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "compact",
+              "text": "\n    compact",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "meta",
+                "copy",
+                "compact",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    59 tables copied, 0 skipped",
+              "space": "\n    "
+            },
+            "\n  </CodeBlock>\n);"
+          ],
+          "description": "Output to read, not to copy: the caption holds the source on the left and a measured meta (exit\ncode, duration) on the right, with no button.",
+          "summary": "Command output: source and exit code in the caption, no copy button."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-codeblock": {
+      "components-codeblock--survives-rerender": {
+        "id": "components-codeblock--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <CopyHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <CopyHarness />;"
+        ],
+        "description": "Proves the React/script contract of the copy button: js/magik.js copies the text of the\n`<code>` (lines joined with line breaks) through the generated (or given) id, escaped as a selector, swaps the label for \"Copied\"\nand back, and parent re-renders neither break the swap nor throw.",
+        "summary": "Contract test: Copy copies every line, reads Copied, survives re-renders."
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "components": {
+    "components-text": {
+      "id": "components-text",
+      "name": "Text",
+      "path": "./src/components/Text/Text.stories.tsx",
+      "import": "import { Text } from 'magik-design-system/react';",
+      "stories": {
+        "components-text--title": {
+          "id": "components-text--title",
+          "name": "Title",
+          "snippet": "const Title = () => (\n  <Text variant=\"title\" as=\"h1\">\n    Every run leaves a trace\n  </Text>\n);",
+          "template": [
+            "const Title = () => (\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"title\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Every run leaves a trace",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ],
+          "description": "A page heading in the `title` step, as an `h1`: the variant sets the look, `as` the meaning.",
+          "summary": "A page heading: `variant=\"title\"` rendered as an `h1`."
+        },
+        "components-text--mono": {
+          "id": "components-text--mono",
+          "name": "Mono",
+          "snippet": "const Mono = () => <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59</Text>;",
+          "template": [
+            "const Mono = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mono\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "GŻ-412 · 14:02:11 · 47/59"
+            },
+            "</Text>;"
+          ],
+          "description": "An ID, a time or a count in Source Code Pro. Mono is for what is measured; words stay in Sans.",
+          "summary": "A measured value (ID, time, count) in Mono; never for words."
+        },
+        "components-text--hero": {
+          "id": "components-text--hero",
+          "name": "Hero",
+          "snippet": "const Hero = () => <Text variant=\"hero\" as=\"h1\">Każdy ślad</Text>;",
+          "template": [
+            "const Hero = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"hero\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Każdy ślad"
+            },
+            "</Text>;"
+          ],
+          "description": "One statement on a site's first screen, 1.5× display: a name or a masthead line of a few short\nwords, once per page. On paper it prints at the display size.",
+          "summary": "Site hero: one short statement per page, 1.5× display, as the page's `h1`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-text": {
+      "components-text--scale": {
+        "id": "components-text--scale",
+        "name": "Scale",
+        "snippet": "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n  </div>\n);",
+        "template": [
+          "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n  </div>\n);"
+        ],
+        "description": "Every step of the scale, top to bottom, with the element each one usually takes.",
+        "summary": "The whole type scale, from display to mono."
+      },
+      "components-text--small": {
+        "id": "components-text--small",
+        "name": "Small",
+        "snippet": "const Small = () => (\n  <Text variant=\"small\" as=\"p\">\n    Updated 2 minutes ago by sójka-2.\n  </Text>\n);",
+        "template": [
+          "const Small = () => (\n  <Text",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"small\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "as",
+            "text": " as=\"p\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "as",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Updated 2 minutes ago by sójka-2.",
+            "space": "\n    "
+          },
+          "\n  </Text>\n);"
+        ],
+        "description": "Meta and hints under a control or a row, in the mute tone.",
+        "summary": "Meta and hints (12.5/17, mute)."
+      },
+      "components-text--label": {
+        "id": "components-text--label",
+        "name": "Label",
+        "snippet": "const Label = () => <Text variant=\"label\">Parameters</Text>;",
+        "template": [
+          "const Label = () => <Text",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"label\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Parameters"
+          },
+          "</Text>;"
+        ],
+        "description": "A caps label over a group of values or a column.",
+        "summary": "Caps label over a group or column."
+      }
+    }
+  }
+}

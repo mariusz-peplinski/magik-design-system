@@ -1,0 +1,21 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Spacing"
+  summary="Magik spacing: a 4px base, the scale --mg-space-1 to 9 (4 to 128px), the fine steps (6, 10, 14, 18, 20, 22, 28px), controls 28/34/36px high, table rows 44px, --mg-section 136px (72-160px on a site). Spacing goes through tokens where a step exists."
+/>
+
+# Spacing
+
+A 4px base: the scale `--mg-space-1…9` (4 to 128px), then the fine steps the components use inside controls and rows: `--mg-space-fine-6`, `-10`, `-14`, `-18`, `-20`, `-22`, `-28`. Literal values of each step: **Foundations / Tokens / Spacing**.
+
+## Rules
+
+- **Must** use spacing tokens where a step exists. A value between steps (a 1px nudge, an optical offset) may stay literal.
+- **May (range)**: re-declare density and spacing tokens on your root: rows 36–48px (default 44px), controls 28–36px (default 34px; 28px small; 24px only inside chips and dense rows), `--mg-section` 72–160px (default 136px, sites only), `--mg-rail` 200–280px (default 216px), `--mg-measure` 560–840px.
+- **Must not** re-declare colour tokens.
+- **Must** change density on the tokens, on your root, not sizes on individual components.
+
+## Control and row heights
+
+Controls are 28/34/36px high (small, default, input), table rows 44px; sections are separated by `--mg-section` (136px). Tools go denser, sites go looser. See Tokens / Size.

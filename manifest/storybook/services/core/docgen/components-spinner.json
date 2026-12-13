@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-spinner": {
+      "id": "components-spinner",
+      "path": "./src/components/Spinner/Spinner.stories.tsx",
+      "name": "Spinner",
+      "description": "A one-character ASCII spinner that js/magik.js animates. It is decorative (`aria-hidden`), as\ndecorative ASCII is in the guidelines; the documented examples pair it with a word (\"loading\").\n\nThe first frame is in the markup, so it is still a mark without the script, before hydration\nand under reduced motion. The script edits only its own text node, so React re-renders and\nStrictMode double mounts do not fight it. Changing `preset`, `frames` or `interval` mounts a\nfresh element (a new `key`), because the script reads them once per element.",
+      "summary": "Decorative (aria-hidden) ASCII activity mark: braille sand by default, at most 12 fps.",
+      "jsDocTags": {
+        "summary": [
+          "Decorative (aria-hidden) ASCII activity mark: braille sand by default, at most 12 fps."
+        ],
+        "useWhen": [
+          "Work of unknown length is in progress (loading, running)."
+        ],
+        "avoidWhen": [
+          "Decoration: motion never loops for decoration (only ASCII fields do); a spinner marks work in progress."
+        ],
+        "alternative": [
+          "CharacterBar: when the share done is known, as a line of squares next to its number.",
+          "Progress: when the share done is known, as a progress line with a label and a value.",
+          "Status: the running state of a run or task (`tone=\"run\"`), glyph + word in one outline; it draws this spinner itself."
+        ],
+        "must": [
+          "Use only glyphs Source Code Pro contains, braille or the bar squares `▪▫` in `frames`; no emoji, no shades `░▒▓`."
+        ],
+        "mustNot": [
+          "Run a spinner faster than 12 fps: an `interval` under 84 ms is raised to 84."
+        ],
+        "see": [
+          "docs/components.md#spinner",
+          "docs/ascii.md",
+          "docs/guidelines.md#motion"
+        ],
+        "import": [
+          "import { Spinner } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/components/Spinner/Spinner.tsx",
+        "props": {
+          "preset": {
+            "name": "preset",
+            "required": false,
+            "type": {
+              "name": "(string & {}) | SpinnerPreset | undefined"
+            },
+            "description": "Which animation to play: `'sand'` (the default, a braille sand fill at 12 fps), `'braille'`,\n`'line'`, `'arrows'`, `'letters'`, `'eq'` (three cells) or `'dots'` (three cells). A name\nadded with `Magik.spinner.define(name, { frames, ms })` also works; it starts on the preset's\nfullest frame once the script runs.",
+            "defaultValue": {
+              "value": "'sand'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "frames": {
+            "name": "frames",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Frames of your own, one character per frame (`\"◐◓◑◒\"`), instead of a preset. Each frame must\nbe a glyph the bundled Mono font has.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Milliseconds per frame. Values under 84 are raised to 84, so a spinner never runs faster\nthan 12 fps. Defaults to the preset's own speed (120 ms for your own frames).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hold the spinner on its current frame (`data-mg-paused`). Any ancestor with\n`data-mg-paused` holds it too.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/Spinner/Spinner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "preset": {
+          "name": "preset",
+          "description": "Which animation to play: `'sand'` (the default, a braille sand fill at 12 fps), `'braille'`,\n`'line'`, `'arrows'`, `'letters'`, `'eq'` (three cells) or `'dots'` (three cells). A name\nadded with `Magik.spinner.define(name, { frames, ms })` also works; it starts on the preset's\nfullest frame once the script runs.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "(string & {}) | SpinnerPreset | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(string & {}) | SpinnerPreset | undefined"
+            },
+            "defaultValue": {
+              "summary": "'sand'"
+            }
+          }
+        },
+        "frames": {
+          "name": "frames",
+          "description": "Frames of your own, one character per frame (`\"◐◓◑◒\"`), instead of a preset. Each frame must\nbe a glyph the bundled Mono font has.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "interval": {
+          "name": "interval",
+          "description": "Milliseconds per frame. Values under 84 are raised to 84, so a spinner never runs faster\nthan 12 fps. Defaults to the preset's own speed (120 ms for your own frames).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Hold the spinner on its current frame (`data-mg-paused`). Any ancestor with\n`data-mg-paused` holds it too.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

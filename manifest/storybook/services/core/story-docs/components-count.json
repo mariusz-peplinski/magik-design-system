@@ -1,0 +1,108 @@
+{
+  "components": {
+    "components-count": {
+      "id": "components-count",
+      "name": "Count",
+      "path": "./src/components/Count/Count.stories.tsx",
+      "import": "import { Count } from 'magik-design-system/react';",
+      "stories": {
+        "components-count--default": {
+          "id": "components-count--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Count>6</Count>;",
+          "template": [
+            "const Default = () => <Count",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "6"
+            },
+            "</Count>;"
+          ],
+          "description": "How many items a tab or nav item holds: a framed number in Mono.",
+          "summary": "Framed number next to a tab or nav item."
+        },
+        "components-count--plain": {
+          "id": "components-count--plain",
+          "name": "Plain",
+          "snippet": "const Plain = () => <Count plain>12</Count>;",
+          "template": [
+            "const Plain = () => <Count",
+            {
+              "kind": "attr",
+              "arg": "plain",
+              "text": " plain",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plain",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "12"
+            },
+            "</Count>;"
+          ],
+          "description": "A quiet count without the frame, after a label in a dense list.",
+          "summary": "Bare muted number (`plain`) for a quiet count."
+        },
+        "components-count--with-hidden-label": {
+          "id": "components-count--with-hidden-label",
+          "name": "With Hidden Label",
+          "snippet": "const WithHiddenLabel = () => <Count hiddenLabel=\"new\">3</Count>;",
+          "template": [
+            "const WithHiddenLabel = () => <Count",
+            {
+              "kind": "attr",
+              "arg": "hiddenLabel",
+              "text": " hiddenLabel=\"new\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "hiddenLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "3"
+            },
+            "</Count>;"
+          ],
+          "description": "Unread items: the number shows, and screen readers hear \"3 new\".",
+          "summary": "Count with words for screen readers only (`hiddenLabel`): heard as \"3 new\"."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

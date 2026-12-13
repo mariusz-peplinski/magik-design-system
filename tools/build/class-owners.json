@@ -1,0 +1,14 @@
+{
+  "$description": "Ownership of mg-* BEM blocks that the manifest builder cannot read from a component's root class: classes a component builds from a prop (mg-text-<variant>), classes the script draws (mg-toast), and parts shared inside one family. `owners` applies only to a block no component already owns; a key ending in * is a prefix. `utilities` are classes with no component at all: a product may write them by hand.",
+  "owners": {
+    "mg-toast": "ToastRegion",
+    "mg-text-*": "Text",
+    "mg-layer-*": "Layer",
+    "mg-tk-*": "CodeBlock",
+    "mg-table-wrap": "Table",
+    "mg-label": "Field",
+    "mg-hint": "Field",
+    "mg-input": "Input"
+  },
+  "utilities": ["mg", "mg-js", "mg-mono", "mg-sr", "mg-noprint", "mg-print-flow", "mg-skip-link"]
+}

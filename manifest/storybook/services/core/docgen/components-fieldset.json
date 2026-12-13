@@ -1,0 +1,106 @@
+{
+  "components": {
+    "components-fieldset": {
+      "id": "components-fieldset",
+      "path": "./src/components/Fieldset/Fieldset.stories.tsx",
+      "name": "Fieldset",
+      "description": "A native `<fieldset>` with a legend in the label style: groups radios (or checkboxes) under\none question, and screen readers announce the legend with each choice. `disabled` on it\ndisables every control inside.",
+      "summary": "Groups Radio (or Checkbox) controls under a legend that names the question.",
+      "jsDocTags": {
+        "summary": [
+          "Groups Radio (or Checkbox) controls under a legend that names the question."
+        ],
+        "useWhen": [
+          "Radios that answer one question, or checkboxes that belong together."
+        ],
+        "alternative": [
+          "Field: one control with its label, hint and error."
+        ],
+        "must": [
+          "Group radios in a Fieldset with a legend."
+        ],
+        "see": [
+          "docs/components.md#radio"
+        ],
+        "import": [
+          "import { Fieldset } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Fieldset",
+        "exportName": "Fieldset",
+        "filePath": "src/components/Fieldset/Fieldset.tsx",
+        "props": {
+          "legend": {
+            "name": "legend",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The question the group answers, as its legend (\"When the run fails\"). It names the group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldsetProps",
+              "fileName": "src/components/Fieldset/Fieldset.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldsetProps",
+                "fileName": "src/components/Fieldset/Fieldset.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The `Radio` or `Checkbox` elements of the group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldsetProps",
+              "fileName": "src/components/Fieldset/Fieldset.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldsetProps",
+                "fileName": "src/components/Fieldset/Fieldset.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "legend": {
+          "name": "legend",
+          "description": "The question the group answers, as its legend (\"When the run fails\"). It names the group.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The `Radio` or `Checkbox` elements of the group.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

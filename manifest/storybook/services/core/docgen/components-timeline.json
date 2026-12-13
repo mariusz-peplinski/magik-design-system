@@ -1,0 +1,230 @@
+{
+  "components": {
+    "components-timeline": {
+      "id": "components-timeline",
+      "path": "./src/components/Timeline/Timeline.stories.tsx",
+      "name": "Timeline",
+      "description": "Steps on one rule, each marked with a registration `+` (`ol.mg-timeline`); it runs across and\nstacks vertically below 860px. Its items are `TimelineItem`s, in order.",
+      "summary": "Ordered steps on one rule, each marked with a registration +; stacks below 860px.",
+      "jsDocTags": {
+        "summary": [
+          "Ordered steps on one rule, each marked with a registration +; stacks below 860px."
+        ],
+        "useWhen": [
+          "A few steps or dated moments are told in order: how a process works, what happened when."
+        ],
+        "alternative": [
+          "RunLog: many timestamped entries of one run.",
+          "Table: many dated rows to scan, sort or compare."
+        ],
+        "see": [
+          "docs/components.md#timeline"
+        ],
+        "import": [
+          "import { Timeline } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Timeline",
+        "exportName": "Timeline",
+        "filePath": "src/components/Timeline/Timeline.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "TimelineItem": {
+          "name": "TimelineItem",
+          "path": "./src/components/Timeline/Timeline.tsx",
+          "description": "One step of a `Timeline`: when, a short title, a sentence or two.",
+          "summary": "One step of a Timeline: when, title, text.",
+          "import": "import { TimelineItem } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One step of a Timeline: when, title, text."
+            ],
+            "useWhen": [
+              "Each step of a Timeline."
+            ],
+            "see": [
+              "docs/components.md#timeline"
+            ],
+            "import": [
+              "import { TimelineItem } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TimelineItem",
+            "exportName": "TimelineItem",
+            "filePath": "src/components/Timeline/Timeline.tsx",
+            "props": {
+              "when": {
+                "name": "when",
+                "required": true,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "When it happens, in Mono above the title (`mg-timeline__when`): a date, a time, a range.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TimelineItemProps",
+                  "fileName": "src/components/Timeline/Timeline.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TimelineItemProps",
+                    "fileName": "src/components/Timeline/Timeline.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": true,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The step's name (`mg-timeline__title`), short: \"Assign.\", \"Follow.\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TimelineItemProps",
+                  "fileName": "src/components/Timeline/Timeline.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TimelineItemProps",
+                    "fileName": "src/components/Timeline/Timeline.tsx"
+                  }
+                ]
+              },
+              "titleAs": {
+                "name": "titleAs",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"p\"",
+                  "value": [
+                    {
+                      "value": "\"h2\""
+                    },
+                    {
+                      "value": "\"h3\""
+                    },
+                    {
+                      "value": "\"h4\""
+                    },
+                    {
+                      "value": "\"h5\""
+                    },
+                    {
+                      "value": "\"p\""
+                    }
+                  ]
+                },
+                "description": "The heading level of the title, from the page's outline.",
+                "defaultValue": {
+                  "value": "'h3'"
+                },
+                "parent": {
+                  "name": "TimelineItemProps",
+                  "fileName": "src/components/Timeline/Timeline.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TimelineItemProps",
+                    "fileName": "src/components/Timeline/Timeline.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "One or two sentences about the step (`mg-timeline__text`).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TimelineItemProps",
+                  "fileName": "src/components/Timeline/Timeline.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TimelineItemProps",
+                    "fileName": "src/components/Timeline/Timeline.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "when": {
+              "name": "when",
+              "description": "When it happens, in Mono above the title (`mg-timeline__when`): a date, a time, a range.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "The step's name (`mg-timeline__title`), short: \"Assign.\", \"Follow.\".",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "titleAs": {
+              "name": "titleAs",
+              "description": "The heading level of the title, from the page's outline.",
+              "type": {
+                "required": false,
+                "raw": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"p\"",
+                "name": "enum",
+                "value": [
+                  "h2",
+                  "h3",
+                  "h4",
+                  "h5",
+                  "p"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"p\""
+                },
+                "defaultValue": {
+                  "summary": "'h3'"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "One or two sentences about the step (`mg-timeline__text`).",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

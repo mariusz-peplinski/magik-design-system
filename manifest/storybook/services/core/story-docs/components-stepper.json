@@ -1,0 +1,637 @@
+{
+  "components": {
+    "components-stepper": {
+      "id": "components-stepper",
+      "name": "Stepper",
+      "path": "./src/components/Stepper/Stepper.stories.tsx",
+      "import": "import { Field, Stepper } from 'magik-design-system/react';",
+      "stories": {
+        "components-stepper--default": {
+          "id": "components-stepper--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Stepper\n    label=\"Parallel agents\"\n    decrementLabel=\"Fewer agents\"\n    incrementLabel=\"More agents\"\n    defaultValue={2}\n    min={1}\n    max={8}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Parallel agents\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decrementLabel",
+              "text": "\n    decrementLabel=\"Fewer agents\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "incrementLabel",
+              "text": "\n    incrementLabel=\"More agents\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "decrementLabel",
+                "incrementLabel",
+                "defaultValue",
+                "min",
+                "max"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A small whole number a person nudges up or down. The buttons are named after the quantity;\njs/magik.js steps the input within `min` and `max` and fires `onChange`.",
+          "summary": "Number with − and + buttons, stepped by the script within min and max."
+        },
+        "components-stepper--with-unit": {
+          "id": "components-stepper--with-unit",
+          "name": "With Unit",
+          "snippet": "const WithUnit = () => (\n  <Stepper\n    size=\"sm\"\n    label=\"Timeout\"\n    inputLabel=\"Timeout in seconds\"\n    decrementLabel=\"Shorter timeout\"\n    incrementLabel=\"Longer timeout\"\n    suffix=\"s\"\n    defaultValue={30}\n    min={5}\n    max={300}\n    step={5}\n  />\n);",
+          "template": [
+            "const WithUnit = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Timeout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "inputLabel",
+              "text": "\n    inputLabel=\"Timeout in seconds\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decrementLabel",
+              "text": "\n    decrementLabel=\"Shorter timeout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "incrementLabel",
+              "text": "\n    incrementLabel=\"Longer timeout\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "suffix",
+              "text": "\n    suffix=\"s\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={30}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={300}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": "\n    step={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "inputLabel",
+                "decrementLabel",
+                "incrementLabel",
+                "suffix",
+                "defaultValue",
+                "min",
+                "max",
+                "step"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A number with a unit after it (30 s). The unit is shown, hidden from screen readers, and said\nin the input's own label instead.",
+          "summary": "Number with a unit after it (`suffix`), the unit also in `inputLabel`."
+        },
+        "components-stepper--disabled": {
+          "id": "components-stepper--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Stepper\n    label=\"Workers (locked)\"\n    inputLabel=\"Workers\"\n    decrementLabel=\"Fewer workers\"\n    incrementLabel=\"More workers\"\n    defaultValue={4}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Workers (locked)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "inputLabel",
+              "text": "\n    inputLabel=\"Workers\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decrementLabel",
+              "text": "\n    decrementLabel=\"Fewer workers\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "incrementLabel",
+              "text": "\n    incrementLabel=\"More workers\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "inputLabel",
+                "decrementLabel",
+                "incrementLabel",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A number that cannot be changed right now. The group's name says why; the buttons and the\ninput are disabled.",
+          "summary": "Locked stepper: disabled buttons and input, the reason in the group's name."
+        },
+        "components-stepper--in-field": {
+          "id": "components-stepper--in-field",
+          "name": "In Field",
+          "snippet": "const InField = () => <Field label=\"Batch size\" hint=\"Rows written per transaction.\">\n  <Stepper\n    label=\"Batch size\"\n    decrementLabel=\"Smaller batch\"\n    incrementLabel=\"Larger batch\"\n    defaultValue={500}\n    min={100}\n    max={5000}\n    step={100}\n  />\n</Field>;",
+          "template": [
+            "const InField = () => <Field label=\"Batch size\" hint=\"Rows written per transaction.\">\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Batch size\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decrementLabel",
+              "text": "\n    decrementLabel=\"Smaller batch\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "incrementLabel",
+              "text": "\n    incrementLabel=\"Larger batch\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={500}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={5000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": "\n    step={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "decrementLabel",
+                "incrementLabel",
+                "defaultValue",
+                "min",
+                "max",
+                "step"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</Field>;"
+          ],
+          "description": "A stepper as the control of a `Field`, as in a settings dialog: the field's visible label points\nat the number input and its hint describes it, with no ids to wire by hand. Keep `label` the same\nwords as the field's label: it names the group and the input.",
+          "summary": "Stepper inside a Field: the visible label points at the input, the hint describes it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-stepper": {
+      "components-stepper--small": {
+        "id": "components-stepper--small",
+        "name": "Small",
+        "snippet": "const Small = () => (\n  <Stepper\n    size=\"sm\"\n    label=\"Batch size\"\n    decrementLabel=\"Smaller batch\"\n    incrementLabel=\"Larger batch\"\n    defaultValue={500}\n    min={100}\n    max={5000}\n    step={100}\n  />\n);",
+        "template": [
+          "const Small = () => (\n  <Stepper",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n    size=\"sm\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n    label=\"Batch size\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "decrementLabel",
+            "text": "\n    decrementLabel=\"Smaller batch\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "incrementLabel",
+            "text": "\n    incrementLabel=\"Larger batch\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": "\n    defaultValue={500}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "min",
+            "text": "\n    min={100}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "max",
+            "text": "\n    max={5000}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "step",
+            "text": "\n    step={100}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "label",
+              "decrementLabel",
+              "incrementLabel",
+              "defaultValue",
+              "min",
+              "max",
+              "step"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "28px with a larger `step`, for a toolbar or a panel.",
+        "summary": "Small (28px) stepper with a step of 100."
+      },
+      "components-stepper--extra-small": {
+        "id": "components-stepper--extra-small",
+        "name": "Extra Small",
+        "snippet": "const ExtraSmall = () => (\n  <Stepper\n    size=\"xs\"\n    label=\"Retries\"\n    decrementLabel=\"Fewer retries\"\n    incrementLabel=\"More retries\"\n    defaultValue={0}\n    min={0}\n    max={9}\n  />\n);",
+        "template": [
+          "const ExtraSmall = () => (\n  <Stepper",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n    size=\"xs\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n    label=\"Retries\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "decrementLabel",
+            "text": "\n    decrementLabel=\"Fewer retries\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "incrementLabel",
+            "text": "\n    incrementLabel=\"More retries\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": "\n    defaultValue={0}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "min",
+            "text": "\n    min={0}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "max",
+            "text": "\n    max={9}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "label",
+              "decrementLabel",
+              "incrementLabel",
+              "defaultValue",
+              "min",
+              "max"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "24px, for a stepper inside a chip.",
+        "summary": "Extra-small (24px) stepper, as inside chips."
+      },
+      "components-stepper--with-prefix": {
+        "id": "components-stepper--with-prefix",
+        "name": "With Prefix",
+        "snippet": "const WithPrefix = () => (\n  <Stepper\n    size=\"sm\"\n    label=\"Copies\"\n    inputLabel=\"Copies (times)\"\n    decrementLabel=\"Fewer copies\"\n    incrementLabel=\"More copies\"\n    prefix=\"×\"\n    defaultValue={3}\n    min={1}\n    max={9}\n  />\n);",
+        "template": [
+          "const WithPrefix = () => (\n  <Stepper",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n    size=\"sm\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n    label=\"Copies\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "inputLabel",
+            "text": "\n    inputLabel=\"Copies (times)\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "decrementLabel",
+            "text": "\n    decrementLabel=\"Fewer copies\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "incrementLabel",
+            "text": "\n    incrementLabel=\"More copies\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "prefix",
+            "text": "\n    prefix=\"×\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": "\n    defaultValue={3}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "min",
+            "text": "\n    min={1}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "max",
+            "text": "\n    max={9}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "label",
+              "inputLabel",
+              "decrementLabel",
+              "incrementLabel",
+              "prefix",
+              "defaultValue",
+              "min",
+              "max"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "A unit before the number (× 3), for a count of copies or repeats.",
+        "summary": "Number with a unit before it (`prefix`)."
+      },
+      "components-stepper--narrow": {
+        "id": "components-stepper--narrow",
+        "name": "Narrow",
+        "snippet": "const Narrow = () => (\n  <Stepper\n    size=\"xs\"\n    narrow\n    label=\"Reviewers\"\n    inputLabel=\"Reviewers (times)\"\n    decrementLabel=\"Fewer reviewers\"\n    incrementLabel=\"More reviewers\"\n    prefix=\"×\"\n    defaultValue={2}\n    min={1}\n    max={9}\n  />\n);",
+        "template": [
+          "const Narrow = () => (\n  <Stepper",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n    size=\"xs\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "narrow",
+            "text": "\n    narrow",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n    label=\"Reviewers\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "inputLabel",
+            "text": "\n    inputLabel=\"Reviewers (times)\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "decrementLabel",
+            "text": "\n    decrementLabel=\"Fewer reviewers\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "incrementLabel",
+            "text": "\n    incrementLabel=\"More reviewers\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "prefix",
+            "text": "\n    prefix=\"×\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "defaultValue",
+            "text": "\n    defaultValue={2}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "min",
+            "text": "\n    min={1}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "max",
+            "text": "\n    max={9}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "narrow",
+              "label",
+              "inputLabel",
+              "decrementLabel",
+              "incrementLabel",
+              "prefix",
+              "defaultValue",
+              "min",
+              "max"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "A value of one or two digits in a tight place, such as a chip: the value box shrinks to fit.",
+        "summary": "Narrow value box for one or two digits."
+      },
+      "components-stepper--keyboard-navigation": {
+        "id": "components-stepper--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => {\n  stepped.mockClear();\n  return (\n    <Stepper\n      label=\"Parallel agents\"\n      decrementLabel=\"Fewer agents\"\n      incrementLabel=\"More agents\"\n      defaultValue={2}\n      min={1}\n      max={8}\n      onChange={stepped}\n    />\n  );\n};",
+        "template": [
+          "const KeyboardNavigation = () => {\n  stepped.mockClear();\n  return (\n    <Stepper\n      label=\"Parallel agents\"\n      decrementLabel=\"Fewer agents\"\n      incrementLabel=\"More agents\"\n      defaultValue={2}\n      min={1}\n      max={8}\n      onChange={stepped}\n    />\n  );\n};"
+        ],
+        "description": "The stepper from the keyboard: Tab reaches −, the input and +; Enter or Space on a button\nsteps through the script; typing changes the number.",
+        "summary": "Keyboard contract: Enter on the buttons steps, typing changes the value."
+      },
+      "components-stepper--survives-rerender": {
+        "id": "components-stepper--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => {\n  retried.mockClear();\n  return <RerenderHarness />;\n};",
+        "template": [
+          "const SurvivesRerender = () => {\n  retried.mockClear();\n  return <RerenderHarness />;\n};"
+        ],
+        "description": "Proves the React/script contract: the script steps an uncontrolled input and fires `onChange`\nonce per click (not twice for its input and change events); at `max` and `min` it fires\nnothing; parent re-renders keep the stepped values; a controlled value follows the parent; a\nparent that ignores `onChange` keeps its value, as React restores a controlled input.",
+        "summary": "Contract test: script stepping, one onChange per click, min/max, re-renders, controlled values."
+      }
+    }
+  }
+}

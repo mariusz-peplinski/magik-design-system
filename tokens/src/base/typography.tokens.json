@@ -1,0 +1,420 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "typography": {
+    "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.",
+    "$extensions": {
+      "magik-design-system": {
+        "styles": [
+          {
+            "name": "mg-text-display",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.display}",
+            "fontWeight": "{typography.weight.light}",
+            "lineHeight": "{typography.leading.display}",
+            "letterSpacing": "{typography.tracking.display}",
+            "usage": "Hero h1; fluid in CSS."
+          },
+          {
+            "name": "mg-text-hero",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.hero}",
+            "fontWeight": "{typography.weight.light}",
+            "lineHeight": "{typography.leading.display}",
+            "letterSpacing": "{typography.tracking.display}",
+            "usage": "A site's one statement on its first screen, once per page; fluid in CSS."
+          },
+          {
+            "name": "mg-text-ornament--sm",
+            "fontFamily": "{typography.font.ornament}",
+            "fontSize": "{typography.text.ornament-sm}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.ornament}",
+            "letterSpacing": "0",
+            "usage": "Ornament heading, small (40px)."
+          },
+          {
+            "name": "mg-text-ornament",
+            "fontFamily": "{typography.font.ornament}",
+            "fontSize": "{typography.text.ornament}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.ornament}",
+            "letterSpacing": "0",
+            "usage": "One decorative heading per page on a site or document (60px)."
+          },
+          {
+            "name": "mg-text-ornament--lg",
+            "fontFamily": "{typography.font.ornament}",
+            "fontSize": "{typography.text.ornament-lg}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.ornament}",
+            "letterSpacing": "0",
+            "usage": "Ornament heading, large (80px)."
+          },
+          {
+            "name": "mg-text-title",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.title}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.title}",
+            "letterSpacing": "{typography.tracking.title}",
+            "usage": "Article h2, page title."
+          },
+          {
+            "name": "mg-text-quote",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.quote}",
+            "fontWeight": "{typography.weight.light}",
+            "lineHeight": "{typography.leading.quote}",
+            "letterSpacing": "{typography.tracking.quote}",
+            "usage": "Blockquote."
+          },
+          {
+            "name": "mg-text-heading",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.heading}",
+            "fontWeight": "{typography.weight.medium}",
+            "lineHeight": "{typography.leading.heading}",
+            "letterSpacing": "{typography.tracking.heading}",
+            "usage": "h3."
+          },
+          {
+            "name": "mg-text-subhead",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.subhead}",
+            "fontWeight": "{typography.weight.medium}",
+            "lineHeight": "{typography.leading.subhead}",
+            "letterSpacing": "{typography.tracking.ui}",
+            "usage": "Small headings in panels, h4."
+          },
+          {
+            "name": "mg-text-lead",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.lead}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.lead}",
+            "letterSpacing": "{typography.tracking.ui}",
+            "usage": "Lead paragraph."
+          },
+          {
+            "name": "mg-text-body",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.body}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.body}",
+            "letterSpacing": "{typography.tracking.ui}",
+            "usage": "Long text."
+          },
+          {
+            "name": "mg-text-ui",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.ui}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.ui}",
+            "letterSpacing": "{typography.tracking.ui}",
+            "usage": "Interface text."
+          },
+          {
+            "name": "mg-text-small",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.small}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.small}",
+            "letterSpacing": "{typography.tracking.ui}",
+            "usage": "Hints, meta."
+          },
+          {
+            "name": "mg-text-label",
+            "fontFamily": "{typography.font.sans}",
+            "fontSize": "{typography.text.label}",
+            "fontWeight": "{typography.weight.medium}",
+            "lineHeight": "{typography.leading.label}",
+            "letterSpacing": "{typography.tracking.caps}",
+            "textTransform": "uppercase",
+            "usage": "Section rules and caps labels (uppercase)."
+          },
+          {
+            "name": "mg-text-mono",
+            "fontFamily": "{typography.font.mono}",
+            "fontSize": "{typography.text.mono}",
+            "fontWeight": "{typography.weight.regular}",
+            "lineHeight": "{typography.leading.mono}",
+            "letterSpacing": "0",
+            "usage": "IDs, times, numbers (tabular figures)."
+          }
+        ]
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$description": "Font stacks. Plex Sans speaks, Source Code Pro measures; the ornament is one decorative heading.",
+      "sans": {
+        "$value": [
+          "IBM Plex Sans",
+          "Segoe UI",
+          "system-ui",
+          "-apple-system",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "IBM Plex Sans stack for every word: labels, buttons, headings and prose. The base font of .mg and of most components."
+      },
+      "mono": {
+        "$value": [
+          "Magik Glyphs",
+          "Source Code Pro",
+          "ui-monospace",
+          "Cascadia Mono",
+          "Consolas",
+          "Liberation Mono",
+          "Menlo",
+          "monospace"
+        ],
+        "$description": "Mono stack (Magik Glyphs for braille and ▪▫, then Source Code Pro) for what is measured: IDs, numbers, times, shortcuts, code, ASCII. Never prose, labels or buttons."
+      },
+      "ornament": {
+        "$value": ["Old English Gothic Pixel PL", "IBM Plex Sans", "Segoe UI", "system-ui", "sans-serif"],
+        "$description": "Old English Gothic Pixel PL, a pixel blackletter for one decorative heading on a site or document (.mg-text-ornament). Never interface or running text."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "Font weights. Headings are light or regular; emphasis comes from size and space, not from bold.",
+      "light": {
+        "$value": 300,
+        "$description": "300: display and hero headings and quotes (.mg-text-display, .mg-text-hero, .mg-text-quote, prose blockquote)."
+      },
+      "regular": {
+        "$value": 400,
+        "$description": "400: the default weight of .mg; titles, lead, body, UI, small and mono text; base h1 and h2."
+      },
+      "medium": {
+        "$value": 500,
+        "$description": "500: h3–h6 and table headers in the base; labels, kickers, buttons, subheads, the current nav, sidebar or menu item."
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "600: <b> and <strong>, the wordmark, avatars, prose h4 and the headings of dense prose."
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "$description": "Font sizes. Use the .mg-text-* classes or these tokens.",
+      "display": {
+        "$value": { "value": 88, "unit": "px" },
+        "$description": "Hero h1 (.mg-text-display), weight 300, fluid 44–88px. $value is the largest size (viewport 1435px and up); the CSS is a clamp().",
+        "$extensions": { "magik-design-system": { "css": "clamp(44px, 4.6vw + 22px, 88px)" } }
+      },
+      "hero": {
+        "$value": { "value": 132, "unit": "px" },
+        "$description": "1.5 × display for a site's one statement on its first screen (.mg-text-hero), weight 300, fluid 66–132px. $value is the largest size.",
+        "$extensions": { "magik-design-system": { "css": "clamp(66px, 6.9vw + 33px, 132px)" } }
+      },
+      "ornament-sm": {
+        "$value": { "value": 40, "unit": "px" },
+        "$description": "Ornament size .mg-text-ornament--sm, and every ornament below 640px: 40px. Ornament sizes are whole multiples of 20px (one font pixel is 1/20 em)."
+      },
+      "ornament": {
+        "$value": { "value": 60, "unit": "px" },
+        "$description": "Default ornament size (.mg-text-ornament): 60px, so one font pixel is 3px. Never a size off the 20px grid."
+      },
+      "ornament-lg": {
+        "$value": { "value": 80, "unit": "px" },
+        "$description": "Ornament size .mg-text-ornament--lg: 80px (4px font pixels); 60px below 640px."
+      },
+      "title": {
+        "$value": { "value": 36, "unit": "px" },
+        "$description": "Article h2 and page titles (.mg-text-title, .mg-prose__title, base h1), weight 400."
+      },
+      "quote": {
+        "$value": { "value": 23, "unit": "px" },
+        "$description": "Blockquote size, weight 300 (.mg-text-quote, prose blockquote); also prose h2 and base h2."
+      },
+      "heading": {
+        "$value": { "value": 19, "unit": "px" },
+        "$description": "h3, weight 500 (.mg-text-heading, prose and base h3, timeline titles)."
+      },
+      "lead": {
+        "$value": { "value": 18, "unit": "px" },
+        "$description": "Lead paragraph size (.mg-text-lead), weight 400 in ink-2."
+      },
+      "body": {
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Long text: .mg-text-body, .mg-prose, reading tables; under .mg-reading it becomes the running text size."
+      },
+      "subhead": {
+        "$value": { "value": 15, "unit": "px" },
+        "$description": "Small headings in panels and h4, weight 500 (.mg-text-subhead, card and drawer titles, prose and base h4)."
+      },
+      "ui": {
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "Interface text (.mg-text-ui): fields, checks, switches, sidebar, tables, menus, dialogs; the running text size under .mg."
+      },
+      "control": {
+        "$value": { "value": 13.5, "unit": "px" },
+        "$description": "Text in buttons, tabs and menus; also table cells, disclosure summaries and message names."
+      },
+      "small": {
+        "$value": { "value": 12.5, "unit": "px" },
+        "$description": "Hints and meta (.mg-text-small): field labels and hints, tags, table IDs and sub-lines, captions, <small>."
+      },
+      "label": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "Section rules and caps labels (.mg-text-label, kickers, .mg-rule, status labels, base h5/h6)."
+      },
+      "micro": {
+        "$value": { "value": 11, "unit": "px" },
+        "$description": "Kbd, counts and notches: .mg-kbd, .mg-count, plate and callout labels, ASCII captions, menu group labels."
+      },
+      "mono": {
+        "$value": { "value": 12.5, "unit": "px" },
+        "$description": "IDs, times and numbers in Mono (.mg-text-mono, stepper and progress values, .mg-input--mono)."
+      },
+      "base": {
+        "$value": "{typography.text.ui}",
+        "$description": "Running text size under .mg, set on body (never on <html>); = text-ui, .mg-reading switches it to text-body."
+      }
+    },
+    "leading": {
+      "$description": "Line heights: px for most styles, unitless for display and ornament.",
+      "display": {
+        "$type": "number",
+        "$value": 0.98,
+        "$description": "Line height of display and hero text, unitless (.mg-text-display, .mg-text-hero)."
+      },
+      "ornament": {
+        "$type": "number",
+        "$value": 1.35,
+        "$description": "Line height of the ornament face, unitless: 27 font pixels, so Ż clears a g on the line above."
+      },
+      "title": {
+        "$type": "dimension",
+        "$value": { "value": 40, "unit": "px" },
+        "$description": "Line height of title text (.mg-text-title, .mg-prose__title, base h1)."
+      },
+      "quote": {
+        "$type": "dimension",
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "Line height of quote-size text (.mg-text-quote, prose h2 and blockquote, base h2)."
+      },
+      "heading": {
+        "$type": "dimension",
+        "$value": { "value": 26, "unit": "px" },
+        "$description": "Line height of h3 (.mg-text-heading, prose and base h3)."
+      },
+      "lead": {
+        "$type": "dimension",
+        "$value": { "value": 28, "unit": "px" },
+        "$description": "Line height of the lead paragraph (.mg-text-lead)."
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": { "value": 27, "unit": "px" },
+        "$description": "Line height of long text (.mg-text-body, .mg-prose, reading tables, running text under .mg-reading)."
+      },
+      "subhead": {
+        "$type": "dimension",
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "Line height of subheads (.mg-text-subhead, card and drawer titles, h4)."
+      },
+      "ui": {
+        "$type": "dimension",
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "Line height of interface text and of running text under .mg."
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": { "value": 17, "unit": "px" },
+        "$description": "Line height of small text (.mg-text-small, hints, captions, card meta)."
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Line height of caps labels (.mg-text-label, kickers, .mg-rule, base h5/h6)."
+      },
+      "mono": {
+        "$type": "dimension",
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "Line height of mono text (.mg-text-mono)."
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": "{typography.leading.ui}",
+        "$description": "Running line height under .mg; = leading-ui, .mg-reading switches it to leading-body (16/27)."
+      }
+    },
+    "tracking": {
+      "$type": "number",
+      "$description": "Letter-spacing in em, stored as the em multiplier (DTCG dimensions allow only px and rem); the CSS carries the em unit.",
+      "display": {
+        "$value": -0.042,
+        "$description": "Letter-spacing of display and hero text, in em (-0.042em).",
+        "$extensions": { "magik-design-system": { "css": "-0.042em" } }
+      },
+      "title": {
+        "$value": -0.03,
+        "$description": "Letter-spacing of title text, in em (.mg-text-title, .mg-prose__title, base h1).",
+        "$extensions": { "magik-design-system": { "css": "-0.03em" } }
+      },
+      "quote": {
+        "$value": -0.022,
+        "$description": "Letter-spacing of quote-size text, in em (.mg-text-quote, prose h2 and blockquote, base h2).",
+        "$extensions": { "magik-design-system": { "css": "-0.022em" } }
+      },
+      "heading": {
+        "$value": -0.018,
+        "$description": "Letter-spacing of h3, in em (.mg-text-heading, prose and base h3).",
+        "$extensions": { "magik-design-system": { "css": "-0.018em" } }
+      },
+      "ui": {
+        "$value": -0.01,
+        "$description": "Letter-spacing of interface, body, lead, small and subhead text and of running text under .mg, in em.",
+        "$extensions": { "magik-design-system": { "css": "-0.01em" } }
+      },
+      "caps": {
+        "$value": 0.12,
+        "$description": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6).",
+        "$extensions": { "magik-design-system": { "css": "0.12em" } }
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": { "value": 680, "unit": "px" },
+      "$description": "Line length of .mg-prose (max-width). A product may re-declare it on its root, 560–840px."
+    },
+    "measure-reading": {
+      "$type": "dimension",
+      "$value": { "value": 760, "unit": "px" },
+      "$description": "Line length of .mg-prose inside .mg-reading (it replaces --mg-measure there)."
+    },
+    "ascii": {
+      "$type": "dimension",
+      "$description": "ASCII art size steps: md 12/14 (default), sm 10/12.",
+      "size-sm": {
+        "$value": { "value": 10, "unit": "px" },
+        "$description": "ASCII art font size, sm step (.mg-ascii--sm): small plates and dense fields."
+      },
+      "leading-sm": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "ASCII art line height, sm step (.mg-ascii--sm)."
+      },
+      "size-md": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "ASCII art font size, md step: the default of plates and fields (.mg-ascii--md)."
+      },
+      "leading-md": {
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "ASCII art line height, md step (.mg-ascii--md, the default)."
+      },
+      "size": {
+        "$value": "{typography.ascii.size-md}",
+        "$description": "ASCII art font size in use (.mg-ascii__art): md, and .mg-ascii--sm switches it to sm. Set it on a piece instead of a font size."
+      },
+      "leading": {
+        "$value": "{typography.ascii.leading-md}",
+        "$description": "ASCII art line height in use (.mg-ascii__art); follows the size step (md 14px, sm 12px)."
+      }
+    }
+  }
+}

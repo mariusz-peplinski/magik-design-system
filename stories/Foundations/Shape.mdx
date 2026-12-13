@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Foundations/Shape"
+  summary="Magik shape rules: radii 2px marks, 3px controls, 4px panels and nothing rounder, no pills or circles; lines 1px; focus ring 2px accent with a 2px offset."
+/>
+
+# Shape
+
+Small and square. No pills anywhere. Literal values: **Foundations / Tokens / Shape**.
+
+## Radii
+
+- **Must** round controls `3px` (`--mg-radius-control`: buttons, fields, menus, segments, nav links, chips, steppers).
+- **Must** round panels, windows, dialogs, palette, menu lists, cards, code blocks and toasts `4px` (`--mg-radius-panel`).
+- **Must** round small marks `2px` (`--mg-radius-mark`: kbd, checkbox, status label, plates, callouts, inline code, switch track).
+- **Must not** use anything rounder: no pills, no circles, no radius above 4px, no fully round avatars as decoration. The radio is a diamond, the switch is a rectangle.
+
+## Lines
+
+- **Must** draw every line 1px (`--mg-line-w`): borders, rules, dividers, `<hr>`, outlines of swatches and glyph cells, the range track.
+
+## Focus ring
+
+- **Must** give every interactive element a visible focus state: a 2px accent outline (`--mg-focus-w`) with a 2px offset.
+- **Must** keep the focus ring working from the keyboard on every interactive element.

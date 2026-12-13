@@ -1,0 +1,90 @@
+{
+  "components": {
+    "components-sidebar": {
+      "id": "components-sidebar",
+      "name": "Sidebar",
+      "path": "./src/components/Sidebar/Sidebar.stories.tsx",
+      "import": "import {\n  Count,\n  Layer,\n  Sidebar,\n  SidebarLink,\n  SidebarNav,\n  SidebarUser,\n  SidebarWorkspace,\n} from 'magik-design-system/react';",
+      "stories": {
+        "components-sidebar--default": {
+          "id": "components-sidebar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Sidebar label=\"Workspace\">\n  <SidebarWorkspace avatar=\"PŹ\">Pracownia Źdźbło</SidebarWorkspace>\n  <SidebarNav label=\"Workspace sections\">\n    <SidebarLink href=\"#sidebar\">\n      Inbox <Count hiddenLabel=\"new\">3</Count>\n    </SidebarLink>\n    <SidebarLink href=\"#sidebar\">Tasks</SidebarLink>\n    <SidebarLink href=\"#sidebar\" aria-current=\"page\">\n      Runs\n    </SidebarLink>\n    <SidebarLink href=\"#sidebar\">Agents</SidebarLink>\n    <SidebarLink href=\"#sidebar\">Log</SidebarLink>\n    <SidebarLink>Archive</SidebarLink>\n    <SidebarLink href=\"#sidebar\">Settings</SidebarLink>\n  </SidebarNav>\n  <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n</Sidebar>;",
+          "template": [
+            "const Default = () => <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Workspace\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <SidebarWorkspace avatar=\"PŹ\">Pracownia Źdźbło</SidebarWorkspace>\n  <SidebarNav label=\"Workspace sections\">\n    <SidebarLink href=\"#sidebar\">\n      Inbox <Count hiddenLabel=\"new\">3</Count>\n    </SidebarLink>\n    <SidebarLink href=\"#sidebar\">Tasks</SidebarLink>\n    <SidebarLink href=\"#sidebar\" aria-current=\"page\">\n      Runs\n    </SidebarLink>\n    <SidebarLink href=\"#sidebar\">Agents</SidebarLink>\n    <SidebarLink href=\"#sidebar\">Log</SidebarLink>\n    <SidebarLink>Archive</SidebarLink>\n    <SidebarLink href=\"#sidebar\">Settings</SidebarLink>\n  </SidebarNav>\n  <SidebarUser avatar=\"ZŻ\">Zofia Żak</SidebarUser>\n</Sidebar>;"
+          ],
+          "description": "An app's sidebar: the workspace switch, the sections (an unread count on the inbox, the current\nsection marked, a view switch as a button) and the signed-in person.",
+          "summary": "App sidebar: workspace switch, section links with the current one marked, and the user."
+        },
+        "components-sidebar--view-switch": {
+          "id": "components-sidebar--view-switch",
+          "name": "View Switch",
+          "snippet": "const ViewSwitch = () => {\n  const [view, setView] = useState('runs');\n  const item = (id: string, name: string) => (\n    <SidebarLink aria-current={view === id ? 'true' : undefined} onClick={() => setView(id)}>\n      {name}\n    </SidebarLink>\n  );\n  return (\n    <Sidebar label=\"Workspace\">\n      <SidebarNav label=\"Workspace sections\">\n        {item('tasks', 'Tasks')}\n        {item('runs', 'Runs')}\n        {item('archive', 'Archive')}\n      </SidebarNav>\n    </Sidebar>\n  );\n};",
+          "template": [
+            "const ViewSwitch = () => {\n  const [view, setView] = useState('runs');\n  const item = (id: string, name: string) => (\n    <SidebarLink aria-current={view === id ? 'true' : undefined} onClick={() => setView(id)}>\n      {name}\n    </SidebarLink>\n  );\n  return (\n    <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Workspace\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <SidebarNav label=\"Workspace sections\">\n        {item('tasks', 'Tasks')}\n        {item('runs', 'Runs')}\n        {item('archive', 'Archive')}\n      </SidebarNav>\n    </Sidebar>\n  );\n};"
+          ],
+          "description": "A single-page app whose sections are views, not addresses: the items are buttons, and the app\nstate moves `aria-current`. The script's box follows.",
+          "summary": "View switches (buttons) driven by app state; `aria-current` follows the state."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-sidebar": {
+      "components-sidebar--keyboard-focus": {
+        "id": "components-sidebar--keyboard-focus",
+        "name": "Keyboard Focus",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Sidebar/Sidebar.stories.tsx: (107:10)\n> 107 |   render: Default.input.render,\n      |           ^"
+        }
+      },
+      "components-sidebar--survives-rerender": {
+        "id": "components-sidebar--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <ViewHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <ViewHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: React owns `aria-current`, the script's box\nfollows it after a click, after a change from outside the sidebar and across re-renders, and\nthere is only ever one box.",
+        "summary": "Contract test: the box follows React-owned `aria-current`; re-renders keep one box."
+      }
+    }
+  }
+}

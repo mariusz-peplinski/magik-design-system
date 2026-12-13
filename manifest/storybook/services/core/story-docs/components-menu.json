@@ -1,0 +1,225 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "path": "./src/components/Menu/Menu.stories.tsx",
+      "import": "import { Menu, MenuItem, MenuSeparator } from 'magik-design-system/react';",
+      "stories": {
+        "components-menu--actions": {
+          "id": "components-menu--actions",
+          "name": "Actions",
+          "snippet": "const Actions = () => <Menu label=\"Actions\" listLabel=\"Task actions\">\n  <MenuItem>Pause</MenuItem>\n  <MenuItem shortcut=\"D\">Duplicate</MenuItem>\n  <MenuItem>Copy link</MenuItem>\n  <MenuSeparator />\n  <MenuItem danger>Delete task</MenuItem>\n</Menu>;",
+          "template": [
+            "const Actions = () => <Menu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Actions\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "listLabel",
+              "text": " listLabel=\"Task actions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "listLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenuItem>Pause</MenuItem>\n  <MenuItem shortcut=\"D\">Duplicate</MenuItem>\n  <MenuItem>Copy link</MenuItem>\n  <MenuSeparator />\n  <MenuItem danger>Delete task</MenuItem>\n</Menu>;"
+          ],
+          "description": "Several actions on one object behind a labelled button: the row or toolbar keeps one control\ninstead of many. Here the destructive action sits last, after a separator, as in the demo.",
+          "summary": "Labelled menu of actions on one object, with a destructive item (red, with ×)."
+        },
+        "components-menu--more-actions": {
+          "id": "components-menu--more-actions",
+          "name": "More Actions",
+          "snippet": "const MoreActions = () => <Menu\n  label=\"More actions\"\n  variant=\"ghost\"\n  glyph=\"…\"\n  iconOnly\n>\n  <MenuItem>Export log</MenuItem>\n  <MenuItem disabled>Move (no permission)</MenuItem>\n</Menu>;",
+          "template": [
+            "const MoreActions = () => <Menu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"More actions\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"ghost\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "glyph",
+              "text": "\n  glyph=\"…\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconOnly",
+              "text": "\n  iconOnly",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "glyph",
+                "iconOnly",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <MenuItem>Export log</MenuItem>\n  <MenuItem disabled>Move (no permission)</MenuItem>\n</Menu>;"
+          ],
+          "description": "A quiet `…` menu for secondary actions in a dense row or toolbar, where a labelled button would\nbe too loud. Here an unavailable action is shown disabled, with the reason in its label, as in the demo.",
+          "summary": "Quiet `…` menu (ghost, icon only) for actions in a row or toolbar."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-menu": {
+      "components-menu--keyboard-navigation": {
+        "id": "components-menu--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Menu/Menu.stories.tsx: (61:10)\n> 61 |   render: Actions.input.render,\n     |           ^"
+        }
+      },
+      "components-menu--survives-rerender": {
+        "id": "components-menu--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <OpenStateHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <OpenStateHarness />;"
+        ],
+        "description": "Proves the React/script contract: a parent that re-renders on `onOpenChange` leaves the menu\nopen, because React writes `hidden` and `aria-expanded` only on the first render.",
+        "summary": "Contract test: parent re-renders while the menu is open leave it open."
+      },
+      "components-menu--align-end": {
+        "id": "components-menu--align-end",
+        "name": "Align End",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Menu/Menu.stories.tsx: (136:10)\n> 136 |   render: Actions.input.render,\n      |           ^"
+        }
+      },
+      "components-menu--without-chevron": {
+        "id": "components-menu--without-chevron",
+        "name": "Without Chevron",
+        "snippet": "const WithoutChevron = () => <Menu\n  label=\"Attach\"\n  variant=\"ghost\"\n  size=\"sm\"\n  glyph=\"+\"\n  chevron={false}\n>\n  <MenuItem>File…</MenuItem>\n  <MenuItem>Run log</MenuItem>\n</Menu>;",
+        "template": [
+          "const WithoutChevron = () => <Menu",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": "\n  label=\"Attach\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": "\n  variant=\"ghost\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n  size=\"sm\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "glyph",
+            "text": "\n  glyph=\"+\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "chevron",
+            "text": "\n  chevron={false}",
+            "space": "\n  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "variant",
+              "size",
+              "glyph",
+              "chevron",
+              "children"
+            ],
+            "separator": "\n  ",
+            "text": "",
+            "space": "\n  "
+          },
+          "\n>\n  <MenuItem>File…</MenuItem>\n  <MenuItem>Run log</MenuItem>\n</Menu>;"
+        ],
+        "description": "A trigger whose glyph already says what it opens, as the composer's `+ Attach`, drops the\ntrailing chevron with `chevron={false}`.",
+        "summary": "Trigger without the chevron (`chevron={false}`), for a `+ Attach` style button."
+      },
+      "components-menu--opens-up": {
+        "id": "components-menu--opens-up",
+        "name": "Opens Up",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Menu/Menu.stories.tsx: (167:10)\n> 167 |   render: Actions.input.render,\n      |           ^"
+        }
+      },
+      "components-menu--static": {
+        "id": "components-menu--static",
+        "name": "Static",
+        "snippet": "const Static = () => <Menu label=\"Menu states\" static>\n  <MenuItem>Rest</MenuItem>\n  <MenuItem shortcut=\"H\">Hover</MenuItem>\n  <MenuItem disabled>Disabled</MenuItem>\n  <MenuSeparator />\n  <MenuItem danger>Delete</MenuItem>\n</Menu>;",
+        "template": [
+          "const Static = () => <Menu",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Menu states\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "static",
+            "text": " static",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "static",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">\n  <MenuItem>Rest</MenuItem>\n  <MenuItem shortcut=\"H\">Hover</MenuItem>\n  <MenuItem disabled>Disabled</MenuItem>\n  <MenuSeparator />\n  <MenuItem danger>Delete</MenuItem>\n</Menu>;"
+        ],
+        "description": "The list shown in place without a trigger: for documenting the states of items, or a list of\nactions inside a panel.",
+        "summary": "Always-open list without a trigger, for a panel or for showing item states."
+      }
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "components": {
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "path": "./src/components/Dialog/Dialog.stories.tsx",
+      "import": "import {\n  AsciiArt,\n  AsciiFigure,\n  AsciiTone,\n  Button,\n  Checkbox,\n  Dialog,\n  Field,\n  Fieldset,\n  Figure,\n  Frame,\n  Input,\n  Menu,\n  MenuItem,\n  Radio,\n  Select,\n  Stepper,\n} from 'magik-design-system/react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-dialog--confirm": {
+          "id": "components-dialog--confirm",
+          "name": "Confirm",
+          "snippet": "const Confirm = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Abort run…\n      </Button>\n      <Dialog\n        title=\"Abort run GŻ-412?\" description=\"The migration stops at 47 of 59 tables. The database backup is kept.\"\n        open={open}\n        onOpenChange={(next, value) => {\n          setOpen(next);\n          if (value === 'confirm') console.info('abort GŻ-412');\n        }}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"danger\" type=\"submit\" value=\"confirm\">\n              Abort run\n            </Button>\n          </>\n        }\n      >\n        {/* mg-dialog__figure: the dialog's own figure size, which Dialog has no prop for yet */}\n        <AsciiFigure plate caption=\"State after abort\" className=\"mg-dialog__figure\" aria-hidden=\"true\">\n          <AsciiArt>\n            <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n            <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n            <AsciiTone tone=\"ink\">│</AsciiTone>\n            <AsciiTone tone=\"far\">····</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n            {'\\n'}\n            <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n            <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n          </AsciiArt>\n        </AsciiFigure>\n      </Dialog>\n    </>\n  );\n};",
+          "template": [
+            "const Confirm = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Abort run…\n      </Button>\n      <Dialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Abort run GŻ-412?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": " description=\"The migration stops at 47 of 59 tables. The database backup is kept.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "footer",
+                "title",
+                "description",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        open={open}\n        onOpenChange={(next, value) => {\n          setOpen(next);\n          if (value === 'confirm') console.info('abort GŻ-412');\n        }}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"danger\" type=\"submit\" value=\"confirm\">\n              Abort run\n            </Button>\n          </>\n        }\n      >\n        {/* mg-dialog__figure: the dialog's own figure size, which Dialog has no prop for yet */}\n        <AsciiFigure plate caption=\"State after abort\" className=\"mg-dialog__figure\" aria-hidden=\"true\">\n          <AsciiArt>\n            <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n            <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n            <AsciiTone tone=\"ink\">│</AsciiTone>\n            <AsciiTone tone=\"far\">····</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n            {'\\n'}\n            <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n            <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n          </AsciiArt>\n        </AsciiFigure>\n      </Dialog>\n    </>\n  );\n};"
+          ],
+          "description": "Confirm a destructive action. The title asks the question, the description says what stops and\nwhat is kept; Cancel gets focus first (`data-mg-autofocus`), and the danger button names the\naction. The submit buttons close the dialog and their `value` arrives in `onOpenChange`.",
+          "summary": "Confirm a destructive action: question, what is kept, Cancel focused first, danger verb."
+        },
+        "components-dialog--settings": {
+          "id": "components-dialog--settings",
+          "name": "Settings",
+          "snippet": "const Settings = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Run settings…</Button>\n      <Dialog\n        title=\"Run settings · GŻ-412\" description=\"Applies to the next run. The running migration keeps its settings.\" size=\"md\"\n        // the description is helper text here, not the dialog's description\n        aria-describedby={undefined}\n        open={open}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Menu label=\"More\" listLabel=\"More settings\" variant=\"ghost\" size=\"md\" style={{ marginRight: 'auto' }}>\n              <MenuItem>Reset to defaults</MenuItem>\n              <MenuItem>Copy as JSON</MenuItem>\n              <MenuItem>Save as preset…</MenuItem>\n            </Menu>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"primary\" type=\"submit\" value=\"save\">\n              Save\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Executor\">\n          <Select>\n            <option>agent · sójka-2</option>\n            <option>agent · puchacz</option>\n          </Select>\n        </Field>\n        <Field label=\"Batch size\">\n          <Stepper label=\"Batch size\" decrementLabel=\"Smaller batch\" incrementLabel=\"Larger batch\" defaultValue={500} min={100} max={5000} step={100} />\n        </Field>\n        <Fieldset legend=\"When the run fails\">\n          <Radio name=\"dlg-fail\" defaultChecked>\n            Stop and keep the backup\n          </Radio>\n          <Radio name=\"dlg-fail\">Retry once</Radio>\n        </Fieldset>\n        <Checkbox defaultChecked>E-mail Zofia Żak when it finishes</Checkbox>\n      </Dialog>\n    </>\n  );\n};",
+          "template": [
+            "const Settings = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Run settings…</Button>\n      <Dialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Run settings · GŻ-412\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": " description=\"Applies to the next run. The running migration keeps its settings.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-describedby",
+                "open",
+                "onOpenChange",
+                "footer",
+                "title",
+                "description",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        // the description is helper text here, not the dialog's description\n        aria-describedby={undefined}\n        open={open}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Menu label=\"More\" listLabel=\"More settings\" variant=\"ghost\" size=\"md\" style={{ marginRight: 'auto' }}>\n              <MenuItem>Reset to defaults</MenuItem>\n              <MenuItem>Copy as JSON</MenuItem>\n              <MenuItem>Save as preset…</MenuItem>\n            </Menu>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"primary\" type=\"submit\" value=\"save\">\n              Save\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Executor\">\n          <Select>\n            <option>agent · sójka-2</option>\n            <option>agent · puchacz</option>\n          </Select>\n        </Field>\n        <Field label=\"Batch size\">\n          <Stepper label=\"Batch size\" decrementLabel=\"Smaller batch\" incrementLabel=\"Larger batch\" defaultValue={500} min={100} max={5000} step={100} />\n        </Field>\n        <Fieldset legend=\"When the run fails\">\n          <Radio name=\"dlg-fail\" defaultChecked>\n            Stop and keep the backup\n          </Radio>\n          <Radio name=\"dlg-fail\">Retry once</Radio>\n        </Fieldset>\n        <Checkbox defaultChecked>E-mail Zofia Żak when it finishes</Checkbox>\n      </Dialog>\n    </>\n  );\n};"
+          ],
+          "description": "A short form in a wider dialog (`size=\"md\"`). The footer sits after the scrolling body, so it\nstays in view and can hold a menu that opens upward past the dialog's edge.",
+          "summary": "Settings form (`size=\"md\"`) with a footer menu; the footer stays in view while the body scrolls."
+        },
+        "components-dialog--busy": {
+          "id": "components-dialog--busy",
+          "name": "Busy",
+          "snippet": "const Busy = () => {\n  const [open, setOpen] = useState(false);\n  const [busy, setBusy] = useState(false);\n  const rename = () => {\n    setBusy(true);\n    // the request; on success the code closes the dialog\n    setTimeout(() => {\n      setBusy(false);\n      setOpen(false);\n    }, 1500);\n  };\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Rename run…</Button>\n      <Dialog\n        title=\"Rename run GŻ-412\"\n        open={open}\n        busy={busy}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\">\n              Cancel\n            </Button>\n            <Button variant=\"primary\" onClick={rename}>\n              {busy ? 'Renaming…' : 'Rename'}\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Name\">\n          <Input defaultValue=\"faktury → Postgres 17\" data-mg-autofocus />\n        </Field>\n      </Dialog>\n    </>\n  );\n};",
+          "template": [
+            "const Busy = () => {\n  const [open, setOpen] = useState(false);\n  const [busy, setBusy] = useState(false);\n  const rename = () => {\n    setBusy(true);\n    // the request; on success the code closes the dialog\n    setTimeout(() => {\n      setBusy(false);\n      setOpen(false);\n    }, 1500);\n  };\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Rename run…</Button>\n      <Dialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Rename run GŻ-412\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "busy",
+                "onOpenChange",
+                "footer",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        open={open}\n        busy={busy}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\">\n              Cancel\n            </Button>\n            <Button variant=\"primary\" onClick={rename}>\n              {busy ? 'Renaming…' : 'Rename'}\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Name\">\n          <Input defaultValue=\"faktury → Postgres 17\" data-mg-autofocus />\n        </Field>\n      </Dialog>\n    </>\n  );\n};"
+          ],
+          "description": "A request runs after the person confirms: `busy` holds the dialog open (Escape, the backdrop and\nsubmit buttons do nothing) until the code closes it by setting `open` to false. The field to\nedit gets focus with `data-mg-autofocus`.",
+          "summary": "Busy while saving: `busy` blocks every user close; setting `open` to false still closes it."
+        },
+        "components-dialog--opened-by-button": {
+          "id": "components-dialog--opened-by-button",
+          "name": "Opened By Button",
+          "snippet": "const OpenedByButton = () => {\n  const id = useId();\n  return (\n    <>\n      <Button variant=\"ghost\" data-mg-open={id}>\n        Open screenshot…\n      </Button>\n      <Dialog\n        title=\"app-dark.png\" size=\"xl\"\n        id={id}\n        footer={\n          <Button type=\"submit\" value=\"close\">\n            Close\n          </Button>\n        }\n      >\n        <Figure caption=\"1440 × 900 · dark theme\">\n          <Frame>\n            <img src={appDark} alt=\"The layered window in the dark theme: sidebar, run list and run detail.\" width={1440} height={900} loading=\"lazy\" />\n          </Frame>\n        </Figure>\n      </Dialog>\n    </>\n  );\n};",
+          "template": [
+            "const OpenedByButton = () => {\n  const id = useId();\n  return (\n    <>\n      <Button variant=\"ghost\" data-mg-open={id}>\n        Open screenshot…\n      </Button>\n      <Dialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"app-dark.png\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "footer",
+                "title",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        id={id}\n        footer={\n          <Button type=\"submit\" value=\"close\">\n            Close\n          </Button>\n        }\n      >\n        <Figure caption=\"1440 × 900 · dark theme\">\n          <Frame>\n            <img src={appDark} alt=\"The layered window in the dark theme: sidebar, run list and run detail.\" width={1440} height={900} loading=\"lazy\" />\n          </Frame>\n        </Figure>\n      </Dialog>\n    </>\n  );\n};"
+          ],
+          "description": "A dialog opened without React state: a button with `data-mg-open` set to the dialog's `id` opens\nit, and its Close button submits. Pass the bare id (no `#`): js/magik.js escapes it, so ids from\n`useId()` work too. `onOpenChange` still reports both changes.",
+          "summary": "Opened by a `data-mg-open` button (bare id), no state; an `xl` dialog with a screenshot."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-dialog": {
+      "components-dialog--static": {
+        "id": "components-dialog--static",
+        "name": "Static",
+        "snippet": "const Static = () => (\n  <Dialog\n    static\n    size=\"lg\"\n    title=\"Static preview · lg\"\n    description=\"The same panel drawn in place, for documentation. The footer is a sibling of the body, so it stays put while the body scrolls.\"\n    footer={<>\n      <Button>Cancel</Button>\n      <Button variant=\"primary\">Save</Button>\n    </>}\n  />\n);",
+        "template": [
+          "const Static = () => (\n  <Dialog",
+          {
+            "kind": "attr",
+            "arg": "static",
+            "text": "\n    static",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": "\n    size=\"lg\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "title",
+            "text": "\n    title=\"Static preview · lg\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "description",
+            "text": "\n    description=\"The same panel drawn in place, for documentation. The footer is a sibling of the body, so it stays put while the body scrolls.\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "footer",
+            "text": "\n    footer={<>\n      <Button>Cancel</Button>\n      <Button variant=\"primary\">Save</Button>\n    </>}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "static",
+              "size",
+              "title",
+              "description",
+              "footer"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "The panel drawn in place, for documentation: no `<dialog>`, no modal behaviour. The footer is a\nsibling of the body, so it stays put while the body scrolls.",
+        "summary": "Static preview (`static`) for documentation pages; never for a real dialog."
+      },
+      "components-dialog--confirm-open": {
+        "id": "components-dialog--confirm-open",
+        "name": "Confirm Open",
+        "snippet": "const ConfirmOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Abort run…\n      </Button>\n      <Dialog\n        title=\"Abort run GŻ-412?\" description=\"The migration stops at 47 of 59 tables. The database backup is kept.\"\n        open={open}\n        onOpenChange={(next, value) => {\n          setOpen(next);\n          if (value === 'confirm') console.info('abort GŻ-412');\n        }}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"danger\" type=\"submit\" value=\"confirm\">\n              Abort run\n            </Button>\n          </>\n        }\n      >\n        {/* mg-dialog__figure: the dialog's own figure size, which Dialog has no prop for yet */}\n        <AsciiFigure plate caption=\"State after abort\" className=\"mg-dialog__figure\" aria-hidden=\"true\">\n          <AsciiArt>\n            <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n            <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n            <AsciiTone tone=\"ink\">│</AsciiTone>\n            <AsciiTone tone=\"far\">····</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n            {'\\n'}\n            <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n            <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n          </AsciiArt>\n        </AsciiFigure>\n      </Dialog>\n    </>\n  );\n};",
+        "template": [
+          "const ConfirmOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Abort run…\n      </Button>\n      <Dialog",
+          {
+            "kind": "attr",
+            "arg": "title",
+            "text": "\n        title=\"Abort run GŻ-412?\"",
+            "space": "\n        "
+          },
+          {
+            "kind": "attr",
+            "arg": "description",
+            "text": " description=\"The migration stops at 47 of 59 tables. The database backup is kept.\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "open",
+              "onOpenChange",
+              "footer",
+              "title",
+              "description",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n        open={open}\n        onOpenChange={(next, value) => {\n          setOpen(next);\n          if (value === 'confirm') console.info('abort GŻ-412');\n        }}\n        footer={\n          <>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"danger\" type=\"submit\" value=\"confirm\">\n              Abort run\n            </Button>\n          </>\n        }\n      >\n        {/* mg-dialog__figure: the dialog's own figure size, which Dialog has no prop for yet */}\n        <AsciiFigure plate caption=\"State after abort\" className=\"mg-dialog__figure\" aria-hidden=\"true\">\n          <AsciiArt>\n            <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n            <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n            <AsciiTone tone=\"ink\">│</AsciiTone>\n            <AsciiTone tone=\"far\">····</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n            {'\\n'}\n            <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n            <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n            <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n          </AsciiArt>\n        </AsciiFigure>\n      </Dialog>\n    </>\n  );\n};"
+        ],
+        "description": "",
+        "summary": "The Confirm dialog, open, for the accessibility check."
+      },
+      "components-dialog--settings-open": {
+        "id": "components-dialog--settings-open",
+        "name": "Settings Open",
+        "snippet": "const SettingsOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Run settings…</Button>\n      <Dialog\n        title=\"Run settings · GŻ-412\" description=\"Applies to the next run. The running migration keeps its settings.\" size=\"md\"\n        // the description is helper text here, not the dialog's description\n        aria-describedby={undefined}\n        open={open}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Menu label=\"More\" listLabel=\"More settings\" variant=\"ghost\" size=\"md\" style={{ marginRight: 'auto' }}>\n              <MenuItem>Reset to defaults</MenuItem>\n              <MenuItem>Copy as JSON</MenuItem>\n              <MenuItem>Save as preset…</MenuItem>\n            </Menu>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"primary\" type=\"submit\" value=\"save\">\n              Save\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Executor\">\n          <Select>\n            <option>agent · sójka-2</option>\n            <option>agent · puchacz</option>\n          </Select>\n        </Field>\n        <Field label=\"Batch size\">\n          <Stepper label=\"Batch size\" decrementLabel=\"Smaller batch\" incrementLabel=\"Larger batch\" defaultValue={500} min={100} max={5000} step={100} />\n        </Field>\n        <Fieldset legend=\"When the run fails\">\n          <Radio name=\"dlg-fail\" defaultChecked>\n            Stop and keep the backup\n          </Radio>\n          <Radio name=\"dlg-fail\">Retry once</Radio>\n        </Fieldset>\n        <Checkbox defaultChecked>E-mail Zofia Żak when it finishes</Checkbox>\n      </Dialog>\n    </>\n  );\n};",
+        "template": [
+          "const SettingsOpen = () => {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Run settings…</Button>\n      <Dialog",
+          {
+            "kind": "attr",
+            "arg": "title",
+            "text": "\n        title=\"Run settings · GŻ-412\"",
+            "space": "\n        "
+          },
+          {
+            "kind": "attr",
+            "arg": "description",
+            "text": " description=\"Applies to the next run. The running migration keeps its settings.\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size=\"md\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "aria-describedby",
+              "open",
+              "onOpenChange",
+              "footer",
+              "title",
+              "description",
+              "size",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n        // the description is helper text here, not the dialog's description\n        aria-describedby={undefined}\n        open={open}\n        onOpenChange={setOpen}\n        footer={\n          <>\n            <Menu label=\"More\" listLabel=\"More settings\" variant=\"ghost\" size=\"md\" style={{ marginRight: 'auto' }}>\n              <MenuItem>Reset to defaults</MenuItem>\n              <MenuItem>Copy as JSON</MenuItem>\n              <MenuItem>Save as preset…</MenuItem>\n            </Menu>\n            <Button type=\"submit\" value=\"cancel\" data-mg-autofocus>\n              Cancel\n            </Button>\n            <Button variant=\"primary\" type=\"submit\" value=\"save\">\n              Save\n            </Button>\n          </>\n        }\n      >\n        <Field label=\"Executor\">\n          <Select>\n            <option>agent · sójka-2</option>\n            <option>agent · puchacz</option>\n          </Select>\n        </Field>\n        <Field label=\"Batch size\">\n          <Stepper label=\"Batch size\" decrementLabel=\"Smaller batch\" incrementLabel=\"Larger batch\" defaultValue={500} min={100} max={5000} step={100} />\n        </Field>\n        <Fieldset legend=\"When the run fails\">\n          <Radio name=\"dlg-fail\" defaultChecked>\n            Stop and keep the backup\n          </Radio>\n          <Radio name=\"dlg-fail\">Retry once</Radio>\n        </Fieldset>\n        <Checkbox defaultChecked>E-mail Zofia Żak when it finishes</Checkbox>\n      </Dialog>\n    </>\n  );\n};"
+        ],
+        "description": "",
+        "summary": "The Settings dialog, open, for the accessibility check."
+      },
+      "components-dialog--open-close-contract": {
+        "id": "components-dialog--open-close-contract",
+        "name": "Open Close Contract",
+        "snippet": "const OpenCloseContract = (args) => <ContractHarness onOpenChange={args.onOpenChange!} />;",
+        "template": [
+          "const OpenCloseContract = (args) => <ContractHarness onOpenChange={args.onOpenChange!} />;"
+        ],
+        "description": "Proves the open/close contract with js/magik.js: open by prop, focus on `data-mg-autofocus`,\nevery user close reported with its `returnValue`, focus back on the opener, no double open under\nStrictMode, and a close by prop not reported back.",
+        "summary": "Contract test: open by prop; close by data-mg-close, submit, cancel (Escape), backdrop, prop."
+      },
+      "components-dialog--busy-contract": {
+        "id": "components-dialog--busy-contract",
+        "name": "Busy Contract",
+        "snippet": "const BusyContract = () => <BusyHarness />;",
+        "template": [
+          "const BusyContract = () => <BusyHarness />;"
+        ],
+        "description": "Proves `busy`: while it is set, the cancel event (Escape), the backdrop, `data-mg-close` and\nsubmit buttons leave the dialog open, and re-renders that toggle it do not close it; setting\n`open` to false still closes it. Also mounts already open: StrictMode opens it once.",
+        "summary": "Contract test: busy blocks every user close; mounted open, it opens once under StrictMode."
+      },
+      "components-dialog--unmount-while-open": {
+        "id": "components-dialog--unmount-while-open",
+        "name": "Unmount While Open",
+        "snippet": "const UnmountWhileOpen = () => <UnmountHarness />;",
+        "template": [
+          "const UnmountWhileOpen = () => <UnmountHarness />;"
+        ],
+        "description": "Proves that a dialog unmounted while open leaves nothing behind: no open dialog, no modal (the\npage is not inert), focus back on the opener.",
+        "summary": "Contract test: unmounting an open dialog restores the page and the focus."
+      },
+      "components-dialog--opener-contract": {
+        "id": "components-dialog--opener-contract",
+        "name": "Opener Contract",
+        "snippet": "const OpenerContract = (args) => <OpenerHarness id=\":r7:\" onOpenChange={args.onOpenChange!} />;",
+        "template": [
+          "const OpenerContract = (args) => <OpenerHarness id=\":r7:\" onOpenChange={args.onOpenChange!} />;"
+        ],
+        "description": "Proves `data-mg-open` openers on an uncontrolled dialog with a React 18 style id (`:r7:`): the\nbare id works (the script escapes it), `#:r7:` is not a valid selector and opens nothing. Both\nchanges are reported through `onOpenChange`.",
+        "summary": "Contract test: data-mg-open with a bare id (React ids) opens it; `#` + a React 18 id does not."
+      },
+      "components-dialog--survives-rerender": {
+        "id": "components-dialog--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves that the parent re-rendering an open dialog (a changing title, a typed field) leaves it\nopen, focused and opened once.",
+        "summary": "Contract test: re-renders of an open dialog keep it open and keep focus."
+      },
+      "components-dialog--without-script": {
+        "id": "components-dialog--without-script",
+        "name": "Without Script",
+        "snippet": "const WithoutScript = () => <ContractHarness onOpenChange={() => {}} />;",
+        "template": [
+          "const WithoutScript = () => <ContractHarness onOpenChange={() => {}} />;"
+        ],
+        "description": "Without js/magik.js (`window.Magik` removed for this story) the `open` prop still opens the\ndialog with `showModal()` and closes it with `close()`. The script's document listeners stay in\nthis page, so only the component's own fallback is tested here.",
+        "summary": "Contract test: without window.Magik, open uses showModal() and close() directly."
+      }
+    }
+  }
+}

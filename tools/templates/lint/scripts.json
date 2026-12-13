@@ -1,0 +1,5 @@
+{
+  "lint": "oxlint && stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --allow-empty-input && node node_modules/{{package}}/lint/scan-disables.mjs",
+  "lint:fix": "oxlint --fix && stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --allow-empty-input --fix",
+  "check": "npm run lint && magik init --check{{checkFlags}} && magik doctor"
+}

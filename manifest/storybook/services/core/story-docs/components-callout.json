@@ -1,0 +1,76 @@
+{
+  "components": {
+    "components-callout": {
+      "id": "components-callout",
+      "name": "Callout",
+      "path": "./src/components/Callout/Callout.stories.tsx",
+      "import": "import { Callout, Prose } from 'magik-design-system/react';",
+      "stories": {
+        "components-callout--in-brief": {
+          "id": "components-callout--in-brief",
+          "name": "In Brief",
+          "snippet": "const InBrief = () => <Prose as=\"article\" reading>\n  <p>Until now the query “zolc” did not find “żółć”. From 0.9 the search folds characters to their base form.</p>\n  <Callout label=\"In brief\">\n    <ul>\n      <li>“zolc” finds “żółć”, and “Lodz” finds “Łódź”.</li>\n      <li>\n        The API takes either spelling in <code>?q=</code>.\n      </li>\n    </ul>\n  </Callout>\n  <p>The details, with the list of exceptions, are in the search documentation.</p>\n</Prose>;",
+          "template": [
+            "const InBrief = () => <Prose as=\"article\" reading>\n  <p>Until now the query “zolc” did not find “żółć”. From 0.9 the search folds characters to their base form.</p>\n  <Callout",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"In brief\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <ul>\n      <li>“zolc” finds “żółć”, and “Lodz” finds “Łódź”.</li>\n      <li>\n        The API takes either spelling in <code>?q=</code>.\n      </li>\n    </ul>\n  </Callout>\n  <p>The details, with the list of exceptions, are in the search documentation.</p>\n</Prose>;"
+          ],
+          "description": "A summary at the top of an article: the label sits in the top edge and is also the aside's\naccessible name. Inside `Prose` the callout gets room above and below.",
+          "summary": "In brief summary box inside an article."
+        },
+        "components-callout--quiet": {
+          "id": "components-callout--quiet",
+          "name": "Quiet",
+          "snippet": "const Quiet = () => <Prose as=\"article\" reading>\n  <p>The details, with the list of exceptions, are in the search documentation.</p>\n  <Callout label=\"Disclaimer\" quiet>\n    <p>This note describes the state on 6 December 2026. It is not legal or tax advice.</p>\n  </Callout>\n</Prose>;",
+          "template": [
+            "const Quiet = () => <Prose as=\"article\" reading>\n  <p>The details, with the list of exceptions, are in the search documentation.</p>\n  <Callout",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disclaimer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "quiet",
+              "text": " quiet",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "quiet",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <p>This note describes the state on 6 December 2026. It is not legal or tax advice.</p>\n  </Callout>\n</Prose>;"
+          ],
+          "description": "A disclaimer or side note at the end of a text: the quiet callout has a dashed edge and mute\ntext, so it does not compete with the article.",
+          "summary": "Quiet callout (dashed, mute) for a disclaimer or side note."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

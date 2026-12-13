@@ -1,0 +1,409 @@
+{
+  "components": {
+    "components-runlog": {
+      "id": "components-runlog",
+      "path": "./src/components/RunLog/RunLog.stories.tsx",
+      "name": "RunLog",
+      "description": "The log of a run: one line per event with its time, its kind and a message, all in Mono in a\nfixed grid, so times and kinds line up. Renders `ol.mg-log`. A kind can take a tone; a new entry\ncan rise in as it arrives. In the documented example a run that is still going ends with a live\nline: a `Spinner` in the time column, no kind, and a character bar with the count as the message.",
+      "summary": "Mono run log: time, kind and message per line in a fixed grid; tones for ok, warn, error, info.",
+      "jsDocTags": {
+        "summary": [
+          "Mono run log: time, kind and message per line in a fixed grid; tones for ok, warn, error, info."
+        ],
+        "useWhen": [
+          "Showing what an agent or a job did, step by step, with times: a run's progress, a task's history."
+        ],
+        "alternative": [
+          "Timeline: a few milestones, not a stream of events."
+        ],
+        "see": [
+          "docs/components.md#run-log"
+        ],
+        "import": [
+          "import { RunLog } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "RunLog",
+        "exportName": "RunLog",
+        "filePath": "src/components/RunLog/RunLog.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`RunLogEntry` elements, oldest first.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RunLogProps",
+              "fileName": "src/components/RunLog/RunLog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RunLogProps",
+                "fileName": "src/components/RunLog/RunLog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "RunLogEntry": {
+          "name": "RunLogEntry",
+          "path": "./src/components/RunLog/RunLog.tsx",
+          "description": "One line of a `RunLog`: time, kind, message. The three columns are always rendered, empty or\nnot, so every line keeps the grid.",
+          "summary": "One event of a RunLog: time, kind (with an optional tone) and message.",
+          "import": "import { RunLogEntry } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One event of a RunLog: time, kind (with an optional tone) and message."
+            ],
+            "useWhen": [
+              "Each event of a RunLog: time, kind, message."
+            ],
+            "see": [
+              "docs/components.md#run-log"
+            ],
+            "import": [
+              "import { RunLogEntry } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "RunLogEntry",
+            "exportName": "RunLogEntry",
+            "filePath": "src/components/RunLog/RunLog.tsx",
+            "props": {
+              "time": {
+                "name": "time",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The time column (`14:02:11`). For a live last line, a `Spinner` instead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogEntryProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogEntryProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              },
+              "kind": {
+                "name": "kind",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The kind column: one short word (`start`, `backup`, `migrate`). Leave it out on a live line.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogEntryProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogEntryProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              },
+              "tone": {
+                "name": "tone",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"ok\" | \"warn\" | \"error\" | \"info\"",
+                  "value": [
+                    {
+                      "value": "\"ok\""
+                    },
+                    {
+                      "value": "\"warn\""
+                    },
+                    {
+                      "value": "\"error\""
+                    },
+                    {
+                      "value": "\"info\""
+                    }
+                  ]
+                },
+                "description": "Colour of the kind: `ok`, `warn`, `error` or `info`. Unset, the kind is in ink.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogEntryProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogEntryProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              },
+              "isNew": {
+                "name": "isNew",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\r\nafter the log was shown, not on the ones it opens with.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "RunLogEntryProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogEntryProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The message.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogEntryProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogEntryProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "time": {
+              "name": "time",
+              "description": "The time column (`14:02:11`). For a live last line, a `Spinner` instead.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "kind": {
+              "name": "kind",
+              "description": "The kind column: one short word (`start`, `backup`, `migrate`). Leave it out on a live line.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "tone": {
+              "name": "tone",
+              "description": "Colour of the kind: `ok`, `warn`, `error` or `info`. Unset, the kind is in ink.",
+              "type": {
+                "required": false,
+                "raw": "\"ok\" | \"warn\" | \"error\" | \"info\"",
+                "name": "enum",
+                "value": [
+                  "ok",
+                  "warn",
+                  "error",
+                  "info"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"ok\" | \"warn\" | \"error\" | \"info\""
+                }
+              }
+            },
+            "isNew": {
+              "name": "isNew",
+              "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\r\nafter the log was shown, not on the ones it opens with.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The message.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "RunLogMark": {
+          "name": "RunLogMark",
+          "path": "./src/components/RunLog/RunLog.tsx",
+          "description": "A coloured mark inside a log message, such as the `✓` after a step that finished.",
+          "summary": "Coloured glyph (✓, ×) inside a RunLog message.",
+          "import": "import { RunLogMark } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Coloured glyph (✓, ×) inside a RunLog message."
+            ],
+            "useWhen": [
+              "A step's outcome inside a RunLog message: a `✓` or `×` in its tone."
+            ],
+            "see": [
+              "docs/components.md#run-log"
+            ],
+            "import": [
+              "import { RunLogMark } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "RunLogMark",
+            "exportName": "RunLogMark",
+            "filePath": "src/components/RunLog/RunLog.tsx",
+            "props": {
+              "tone": {
+                "name": "tone",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"ok\" | \"warn\" | \"error\" | \"info\"",
+                  "value": [
+                    {
+                      "value": "\"ok\""
+                    },
+                    {
+                      "value": "\"warn\""
+                    },
+                    {
+                      "value": "\"error\""
+                    },
+                    {
+                      "value": "\"info\""
+                    }
+                  ]
+                },
+                "description": "Its colour: `ok` (✓), `warn`, `error` (×) or `info`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogMarkProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogMarkProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The mark, usually one glyph: `✓`, `×`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RunLogMarkProps",
+                  "fileName": "src/components/RunLog/RunLog.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "RunLogMarkProps",
+                    "fileName": "src/components/RunLog/RunLog.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "tone": {
+              "name": "tone",
+              "description": "Its colour: `ok` (✓), `warn`, `error` (×) or `info`.",
+              "type": {
+                "required": true,
+                "raw": "\"ok\" | \"warn\" | \"error\" | \"info\"",
+                "name": "enum",
+                "value": [
+                  "ok",
+                  "warn",
+                  "error",
+                  "info"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"ok\" | \"warn\" | \"error\" | \"info\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The mark, usually one glyph: `✓`, `×`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`RunLogEntry` elements, oldest first.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "path": "./src/components/Alert/Alert.stories.tsx",
+      "import": "import { Alert, AlertList, Button } from 'magik-design-system/react';",
+      "stories": {
+        "components-alert--info": {
+          "id": "components-alert--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Alert tone=\"info\">\n    Version 0.9 is out: search now understands diacritics.\n  </Alert>\n);",
+          "template": [
+            "const Info = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Version 0.9 is out: search now understands diacritics.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ],
+          "description": "Information the person may want, such as a new version: a `status`, read out politely.",
+          "summary": "Information (`role=\"status\"`): glyph `i`, key word, message."
+        },
+        "components-alert--error-state": {
+          "id": "components-alert--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => (\n  <Alert tone=\"error\">\n    Night invoice export failed at 03:12. The previous file is intact.\n  </Alert>\n);",
+          "template": [
+            "const ErrorState = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Night invoice export failed at 03:12. The previous file is intact.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ],
+          "description": "An error that needs attention now: `role=\"alert\"`, which screen readers announce at once. Say\nwhat failed and what is still fine.",
+          "summary": "Urgent error (`role=\"alert\"`, the default for `tone=\"error\"`): say what failed and what is fine."
+        },
+        "components-alert--with-actions": {
+          "id": "components-alert--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <Alert\n    tone=\"warn\"\n    actions={<>\n      <Button size=\"sm\">Retry</Button>\n      <Button variant=\"ghost\" size=\"sm\">\n        Dismiss\n      </Button>\n    </>}\n  >\n    The model list could not be refreshed.\n  </Alert>\n);",
+          "template": [
+            "const WithActions = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n    tone=\"warn\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n      <Button size=\"sm\">Retry</Button>\n      <Button variant=\"ghost\" size=\"sm\">\n        Dismiss\n      </Button>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    The model list could not be refreshed.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ],
+          "description": "A warning the person can act on in place: small buttons at the end of the row, below the\nmessage on narrow screens.",
+          "summary": "Alert with small action buttons (Retry, Dismiss) at the end of the row."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-alert": {
+      "components-alert--done": {
+        "id": "components-alert--done",
+        "name": "Done",
+        "snippet": "const Done = () => (\n  <Alert tone=\"ok\">\n    Dependencies updated (week 49), 14 packages.\n  </Alert>\n);",
+        "template": [
+          "const Done = () => (\n  <Alert",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"ok\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Dependencies updated (week 49), 14 packages.",
+            "space": "\n    "
+          },
+          "\n  </Alert>\n);"
+        ],
+        "description": "Work that finished, reported in place.",
+        "summary": "Done (`tone=\"ok\"`): ✓ and the key word \"Done\"."
+      },
+      "components-alert--warning": {
+        "id": "components-alert--warning",
+        "name": "Warning",
+        "snippet": "const Warning = () => (\n  <Alert tone=\"warn\">\n    /api/szukaj is at 82% of its rate limit.\n  </Alert>\n);",
+        "template": [
+          "const Warning = () => (\n  <Alert",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"warn\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    /api/szukaj is at 82% of its rate limit.",
+            "space": "\n    "
+          },
+          "\n  </Alert>\n);"
+        ],
+        "description": "Something close to a limit, not yet failing.",
+        "summary": "Warning (`tone=\"warn\"`): ! and the key word \"Warning\"."
+      },
+      "components-alert--own-label": {
+        "id": "components-alert--own-label",
+        "name": "Own Label",
+        "snippet": "const OwnLabel = () => (\n  <Alert tone=\"ok\" label=\"Gotowe\">\n    Zależności zaktualizowane, 14 pakietów.\n  </Alert>\n);",
+        "template": [
+          "const OwnLabel = () => (\n  <Alert",
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"ok\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Gotowe\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "tone",
+              "label",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Zależności zaktualizowane, 14 pakietów.",
+            "space": "\n    "
+          },
+          "\n  </Alert>\n);"
+        ],
+        "description": "The key word in the product's language.",
+        "summary": "Own key word (`label`), for a product in another language."
+      }
+    }
+  }
+}

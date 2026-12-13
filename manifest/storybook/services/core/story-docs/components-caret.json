@@ -1,0 +1,82 @@
+{
+  "components": {
+    "components-caret": {
+      "id": "components-caret",
+      "name": "Caret",
+      "path": "./src/components/Caret/Caret.stories.tsx",
+      "import": "import { Caret, Kicker, Wordmark } from 'magik-design-system/react';",
+      "stories": {
+        "components-caret--current": {
+          "id": "components-caret--current",
+          "name": "Current",
+          "snippet": "const Current = () => <a href=\"#runs\" aria-current=\"page\">\n  <Caret /> Runs\n</a>;",
+          "template": [
+            "const Current = () => <a href=\"#runs\" aria-current=\"page\">\n  <Caret",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " /> Runs\n</a>;"
+          ],
+          "description": "The marker of what is current, before the label of the current nav item, table row or palette\noption. The element it marks says so to screen readers with `aria-current` or `aria-selected`.",
+          "summary": "`^` before the current item; the item itself carries `aria-current`."
+        },
+        "components-caret--in-wordmark": {
+          "id": "components-caret--in-wordmark",
+          "name": "In Wordmark",
+          "snippet": "const InWordmark = () => <Wordmark href=\"#caret\">gżegżółka</Wordmark>;",
+          "template": [
+            "const InWordmark = () => <Wordmark href=\"#caret\">gżegżółka</Wordmark>;"
+          ],
+          "description": "The product's mark when it has no logo of its own: the caret and the name, linking home.",
+          "summary": "Wordmark: caret + product name as the home link."
+        },
+        "components-caret--before-kicker": {
+          "id": "components-caret--before-kicker",
+          "name": "Before Kicker",
+          "snippet": "const BeforeKicker = () => (\n  <Kicker>\n    <a href=\"#caret\">Logbook · version 0.9</a>\n  </Kicker>\n);",
+          "template": [
+            "const BeforeKicker = () => (\n  <Kicker>\n    <a href=\"#caret\">Logbook · version 0.9</a>\n  </Kicker>\n);"
+          ],
+          "description": "A small uppercase line above a title, led by the caret: the section, series or version the\ntitle belongs to.",
+          "summary": "Kicker: caret before a small uppercase line above a title."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-caret": {
+      "components-caret--mute": {
+        "id": "components-caret--mute",
+        "name": "Mute",
+        "snippet": "const Mute = () => <span>\n  <Caret mute /> hover marker\n</span>;",
+        "template": [
+          "const Mute = () => <span>\n  <Caret",
+          {
+            "kind": "attr",
+            "arg": "mute",
+            "text": " mute",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "mute"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " /> hover marker\n</span>;"
+        ],
+        "description": "The hover form: the same mark in mute grey, for the row or item under the pointer.",
+        "summary": "Mute caret, the hover form of the marker."
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "Per-theme colours, light: the neutrals (from the temperature greys) and the text colours fitted to 4.5:1 on every light surface.",
+    "bg": {
+      "$value": "{neutral.light.bg}",
+      "$description": "Page background (.mg, body). Also the text of the primary button and tooltips (inverse ink); meta theme-color follows it."
+    },
+    "surface": {
+      "$value": "{neutral.light.surface}",
+      "$description": "First surface above the page: the panel layer (--mg-panel), code blocks, fields in dark, inline code and avatars."
+    },
+    "surface-2": {
+      "$value": "{neutral.light.surface-2}",
+      "$description": "Second surface: the raised layer in dark, the frame in light; the checked segment and the segment indicator."
+    },
+    "paper": {
+      "$value": "{neutral.light.paper}",
+      "$description": "Raised panels, dialogs, menus and fields in light: lighter than the page."
+    },
+    "line": {
+      "$value": "{neutral.light.line}",
+      "$description": "Divider: 1px lines between rows, around fields, cards and code, under tables, <hr>, the progress track."
+    },
+    "line-strong": {
+      "$value": "{neutral.light.line-strong}",
+      "$description": "Stronger line: control, plate and frame borders, rules, scrollbar thumbs, range track; the far tone of ASCII fields."
+    },
+    "ink": {
+      "$value": "{neutral.light.ink}",
+      "$description": "Strongest text: headings and values. Fill of the primary button, checked controls and tooltips (inverse ink)."
+    },
+    "ink-2": {
+      "$value": "{neutral.light.ink-2}",
+      "$description": "Body text: the default text colour under .mg, lead and body copy, control labels; the near tone of ASCII fields."
+    },
+    "mute": {
+      "$value": "{neutral.light.mute}",
+      "$description": "Meta, labels and hints: small text, captions, counts, field underlines, neutral tags and status; the mid tone of ASCII fields."
+    },
+    "accent-text": {
+      "$value": { "colorSpace": "srgb", "components": [0.7569, 0, 0.2941], "hex": "#c1004b" },
+      "$description": "The accent as text, moved in lightness to 4.5:1 on every surface: the ^ caret, current-item markers, link hover, prose bullets.",
+      "$extensions": { "magik-design-system": { "derive": "text" } }
+    },
+    "c": {
+      "$description": "Extended palette colours as text, fitted to this theme's surfaces (written by scripts/tokens-derive.mjs).",
+      "red": {
+        "$value": { "colorSpace": "srgb", "components": [0.651, 0.1843, 0.2863], "hex": "#a62f49" },
+        "$description": "Red as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-danger.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "orange": {
+        "$value": { "colorSpace": "srgb", "components": [0.5529, 0.3137, 0], "hex": "#8d5000" },
+        "$description": "Orange as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code strings.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "yellow": {
+        "$value": { "colorSpace": "srgb", "components": [0.4824, 0.3608, 0], "hex": "#7b5c00" },
+        "$description": "Yellow as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-warn.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "green": {
+        "$value": { "colorSpace": "srgb", "components": [0.2824, 0.4118, 0], "hex": "#486900" },
+        "$description": "Green as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-ok.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "cyan": {
+        "$value": { "colorSpace": "srgb", "components": [0, 0.4196, 0.4745], "hex": "#006b79" },
+        "$description": "Cyan as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code functions.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "blue": {
+        "$value": { "colorSpace": "srgb", "components": [0.0863, 0.3843, 0.5922], "hex": "#166297" },
+        "$description": "Blue as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-info.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      },
+      "violet": {
+        "$value": { "colorSpace": "srgb", "components": [0.549, 0.2706, 0.4902], "hex": "#8c457d" },
+        "$description": "Violet as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code keywords, the review status.",
+        "$extensions": { "magik-design-system": { "derive": "text" } }
+      }
+    }
+  },
+  "role": {
+    "$type": "color",
+    "$description": "Light overrides of the layer roles: the frame is the darkest plane and raised panels are paper, lighter than the page.",
+    "frame": {
+      "$value": "{color.surface-2}",
+      "$description": "Layer 0 (.mg-layer-0): window, sidebar, drawer. The page bg in dark; surface-2, the darkest plane, in light."
+    },
+    "panel": {
+      "$value": "{color.surface}",
+      "$description": "Layer 1 (.mg-layer-1): lists, cards, the window main area, the current sidebar item. = surface."
+    },
+    "raised": {
+      "$value": "{color.paper}",
+      "$description": "Layer 2 (.mg-layer-2): detail panel, dialog, menu, palette, toasts, message bubbles. surface-2 in dark, paper in light."
+    },
+    "selected": {
+      "$value": "{role.raised}",
+      "$description": "The current or selected table row: it sits on the detail panel's plane (= raised)."
+    },
+    "surface-3": {
+      "$value": "{neutral.light.surface-3}",
+      "$description": "Highlight on a raised layer: the selected palette option. Raised mixed with 7% ink (6% in light).",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {role.raised}, {color.ink} 6%)" } }
+    },
+    "hover": {
+      "$value": "{neutral.light.hover}",
+      "$description": "Hover wash over any layer: ink at 5% (4% in light). Secondary and ghost buttons, menu items, interactive rows, checks.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.ink} 4%, transparent)" } }
+    },
+    "press": {
+      "$value": "{neutral.light.press}",
+      "$description": "Pressed wash: ink at 9% (8% in light). Active and aria-pressed buttons, selected chips, stepper buttons.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.ink} 8%, transparent)" } }
+    },
+    "field": {
+      "$value": "{color.paper}",
+      "$description": "Input fill (.mg-input, .mg-composer): surface in dark, paper in light."
+    },
+    "scrim": {
+      "$value": "{neutral.light.scrim}",
+      "$description": "Backdrop of dialogs, drawers and the palette: bg at 72% in dark, ink at 24% in light. The one translucency the system allows.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.ink} 24%, transparent)" } }
+    }
+  }
+}

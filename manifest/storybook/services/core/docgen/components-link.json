@@ -1,0 +1,114 @@
+{
+  "components": {
+    "components-link": {
+      "id": "components-link",
+      "path": "./src/components/Link/Link.stories.tsx",
+      "name": "Link",
+      "description": "A text link: ink with an accent underline that thickens on hover. The quiet variant is for\nfooters and meta. It renders a plain `<a>`, so routers can pass their own props through\n(`href`, `target`, `rel`, `onClick`).\n\nInside `.mg`, unclassed links in running text get the same look from the base, so links in\nprose and rendered Markdown need no component.",
+      "summary": "Text link in ink with an accent underline; `quiet` for footers and meta.",
+      "jsDocTags": {
+        "summary": [
+          "Text link in ink with an accent underline; `quiet` for footers and meta."
+        ],
+        "useWhen": [
+          "Navigation that reads as text: a link in a toolbar, a list, a footer or a meta line."
+        ],
+        "avoidWhen": [
+          "The link sits inside running text: a plain `<a>` gets the same look from the base."
+        ],
+        "alternative": [
+          "Button: an action, or navigation that should look like an action (`Button` with `href`).",
+          "plain `<a>` in running text: inside `.mg` it already looks like this link."
+        ],
+        "should": [
+          "Use `quiet` for footers and meta."
+        ],
+        "see": [
+          "docs/components.md#links"
+        ],
+        "import": [
+          "import { Link } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Link",
+        "exportName": "Link",
+        "filePath": "src/components/Link/Link.tsx",
+        "props": {
+          "quiet": {
+            "name": "quiet",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The quiet link of footers and meta lines: secondary ink, and the accent underline only on\nhover (`mg-link--quiet`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "src/components/Link/Link.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "src/components/Link/Link.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The link text: say where it goes (\"Search documentation\"), not \"click here\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "src/components/Link/Link.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "src/components/Link/Link.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "quiet": {
+          "name": "quiet",
+          "description": "The quiet link of footers and meta lines: secondary ink, and the accent underline only on\nhover (`mg-link--quiet`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The link text: say where it goes (\"Search documentation\"), not \"click here\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

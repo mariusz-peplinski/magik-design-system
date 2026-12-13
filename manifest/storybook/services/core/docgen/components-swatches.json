@@ -1,0 +1,504 @@
+{
+  "components": {
+    "components-swatches": {
+      "id": "components-swatches",
+      "path": "./src/components/Swatches/Swatches.stories.tsx",
+      "name": "Swatches",
+      "description": "Picks one of the seven palette colours (for a tag, a label, a calendar): a radio group of\nsquares, the chosen one with an ink ring and a `✓`, so the choice never rests on colour alone.\nThe radios are native: Tab reaches the group, the arrow keys move the choice. Keep the choice\nwith `value` + `onValueChange` (controlled) or `defaultValue` (uncontrolled).\n\nTo map a colour saved by an older UI onto the palette, `Magik.palette.nearest('#e5604f')`\n(js/magik.js) returns the closest name; with `{ neutral: true }` a grey returns `'neutral'`.",
+      "summary": "Radio group of palette colour squares; the chosen one has an ink ring and a ✓.",
+      "jsDocTags": {
+        "summary": [
+          "Radio group of palette colour squares; the chosen one has an ink ring and a ✓."
+        ],
+        "useWhen": [
+          "A person picks a colour for a tag, a label, a persona or a calendar."
+        ],
+        "alternative": [
+          "Select: a choice that is not a colour."
+        ],
+        "must": [
+          "Name every swatch (`label`): it is read out, and shown as the tooltip."
+        ],
+        "should": [
+          "Put the `none` and `neutral` swatches before the seven palette colours."
+        ],
+        "see": [
+          "docs/components.md#swatches"
+        ],
+        "import": [
+          "import { Swatches } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Swatches",
+        "exportName": "Swatches",
+        "filePath": "src/components/Swatches/Swatches.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the colour is for (\"Tag colour\"): the group's accessible name (`aria-label`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The `name` of the radios. Generated when omitted; set it to submit the choice with a form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The chosen swatch's `value`, when the parent keeps the choice (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The swatch chosen at first, when the group keeps the choice itself (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string, event: ChangeEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Called with the new value when a person picks a swatch.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The `Swatch` elements: `none` and `neutral` first, then the palette colours.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwatchesProps",
+              "fileName": "src/components/Swatches/Swatches.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwatchesProps",
+                "fileName": "src/components/Swatches/Swatches.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Swatch": {
+          "name": "Swatch",
+          "path": "./src/components/Swatches/Swatches.tsx",
+          "description": "One colour of `Swatches`: a native radio drawn as a square, named by its `label`. Disabled\nswatches fade and are skipped by the arrow keys.",
+          "summary": "One colour square of Swatches, named by its label.",
+          "import": "import { Swatch } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One colour square of Swatches, named by its label."
+            ],
+            "useWhen": [
+              "Each colour a Swatches group offers, named for screen readers."
+            ],
+            "see": [
+              "docs/components.md#swatches"
+            ],
+            "import": [
+              "import { Swatch } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Swatch",
+            "exportName": "Swatch",
+            "filePath": "src/components/Swatches/Swatches.tsx",
+            "props": {
+              "color": {
+                "name": "color",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"neutral\" | \"none\"",
+                  "value": [
+                    {
+                      "value": "\"red\""
+                    },
+                    {
+                      "value": "\"orange\""
+                    },
+                    {
+                      "value": "\"yellow\""
+                    },
+                    {
+                      "value": "\"green\""
+                    },
+                    {
+                      "value": "\"cyan\""
+                    },
+                    {
+                      "value": "\"blue\""
+                    },
+                    {
+                      "value": "\"violet\""
+                    },
+                    {
+                      "value": "\"neutral\""
+                    },
+                    {
+                      "value": "\"none\""
+                    }
+                  ]
+                },
+                "description": "The colour of the square.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\r\ntooltip unless `title` says otherwise.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The tooltip, when it should differ from `label` (\"Violet, in use\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\r\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\r\n`<input type=\"radio\">`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "Inline style of the label, like `className`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwatchProps",
+                  "fileName": "src/components/Swatches/Swatches.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwatchProps",
+                    "fileName": "src/components/Swatches/Swatches.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "color": {
+              "name": "color",
+              "description": "The colour of the square.",
+              "type": {
+                "required": true,
+                "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"neutral\" | \"none\"",
+                "name": "enum",
+                "value": [
+                  "red",
+                  "orange",
+                  "yellow",
+                  "green",
+                  "cyan",
+                  "blue",
+                  "violet",
+                  "neutral",
+                  "none"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"neutral\" | \"none\""
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\r\ntooltip unless `title` says otherwise.",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "The tooltip, when it should differ from `label` (\"Violet, in use\").",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\r\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\r\n`<input type=\"radio\">`.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline style of the label, like `className`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the colour is for (\"Tag colour\"): the group's accessible name (`aria-label`).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The `name` of the radios. Generated when omitted; set it to submit the choice with a form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The chosen swatch's `value`, when the parent keeps the choice (controlled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The swatch chosen at first, when the group keeps the choice itself (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value when a person picks a swatch.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, event: ChangeEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, event: ChangeEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The `Swatch` elements: `none` and `neutral` first, then the palette colours.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

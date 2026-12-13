@@ -1,0 +1,2629 @@
+{
+ "$comment": "Frozen by lint/test-data/freeze.mjs, same shape as manifest/classes.json",
+ "classes": [
+  {
+   "name": "mg",
+   "block": "mg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert--error",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert--info",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert--ok",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert--warn",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert__actions",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert__body",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert__glyph",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alert__key",
+   "block": "mg-alert",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-alerts",
+   "block": "mg-alerts",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii--field",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii--md",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii--plate",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii--sm",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__accent",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__art",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__axis",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__cap",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__far",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__ink",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__layers",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__mid",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-ascii__near",
+   "block": "mg-ascii",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-avatar",
+   "block": "mg-avatar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar--danger",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar--warn",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar-row",
+   "block": "mg-bar-row",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__empty",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--blue",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--cyan",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--green",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--ink",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--mute",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--orange",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--red",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--violet",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__fill--yellow",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-bar__plan",
+   "block": "mg-bar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-btn",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--danger",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--ghost",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--icon",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--primary",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--secondary",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--sm",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn--xs",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-btn__glyph",
+   "block": "mg-btn",
+   "owner": "Button",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  {
+   "name": "mg-callout",
+   "block": "mg-callout",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-callout--quiet",
+   "block": "mg-callout",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-callout__label",
+   "block": "mg-callout",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-card",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card--raised",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__actions",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__body",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__head",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__meta",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__meta--mono",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-card__title",
+   "block": "mg-card",
+   "owner": "Card",
+   "usedBy": [
+    "Card"
+   ]
+  },
+  {
+   "name": "mg-caret",
+   "block": "mg-caret",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-caret--mute",
+   "block": "mg-caret",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-check",
+   "block": "mg-check",
+   "owner": "Checkbox",
+   "usedBy": [
+    "Checkbox"
+   ]
+  },
+  {
+   "name": "mg-check__box",
+   "block": "mg-check",
+   "owner": "Checkbox",
+   "usedBy": [
+    "Checkbox"
+   ]
+  },
+  {
+   "name": "mg-chevron",
+   "block": "mg-chevron",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chevron--right",
+   "block": "mg-chevron",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--blue",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--cyan",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--green",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--orange",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--red",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--sm",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--violet",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip--yellow",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip__label",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip__meta",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip__remove",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-chip__tag",
+   "block": "mg-chip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-code",
+   "block": "mg-code",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-code--compact",
+   "block": "mg-code",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-code__caption",
+   "block": "mg-code",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-code__line",
+   "block": "mg-code",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-code__pre",
+   "block": "mg-code",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-composer",
+   "block": "mg-composer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-composer__bar",
+   "block": "mg-composer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-composer__input",
+   "block": "mg-composer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-composer__options",
+   "block": "mg-composer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-composer__send",
+   "block": "mg-composer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-count",
+   "block": "mg-count",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-count--plain",
+   "block": "mg-count",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-crumbs",
+   "block": "mg-crumbs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__actions",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__badges",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__group",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__head",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__id",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__inner",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__note",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__row",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__title",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-detail__tools",
+   "block": "mg-detail",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-dialog",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog--lg",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog--md",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog--overflow",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog--static",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog--xl",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog__body",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog__figure",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog__footer",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog__text",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-dialog__title",
+   "block": "mg-dialog",
+   "owner": "Dialog",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  {
+   "name": "mg-disclosure",
+   "block": "mg-disclosure",
+   "owner": "Disclosure",
+   "usedBy": [
+    "Disclosure"
+   ]
+  },
+  {
+   "name": "mg-disclosure__body",
+   "block": "mg-disclosure",
+   "owner": "Disclosure",
+   "usedBy": [
+    "Disclosure"
+   ]
+  },
+  {
+   "name": "mg-disclosure__meta",
+   "block": "mg-disclosure",
+   "owner": "Disclosure",
+   "usedBy": [
+    "Disclosure"
+   ]
+  },
+  {
+   "name": "mg-disclosure__summary",
+   "block": "mg-disclosure",
+   "owner": "Disclosure",
+   "usedBy": [
+    "Disclosure"
+   ]
+  },
+  {
+   "name": "mg-drawer",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-drawer--end",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-drawer--static",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-drawer__body",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-drawer__head",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-drawer__title",
+   "block": "mg-drawer",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-empty",
+   "block": "mg-empty",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-empty__art",
+   "block": "mg-empty",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-empty__text",
+   "block": "mg-empty",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-field",
+   "block": "mg-field",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-fieldset",
+   "block": "mg-fieldset",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-figure",
+   "block": "mg-figure",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-figure__cap",
+   "block": "mg-figure",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-figure__num",
+   "block": "mg-figure",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-fine",
+   "block": "mg-fine",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-frame",
+   "block": "mg-frame",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-frame--crop",
+   "block": "mg-frame",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-frame--link",
+   "block": "mg-frame",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-frame--mono",
+   "block": "mg-frame",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-frame--sample",
+   "block": "mg-frame",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-glyphs",
+   "block": "mg-glyphs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-glyphs__code",
+   "block": "mg-glyphs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-glyphs__glyph",
+   "block": "mg-glyphs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-hint",
+   "block": "mg-hint",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-hint--error",
+   "block": "mg-hint",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-icode",
+   "block": "mg-icode",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-indicator",
+   "block": "mg-indicator",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-input",
+   "block": "mg-input",
+   "owner": "Input",
+   "usedBy": [
+    "Input"
+   ]
+  },
+  {
+   "name": "mg-input--mono",
+   "block": "mg-input",
+   "owner": "Input",
+   "usedBy": [
+    "Input"
+   ]
+  },
+  {
+   "name": "mg-input--sample",
+   "block": "mg-input",
+   "owner": "Input",
+   "usedBy": [
+    "Input"
+   ]
+  },
+  {
+   "name": "mg-input--sm",
+   "block": "mg-input",
+   "owner": "Input",
+   "usedBy": [
+    "Input"
+   ]
+  },
+  {
+   "name": "mg-input--textarea",
+   "block": "mg-input",
+   "owner": "Textarea",
+   "usedBy": [
+    "Textarea"
+   ]
+  },
+  {
+   "name": "mg-input--xs",
+   "block": "mg-input",
+   "owner": "Input",
+   "usedBy": [
+    "Input"
+   ]
+  },
+  {
+   "name": "mg-js",
+   "block": "mg-js",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-js-only",
+   "block": "mg-js-only",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-kbd",
+   "block": "mg-kbd",
+   "owner": "Kbd",
+   "usedBy": [
+    "Kbd"
+   ]
+  },
+  {
+   "name": "mg-keys",
+   "block": "mg-keys",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-kicker",
+   "block": "mg-kicker",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-kv",
+   "block": "mg-kv",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-kv--wrap",
+   "block": "mg-kv",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-label",
+   "block": "mg-label",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-layer-0",
+   "block": "mg-layer-0",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-layer-1",
+   "block": "mg-layer-1",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-layer-2",
+   "block": "mg-layer-2",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-leader",
+   "block": "mg-leader",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__item",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--blue",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--cyan",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--green",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--ink",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--mute",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--orange",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--red",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--violet",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__swatch--yellow",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-legend__value",
+   "block": "mg-legend",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-link",
+   "block": "mg-link",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-link--quiet",
+   "block": "mg-link",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__entry--new",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__error",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__info",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__kind",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__msg",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__ok",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__time",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-log__warn",
+   "block": "mg-log",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-mention",
+   "block": "mg-mention",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-menu",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu--split",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu--static",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__hint",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__item",
+   "block": "mg-menu",
+   "owner": "MenuItem",
+   "usedBy": [
+    "MenuItem"
+   ]
+  },
+  {
+   "name": "mg-menu__item--danger",
+   "block": "mg-menu",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-menu__label",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__list",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__list--end",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__list--split",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__list--up",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__pane",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__pane--groups",
+   "block": "mg-menu",
+   "owner": "Menu",
+   "usedBy": [
+    "Menu"
+   ]
+  },
+  {
+   "name": "mg-menu__sep",
+   "block": "mg-menu",
+   "owner": "MenuSeparator",
+   "usedBy": [
+    "MenuSeparator"
+   ]
+  },
+  {
+   "name": "mg-mono",
+   "block": "mg-mono",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg--agent",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg--system",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg--user",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__actions",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__actions--reveal",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__body",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__label",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__meta",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__name",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-msg__speaker",
+   "block": "mg-msg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav--inline",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav__end",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav__langs",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav__link",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav__links",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-nav__toggle",
+   "block": "mg-nav",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-noprint",
+   "block": "mg-noprint",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-pager",
+   "block": "mg-pager",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-pager__label",
+   "block": "mg-pager",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette--static",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__empty",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__foot",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__input",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__keys",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__label",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__list",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__option",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__placeholder",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-palette__search",
+   "block": "mg-palette",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-plate",
+   "block": "mg-plate",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-plate__label",
+   "block": "mg-plate",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-plate__meta",
+   "block": "mg-plate",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-print-flow",
+   "block": "mg-print-flow",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-progress",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress--danger",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress--indeterminate",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress--warn",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress__fill",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress__head",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress__track",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-progress__value",
+   "block": "mg-progress",
+   "owner": "Progress",
+   "usedBy": [
+    "Progress"
+   ]
+  },
+  {
+   "name": "mg-prose",
+   "block": "mg-prose",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-prose--dense",
+   "block": "mg-prose",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-prose__meta",
+   "block": "mg-prose",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-prose__meta--mono",
+   "block": "mg-prose",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-prose__title",
+   "block": "mg-prose",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-radio",
+   "block": "mg-radio",
+   "owner": "Radio",
+   "usedBy": [
+    "Radio"
+   ]
+  },
+  {
+   "name": "mg-radio__box",
+   "block": "mg-radio",
+   "owner": "Radio",
+   "usedBy": [
+    "Radio"
+   ]
+  },
+  {
+   "name": "mg-range",
+   "block": "mg-range",
+   "owner": "Range",
+   "usedBy": [
+    "Range"
+   ]
+  },
+  {
+   "name": "mg-reading",
+   "block": "mg-reading",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-reg",
+   "block": "mg-reg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-reg--hover",
+   "block": "mg-reg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-reg-scope",
+   "block": "mg-reg-scope",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-reg__mark",
+   "block": "mg-reg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-reg__marks",
+   "block": "mg-reg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-rule",
+   "block": "mg-rule",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-rule--sub",
+   "block": "mg-rule",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-rule__label",
+   "block": "mg-rule",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-rule__line",
+   "block": "mg-rule",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-rule__meta",
+   "block": "mg-rule",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-search",
+   "block": "mg-search",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-search-trigger",
+   "block": "mg-search-trigger",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-search-trigger__text",
+   "block": "mg-search-trigger",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-seg",
+   "block": "mg-seg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-seg--sm",
+   "block": "mg-seg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-seg--xs",
+   "block": "mg-seg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-seg__item",
+   "block": "mg-seg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-seg__label",
+   "block": "mg-seg",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-select",
+   "block": "mg-select",
+   "owner": "Select",
+   "usedBy": [
+    "Select"
+   ]
+  },
+  {
+   "name": "mg-select--sm",
+   "block": "mg-select",
+   "owner": "Select",
+   "usedBy": [
+    "Select"
+   ]
+  },
+  {
+   "name": "mg-select--xs",
+   "block": "mg-select",
+   "owner": "Select",
+   "usedBy": [
+    "Select"
+   ]
+  },
+  {
+   "name": "mg-sidebar",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__link",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__list",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__name",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__nav",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__user",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-sidebar__workspace",
+   "block": "mg-sidebar",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-skip-link",
+   "block": "mg-skip-link",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-spark",
+   "block": "mg-spark",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-spark--sm",
+   "block": "mg-spark",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-spinner",
+   "block": "mg-spinner",
+   "owner": "Spinner",
+   "usedBy": [
+    "Spinner"
+   ]
+  },
+  {
+   "name": "mg-sr",
+   "block": "mg-sr",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-status",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--done",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--error",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--lg",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--paused",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--plain",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--review",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--run",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--stopped",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--wait",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status--warn",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-status__glyph",
+   "block": "mg-status",
+   "owner": "Status",
+   "usedBy": [
+    "Status"
+   ]
+  },
+  {
+   "name": "mg-stepper",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper--narrow",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper--sm",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper--xs",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper__btn",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper__unit",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-stepper__value",
+   "block": "mg-stepper",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--blue",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--cyan",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--green",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--neutral",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--none",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--orange",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--red",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--violet",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch--yellow",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatch__box",
+   "block": "mg-swatch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-swatches",
+   "block": "mg-swatches",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-switch",
+   "block": "mg-switch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-switch__state",
+   "block": "mg-switch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-switch__track",
+   "block": "mg-switch",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-table",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table--cards",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table--fixed",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table--interactive",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table--reading",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table--wrap",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table-empty",
+   "block": "mg-table-empty",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table-wrap",
+   "block": "mg-table-wrap",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__cell--end",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__cell--meta",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__cell--title",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__id",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__meta",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__mono",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__num",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__rowbtn",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__sub",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-table__title",
+   "block": "mg-table",
+   "owner": "Table",
+   "usedBy": [
+    "Table"
+   ]
+  },
+  {
+   "name": "mg-tabpanel",
+   "block": "mg-tabpanel",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tabs",
+   "block": "mg-tabs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tabs--rule",
+   "block": "mg-tabs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tabs--sm",
+   "block": "mg-tabs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tabs__tab",
+   "block": "mg-tabs",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tag",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--blue",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--cyan",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--green",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--inline",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--orange",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--outline",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--red",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--violet",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-tag--yellow",
+   "block": "mg-tag",
+   "owner": "Tag",
+   "usedBy": [
+    "Tag"
+   ]
+  },
+  {
+   "name": "mg-text-body",
+   "block": "mg-text-body",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-display",
+   "block": "mg-text-display",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-heading",
+   "block": "mg-text-heading",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-hero",
+   "block": "mg-text-hero",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-label",
+   "block": "mg-text-label",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-lead",
+   "block": "mg-text-lead",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-mono",
+   "block": "mg-text-mono",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-ornament",
+   "block": "mg-text-ornament",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-ornament--lg",
+   "block": "mg-text-ornament",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-ornament--sm",
+   "block": "mg-text-ornament",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-quote",
+   "block": "mg-text-quote",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-small",
+   "block": "mg-text-small",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-subhead",
+   "block": "mg-text-subhead",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-title",
+   "block": "mg-text-title",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-text-ui",
+   "block": "mg-text-ui",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-timeline",
+   "block": "mg-timeline",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-timeline__item",
+   "block": "mg-timeline",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-timeline__text",
+   "block": "mg-timeline",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-timeline__title",
+   "block": "mg-timeline",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-timeline__when",
+   "block": "mg-timeline",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tk-com",
+   "block": "mg-tk-com",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tk-fn",
+   "block": "mg-tk-fn",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tk-kw",
+   "block": "mg-tk-kw",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tk-str",
+   "block": "mg-tk-str",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tk-var",
+   "block": "mg-tk-var",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast--error",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast--info",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast--ok",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast--warn",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toast__glyph",
+   "block": "mg-toast",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-toasts",
+   "block": "mg-toasts",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tooltip",
+   "block": "mg-tooltip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tooltip__bubble",
+   "block": "mg-tooltip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-tooltip__bubble--end",
+   "block": "mg-tooltip",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__bar",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__body",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__foot",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__list",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__main",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-window__top",
+   "block": "mg-window",
+   "owner": null,
+   "usedBy": []
+  },
+  {
+   "name": "mg-wordmark",
+   "block": "mg-wordmark",
+   "owner": null,
+   "usedBy": []
+  }
+ ]
+}

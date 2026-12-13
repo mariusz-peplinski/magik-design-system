@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-sectionrule": {
+      "id": "components-sectionrule",
+      "name": "SectionRule",
+      "path": "./src/components/SectionRule/SectionRule.stories.tsx",
+      "import": "import { SectionRule } from 'magik-design-system/react';",
+      "stories": {
+        "components-sectionrule--with-meta": {
+          "id": "components-sectionrule--with-meta",
+          "name": "With Meta",
+          "snippet": "const WithMeta = () => (\n  <SectionRule meta=\"GŻ-412 · 6.12.2026 → 6.2027\">\n    Three moments of work\n  </SectionRule>\n);",
+          "template": [
+            "const WithMeta = () => (\n  <SectionRule",
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": " meta=\"GŻ-412 · 6.12.2026 → 6.2027\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "meta",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Three moments of work",
+              "space": "\n    "
+            },
+            "\n  </SectionRule>\n);"
+          ],
+          "description": "The opening of a page section, with a short reference at the end of the line: an ID and a\nperiod, a count. The meta is decorative; what a reader needs is in the section.",
+          "summary": "Section heading with a short Mono meta at the end of the line."
+        },
+        "components-sectionrule--label-only": {
+          "id": "components-sectionrule--label-only",
+          "name": "Label Only",
+          "snippet": "const LabelOnly = () => <SectionRule>Changelog</SectionRule>;",
+          "template": [
+            "const LabelOnly = () => <SectionRule",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Changelog"
+            },
+            "</SectionRule>;"
+          ],
+          "description": "A section heading with nothing to add: the line runs to the end.",
+          "summary": "Label only; the line runs to the end."
+        },
+        "components-sectionrule--sub": {
+          "id": "components-sectionrule--sub",
+          "name": "Sub",
+          "snippet": "const Sub = () => <SectionRule sub level={4}>Parameters</SectionRule>;",
+          "template": [
+            "const Sub = () => <SectionRule",
+            {
+              "kind": "attr",
+              "arg": "sub",
+              "text": " sub",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sub",
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Parameters"
+            },
+            "</SectionRule>;"
+          ],
+          "description": "The small heading of a group inside a panel: micro size, mute, a quiet line after it, no\nnotches.",
+          "summary": "Small group heading inside a panel (`sub`)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-sectionrule": {
+      "components-sectionrule--numbered": {
+        "id": "components-sectionrule--numbered",
+        "name": "Numbered",
+        "snippet": "const Numbered = () => <SectionRule meta=\"02\">Projects</SectionRule>;",
+        "template": [
+          "const Numbered = () => <SectionRule",
+          {
+            "kind": "attr",
+            "arg": "meta",
+            "text": " meta=\"02\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "meta",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "Projects"
+          },
+          "</SectionRule>;"
+        ],
+        "description": "A section number as the meta: on a narrow screen it stays, without its notches.",
+        "summary": "Section number as the meta."
+      }
+    }
+  }
+}

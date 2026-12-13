@@ -1,0 +1,31 @@
+{
+ "$comment": "Frozen by lint/test-data/freeze.mjs: non-token --mg-* properties read by css/*.css",
+ "props": [
+  "mg-alert-c",
+  "mg-bar-c",
+  "mg-chip-c",
+  "mg-frame-position",
+  "mg-frame-ratio",
+  "mg-glyphs-cell",
+  "mg-glyphs-font",
+  "mg-glyphs-size",
+  "mg-menu-pane-max",
+  "mg-menu-split-w",
+  "mg-ornament-size",
+  "mg-plate-bg",
+  "mg-progress",
+  "mg-prose-gap",
+  "mg-reg-d",
+  "mg-reg-offset",
+  "mg-reg-rest",
+  "mg-sample-font",
+  "mg-sample-leading",
+  "mg-sample-size",
+  "mg-status-c",
+  "mg-stepper-h",
+  "mg-stepper-value-w",
+  "mg-swatch-c",
+  "mg-tag-c",
+  "mg-toast-c"
+ ]
+}

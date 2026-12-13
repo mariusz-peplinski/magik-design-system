@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "magik-design-system",
+    "version": "0.4.0"
+  },
+  "$description": "Stand-alone Storybook docs pages (MDX): id for docs-show, title and summary. Generated; do not edit.",
+  "docs": [
+    {
+      "id": "foundations-ascii--docs",
+      "title": "Foundations/Ascii",
+      "summary": "How to use and build ASCII in Magik: the covered glyph set (Source Code Pro plus Magik Glyphs for braille and ▪▫), never the shades ░▒▓, squares for bars, three grey tones, at most one accent glyph, static first frame, 6-12 fps and at most 12 fps, pause off-screen, reduced motion, Magik.ascii.animate."
+    },
+    {
+      "id": "foundations-colour--docs",
+      "title": "Foundations/Colour",
+      "summary": "Magik colour rules: greys plus one accent moment (#ff0066) per view, primary button is inverse ink not accent, dark text on accent, status in palette colours as glyph + word, danger is outlined red, extended colours for data and status only, all colour through --mg-* tokens. Token values are on the Tokens/Colour page."
+    },
+    {
+      "id": "foundations-contrast--docs",
+      "title": "Foundations/Contrast",
+      "summary": "Magik contrast rule: text is at least 4.5:1 on the surface it sits on, in all four themes; white on #ff0066 fails so text on accent is dark; check with node scripts/contrast.mjs after touching tokens."
+    },
+    {
+      "id": "foundations-layers--docs",
+      "title": "Foundations/Layers",
+      "summary": "Magik depth is tone plus a 1px line, never shadows: three planes (.mg-layer-0 frame, .mg-layer-1 panel, .mg-layer-2 raised), --mg-plate-bg for plate notches, the dialog scrim as the only translucency."
+    },
+    {
+      "id": "foundations-marks--docs",
+      "title": "Foundations/Marks",
+      "summary": "Magik marks and where each is allowed: the ^ caret (wordmark, current item, kickers, row hover, list bullets only), the section rule ──┤ LABEL ├── (one per section), registration + marks (one or two framed objects per view), the plate."
+    },
+    {
+      "id": "foundations-motion--docs",
+      "title": "Foundations/Motion",
+      "summary": "Magik motion rules: 140-240 ms, --mg-ease, explicit properties only (never transition: all), motion explains a state change and never loops for decoration, everything off under prefers-reduced-motion. Durations 140/180/240 ms."
+    },
+    {
+      "id": "foundations-print--docs",
+      "title": "Foundations/Print",
+      "summary": "How Magik prints: under .mg every theme prints black on white (the one place colour tokens are re-declared), .mg-noprint hides navigation and toolbars, ASCII fields are left off, .mg-print-flow lets a long list or chat log break across pages."
+    },
+    {
+      "id": "foundations-shape--docs",
+      "title": "Foundations/Shape",
+      "summary": "Magik shape rules: radii 2px marks, 3px controls, 4px panels and nothing rounder, no pills or circles; lines 1px; focus ring 2px accent with a 2px offset."
+    },
+    {
+      "id": "foundations-spacing--docs",
+      "title": "Foundations/Spacing",
+      "summary": "Magik spacing: a 4px base, the scale --mg-space-1 to 9 (4 to 128px), the fine steps (6, 10, 14, 18, 20, 22, 28px), controls 28/34/36px high, table rows 44px, --mg-section 136px (72-160px on a site). Spacing goes through tokens where a step exists."
+    },
+    {
+      "id": "foundations-tokens-colour--docs",
+      "title": "Foundations/Tokens/Colour",
+      "summary": "Every --mg-* colour token with its literal value in the four themes (dark-cool, light-cool, dark-warm, light-warm) and what it is for: neutrals, accent ramp, status roles, categorical palette, derived roles."
+    },
+    {
+      "id": "foundations-tokens-motion--docs",
+      "title": "Foundations/Tokens/Motion",
+      "summary": "Motion tokens: durations 140/180/240 ms and the easing curves (--mg-ease for everything new)."
+    },
+    {
+      "id": "foundations-tokens-shape--docs",
+      "title": "Foundations/Tokens/Shape",
+      "summary": "Shape tokens: corner radii (2px marks, 3px controls, 4px panels), line width 1px, focus ring width 2px."
+    },
+    {
+      "id": "foundations-tokens-size--docs",
+      "title": "Foundations/Tokens/Size",
+      "summary": "Size tokens: control heights (24/28/34, input 36), row 44, rail 216, drawer, detail, inset, wrap, and z-index levels."
+    },
+    {
+      "id": "foundations-tokens-spacing--docs",
+      "title": "Foundations/Tokens/Spacing",
+      "summary": "Spacing tokens: the 4px-base scale --mg-space-1 to 9 (4 to 128px), the fine steps, and --mg-section."
+    },
+    {
+      "id": "foundations-tokens-type--docs",
+      "title": "Foundations/Tokens/Type",
+      "summary": "Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, measure, ASCII size."
+    },
+    {
+      "id": "foundations-type--docs",
+      "title": "Foundations/Type",
+      "summary": "Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
+    },
+    {
+      "id": "guidelines-adjustable--docs",
+      "title": "Guidelines/Adjustable",
+      "summary": "The Adjustable rules of Magik: what a product may change without permission, with default and allowed range for each (grey temperature, theme, density, section whitespace, sidebar width, line length, display size, accent shades and frequency, ASCII, ornament face, layout)."
+    },
+    {
+      "id": "guidelines-bending--docs",
+      "title": "Guidelines/Bending",
+      "summary": "How to make a product feel like itself without breaking Magik: the six axes you may move along (temperature, density, ASCII role, layout and rhythm, which extended colours, display voice) and what to do when a change is on none of them."
+    },
+    {
+      "id": "guidelines-fixed--docs",
+      "title": "Guidelines/Fixed",
+      "summary": "The Fixed rules of Magik, the brand: break one and the result is no longer Magik. Every rule is labelled Must or Must not. Covers colour, tokens, depth, type, shape, marks, ASCII, motion and accessibility."
+    },
+    {
+      "id": "guidelines-forbidden--docs",
+      "title": "Guidelines/Forbidden",
+      "summary": "Things that look tempting and are always wrong in Magik: accent-filled primary buttons, shadows and gradients, pills, bento grids, mono for prose, emoji, transition: all, hard-coded hex, prefers-color-scheme as the only theme switch. Every item is Must not."
+    },
+    {
+      "id": "introduction--docs",
+      "title": "Introduction",
+      "summary": "What Magik is (a monochrome, dark-first design system of mg-* CSS classes, --mg-* tokens, one optional script and a React component library), the three imports for a React app, the class mg root, the four themes and how to switch them, and where the rules and tokens are."
+    },
+    {
+      "id": "philosophy--docs",
+      "title": "Philosophy",
+      "summary": "Why Magik looks the way it does: five ideas (content is the interface, one colour has one job, depth is tone not light, two voices Sans and Mono, ASCII is the ornament) and what it should feel like."
+    }
+  ]
+}

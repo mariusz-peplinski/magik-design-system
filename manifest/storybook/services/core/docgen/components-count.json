@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-count": {
+      "id": "components-count",
+      "path": "./src/components/Count/Count.stories.tsx",
+      "name": "Count",
+      "description": "A count: a small framed number in Mono that sits next to a tab or a nav item (\"All 6\",\n\"Inbox 3\"). `plain` drops the frame. In the documented sidebar the unread count of the inbox\ncarries \" new\" for screen readers only: that is `hiddenLabel`.",
+      "summary": "Small framed number next to a tab, nav or sidebar item; `plain` without the frame.",
+      "jsDocTags": {
+        "summary": [
+          "Small framed number next to a tab, nav or sidebar item; `plain` without the frame."
+        ],
+        "useWhen": [
+          "A tab, nav item or sidebar link shows how many items it holds or how many are new."
+        ],
+        "alternative": [
+          "Tag: a category, not a number.",
+          "Status: the state of a run or task."
+        ],
+        "see": [
+          "docs/components.md#tags-and-counts"
+        ],
+        "import": [
+          "import { Count } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Count",
+        "exportName": "Count",
+        "filePath": "src/components/Count/Count.tsx",
+        "props": {
+          "plain": {
+            "name": "plain",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Without the frame: a bare muted number, for a quiet count after a label.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountProps",
+              "fileName": "src/components/Count/Count.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountProps",
+                "fileName": "src/components/Count/Count.tsx"
+              }
+            ]
+          },
+          "hiddenLabel": {
+            "name": "hiddenLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Words after the number that only screen readers hear (`mg-sr`), so \"3\" in a nav item is read\nas \"3 new\". Leave it out when the number speaks for itself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountProps",
+              "fileName": "src/components/Count/Count.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountProps",
+                "fileName": "src/components/Count/Count.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The number, in Mono.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountProps",
+              "fileName": "src/components/Count/Count.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountProps",
+                "fileName": "src/components/Count/Count.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "plain": {
+          "name": "plain",
+          "description": "Without the frame: a bare muted number, for a quiet count after a label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hiddenLabel": {
+          "name": "hiddenLabel",
+          "description": "Words after the number that only screen readers hear (`mg-sr`), so \"3\" in a nav item is read\nas \"3 new\". Leave it out when the number speaks for itself.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The number, in Mono.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

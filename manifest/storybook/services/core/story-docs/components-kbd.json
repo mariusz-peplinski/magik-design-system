@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-kbd": {
+      "id": "components-kbd",
+      "name": "Kbd",
+      "path": "./src/components/Kbd/Kbd.stories.tsx",
+      "import": "import { Kbd, Keys } from 'magik-design-system/react';",
+      "stories": {
+        "components-kbd--chord": {
+          "id": "components-kbd--chord",
+          "name": "Chord",
+          "snippet": "const Chord = () => (\n  <Keys>\n    <Kbd>Ctrl</Kbd>\n    <Kbd>K</Kbd>\n  </Keys>\n);",
+          "template": [
+            "const Chord = () => (\n  <Keys>\n    <Kbd>Ctrl</Kbd>\n    <Kbd>K</Kbd>\n  </Keys>\n);"
+          ],
+          "description": "A chord: the keys pressed together, grouped so they read as one shortcut.",
+          "summary": "Chord of keys pressed together (`Ctrl` `K`), grouped in Keys."
+        },
+        "components-kbd--single-key": {
+          "id": "components-kbd--single-key",
+          "name": "Single Key",
+          "snippet": "const SingleKey = () => <Kbd>Esc</Kbd>;",
+          "template": [
+            "const SingleKey = () => <Kbd",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Esc"
+            },
+            "</Kbd>;"
+          ],
+          "description": "One key named in a hint or a help text.",
+          "summary": "A single key (`Esc`)."
+        },
+        "components-kbd--keys-with-word": {
+          "id": "components-kbd--keys-with-word",
+          "name": "Keys With Word",
+          "snippet": "const KeysWithWord = () => (\n  <Keys>\n    <Kbd>↑</Kbd>\n    <Kbd>↓</Kbd> select\n  </Keys>\n);",
+          "template": [
+            "const KeysWithWord = () => (\n  <Keys>\n    <Kbd>↑</Kbd>\n    <Kbd>↓</Kbd> select\n  </Keys>\n);"
+          ],
+          "description": "Keys that belong together followed by the word that says what they do, as in a footer hint of\na list or a palette.",
+          "summary": "A key pair with its word (`↑` `↓` select), as in a list's footer hint."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

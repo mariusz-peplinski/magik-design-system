@@ -1,0 +1,314 @@
+{
+  "components": {
+    "components-search": {
+      "id": "components-search",
+      "path": "./src/components/Search/Search.stories.tsx",
+      "name": "Search",
+      "description": "A search field with an optional key hint. It is a native `<input type=\"search\">`: `value` and\n`onChange` (controlled) or `defaultValue` (uncontrolled) work as usual; the browser's own clear\nbutton is hidden.",
+      "summary": "Search field (native type=\"search\") with an optional key hint such as `/`.",
+      "jsDocTags": {
+        "summary": [
+          "Search field (native type=\"search\") with an optional key hint such as `/`."
+        ],
+        "useWhen": [
+          "People filter or search a list, a table or a log in place."
+        ],
+        "alternative": [
+          "SearchTrigger: a button that looks like a search field and opens the command palette.",
+          "Input: a filter that is not a search, inside a Field with a visible label."
+        ],
+        "see": [
+          "docs/components.md#search"
+        ],
+        "import": [
+          "import { Search } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Search",
+        "exportName": "Search",
+        "filePath": "src/components/Search/Search.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\r\nplaceholder unless you give another. A search field shows no label of its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "src/components/Search/Search.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "src/components/Search/Search.tsx"
+              }
+            ]
+          },
+          "shortcut": {
+            "name": "shortcut",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\r\nonly shows the key; bind it yourself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "src/components/Search/Search.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "src/components/Search/Search.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"search\">`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "src/components/Search/Search.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "src/components/Search/Search.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of the wrapper, like `className` (a width: `{ width: 280 }`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "src/components/Search/Search.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "src/components/Search/Search.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "SearchTrigger": {
+          "name": "SearchTrigger",
+          "path": "./src/components/Search/Search.tsx",
+          "description": "A button that looks like a search field and opens the command palette. Clicking it opens the\npalette named in `opens` through js/magik.js; without the script it does nothing.\n\nIts accessible name is the label and the keys (\"Search, Ctrl K\"), not \"Search, shortcut\nCtrl K\" as in the HTML docs: the name must contain the visible text, key caps included, which\nthe documented name does not (axe `label-content-name-mismatch`).",
+          "summary": "Button styled as a search field that opens the command palette (`opens=\"palette\"`, a bare id).",
+          "import": "import { SearchTrigger } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Button styled as a search field that opens the command palette (`opens=\"palette\"`, a bare id)."
+            ],
+            "useWhen": [
+              "An app has a command palette: put this trigger in the header or sidebar."
+            ],
+            "alternative": [
+              "Search: a real search field that filters in place."
+            ],
+            "must": [
+              "Load js/magik.js once in the app (`import 'magik-design-system'`): it opens the palette; without it the trigger does nothing."
+            ],
+            "see": [
+              "docs/components.md#search",
+              "docs/components.md#command-palette"
+            ],
+            "import": [
+              "import { SearchTrigger } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SearchTrigger",
+            "exportName": "SearchTrigger",
+            "filePath": "src/components/Search/Search.tsx",
+            "props": {
+              "opens": {
+                "name": "opens",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\r\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\r\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SearchTriggerProps",
+                  "fileName": "src/components/Search/Search.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SearchTriggerProps",
+                    "fileName": "src/components/Search/Search.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\r\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\r\nneeds.",
+                "defaultValue": {
+                  "value": "'Search'"
+                },
+                "parent": {
+                  "name": "SearchTriggerProps",
+                  "fileName": "src/components/Search/Search.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SearchTriggerProps",
+                    "fileName": "src/components/Search/Search.tsx"
+                  }
+                ]
+              },
+              "shortcut": {
+                "name": "shortcut",
+                "required": false,
+                "type": {
+                  "name": "readonly string[]",
+                  "element": {
+                    "name": "string"
+                  }
+                },
+                "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\r\nbind the keys (put `data-mg-hotkey` on the palette for that).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SearchTriggerProps",
+                  "fileName": "src/components/Search/Search.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SearchTriggerProps",
+                    "fileName": "src/components/Search/Search.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "opens": {
+              "name": "opens",
+              "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\r\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\r\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\r\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\r\nneeds.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "'Search'"
+                }
+              }
+            },
+            "shortcut": {
+              "name": "shortcut",
+              "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\r\nbind the keys (put `data-mg-hotkey` on the palette for that).",
+              "type": {
+                "required": false,
+                "raw": "readonly string[]",
+                "name": "array",
+                "value": {
+                  "name": "string"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly string[]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\r\nplaceholder unless you give another. A search field shows no label of its own.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shortcut": {
+          "name": "shortcut",
+          "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\r\nonly shows the key; bind it yourself.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"search\">`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline style of the wrapper, like `className` (a width: `{ width: 280 }`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

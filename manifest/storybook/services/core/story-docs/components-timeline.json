@@ -1,0 +1,55 @@
+{
+  "components": {
+    "components-timeline": {
+      "id": "components-timeline",
+      "name": "Timeline",
+      "path": "./src/components/Timeline/Timeline.stories.tsx",
+      "import": "import { Timeline, TimelineItem } from 'magik-design-system/react';",
+      "stories": {
+        "components-timeline--steps": {
+          "id": "components-timeline--steps",
+          "name": "Steps",
+          "snippet": "const Steps = () => <Timeline>\n  <TimelineItem when=\"6 Dec · 13:58\" title=\"Assign.\" titleAs=\"h4\">\n    Describe the task once. It gets a number, an owner and a place in the queue.\n  </TimelineItem>\n  <TimelineItem when=\"14:02 – 14:14\" title=\"Follow.\" titleAs=\"h4\">\n    Every run is an entry: who started it, what changed, how long it took.\n  </TimelineItem>\n  <TimelineItem when=\"June 2027\" title=\"Come back.\" titleAs=\"h4\">\n    The log is text. Search it, quote it, and see why the night export was switched off.\n  </TimelineItem>\n</Timeline>;",
+          "template": [
+            "const Steps = () => <Timeline",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TimelineItem when=\"6 Dec · 13:58\" title=\"Assign.\" titleAs=\"h4\">\n    Describe the task once. It gets a number, an owner and a place in the queue.\n  </TimelineItem>\n  <TimelineItem when=\"14:02 – 14:14\" title=\"Follow.\" titleAs=\"h4\">\n    Every run is an entry: who started it, what changed, how long it took.\n  </TimelineItem>\n  <TimelineItem when=\"June 2027\" title=\"Come back.\" titleAs=\"h4\">\n    The log is text. Search it, quote it, and see why the night export was switched off.\n  </TimelineItem>\n</Timeline>;"
+          ],
+          "description": "How a process works, in three steps on one rule: when, a one-word title, a sentence. On a narrow\nscreen the steps stack.",
+          "summary": "Three steps of a process, each with when, a short title and a sentence."
+        },
+        "components-timeline--milestones": {
+          "id": "components-timeline--milestones",
+          "name": "Milestones",
+          "snippet": "const Milestones = () => <Timeline>\n  <TimelineItem when=\"March 2026\" title=\"First run logged\" />\n  <TimelineItem when=\"July 2026\" title=\"Agents join the queue\" />\n  <TimelineItem when=\"December 2026\" title=\"0.4: Source Code Pro\" />\n</Timeline>;",
+          "template": [
+            "const Milestones = () => <Timeline",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TimelineItem when=\"March 2026\" title=\"First run logged\" />\n  <TimelineItem when=\"July 2026\" title=\"Agents join the queue\" />\n  <TimelineItem when=\"December 2026\" title=\"0.4: Source Code Pro\" />\n</Timeline>;"
+          ],
+          "description": "Dated moments without text, for a short history: only when and what.",
+          "summary": "Short history: when and a title, no text."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

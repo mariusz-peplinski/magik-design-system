@@ -1,0 +1,61 @@
+{
+  "components": {
+    "components-reading": {
+      "id": "components-reading",
+      "name": "Reading",
+      "path": "./src/components/Reading/Reading.stories.tsx",
+      "import": "import { Reading } from 'magik-design-system/react';",
+      "stories": {
+        "components-reading--section": {
+          "id": "components-reading--section",
+          "name": "Section",
+          "snippet": "const Section = () => <Reading as=\"article\"><p>{TEXT}</p></Reading>;",
+          "template": [
+            "const Section = () => <Reading",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"article\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<p>{TEXT}</p>"
+            },
+            "</Reading>;"
+          ],
+          "description": "A document section inside an app page: its running text switches to body 16/27. A site or a\nwhole document puts reading mode on `<html>` instead.",
+          "summary": "A section in reading mode: running text at 16/27, a wider prose measure.",
+          "warning": "Incomplete snippet: `TEXT` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-reading": {
+      "components-reading--compared": {
+        "id": "components-reading--compared",
+        "name": "Compared",
+        "snippet": "const Compared = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 28 }}>\n    <div>\n      <p>{TEXT}</p>\n    </div>\n    <Reading>\n      <p>{TEXT}</p>\n    </Reading>\n  </div>\n);",
+        "template": [
+          "const Compared = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 28 }}>\n    <div>\n      <p>{TEXT}</p>\n    </div>\n    <Reading>\n      <p>{TEXT}</p>\n    </Reading>\n  </div>\n);"
+        ],
+        "description": "The same paragraph in an app (14/20) and under reading mode (16/27), side by side.",
+        "summary": "App text (14/20) next to reading mode (16/27)."
+      }
+    }
+  }
+}

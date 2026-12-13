@@ -1,0 +1,243 @@
+{
+  "components": {
+    "components-sectionrule": {
+      "id": "components-sectionrule",
+      "path": "./src/components/SectionRule/SectionRule.stories.tsx",
+      "name": "SectionRule",
+      "description": "A section rule opens a page section: `──┤ LABEL ├──── meta ──`. The lines are CSS borders; the\nbox-drawing glyphs only notch the label. `sub` is the small group heading inside panels.",
+      "summary": "Section heading drawn as a rule: ──┤ LABEL ├── meta ──; `sub` for group headings in panels.",
+      "jsDocTags": {
+        "summary": [
+          "Section heading drawn as a rule: ──┤ LABEL ├── meta ──; `sub` for group headings in panels."
+        ],
+        "useWhen": [
+          "A page or a long view is divided into sections, each with a short label.",
+          "A group of fields or values inside a panel needs a small heading (`sub`)."
+        ],
+        "alternative": [
+          "Plate: a framed box whose label is notched into its top edge."
+        ],
+        "should": [
+          "Keep the meta short (a section number, a count): below 860px a long one is cut with an ellipsis."
+        ],
+        "see": [
+          "docs/components.md#section-rule"
+        ],
+        "import": [
+          "import { SectionRule } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "SectionRule",
+        "exportName": "SectionRule",
+        "filePath": "src/components/SectionRule/SectionRule.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label: a short heading in Sans capitals. A label too long for the line wraps.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionRuleProps",
+              "fileName": "src/components/SectionRule/SectionRule.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionRuleProps",
+                "fileName": "src/components/SectionRule/SectionRule.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A short Mono note at the end of the line: a section number, a count, a reference (\"02\",\n\"GŻ-412 · 6.12.2026 → 6.2027\"). It is decorative (`aria-hidden`), as in the demo, so anything a\nreader needs belongs in the section too. Below 860px it loses its notches and a long one is\ncut with an ellipsis: keep it short.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionRuleProps",
+              "fileName": "src/components/SectionRule/SectionRule.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionRuleProps",
+                "fileName": "src/components/SectionRule/SectionRule.tsx"
+              }
+            ]
+          },
+          "level": {
+            "name": "level",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Heading level of the label, to fit the page's outline.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SectionRuleProps",
+              "fileName": "src/components/SectionRule/SectionRule.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionRuleProps",
+                "fileName": "src/components/SectionRule/SectionRule.tsx"
+              }
+            ]
+          },
+          "sub": {
+            "name": "sub",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The small group heading inside panels (`mg-rule--sub`): `LABEL ────`, micro size, mute, no\nnotches and no meta. It renders the heading alone, without the `header`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SectionRuleProps",
+              "fileName": "src/components/SectionRule/SectionRule.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionRuleProps",
+                "fileName": "src/components/SectionRule/SectionRule.tsx"
+              }
+            ]
+          },
+          "labelId": {
+            "name": "labelId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "An `id` for the heading, so a section can name itself with `aria-labelledby`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionRuleProps",
+              "fileName": "src/components/SectionRule/SectionRule.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionRuleProps",
+                "fileName": "src/components/SectionRule/SectionRule.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The label: a short heading in Sans capitals. A label too long for the line wraps.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "A short Mono note at the end of the line: a section number, a count, a reference (\"02\",\n\"GŻ-412 · 6.12.2026 → 6.2027\"). It is decorative (`aria-hidden`), as in the demo, so anything a\nreader needs belongs in the section too. Below 860px it loses its notches and a long one is\ncut with an ellipsis: keep it short.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "level": {
+          "name": "level",
+          "description": "Heading level of the label, to fit the page's outline.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "sub": {
+          "name": "sub",
+          "description": "The small group heading inside panels (`mg-rule--sub`): `LABEL ────`, micro size, mute, no\nnotches and no meta. It renders the heading alone, without the `header`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labelId": {
+          "name": "labelId",
+          "description": "An `id` for the heading, so a section can name itself with `aria-labelledby`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

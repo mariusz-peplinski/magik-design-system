@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-asciipiece": {
+      "id": "components-asciipiece",
+      "name": "AsciiPiece",
+      "path": "./src/components/AsciiPiece/AsciiPiece.stories.tsx",
+      "import": "import { AsciiArt, AsciiFigure, AsciiPiece } from 'magik-design-system/react';",
+      "stories": {
+        "components-asciipiece--swell": {
+          "id": "components-asciipiece--swell",
+          "name": "Swell",
+          "snippet": "const Swell = () => <AsciiFigure plate caption=\"Swell\">\n  <AsciiPiece frame={swell} tones={['far', 'mid']} fps={8} />\n</AsciiFigure>;",
+          "template": [
+            "const Swell = () => <AsciiFigure plate caption=\"Swell\">\n  <AsciiPiece",
+            {
+              "kind": "attr",
+              "arg": "frame",
+              "text": " frame={swell}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tones",
+              "text": " tones={['far', 'mid']}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fps",
+              "text": " fps={8}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "frame",
+                "tones",
+                "fps"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</AsciiFigure>;"
+          ],
+          "description": "A piece of the product's own subject in a plate: a slow swell, two layers (far dots, mid\ncrests) from one pure function. `swell(t)` returns `[far, mid]`, two strings of five lines\nof 56 columns, built from `Math.sin` of the column, the row and `t`. Frame 0 is in the\nmarkup; the script moves it at 8 fps and changes about 2% of the cells per frame.",
+          "summary": "Own piece (pure frame(t), two tones) in a captioned plate.",
+          "warning": "Incomplete snippet: `swell` could not be resolved statically."
+        },
+        "components-asciipiece--with-hook": {
+          "id": "components-asciipiece--with-hook",
+          "name": "With Hook",
+          "snippet": "const WithHook = function WriteHead() {\n  // a one-layer piece: a write head moving over a line, one cell per frame\n  const frame = (t: number) => {\n    const x = Math.floor(t * 4) % 40;\n    return `${'·'.repeat(x)}▌${' '.repeat(39 - x)}`;\n  };\n  const animation = useAsciiAnimation<HTMLPreElement>(frame, { fps: 4 });\n  return <AsciiArt ref={animation.ref}>{frame(0)}</AsciiArt>;\n};",
+          "template": [
+            "const WithHook = function WriteHead() {\n  // a one-layer piece: a write head moving over a line, one cell per frame\n  const frame = (t: number) => {\n    const x = Math.floor(t * 4) % 40;\n    return `${'·'.repeat(x)}▌${' '.repeat(39 - x)}`;\n  };\n  const animation = useAsciiAnimation<HTMLPreElement>(frame, { fps: 4 });\n  return <AsciiArt ref={animation.ref}>{frame(0)}</AsciiArt>;\n};"
+          ],
+          "description": "Markup of your own animated with the hook: one `pre` (or a sized field) whose text is frame 0,\nand `useAsciiAnimation(frame, { fps })` on it. The hook stops the animation on unmount. Import\nit next to the components: `import { useAsciiAnimation } from 'magik-design-system/react'`.",
+          "summary": "useAsciiAnimation on markup of your own (one pre)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-asciipiece": {
+      "components-asciipiece--paused": {
+        "id": "components-asciipiece--paused",
+        "name": "Paused",
+        "snippet": "const Paused = () => <AsciiPiece frame={swell} tones={['far', 'mid']} paused />;",
+        "template": [
+          "const Paused = () => <AsciiPiece",
+          {
+            "kind": "attr",
+            "arg": "frame",
+            "text": " frame={swell}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "tones",
+            "text": " tones={['far', 'mid']}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "paused",
+            "text": " paused",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "frame",
+              "tones",
+              "paused"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />;"
+        ],
+        "description": "A piece held still while what it stands for is on hold; time resumes where it stopped.",
+        "summary": "Held on its frame (`paused`).",
+        "warning": "Incomplete snippet: `swell` could not be resolved statically."
+      },
+      "components-asciipiece--survives-rerender": {
+        "id": "components-asciipiece--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => {\n  calls.length = 0;\n  return <RerenderHarness />;\n};",
+        "template": [
+          "const SurvivesRerender = () => {\n  calls.length = 0;\n  return <RerenderHarness />;\n};"
+        ],
+        "description": "Proves the React/script contract under StrictMode: one clock per piece (not two), frame 0 read\nonce per mount, a new inline `frame` on every render does not restart it (t keeps growing),\n`paused` holds it, a new `fps` restarts it, and unmounting stops it through its handle.",
+        "summary": "Contract test: one clock, survives re-renders, pauses, restarts on fps, stops on unmount."
+      },
+      "components-asciipiece--stats": {
+        "id": "components-asciipiece--stats",
+        "name": "Stats",
+        "snippet": "const Stats = () => <StatsHarness />;",
+        "template": [
+          "const Stats = () => <StatsHarness />;"
+        ],
+        "description": "The hook reports the script's statistics: the swell changes about 2% of its cells per frame.",
+        "summary": "Contract test: stats() reports the change per frame (under 5%)."
+      }
+    }
+  }
+}

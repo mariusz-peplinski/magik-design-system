@@ -1,0 +1,28 @@
+{
+  // Type-checks everything React-side (components, stories, Storybook config) with TypeScript 7:
+  //   npm run typecheck   (tsc -p tsconfig.json; `tsc` is TypeScript 7 from @typescript/native)
+  // The `typescript` package is TypeScript 6 (npm:@typescript/typescript6), only because Storybook's
+  // docgen needs the compiler API that TypeScript 7 does not ship.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["dom", "dom.iterable", "es2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // relative imports end in '.js' ('./Button.js' for Button.tsx): valid ESM for Node and for the
+    // emitted .d.ts, and resolved to the .tsx source by TypeScript and Vite
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", ".storybook", "stories", "types/magik.d.ts", "vitest.config.mts", "vitest.shims.d.ts"]
+}

@@ -1,0 +1,113 @@
+{
+  "components": {
+    "components-emptystate": {
+      "id": "components-emptystate",
+      "path": "./src/components/EmptyState/EmptyState.stories.tsx",
+      "name": "EmptyState",
+      "description": "The empty state of a view: a dashed plate with a quiet figure (settling dust over a flat line),\none sentence and one action. It is the one plate an app screen gets.\n\njs/magik.js draws the figure into its `pre` from the width it has and owns it, so the component\nrenders the `pre` empty and never touches what the script draws; without the script the\nsentence and the action are still there. The figure is decoration (`aria-hidden`).",
+      "summary": "Dashed plate for an empty view: quiet ASCII figure, one sentence, one action.",
+      "jsDocTags": {
+        "summary": [
+          "Dashed plate for an empty view: quiet ASCII figure, one sentence, one action."
+        ],
+        "useWhen": [
+          "A list, table or view has nothing to show yet, or a filter left nothing."
+        ],
+        "alternative": [
+          "AsciiFigure: a figure that shows something, rather than nothing."
+        ],
+        "must": [
+          "Say in one sentence why the view is empty, and offer at most one action."
+        ],
+        "should": [
+          "Load js/magik.js (`import 'magik-design-system'`): it draws the figure; without it the plate has only the sentence and the action."
+        ],
+        "shouldNot": [
+          "Put a second plate or a field on the same app screen: the empty state is the one plate."
+        ],
+        "see": [
+          "docs/components.md#empty-state",
+          "docs/ascii.md#when-to-use-it"
+        ],
+        "import": [
+          "import { EmptyState } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "EmptyState",
+        "exportName": "EmptyState",
+        "filePath": "src/components/EmptyState/EmptyState.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The one sentence that says why the view is empty (\"No runs in this view yet.\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The one action that fills or widens the view: a `Button` with `size=\"sm\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/EmptyState/EmptyState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The one sentence that says why the view is empty (\"No runs in this view yet.\").",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "The one action that fills or widens the view: a `Button` with `size=\"sm\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

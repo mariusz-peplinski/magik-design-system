@@ -1,0 +1,98 @@
+{
+  "components": {
+    "components-link": {
+      "id": "components-link",
+      "name": "Link",
+      "path": "./src/components/Link/Link.stories.tsx",
+      "import": "import { Link } from 'magik-design-system/react';",
+      "stories": {
+        "components-link--default": {
+          "id": "components-link--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Link href=\"#links\">Search documentation</Link>;",
+          "template": [
+            "const Default = () => <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#links\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Search documentation"
+            },
+            "</Link>;"
+          ],
+          "description": "A link that reads as text, in a toolbar, a list or a panel. Ink with an accent underline that\nthickens on hover.",
+          "summary": "Default text link: ink with an accent underline."
+        },
+        "components-link--quiet": {
+          "id": "components-link--quiet",
+          "name": "Quiet",
+          "snippet": "const Quiet = () => <Link href=\"#links\" quiet>Changelog</Link>;",
+          "template": [
+            "const Quiet = () => <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#links\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "quiet",
+              "text": " quiet",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "quiet",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Changelog"
+            },
+            "</Link>;"
+          ],
+          "description": "A link in a footer or a meta line that should not compete with the content: secondary ink, the\nunderline shows only on hover.",
+          "summary": "Quiet link for footers and meta lines."
+        },
+        "components-link--in-running-text": {
+          "id": "components-link--in-running-text",
+          "name": "In Running Text",
+          "snippet": "const InRunningText = () => (\n  <p>\n    Text with a <a href=\"#links\">plain link</a> inside.\n  </p>\n);",
+          "template": [
+            "const InRunningText = () => (\n  <p>\n    Text with a <a href=\"#links\">plain link</a> inside.\n  </p>\n);"
+          ],
+          "description": "A link inside running text needs no component: inside `.mg` the base styles every unclassed\n`<a>` the same way. Use `Link` only where the link stands on its own.",
+          "summary": "Links inside running text stay plain `<a>`: the base styles them."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,172 @@
+{
+  "components": {
+    "components-input": {
+      "id": "components-input",
+      "path": "./src/components/Input/Input.stories.tsx",
+      "name": "Input",
+      "description": "A one-line text field: filled, with a stronger bottom edge. It is a native `<input>`, so\n`value` and `onChange` (controlled) or `defaultValue` (uncontrolled) work as usual. Inside a\n`Field` it takes the field's id, hint and error by itself; without one, give it `aria-label`.\n`aria-invalid=\"true\"` draws the red edge, `disabled` the dashed one.",
+      "summary": "One-line text field (native input); wrap it in Field for its label, hint and error.",
+      "jsDocTags": {
+        "summary": [
+          "One-line text field (native input); wrap it in Field for its label, hint and error."
+        ],
+        "useWhen": [
+          "A person types a short value: a name, an address, a filter, a command."
+        ],
+        "alternative": [
+          "Textarea: text of several lines.",
+          "Select: a choice from a fixed list.",
+          "Search: a search field with a key hint.",
+          "Stepper: a small whole number stepped up and down."
+        ],
+        "should": [
+          "Use `mono` for commands, paths, IDs and JSON."
+        ],
+        "see": [
+          "docs/components.md#inputs-and-field-states"
+        ],
+        "import": [
+          "import { Input } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "Input",
+        "filePath": "src/components/Input/Input.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\r\nnative `size` attribute (width in characters); set a width with layout instead.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          },
+          "mono": {
+            "name": "mono",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\r\n(`mg-input--mono`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          },
+          "sample": {
+            "name": "sample",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\r\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\r\non it or on an ancestor to change the face and the size.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\r\nnative `size` attribute (width in characters); set a width with layout instead.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "mono": {
+          "name": "mono",
+          "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\r\n(`mg-input--mono`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sample": {
+          "name": "sample",
+          "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\r\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\r\non it or on an ancestor to change the face and the size.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

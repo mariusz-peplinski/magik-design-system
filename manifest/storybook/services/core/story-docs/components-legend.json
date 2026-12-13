@@ -1,0 +1,58 @@
+{
+  "components": {
+    "components-legend": {
+      "id": "components-legend",
+      "name": "Legend",
+      "path": "./src/components/Legend/Legend.stories.tsx",
+      "import": "import { CharacterBar, Legend, LegendItem } from 'magik-design-system/react';",
+      "stories": {
+        "components-legend--with-bar": {
+          "id": "components-legend--with-bar",
+          "name": "With Bar",
+          "snippet": "const WithBar = () => <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>\n  <CharacterBar value={[4, 78, 18]} colors={['cyan', 'ink', 'violet']} cells={28} />\n  <Legend>\n    <LegendItem color=\"cyan\" value=\"0:29\">backup</LegendItem>\n    <LegendItem color=\"ink\" value=\"10:00\">migration</LegendItem>\n    <LegendItem color=\"violet\" value=\"2:18\">manual index</LegendItem>\n  </Legend>\n</div>;",
+          "template": [
+            "const WithBar = () => <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>\n  <CharacterBar value={[4, 78, 18]} colors={['cyan', 'ink', 'violet']} cells={28} />\n  <Legend",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <LegendItem color=\"cyan\" value=\"0:29\">backup</LegendItem>\n    <LegendItem color=\"ink\" value=\"10:00\">migration</LegendItem>\n    <LegendItem color=\"violet\" value=\"2:18\">manual index</LegendItem>\n  </Legend>\n</div>;"
+          ],
+          "description": "The key of a segmented bar: one entry per segment, in the bar's colours and order, each with\nits name and value in words, so no segment is told by colour alone.",
+          "summary": "Key under a segmented CharacterBar, same colours and order."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-legend": {
+      "components-legend--planned": {
+        "id": "components-legend--planned",
+        "name": "Planned",
+        "snippet": "const Planned = () => <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>\n  <CharacterBar value={55} plan={25} cells={24} />\n  <Legend>\n    <LegendItem color=\"ink\" value=\"47\">done</LegendItem>\n    <LegendItem color=\"ink\" glyph=\"▫\" value=\"8\">queued</LegendItem>\n  </Legend>\n</div>;",
+        "template": [
+          "const Planned = () => <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>\n  <CharacterBar value={55} plan={25} cells={24} />\n  <Legend",
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">\n    <LegendItem color=\"ink\" value=\"47\">done</LegendItem>\n    <LegendItem color=\"ink\" glyph=\"▫\" value=\"8\">queued</LegendItem>\n  </Legend>\n</div>;"
+        ],
+        "description": "Planned work keyed with the open square, as the bar draws planned cells.",
+        "summary": "Done and planned entries (`▪` and `▫`)."
+      }
+    }
+  }
+}

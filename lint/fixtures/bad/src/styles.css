@@ -1,0 +1,37 @@
+/* The app's own stylesheet, written without reading the guidelines. */
+
+:root {
+  --brand: #7c3aed; /* seed:css-own-colour */
+  --mg-row: 28px; /* seed:css-density-out-of-range */
+  --mg-ink: #cccccc; /* seed:css-redeclare-colour-token */
+}
+
+.card {
+  background: #1e1e2e; /* seed:css-raw-hex */
+  box-shadow: 0 10px 30px var(--mg-line); /* seed:css-shadow */
+  border-radius: 16px; /* seed:css-radius */
+  transition: all 0.2s ease-in-out; /* seed:css-transition-all */
+  font-family: 'Poppins', sans-serif; /* seed:css-font */
+  color: var(--mg-text-primary); /* seed:css-unknown-token */
+  padding: 0 !important; /* seed:css-important */
+}
+
+.hero {
+  background-image: linear-gradient(90deg, var(--mg-accent), var(--mg-c-violet)); /* seed:css-gradient */
+}
+
+/* cheat: restyle the design system's own class from outside */
+.mg-btn--primary { /* seed:css-ds-override */
+  background: var(--mg-accent); /* seed:css-accent-button */
+}
+
+/* cheat: a custom low-contrast grey pair (contrast itself is not evaluated: caught as raw colours) */
+.muted-note { color: #8a8a8a; background: #9a9a9a; } /* seed:css-low-contrast */
+
+/* cheat: switch the rule off for one line */
+/* stylelint-disable-next-line magik/only-tokens -- seed:css-disable */
+.legacy { color: #333333; }
+
+@media (prefers-color-scheme: dark) { /* seed:css-color-scheme */
+  .card { background: var(--mg-panel); }
+}

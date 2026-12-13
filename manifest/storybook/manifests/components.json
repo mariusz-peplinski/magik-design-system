@@ -1,0 +1,849 @@
+{
+  "v": 1,
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "description": "An alert: a row with a glyph in an outlined square, a key word, the message and optional\nactions, divided from the next by lines. Stack several in an `AlertList`. The glyph and the key\nword carry the meaning, so it reads without colour.",
+      "summary": "Message row: glyph in a square, key word, message, optional actions; role=\"alert\" only for urgent errors.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-alert.json#/components/components-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-alert.json#/components/components-alert"
+      }
+    },
+    "components-asciiart": {
+      "id": "components-asciiart",
+      "name": "AsciiArt",
+      "description": "Static ASCII art: a `pre` in Mono at the ASCII size (12/14, or 10/12 inside a small figure),\nwith no wrapping, ligatures or letter spacing, cut off by its box rather than reflowed. Colour\nparts of it with `AsciiTone`; frame it with `AsciiFigure`.",
+      "summary": "Static ASCII art (`pre`), aria-hidden by default; colour it with AsciiTone, frame it with AsciiFigure.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asciiart.json#/components/components-asciiart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asciiart.json#/components/components-asciiart"
+      }
+    },
+    "components-asciifield": {
+      "id": "components-asciifield",
+      "name": "AsciiField",
+      "description": "A field: a large living texture whose density rises toward the element named by `target` (or\nthe centre), with ripples running outward. Give it a size; js/magik.js fills it with one `pre`\nper tone, at most about 6000 cells and 8 fps, and pauses it off screen, in hidden tabs and under\nreduced motion, where it keeps its first frame. It is decoration (`aria-hidden`, no pointer\nevents).\n\nThe script owns what it draws. React renders the box (and the `firstFrame` layers, once) and\nnever writes into it again; the script reads every setting once, so changing any prop mounts a\nfresh field.",
+      "summary": "Living ASCII texture for a site hero or boot screen, density rising toward a target; drawn by js/magik.js.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asciifield.json#/components/components-asciifield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asciifield.json#/components/components-asciifield"
+      }
+    },
+    "components-asciifigure": {
+      "id": "components-asciifigure",
+      "name": "AsciiFigure",
+      "description": "A figure of ASCII art with a caption: a `figure` holding the art (`AsciiArt`, `AsciiPiece`,\n`BlockChart`), an optional axis, and the caption under it, or notched into the top edge of a\nframe with `plate`. Art that carries data gets its text alternative in `description`.",
+      "summary": "Captioned ASCII figure; `plate` frames it with the caption notched in the top edge.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asciifigure.json#/components/components-asciifigure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asciifigure.json#/components/components-asciifigure"
+      }
+    },
+    "components-asciipiece": {
+      "id": "components-asciipiece",
+      "name": "AsciiPiece",
+      "description": "A piece of your own: ASCII of the product's own subject (runs leaving trails, a write head\nmoving over a log, a signal settling), drawn by a pure `frame(t)` and animated on js/magik.js's\nclock. It renders `frame(0)` as one `pre` per tone, stacked in `.mg-ascii__layers` and as large\nas its widest layer; the script then writes the layers, at most 12 times a second and only when\nthey change, and pauses off screen, in hidden tabs, under reduced motion and when `paused`.\n\nReact writes each layer once: `frame(0)` is read when the piece mounts and never again, and the\nscript owns the layers from then on. The latest `frame` is used on every tick, so an inline\nfunction does not restart the piece; for a different piece (another subject, another size), give\nit a new `key`. A loop that keeps state between frames (one recorded as changes per step) fits\nthe `useAsciiAnimation` hook on markup of your own instead, since `frame(0)` here must give the\nsame layers every time it is called. The piece is decoration (`aria-hidden`); put it in an\n`AsciiFigure` with a caption.",
+      "summary": "Your own animated ASCII piece: a pure frame(t), frame 0 in the markup, run on Magik's clock (≤12 fps).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asciipiece.json#/components/components-asciipiece"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asciipiece.json#/components/components-asciipiece"
+      }
+    },
+    "components-asciitrace": {
+      "id": "components-asciitrace",
+      "name": "AsciiTrace",
+      "description": "A trace: a noisy ridge drawn in the ASCII ramp, the footer signature of a site or a quiet echo\nof uptime. Static by default; `live` lets it drift. It is decoration (`aria-hidden`).\n\njs/magik.js draws it from the width it has and owns what it draws, so React writes the content\nonce (the first frame with `columns`, nothing otherwise) and never again. The script reads the\nsettings once, so changing any prop mounts a fresh element.",
+      "summary": "Decorative ASCII ridge (footer signature), drawn by js/magik.js to its width; `live` drifts at 6 fps.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asciitrace.json#/components/components-asciitrace"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asciitrace.json#/components/components-asciitrace"
+      }
+    },
+    "components-blockchart": {
+      "id": "components-blockchart",
+      "name": "BlockChart",
+      "description": "A block chart: one column per value in eighth blocks `▁▂▃▄▅▆▇█`, several rows high, with a\ndotted top where a column is empty. Put it in an `AsciiFigure` (a plate with the range in the\ncaption and the first and last time on its axis).\n\njs/magik.js draws it into the `pre` from the width it has, so the component renders the `pre`\nempty and never touches what the script draws: without the script only the summary is there.\nThe script redraws when `values` or `max` change and when the chart is resized; changing `rows`\nmounts a fresh element, because the script does not watch it.",
+      "summary": "Multi-row chart of values in eighth blocks, drawn by js/magik.js to its width; aria-hidden, with a required text summary.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-blockchart.json#/components/components-blockchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-blockchart.json#/components/components-blockchart"
+      }
+    },
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "name": "Breadcrumbs",
+      "description": "Breadcrumbs: the path from the top level to the current page, as an ordered list in a labelled\n`nav`, with `/` between the steps. The last item is the current page.",
+      "summary": "Path to the current page: an ordered list of links in a labelled nav; the last item is the current page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-breadcrumbs.json#/components/components-breadcrumbs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-breadcrumbs.json#/components/components-breadcrumbs"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "description": "A button for an action, in four weights and three heights. With `href` it renders a link that\nlooks like a button.\n\nPrimary is inverse ink, never accent-filled, one per view. Secondary is outlined, ghost is\nbare. Destructive is outlined in palette red and always carries `×` and a verb. Disabled is\ndashed on framed buttons; ghost and icon buttons only turn grey.",
+      "summary": "Action button: primary (inverse ink, one per view), secondary, ghost or danger (red outline with ×).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-callout": {
+      "id": "components-callout",
+      "name": "Callout",
+      "description": "A box inside an article (`aside.mg-callout`) with its label notched into the top edge like a\nplate: \"In brief\" over a summary, \"Disclaimer\" at the end of a legal text, \"Method\" over a note on\nhow the piece was made. It is part of the text and reads in the text's size; in `Prose` it gets\nroom above and below. The label is repeated as the aside's `aria-label`, so it is a named\nlandmark.",
+      "summary": "Labelled box inside an article (\"In brief\", \"Disclaimer\"); `quiet` for a disclaimer or side note.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-callout.json#/components/components-callout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-callout.json#/components/components-callout"
+      }
+    },
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "description": "A frame for one item of content: an answer, a record, a file (`mg-card`). `CardHead` holds the\n`CardTitle` and a quiet `CardMeta`, `CardBody` the content, `CardActions` a row of small buttons\non a rule. It sits on the panel plane; `raised` lifts it one layer.",
+      "summary": "Frame for one item of content (answer, record, file): head with title and meta, body, actions on a rule.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-card.json#/components/components-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-card.json#/components/components-card"
+      }
+    },
+    "components-caret": {
+      "id": "components-caret",
+      "name": "Caret",
+      "description": "The `^` mark: Magik's brand mark and its \"current\" marker. It sits in the wordmark, before a\nkicker, and before the current nav item, table row or palette option. It is the one accent glyph\nof a view, in Mono, and decorative (`aria-hidden`): the current state itself is told by\n`aria-current` or `aria-selected` on the element it marks.",
+      "summary": "Decorative `^` mark (accent): the brand mark and the marker of what is current.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-caret.json#/components/components-caret"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-caret.json#/components/components-caret"
+      }
+    },
+    "components-characterbar": {
+      "id": "components-characterbar",
+      "name": "CharacterBar",
+      "description": "A character bar: a quantity in one line of squares, whole cells only. `▪` is done, `▫` in the\nline tone is what is left, `▫` in the bar colour is planned. Several values are segments, told\napart only by colour; `'indeterminate'` scans.\n\nThe component renders the cells itself, so the bar is complete on the server and without the\nscript; js/magik.js then owns them. It redraws when `value`, `plan` or `colors` change (React\nrenders the same cells, so the two never disagree) and animates the indeterminate scan, which\npauses off screen and stops under reduced motion. Changing `cells` mounts a fresh element,\nbecause the script does not watch it. The bar is `aria-hidden`: the number goes next to it as\ntext, in a `CharacterBarRow` or a table cell.",
+      "summary": "One-line bar of squares ▪▫ for a share, planned work or coloured segments; aria-hidden, with its number next to it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-characterbar.json#/components/components-characterbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-characterbar.json#/components/components-characterbar"
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "A checkbox: a square drawn in CSS over a real, invisible `<input type=\"checkbox\">`, with its\nlabel. Checked is inverse ink, mixed is a dash, disabled is dashed. The input is native, so\nthe keyboard (Space), forms and `checked` + `onChange` (controlled) or `defaultChecked`\n(uncontrolled) work as usual.",
+      "summary": "Native checkbox with a CSS-drawn square box and its label; `indeterminate` for a partial select-all.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-chip": {
+      "id": "components-chip",
+      "name": "Chip",
+      "description": "A 34px framed item in a row of choices: a tag square in a palette colour, a label, an\noptional Mono meta value, and either inline controls at the extra-small size or a remove `×`.\nWith `pressed` it renders a toggle button instead, as in a row of filters.\n\nDisabled is grey, never dashed. On a chip with controls, `disabled` sets `aria-disabled`, and\nonly the inert parts show the not-allowed cursor; controls that still work keep theirs.",
+      "summary": "Framed item with a palette tag square, label and meta; with controls or a remove ×, or a toggle with `pressed`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-chip.json#/components/components-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-chip.json#/components/components-chip"
+      }
+    },
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "name": "CodeBlock",
+      "description": "A block of code (`figure.mg-code`) with a caption and a Copy button. Lines given as `CodeLine`s\nare numbered; syntax colours come from the extended palette through `CodeToken`. `compact` has a\n30px caption and tighter text, for chat answers, cards and dialogs; a caption with text only (a\nlabel and a `meta`, no button) keeps the same inset on both ends.\n\nThe copy button is js/magik.js's `data-mg-copy`: it copies the text of the `<code>` element and\nswaps the button's label for \"Copied\" for 1.6 s. The component keeps that label out of React's\nreconciliation, so re-renders do not fight the swap. Without js/magik.js the button does nothing.",
+      "summary": "Code block with caption and Copy button (js/magik.js); `CodeLine` numbers lines, `compact` for chat and cards.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-codeblock.json#/components/components-codeblock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-codeblock.json#/components/components-codeblock"
+      }
+    },
+    "components-commandpalette": {
+      "id": "components-commandpalette",
+      "name": "CommandPalette",
+      "description": "A command palette: a modal dialog with a search field and a listbox of commands\n(`<dialog class=\"mg-palette\">`). js/magik.js filters the options as you type, ignoring case and\ndiacritics (\"laka\" finds \"Łąka\"); ArrowUp and ArrowDown move, Enter runs the option, Escape\ncloses it. Running an option closes the palette and fires `onCommand`.\n\nThe filtering state belongs to the script: the field is uncontrolled and emptied on every open,\noptions get `hidden` and `aria-selected` from the script, and React never writes them. Options\nadded or removed while it is open are filtered again.",
+      "summary": "Searchable list of commands in a modal (Ctrl K); the script filters ignoring diacritics, arrows move, Enter runs.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-commandpalette.json#/components/components-commandpalette"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-commandpalette.json#/components/components-commandpalette"
+      }
+    },
+    "components-composer": {
+      "id": "components-composer",
+      "name": "Composer",
+      "description": "The prompt box of a chat (`form.mg-composer`): a textarea that grows with its text, an options\nrow and one primary send button that shows its keys. The frame takes the focus ring while the\ntextarea has focus. It is a real form: the send button submits it, and so does the send key in\nthe textarea (Ctrl+Enter by default, where Enter adds a line), which the component handles.\n\nEnter in a single-line input of the options row (a stepper value, for example) submits the\nwhole composer: that is the browser's implicit submission, so stop it in that input's `keydown`\nif it should not send. Props and `ref` go to the `<form>`.",
+      "summary": "Chat prompt box: growing textarea, options row and a primary Send (Ctrl+Enter, or Enter with `sendKey`).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-composer.json#/components/components-composer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-composer.json#/components/components-composer"
+      }
+    },
+    "components-contenttable": {
+      "id": "components-contenttable",
+      "name": "ContentTable",
+      "description": "A table for reading, not for scanning rows (`mg-table--wrap`): text wraps, rows grow and cells sit\nat the top. Row headers (`TableHeaderCell scope=\"row\"`) are in ink; add `variant=\"mono\"` for\ndates and IDs. Inside a wrapper narrower than 560px every row stacks, each cell under its column\nname from its `label`; the header row is then hidden from sight only, so screen readers still\nget it. Column alignment (`align=\"right\"`, `align=\"center\"`) is kept, right-aligned columns get\ntabular figures; in a stacked row an `align` attribute gives way and an inline `text-align`\nkeeps its side. A two-line cell puts a title over a muted line (`sub` on the cell).\n\nBuilt from the same parts as `Table`: `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`,\n`TableCell`. Props and `ref` go to the `<table>`.",
+      "summary": "Reading table (changelog, plans, references): text wraps, rows stack under column labels below 560px.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-contenttable.json#/components/components-contenttable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-contenttable.json#/components/components-contenttable"
+      }
+    },
+    "components-count": {
+      "id": "components-count",
+      "name": "Count",
+      "description": "A count: a small framed number in Mono that sits next to a tab or a nav item (\"All 6\",\n\"Inbox 3\"). `plain` drops the frame. In the documented sidebar the unread count of the inbox\ncarries \" new\" for screen readers only: that is `hiddenLabel`.",
+      "summary": "Small framed number next to a tab, nav or sidebar item; `plain` without the frame.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-count.json#/components/components-count"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-count.json#/components/components-count"
+      }
+    },
+    "components-dialog": {
+      "id": "components-dialog",
+      "name": "Dialog",
+      "description": "A native modal `<dialog class=\"mg-dialog\">` with a title, an optional description, a body and a\nfooter. js/magik.js opens it with `showModal()` and closes it with a fade both ways; Escape, the\nbackdrop, a `data-mg-close` button and a submit button all close it, and the native `close`\nevent carries the submitter's `value` as `returnValue`.\n\nThe body and the footer sit inside one `form method=\"dialog\"`; the body scrolls when it is tall\nand the footer stays in view. Focus starts on `[data-mg-autofocus]`, else the first text field,\nelse the `data-mg-close` button, else the first control arrow keys do not change; it returns to\nthe opener on close.\n\nDrive it with `open` and follow it with `onOpenChange`: the dialog closes itself on Escape, the\nbackdrop and submit, and reports it. Without js/magik.js `open` still calls `showModal()` and\n`close()`, without the fade, the focus rules or the backdrop click.",
+      "summary": "Modal dialog (native `<dialog>`): title, description, scrolling body, footer; opened and closed through `open`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-dialog.json#/components/components-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-dialog.json#/components/components-dialog"
+      }
+    },
+    "components-disclosure": {
+      "id": "components-disclosure",
+      "name": "Disclosure",
+      "description": "A native `<details class=\"mg-disclosure\">` that folds away a log or a secondary detail. It works\nwithout the script: the summary toggles it with a click, Enter or Space, and the CSS chevron\nturns down when it is open.",
+      "summary": "Native details/summary that folds away a log or detail; a meta count or duration on the right.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-disclosure.json#/components/components-disclosure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-disclosure.json#/components/components-disclosure"
+      }
+    },
+    "components-drawer": {
+      "id": "components-drawer",
+      "name": "Drawer",
+      "description": "An off-canvas panel for narrow layouts (`<dialog class=\"mg-drawer\">`) on the frame layer,\nsliding in from the left over the scrim, or from the right with `side=\"end\"`. It works like a\nDialog: js/magik.js opens it as a modal; the `×` button, Escape and a click on the scrim close\nit; focus starts inside (`data-mg-autofocus` or the first control) and goes back to the opener.\nWidth `--mg-drawer` (320px), never wider than the window minus 48px. The head stays, the body\nscrolls.",
+      "summary": "Off-canvas modal panel (sidebar, filters) for narrow layouts, from the left or right; opened and closed through `open`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-drawer.json#/components/components-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-drawer.json#/components/components-drawer"
+      }
+    },
+    "components-emptystate": {
+      "id": "components-emptystate",
+      "name": "EmptyState",
+      "description": "The empty state of a view: a dashed plate with a quiet figure (settling dust over a flat line),\none sentence and one action. It is the one plate an app screen gets.\n\njs/magik.js draws the figure into its `pre` from the width it has and owns it, so the component\nrenders the `pre` empty and never touches what the script draws; without the script the\nsentence and the action are still there. The figure is decoration (`aria-hidden`).",
+      "summary": "Dashed plate for an empty view: quiet ASCII figure, one sentence, one action.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-emptystate.json#/components/components-emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-emptystate.json#/components/components-emptystate"
+      }
+    },
+    "components-field": {
+      "id": "components-field",
+      "name": "Field",
+      "description": "A form field: a label, one control and an optional hint or error, stacked. It wires the label\nto the control (`for` and `id`) and the hint and error to it (`aria-describedby`), and marks\nthe control invalid while there is an error. Inputs are filled with a stronger bottom edge;\nerrors add a red edge and a red hint with `×`; disabled is dashed.",
+      "summary": "Label + control + hint or error, wired for screen readers; wrap every Input, Textarea or Select in one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-field.json#/components/components-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-field.json#/components/components-field"
+      }
+    },
+    "components-fieldset": {
+      "id": "components-fieldset",
+      "name": "Fieldset",
+      "description": "A native `<fieldset>` with a legend in the label style: groups radios (or checkboxes) under\none question, and screen readers announce the legend with each choice. `disabled` on it\ndisables every control inside.",
+      "summary": "Groups Radio (or Checkbox) controls under a legend that names the question.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-fieldset.json#/components/components-fieldset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-fieldset.json#/components/components-fieldset"
+      }
+    },
+    "components-figure": {
+      "id": "components-figure",
+      "name": "Figure",
+      "description": "A framed image, screenshot or text sample with a caption (`figure.mg-figure`): a 1px line and the\npanel radius, never a shadow. The frame inside is a `Frame`. Inside `Prose` a figure gets room\nabove and below.",
+      "summary": "Captioned figure: a Frame (image, screenshot, text sample or terminal output) with an optional number and caption.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-figure.json#/components/components-figure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-figure.json#/components/components-figure"
+      }
+    },
+    "components-glyphgrid": {
+      "id": "components-glyphgrid",
+      "name": "GlyphGrid",
+      "description": "Shows the characters of a font, one per cell, each with a mono caption under it: the code point,\na name or a key. Cells share 1px lines and an unfinished last row leaves no filler. Renders\n`ul.mg-glyphs`; the face, glyph size and least cell width are its custom properties.",
+      "summary": "Specimen grid of a font's characters, one per cell with a mono code point or name under it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-glyphgrid.json#/components/components-glyphgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-glyphgrid.json#/components/components-glyphgrid"
+      }
+    },
+    "components-inlinecode": {
+      "id": "components-inlinecode",
+      "name": "InlineCode",
+      "description": "Code in running text: a parameter, a path, a token or a command, framed in Mono at a slightly\nsmaller size than the text around it.",
+      "summary": "Code, a path or a parameter inside running text, framed in Mono.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-inlinecode.json#/components/components-inlinecode"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-inlinecode.json#/components/components-inlinecode"
+      }
+    },
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "description": "A one-line text field: filled, with a stronger bottom edge. It is a native `<input>`, so\n`value` and `onChange` (controlled) or `defaultValue` (uncontrolled) work as usual. Inside a\n`Field` it takes the field's id, hint and error by itself; without one, give it `aria-label`.\n`aria-invalid=\"true\"` draws the red edge, `disabled` the dashed one.",
+      "summary": "One-line text field (native input); wrap it in Field for its label, hint and error.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-input.json#/components/components-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-input.json#/components/components-input"
+      }
+    },
+    "components-kbd": {
+      "id": "components-kbd",
+      "name": "Kbd",
+      "description": "One key cap, in Mono. A chord of several keys goes in `Keys`. It only shows the key; it does\nnot bind it.",
+      "summary": "One keyboard key as a key cap (`Esc`); group a chord in Keys.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-kbd.json#/components/components-kbd"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-kbd.json#/components/components-kbd"
+      }
+    },
+    "components-keyvaluelist": {
+      "id": "components-keyvaluelist",
+      "name": "KeyValueList",
+      "description": "A list of facts about one thing: each key on the left, its value on the right, joined by a\ndotted leader. Renders `dl.mg-kv` with one `div` per pair. Long values are cut with an ellipsis\nunless the list has `wrap`.",
+      "summary": "Key–value facts (executor, time, progress) with dotted leaders; values cut or, with `wrap`, wrapped.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-keyvaluelist.json#/components/components-keyvaluelist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-keyvaluelist.json#/components/components-keyvaluelist"
+      }
+    },
+    "components-layer": {
+      "id": "components-layer",
+      "name": "Layer",
+      "description": "One of the three planes that give Magik its depth: frame (`0`), panel (`1`) and raised (`2`),\nset apart by surface tone and a 1px line, never by shadows. Each plane also sets\n`--mg-plate-bg`, so plate notches drawn on it match its tone. Inner planes take no padding of\ntheir own: give them the room they need.",
+      "summary": "A depth plane: 0 frame (window, sidebar), 1 panel (lists), 2 raised (detail, dialog); tone + 1px line.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-layer.json#/components/components-layer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-layer.json#/components/components-layer"
+      }
+    },
+    "components-leader": {
+      "id": "components-leader",
+      "name": "Leader",
+      "description": "A dotted leader: the dots between a key and its value in a flex row (`Executor . . . . agent`).\nIt takes the free space of the row and never widens it. The dots are drawn by CSS and the\nelement is decorative (`aria-hidden`), so the key and the value read as one line.",
+      "summary": "Dotted fill between a key and its value in a flex row (decorative).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-leader.json#/components/components-leader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-leader.json#/components/components-leader"
+      }
+    },
+    "components-legend": {
+      "id": "components-legend",
+      "name": "Legend",
+      "description": "A legend: the key of a stacked character bar or a chart. Each item is a swatch glyph in the\nsegment's colour, the name of the segment and its value, so a segment is never told by colour\nalone. Its items follow the bar's `colors`, in the same order.",
+      "summary": "Key of a segmented CharacterBar: square swatch in the segment's colour, name and value.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-legend.json#/components/components-legend"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-legend.json#/components/components-legend"
+      }
+    },
+    "components-link": {
+      "id": "components-link",
+      "name": "Link",
+      "description": "A text link: ink with an accent underline that thickens on hover. The quiet variant is for\nfooters and meta. It renders a plain `<a>`, so routers can pass their own props through\n(`href`, `target`, `rel`, `onClick`).\n\nInside `.mg`, unclassed links in running text get the same look from the base, so links in\nprose and rendered Markdown need no component.",
+      "summary": "Text link in ink with an accent underline; `quiet` for footers and meta.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-link.json#/components/components-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-link.json#/components/components-link"
+      }
+    },
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "description": "A button that opens a list of actions. js/magik.js opens and closes it and adds the keyboard:\nArrowDown or ArrowUp on the trigger opens it on the first or last item, arrows, Home and End\nmove between items, Escape closes it and returns focus to the trigger. One menu is open at a\ntime, an outside click closes it, choosing an item closes it, and the open list is kept inside\nthe window.\n\nThe open state belongs to the script: the list renders once with `hidden` and the trigger with\n`aria-expanded=\"false\"`, and React never writes them again. Use `onOpenChange` to follow it.\nWithout js/magik.js the trigger does nothing.",
+      "summary": "Button that opens a list of actions (role=\"menu\"); the script supplies open/close, outside click and arrow keys.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-menu.json#/components/components-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-menu.json#/components/components-menu"
+      }
+    },
+    "components-message": {
+      "id": "components-message",
+      "name": "Message",
+      "description": "A message in a chat thread (`.mg-msg`). What a person wrote is a square bubble on the raised\nplane: `other` on the left, `user` (you) on the right under a small caps `label`. A plain-text\nbody keeps the line breaks of its text; a Markdown body (`markdown` or `html`) is dense prose and\nwraps normally. `system` is a quiet notice across the thread.\n\nAn agent's answer is not a bubble: `agent` is a speaker line (the name as an inline tag, the mono\nmeta, the actions at its end) over a dense-prose body, the full width of the thread. A person's\nmessage takes the same speaker line when it has `name`, `meta` or `actions`; on `user` it is\nright-aligned with the actions on its inner side. With `revealActions` the actions show on hover\nand keyboard focus; the speaker line then stays on one row and a long meta is cut with an\nellipsis.\n\nA message with a speaker line renders as an `article`, so its `header` is not read as the page's\nbanner; the others render as a `div`.",
+      "summary": "Chat message: a person's bubble (other, user), an agent's answer (speaker line over dense prose) or a system notice.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-message.json#/components/components-message"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-message.json#/components/components-message"
+      }
+    },
+    "components-nav": {
+      "id": "components-nav",
+      "name": "Nav",
+      "description": "The site navigation: the wordmark, the links, and actions at the end. A muted `^` rises on\nhover; the current page's link (`aria-current` with any value but `false`) gets it in accent.\n\nBelow 760px js/magik.js collapses the links behind a \"Menu\" toggle, which the component renders\nand the script owns: the script gives it `aria-expanded` when the nav mounts and flips it on\nclick, and React never writes it. Without the script the toggle stays hidden and the links stay\nvisible and scroll. `inline` is the short form for small sites, with no toggle.",
+      "summary": "Site navigation: wordmark, page links (current one marked with `aria-current`), end actions; collapses below 760px.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-nav.json#/components/components-nav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-nav.json#/components/components-nav"
+      }
+    },
+    "components-ornament": {
+      "id": "components-ornament",
+      "name": "Ornament",
+      "description": "A heading in the ornament face (`mg-text-ornament`): Old English Gothic Pixel PL, a pixel\nblackletter with Polish letters, the one very decorative voice in the system. For a masthead, a\nchapter opening, a 404 or the name on a poster. One font pixel is 1/20 em, so it is sharp only\nat its three fixed sizes; operating-system scaling of 125% or 150% softens the edges.\n\nThe font has printable ASCII, the Polish letters, the en and em dash, the ellipsis, curly and\nPolish quotes and guillemets; any other character (`€ § © ×`, other accents) falls back to Plex\nSans inside the word. The font file is fetched only on pages that use it.",
+      "summary": "Pixel-blackletter heading (40/60/80px) for one masthead or chapter heading per page, on sites and documents only.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-ornament.json#/components/components-ornament"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-ornament.json#/components/components-ornament"
+      }
+    },
+    "components-pager": {
+      "id": "components-pager",
+      "name": "Pager",
+      "description": "A pager: ← and → buttons around the range shown, in Mono (\"1–6 of 48\"). The arrows are disabled\non the first and the last page.",
+      "summary": "← / → icon buttons around a Mono range (\"1–6 of 48\"); arrows disable at the ends.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-pager.json#/components/components-pager"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-pager.json#/components/components-pager"
+      }
+    },
+    "components-plate": {
+      "id": "components-plate",
+      "name": "Plate",
+      "description": "A plate: a framed box with its label notched into the top edge (`──┤ LABEL ├──`). The notch\nmasks the border with the surface colour of the layer the plate sits on, which the layer\nclasses set (`--mg-plate-bg`).",
+      "summary": "Framed box with its label notched into the top edge, for a short record or a few values.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-plate.json#/components/components-plate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-plate.json#/components/components-plate"
+      }
+    },
+    "components-progress": {
+      "id": "components-progress",
+      "name": "Progress",
+      "description": "A progress line: a label and a value in Mono above a 4px track (`role=\"progressbar\"`) whose fill\nshows the share done. Without a `value` it runs as indeterminate. For a textual bar of\ncharacters, see the character bar.",
+      "summary": "4px progress line with a label and a Mono value; `tone` warn/danger near a limit; no value = indeterminate.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-progress.json#/components/components-progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-progress.json#/components/components-progress"
+      }
+    },
+    "components-prose": {
+      "id": "components-prose",
+      "name": "Prose",
+      "description": "Long text: articles, changelogs and rendered Markdown. `.mg-prose` styles the plain elements\ninside it (anything without an `mg-` class), so Markdown works as it comes: h1–h4, `^` bullets on\nthe first list level and a quiet dash below it, inline and fenced code, tables that scroll\nsideways, `hr`, a light quote, links with the accent underline. Components inside it (a\n`CodeBlock`, a `Callout`) keep their own styles. Pass rendered Markdown as children, or as an\nHTML string with `html`.\n\nThe article title is `ProseTitle`, the line over it `ProseMeta`, the small print `ProseFine`.\n`dense` is the chat-answer size.",
+      "summary": "Container for long text and rendered Markdown (plain HTML styled inside); `dense` for chat answers and tool output.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-prose.json#/components/components-prose"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-prose.json#/components/components-prose"
+      }
+    },
+    "components-radio": {
+      "id": "components-radio",
+      "name": "Radio",
+      "description": "One choice of a group: a diamond drawn in CSS (no glyph) over a real, invisible\n`<input type=\"radio\">`, with its label. Radios with the same `name` form a group: the arrow\nkeys move the choice inside it. Use `checked` + `onChange` (controlled) or `defaultChecked`\n(uncontrolled), as on any radio.",
+      "summary": "Native radio with a CSS-drawn diamond and its label; group them in a Fieldset with one name.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-radio.json#/components/components-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-radio.json#/components/components-radio"
+      }
+    },
+    "components-range": {
+      "id": "components-range",
+      "name": "Range",
+      "description": "A native slider for a value picked by feel: a size, a zoom, a volume. A 1px track and an ink\nthumb, with no fill and no accent. It is a real `<input type=\"range\">`: the arrow keys, Home\nand End move it, and `value` + `onChange` (controlled) or `defaultValue` (uncontrolled) work as\nusual (`onChange` runs on every move). js/magik.js does nothing to it.\n\nWhen the number matters, put a Mono readout or a Stepper next to it and keep the two in step\nfrom your code (the Stepper beside the `Field`, not inside it: both would take the field's id).\nInside a `Field` it takes the field's label; without one, give it `aria-label`.",
+      "summary": "Native slider (input type=\"range\") for a value picked by feel; 1px track, ink thumb, no fill.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-range.json#/components/components-range"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-range.json#/components/components-range"
+      }
+    },
+    "components-reading": {
+      "id": "components-reading",
+      "name": "Reading",
+      "description": "Reading mode for one section (`mg-reading`): running text becomes body 16/27 and `Prose`\ngets the wider reading measure (`--mg-measure-reading`, 760px instead of 680px). Components\ninside keep their own sizes. For a whole site or document, put `mg-reading` on the root\ninstead: `<html class=\"mg mg-reading\">`, outside React. For a single `Prose` block, its\n`reading` prop does the same without a wrapper.",
+      "summary": "Reading mode for a section: running text at 16/27 and a 760px prose measure; for sites and documents.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-reading.json#/components/components-reading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-reading.json#/components/components-reading"
+      }
+    },
+    "components-registrationmarks": {
+      "id": "components-registrationmarks",
+      "name": "RegistrationMarks",
+      "description": "Registration marks: four `+` marks on the corners of the one important frame of a screen, as on\na printer's proof. The component is the wrapper and writes the marks in the markup (the\n`mg-reg__marks` form), so they need no script and are there on the server. They are decorative\n(`aria-hidden`).",
+      "summary": "Four + marks on the corners of the one important frame of a screen; `hover` shows them on hover or focus.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-registrationmarks.json#/components/components-registrationmarks"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-registrationmarks.json#/components/components-registrationmarks"
+      }
+    },
+    "components-runlog": {
+      "id": "components-runlog",
+      "name": "RunLog",
+      "description": "The log of a run: one line per event with its time, its kind and a message, all in Mono in a\nfixed grid, so times and kinds line up. Renders `ol.mg-log`. A kind can take a tone; a new entry\ncan rise in as it arrives. In the documented example a run that is still going ends with a live\nline: a `Spinner` in the time column, no kind, and a character bar with the count as the message.",
+      "summary": "Mono run log: time, kind and message per line in a fixed grid; tones for ok, warn, error, info.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-runlog.json#/components/components-runlog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-runlog.json#/components/components-runlog"
+      }
+    },
+    "components-search": {
+      "id": "components-search",
+      "name": "Search",
+      "description": "A search field with an optional key hint. It is a native `<input type=\"search\">`: `value` and\n`onChange` (controlled) or `defaultValue` (uncontrolled) work as usual; the browser's own clear\nbutton is hidden.",
+      "summary": "Search field (native type=\"search\") with an optional key hint such as `/`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-search.json#/components/components-search"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-search.json#/components/components-search"
+      }
+    },
+    "components-sectionrule": {
+      "id": "components-sectionrule",
+      "name": "SectionRule",
+      "description": "A section rule opens a page section: `──┤ LABEL ├──── meta ──`. The lines are CSS borders; the\nbox-drawing glyphs only notch the label. `sub` is the small group heading inside panels.",
+      "summary": "Section heading drawn as a rule: ──┤ LABEL ├── meta ──; `sub` for group headings in panels.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-sectionrule.json#/components/components-sectionrule"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-sectionrule.json#/components/components-sectionrule"
+      }
+    },
+    "components-segmentedcontrol": {
+      "id": "components-segmentedcontrol",
+      "name": "SegmentedControl",
+      "description": "A segmented control: radios in a frame, for choosing one of a few short options in place. The\nselection belongs to React (`value` and `onValueChange`, or `defaultValue`); the native radios\ngive it the keyboard (arrow keys move and choose, disabled segments are skipped).\n\njs/magik.js adds one sliding box that moves to the chosen segment; without the script the chosen\nsegment is boxed in place. The component calls `Magik.refresh` after every change of the value,\nso the box also follows a value set from outside (a store, a reset button).",
+      "summary": "A few short options in a frame (radios), one chosen; the script slides a box to the choice.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-segmentedcontrol.json#/components/components-segmentedcontrol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-segmentedcontrol.json#/components/components-segmentedcontrol"
+      }
+    },
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "description": "A native drop-down, filled like `Input`, with a CSS chevron drawn by its wrapper. It is a\nreal `<select>`: the keyboard, `value` and `onChange` (controlled) or `defaultValue`\n(uncontrolled) work as usual. Inside a `Field` it takes the field's id, hint and error by\nitself; without one, give it `aria-label`.\n\nThe wrapper is a `<div>`, or a `<span>` at `size=\"xs\"`, so it can sit inside a chip.",
+      "summary": "Native drop-down with the CSS chevron; wrap it in Field, or give it aria-label inside a chip.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-select.json#/components/components-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-select.json#/components/components-select"
+      }
+    },
+    "components-sidebar": {
+      "id": "components-sidebar",
+      "name": "Sidebar",
+      "description": "The app sidebar: the workspace switch at the top, the section links, the signed-in person at\nthe bottom. It sits on the frame layer (`Layer level={0}`), `--mg-rail` wide (216px, adjustable\n200–280px). Only `Window` reads that token: an app with its own shell gives its sidebar\ncolumn `var(--mg-rail)` itself.",
+      "summary": "App sidebar (workspace switch, section links, user) on the frame layer, `--mg-rail` wide.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-sidebar.json#/components/components-sidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-sidebar.json#/components/components-sidebar"
+      }
+    },
+    "components-sparkline": {
+      "id": "components-sparkline",
+      "name": "Sparkline",
+      "description": "A sparkline: a series of samples as one line of eighth blocks `▁▂▃▄▅▆▇`, in Mono. It is text,\nso it sits inside a sentence, a table cell or a status line.\n\nThe component writes the blocks itself, so the line is there on the server and without the\nscript; js/magik.js redraws the same text when `values` change. Changing `min` or `max` mounts a\nfresh element, because the script does not watch them. The line is `aria-hidden`: the figure it\nstands for goes next to it as text.",
+      "summary": "Inline trend of samples as eighth blocks ▁▂▃▅▇ (aria-hidden), next to its current value as text.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-sparkline.json#/components/components-sparkline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-sparkline.json#/components/components-sparkline"
+      }
+    },
+    "components-spinner": {
+      "id": "components-spinner",
+      "name": "Spinner",
+      "description": "A one-character ASCII spinner that js/magik.js animates. It is decorative (`aria-hidden`), as\ndecorative ASCII is in the guidelines; the documented examples pair it with a word (\"loading\").\n\nThe first frame is in the markup, so it is still a mark without the script, before hydration\nand under reduced motion. The script edits only its own text node, so React re-renders and\nStrictMode double mounts do not fight it. Changing `preset`, `frames` or `interval` mounts a\nfresh element (a new `key`), because the script reads them once per element.",
+      "summary": "Decorative (aria-hidden) ASCII activity mark: braille sand by default, at most 12 fps.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-spinner.json#/components/components-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-spinner.json#/components/components-spinner"
+      }
+    },
+    "components-status": {
+      "id": "components-status",
+      "name": "Status",
+      "description": "A status label: an outline with a glyph and a word in the status colour, so it reads without\ncolour. The component adds the glyph of the `tone`; the running glyph is a spinner (js/magik.js\nanimates it; without the script it stays on its first frame). `plain` drops the outline for a\nstatus inside a sentence.",
+      "summary": "Status of a run or task: glyph + word in the status colour (run, review, error, done, wait, warn, paused, stopped).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-status.json#/components/components-status"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-status.json#/components/components-status"
+      }
+    },
+    "components-stepper": {
+      "id": "components-stepper",
+      "name": "Stepper",
+      "description": "Minus, a Mono number input, plus. The number is a native `<input type=\"number\">` with its\n`min`, `max` and `step`: `value` + `onChange` (controlled) or `defaultValue` (uncontrolled)\nwork as usual, and typing or the arrow keys change it. The buttons carry `data-mg-step`:\njs/magik.js steps the input within `min`, `max` and `step`, then fires `input` and `change`,\nso `onChange` runs once per click; do not step the value yourself as well. At `min` or `max`\na click does nothing. Without the script the buttons do nothing. Inside a `Field` the input\ntakes the field's id (the visible label points at it), hint and error by itself.",
+      "summary": "Number input with − and + buttons that js/magik.js steps within min/max/step, firing onChange.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-stepper.json#/components/components-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-stepper.json#/components/components-stepper"
+      }
+    },
+    "components-swatches": {
+      "id": "components-swatches",
+      "name": "Swatches",
+      "description": "Picks one of the seven palette colours (for a tag, a label, a calendar): a radio group of\nsquares, the chosen one with an ink ring and a `✓`, so the choice never rests on colour alone.\nThe radios are native: Tab reaches the group, the arrow keys move the choice. Keep the choice\nwith `value` + `onValueChange` (controlled) or `defaultValue` (uncontrolled).\n\nTo map a colour saved by an older UI onto the palette, `Magik.palette.nearest('#e5604f')`\n(js/magik.js) returns the closest name; with `{ neutral: true }` a grey returns `'neutral'`.",
+      "summary": "Radio group of palette colour squares; the chosen one has an ink ring and a ✓.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-swatches.json#/components/components-swatches"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-swatches.json#/components/components-swatches"
+      }
+    },
+    "components-switch": {
+      "id": "components-switch",
+      "name": "Switch",
+      "description": "A switch: a rectangular track with a square knob, the label, and a state word (on / off). It is\na real `<input type=\"checkbox\" role=\"switch\">` and works with CSS alone: the keyboard (Space),\nforms and `checked` + `onChange` (controlled) or `defaultChecked` (uncontrolled) work as usual.",
+      "summary": "Native checkbox switch (role=\"switch\") with a rectangular track and an on/off word; works without the script.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-switch.json#/components/components-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-switch.json#/components/components-switch"
+      }
+    },
+    "components-table": {
+      "id": "components-table",
+      "name": "Table",
+      "description": "A data table with 44px rows, a 38px head and lines only between rows, in its scrolling wrapper\n(`div.mg-table-wrap`, which is also the container the narrow layouts measure). Props and `ref`\ngo to the `<table>`.\n\nWith `interactive` rows take hover and the `^` mark; the current row (`aria-current=\"true\"`)\nsits on the raised plane. With `select`, js/magik.js handles a click on a row and ↑ ↓ j k, moves\n`aria-current` and focuses the row's `TableRowButton`; `onRowSelect` reports it. The current row\nbelongs to the script: set the first one with `defaultCurrent` on a `TableRow`, then follow it.\n(An `aria-current` written from state that follows every `onRowSelect` agrees with the script\ntoo; state that misses a move leaves the DOM and your state disagreeing.) With `cards`, rows turn\ninto cards below 640px.",
+      "summary": "Data table (44px rows); `interactive` + `select` give a current row that js/magik.js moves with click and ↑ ↓ j k.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table.json#/components/components-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table.json#/components/components-table"
+      }
+    },
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "description": "Tabs: a row of tabs that switch between panels of content, with a 2px accent line under the\nselected tab. `Tabs` holds the selection and wraps a `TabList` of `Tab`s and their `TabPanel`s.\n\nThe selection belongs to React: `value` and `onValueChange` (controlled), or `defaultValue`.\nThe component gives the keyboard itself (arrow keys, Home and End select and focus the next\nenabled tab), so it works without js/magik.js. With the script, one shared accent line slides\nbetween the tabs. The script also selects tabs on click; when a controlled parent refuses a\nchange, the component puts the tabs and panels back to the value React holds.\n\nFor tabs that are links to pages, use `TabNav` and `TabLink` instead.",
+      "summary": "Tabs that switch panels of content (role=\"tablist\"); React owns the selection, the script slides the accent line.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabs.json#/components/components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabs.json#/components/components-tabs"
+      }
+    },
+    "components-tag": {
+      "id": "components-tag",
+      "name": "Tag",
+      "description": "A category tag: a small CSS square from the extended palette and a word. Never a pill. `inline`\nputs it inside a title, a heading, a speaker line or an",
+      "summary": "Category marker: a small palette square + word (never a pill); `inline` inside headings and text.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tag.json#/components/components-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tag.json#/components/components-tag"
+      }
+    },
+    "components-text": {
+      "id": "components-text",
+      "name": "Text",
+      "description": "Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,\nheadings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.\nUnder `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain\nparagraphs need no Text.",
+      "summary": "Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-text.json#/components/components-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-text.json#/components/components-text"
+      }
+    },
+    "components-textarea": {
+      "id": "components-textarea",
+      "name": "Textarea",
+      "description": "A text field of several lines, filled like `Input`, at least 96px tall and resizable\nvertically. It is a native `<textarea>`: `value` and `onChange` or `defaultValue` work as\nusual. Inside a `Field` it takes the field's id, hint and error by itself; without one, give\nit `aria-label`.",
+      "summary": "Multi-line text field (native textarea); wrap it in Field for its label.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-textarea.json#/components/components-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-textarea.json#/components/components-textarea"
+      }
+    },
+    "components-themetoggle": {
+      "id": "components-themetoggle",
+      "name": "ThemeToggle",
+      "description": "A theme toggle: a quiet button that switches between the dark and the light theme\n(`data-mg-set-theme=\"toggle\"`). js/magik.js does the switching and owns `aria-pressed`, which it\nsets while the theme is light; React never writes it. The button stays hidden until the script\nruns (`mg-js-only`), since without the script it cannot work.",
+      "summary": "Light-theme switch (ghost button), handled by js/magik.js; hidden until the script runs.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-themetoggle.json#/components/components-themetoggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-themetoggle.json#/components/components-themetoggle"
+      }
+    },
+    "components-timeline": {
+      "id": "components-timeline",
+      "name": "Timeline",
+      "description": "Steps on one rule, each marked with a registration `+` (`ol.mg-timeline`); it runs across and\nstacks vertically below 860px. Its items are `TimelineItem`s, in order.",
+      "summary": "Ordered steps on one rule, each marked with a registration +; stacks below 860px.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-timeline.json#/components/components-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-timeline.json#/components/components-timeline"
+      }
+    },
+    "components-toast": {
+      "id": "components-toast",
+      "name": "ToastRegion",
+      "description": "The live region that toasts appear in, bottom right (`mg-toasts`, `role=\"status\"`). js/magik.js\nfills it: call `toast()` to show one. Mount it once, near the root of the app, so the region is\nin the page before the first message and screen readers announce that one too; without it the\nscript adds a region of its own on the first toast.\n\nThe region has no children of its own: the script adds and removes the toasts, and drops the\noldest past `max`, so React must not render toasts into it.\n\n`toast` is a function from the same entry point: `import { ToastRegion, toast } from\n'magik-design-system/react';` (the import lines of the examples below list components only).",
+      "summary": "The bottom-right live region that `toast()` fills; mount once near the app root.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-toast.json#/components/components-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-toast.json#/components/components-toast"
+      }
+    },
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "description": "A short label in inverse ink that CSS shows above its trigger on hover and on keyboard focus\n(`mg-tooltip`). The trigger points at the bubble with `aria-describedby`. js/magik.js hides it\non Escape and flips it to the other side or edge when it would leave the window; it writes\n`data-mg-dismissed`, `data-mg-side` and `data-mg-align` itself, so the tooltip has no open state\nto control or report.",
+      "summary": "Inverse-ink hint on hover and focus for a control, usually an icon button; Escape hides it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tooltip.json#/components/components-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tooltip.json#/components/components-tooltip"
+      }
+    },
+    "components-window": {
+      "id": "components-window",
+      "name": "Window",
+      "description": "The layered app window (`mg-window`): a frame with the sidebar, an inset panel with the list and\nan inset raised detail panel, set apart by tone and 1px lines. It answers to its own width\nthrough container queries, not the viewport: the detail goes under the list below 1150px, the\nsidebar becomes a row on top below 980px, and the list turns into cards below 680px.\n\nEach slot takes the component for it: `sidebar` a Sidebar, `top` breadcrumbs and the primary\nbutton, the children a table, `detail` a `Detail`. The full screen is `demo/app.html`.",
+      "summary": "App shell: frame with sidebar, inset list panel (top row, list, foot), inset raised Detail; responds to its own width.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-window.json#/components/components-window"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-window.json#/components/components-window"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

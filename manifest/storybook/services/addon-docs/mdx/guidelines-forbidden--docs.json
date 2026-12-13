@@ -1,0 +1,18 @@
+{
+  "components": {
+    "guidelines-forbidden--docs": {
+      "id": "guidelines-forbidden--docs",
+      "name": "guidelines-forbidden--docs",
+      "docs": {
+        "guidelines-forbidden--docs": {
+          "id": "guidelines-forbidden--docs",
+          "name": "Docs",
+          "path": "./stories/Guidelines/Forbidden.mdx",
+          "title": "Guidelines/Forbidden",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Guidelines/Forbidden\"\n  summary=\"Things that look tempting and are always wrong in Magik: accent-filled primary buttons, shadows and gradients, pills, bento grids, mono for prose, emoji, transition: all, hard-coded hex, prefers-color-scheme as the only theme switch. Every item is Must not.\"\n/>\n\n# Forbidden\n\nThings that look tempting and are always wrong here. Every item is **Must not**.\n\n## Colour\n\n- **Must not** fill the primary button with the accent, use the accent as success or error, or set accent body text on large areas.\n- **Must not** use colour as the only carrier of meaning.\n- **Must not** use hard-coded hex values, ad-hoc greys, a second accent colour, or tinted greys outside the two temperatures.\n- **Must not** put more than one primary button in a view, or more than one accent-coloured element competing for attention.\n\n## Depth and shape\n\n- **Must not** use shadows, gradients, glassmorphism, blur, glow or neon.\n- **Must not** use pills, fully round avatars as decoration, or a radius above 4px.\n\n## Layout patterns\n\n- **Must not** use bento grids, icon-title-blurb feature cards, stat-banner rows, logo strips or pill badges above headings.\n\n## Type\n\n- **Must not** use Mono for prose, labels or buttons \"because it looks technical\".\n- **Must not** use the ornament face anywhere but one heading: not in app chrome, not in body text, not in several headings of one page, not at sizes off its 20px grid, not in capitals only.\n- **Must not** use emoji or icon fonts as decoration. Glyphs come from the Mono font or are drawn in CSS.\n\n## Motion\n\n- **Must not** use `transition: all`, bouncy springs, hover-scale on cards, parallax, scroll-jacking or looping decorative animation.\n\n## Theme\n\n- **Must not** use `prefers-color-scheme` as the only theme switch.\n",
+          "summary": "Things that look tempting and are always wrong in Magik: accent-filled primary buttons, shadows and gradients, pills, bento grids, mono for prose, emoji, transition: all, hard-coded hex, prefers-color-scheme as the only theme switch. Every item is Must not."
+        }
+      }
+    }
+  }
+}

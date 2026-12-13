@@ -1,0 +1,806 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "path": "./src/components/Tabs/Tabs.stories.tsx",
+      "name": "Tabs",
+      "description": "Tabs: a row of tabs that switch between panels of content, with a 2px accent line under the\nselected tab. `Tabs` holds the selection and wraps a `TabList` of `Tab`s and their `TabPanel`s.\n\nThe selection belongs to React: `value` and `onValueChange` (controlled), or `defaultValue`.\nThe component gives the keyboard itself (arrow keys, Home and End select and focus the next\nenabled tab), so it works without js/magik.js. With the script, one shared accent line slides\nbetween the tabs. The script also selects tabs on click; when a controlled parent refuses a\nchange, the component puts the tabs and panels back to the value React holds.\n\nFor tabs that are links to pages, use `TabNav` and `TabLink` instead.",
+      "summary": "Tabs that switch panels of content (role=\"tablist\"); React owns the selection, the script slides the accent line.",
+      "jsDocTags": {
+        "summary": [
+          "Tabs that switch panels of content (role=\"tablist\"); React owns the selection, the script slides the accent line."
+        ],
+        "useWhen": [
+          "Switching between panels of related content in one place: filters of a list, sections of a run."
+        ],
+        "avoidWhen": [
+          "Each tab is its own page with its own address: use TabNav with TabLink.",
+          "Choosing a value or a mode (a range, a view) rather than showing a panel: use SegmentedControl."
+        ],
+        "alternative": [
+          "TabNav: link tabs, each a page, marked with `aria-current`.",
+          "SegmentedControl: a few short options, one chosen, without panels."
+        ],
+        "should": [
+          "Show how many items a tab holds with a `Count` after its label."
+        ],
+        "see": [
+          "docs/components.md#tabs",
+          "docs/install.md#react-and-the-sliding-indicators"
+        ],
+        "import": [
+          "import { Tabs } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/components/Tabs/Tabs.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The selected tab's `value`, for controlled tabs. Use with `onValueChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The tab selected at first, for uncontrolled tabs. Without it (and without `value`) the first tab is selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the new value when a person selects a tab (click, arrow keys, Home, End).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A `TabList` with `Tab` elements, and one `TabPanel` per tab.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/Tabs/Tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "TabList": {
+          "name": "TabList",
+          "path": "./src/components/Tabs/Tabs.tsx",
+          "description": "The row of tabs (`role=\"tablist\"`) inside `Tabs`. js/magik.js inserts the sliding accent line\ninto it when it mounts; without the script the selected tab draws its own line.",
+          "summary": "The row of Tab elements (role=\"tablist\"), inside Tabs; needs a `label`.",
+          "import": "import { TabList } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "The row of Tab elements (role=\"tablist\"), inside Tabs; needs a `label`."
+            ],
+            "useWhen": [
+              "Holding the Tab elements of Tabs, above their panels."
+            ],
+            "see": [
+              "docs/components.md#tabs"
+            ],
+            "import": [
+              "import { TabList } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TabList",
+            "exportName": "TabList",
+            "filePath": "src/components/Tabs/Tabs.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The accessible name of the tab list (`aria-label`): what the tabs switch, such as \"Run filter\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabListProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabListProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"md\" | \"sm\"",
+                  "value": [
+                    {
+                      "value": "\"md\""
+                    },
+                    {
+                      "value": "\"sm\""
+                    }
+                  ]
+                },
+                "description": "Height of the tabs: `md`, or `sm` at the height of a medium control.",
+                "defaultValue": {
+                  "value": "'md'"
+                },
+                "parent": {
+                  "name": "TabListProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabListProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "rule": {
+                "name": "rule",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "A 1px line under the whole row of tabs, for tabs that sit above a panel without a frame.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TabListProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabListProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`Tab` elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabListProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabListProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "The accessible name of the tab list (`aria-label`): what the tabs switch, such as \"Run filter\".",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "Height of the tabs: `md`, or `sm` at the height of a medium control.",
+              "type": {
+                "required": false,
+                "raw": "\"md\" | \"sm\"",
+                "name": "enum",
+                "value": [
+                  "md",
+                  "sm"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"md\" | \"sm\""
+                },
+                "defaultValue": {
+                  "summary": "'md'"
+                }
+              }
+            },
+            "rule": {
+              "name": "rule",
+              "description": "A 1px line under the whole row of tabs, for tabs that sit above a panel without a frame.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "`Tab` elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "Tab": {
+          "name": "Tab",
+          "path": "./src/components/Tabs/Tabs.tsx",
+          "description": "One tab (`role=\"tab\"`) in a `TabList`. Clicking it, or reaching it with the arrow keys, Home or\nEnd, selects it and shows its `TabPanel`. A disabled tab is skipped by the keys.",
+          "summary": "One tab of a TabList; `disabled` tabs are skipped by the arrow keys.",
+          "import": "import { Tab } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One tab of a TabList; `disabled` tabs are skipped by the arrow keys."
+            ],
+            "useWhen": [
+              "Each view that Tabs switch between."
+            ],
+            "see": [
+              "docs/components.md#tabs"
+            ],
+            "import": [
+              "import { Tab } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Tab",
+            "exportName": "Tab",
+            "filePath": "src/components/Tabs/Tabs.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The value this tab stands for; matches the `value` of its `TabPanel`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The label, in Sans, optionally followed by a `Count` (\"Running 1\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The value this tab stands for; matches the `value` of its `TabPanel`.",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The label, in Sans, optionally followed by a `Count` (\"Running 1\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "TabPanel": {
+          "name": "TabPanel",
+          "path": "./src/components/Tabs/Tabs.tsx",
+          "description": "The panel of one `Tab` (`role=\"tabpanel\"`), shown while its tab is selected and `hidden`\notherwise. It stays mounted while hidden, so its state survives a switch.",
+          "summary": "The content shown while its Tab is selected (role=\"tabpanel\").",
+          "import": "import { TabPanel } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "The content shown while its Tab is selected (role=\"tabpanel\")."
+            ],
+            "useWhen": [
+              "The content of each Tab."
+            ],
+            "see": [
+              "docs/components.md#tabs"
+            ],
+            "import": [
+              "import { TabPanel } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TabPanel",
+            "exportName": "TabPanel",
+            "filePath": "src/components/Tabs/Tabs.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The value of the `Tab` that shows this panel.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabPanelProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabPanelProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The panel's content.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabPanelProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabPanelProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The value of the `Tab` that shows this panel.",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The panel's content.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "TabNav": {
+          "name": "TabNav",
+          "path": "./src/components/Tabs/Tabs.tsx",
+          "description": "Link tabs: a row of links to the sections of one object (Overview, Log, Files), styled as tabs.\nThe current page's link carries `aria-current=\"page\"`, which draws the accent line; there are\nno panels and no keyboard of their own (links are tabbed through). With js/magik.js the line\nslides when `aria-current` moves.",
+          "summary": "Link tabs (a `nav` of links styled as tabs); the current page has `aria-current=\"page\"`.",
+          "import": "import { TabNav } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Link tabs (a `nav` of links styled as tabs); the current page has `aria-current=\"page\"`."
+            ],
+            "useWhen": [
+              "Each tab is a page with its own address: the sections of a run, a project or a settings area."
+            ],
+            "avoidWhen": [
+              "The tabs switch panels in place: use Tabs."
+            ],
+            "alternative": [
+              "Tabs: panels switched in place, with arrow keys."
+            ],
+            "must": [
+              "Mark the current page's link with `aria-current=\"page\"`."
+            ],
+            "see": [
+              "docs/components.md#tabs"
+            ],
+            "import": [
+              "import { TabNav } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TabNav",
+            "exportName": "TabNav",
+            "filePath": "src/components/Tabs/Tabs.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The accessible name of the navigation (`aria-label`), such as \"Run sections\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabNavProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabNavProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"md\" | \"sm\"",
+                  "value": [
+                    {
+                      "value": "\"md\""
+                    },
+                    {
+                      "value": "\"sm\""
+                    }
+                  ]
+                },
+                "description": "Height of the tabs: `md`, or `sm` at the height of a medium control.",
+                "defaultValue": {
+                  "value": "'md'"
+                },
+                "parent": {
+                  "name": "TabNavProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabNavProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "rule": {
+                "name": "rule",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "A 1px line under the whole row of tabs.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TabNavProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabNavProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "`TabLink` elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabNavProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabNavProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "The accessible name of the navigation (`aria-label`), such as \"Run sections\".",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "Height of the tabs: `md`, or `sm` at the height of a medium control.",
+              "type": {
+                "required": false,
+                "raw": "\"md\" | \"sm\"",
+                "name": "enum",
+                "value": [
+                  "md",
+                  "sm"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"md\" | \"sm\""
+                },
+                "defaultValue": {
+                  "summary": "'md'"
+                }
+              }
+            },
+            "rule": {
+              "name": "rule",
+              "description": "A 1px line under the whole row of tabs.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "`TabLink` elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "TabLink": {
+          "name": "TabLink",
+          "path": "./src/components/Tabs/Tabs.tsx",
+          "description": "One link of a `TabNav`. Put `aria-current=\"page\"` on the link to the current page.",
+          "summary": "One link tab of a TabNav; the current one takes `aria-current=\"page\"`.",
+          "import": "import { TabLink } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One link tab of a TabNav; the current one takes `aria-current=\"page\"`."
+            ],
+            "useWhen": [
+              "Each page of a TabNav, where the tabs are links to pages."
+            ],
+            "see": [
+              "docs/components.md#tabs"
+            ],
+            "import": [
+              "import { TabLink } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TabLink",
+            "exportName": "TabLink",
+            "filePath": "src/components/Tabs/Tabs.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The section's name, in Sans.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabLinkProps",
+                  "fileName": "src/components/Tabs/Tabs.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TabLinkProps",
+                    "fileName": "src/components/Tabs/Tabs.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The section's name, in Sans.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The selected tab's `value`, for controlled tabs. Use with `onValueChange`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The tab selected at first, for uncontrolled tabs. Without it (and without `value`) the first tab is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value when a person selects a tab (click, arrow keys, Home, End).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "A `TabList` with `Tab` elements, and one `TabPanel` per tab.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

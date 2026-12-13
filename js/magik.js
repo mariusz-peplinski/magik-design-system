@@ -1,4 +1,4 @@
-/* magik-design-system 0.4.0 */
+/* magik-design-system 0.5.0 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 
@@ -1995,7 +1995,7 @@
   }
 
   var api = {
-    version: '0.4.0',
+    version: '0.5.0',
     init: init,
     refresh: refresh,
     toast: toast,

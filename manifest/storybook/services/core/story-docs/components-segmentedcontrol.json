@@ -1,0 +1,158 @@
+{
+  "components": {
+    "components-segmentedcontrol": {
+      "id": "components-segmentedcontrol",
+      "name": "SegmentedControl",
+      "path": "./src/components/SegmentedControl/SegmentedControl.stories.tsx",
+      "import": "import { Segment, SegmentedControl } from 'magik-design-system/react';",
+      "stories": {
+        "components-segmentedcontrol--default": {
+          "id": "components-segmentedcontrol--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SegmentedControl label=\"Range\" defaultValue=\"day\">\n  <Segment value=\"day\">Day</Segment>\n  <Segment value=\"week\">Week</Segment>\n  <Segment value=\"month\">Month</Segment>\n  <Segment value=\"year\" disabled>\n    Year\n  </Segment>\n</SegmentedControl>;",
+          "template": [
+            "const Default = () => <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Range\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"day\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Segment value=\"day\">Day</Segment>\n  <Segment value=\"week\">Week</Segment>\n  <Segment value=\"month\">Month</Segment>\n  <Segment value=\"year\" disabled>\n    Year\n  </Segment>\n</SegmentedControl>;"
+          ],
+          "description": "Switching the range of a chart or a list among a few short options. Here a period that is not\navailable yet is disabled.",
+          "summary": "Choose one of a few short options in place; a disabled option is struck through."
+        },
+        "components-segmentedcontrol--controlled": {
+          "id": "components-segmentedcontrol--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [view, setView] = useState('list');\n  return (\n    <SegmentedControl\n      label=\"View\"\n      size=\"sm\"\n      value={view}\n      onValueChange={setView}\n    >\n      <Segment value=\"list\">List</Segment>\n      <Segment value=\"board\">Board</Segment>\n    </SegmentedControl>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [view, setView] = useState('list');\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"View\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"sm\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "label",
+                "size",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      value={view}\n      onValueChange={setView}\n    >\n      <Segment value=\"list\">List</Segment>\n      <Segment value=\"board\">Board</Segment>\n    </SegmentedControl>\n  );\n};"
+          ],
+          "description": "A view switch kept in the app's state: `value` and `onValueChange`. The box follows the value\nalso when it changes from outside.",
+          "summary": "Controlled view switch (`value` + `onValueChange`), 28px."
+        },
+        "components-segmentedcontrol--extra-small": {
+          "id": "components-segmentedcontrol--extra-small",
+          "name": "Extra Small",
+          "snippet": "const ExtraSmall = () => <SegmentedControl\n  label=\"Effort\"\n  size=\"xs\"\n  defaultValue=\"medium\"\n>\n  <Segment value=\"low\">Low</Segment>\n  <Segment value=\"medium\">Medium</Segment>\n  <Segment value=\"high\">High</Segment>\n</SegmentedControl>;",
+          "template": [
+            "const ExtraSmall = () => <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Effort\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"xs\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "size",
+                "defaultValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Segment value=\"low\">Low</Segment>\n  <Segment value=\"medium\">Medium</Segment>\n  <Segment value=\"high\">High</Segment>\n</SegmentedControl>;"
+          ],
+          "description": "The 24px control for the composer's options row and dense toolbars.",
+          "summary": "24px control for the composer's options row and dense toolbars."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-segmentedcontrol": {
+      "components-segmentedcontrol--keyboard-navigation": {
+        "id": "components-segmentedcontrol--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/SegmentedControl/SegmentedControl.stories.tsx: (96:10)\n> 96 |   render: Default.input.render,\n     |           ^"
+        }
+      },
+      "components-segmentedcontrol--survives-rerender": {
+        "id": "components-segmentedcontrol--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <OutsideHarness accept />;",
+        "template": [
+          "const SurvivesRerender = () => <OutsideHarness accept />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: a value set from outside the group moves\nthe box (the component calls `Magik.refresh`, as React sets the `checked` property, which the\nscript cannot observe), and re-renders keep one box.",
+        "summary": "Contract test: an outside value change moves the box; re-renders keep one box."
+      },
+      "components-segmentedcontrol--refused-change": {
+        "id": "components-segmentedcontrol--refused-change",
+        "name": "Refused Change",
+        "snippet": "const RefusedChange = () => <OutsideHarness accept={false} />;",
+        "template": [
+          "const RefusedChange = () => <OutsideHarness accept={false} />;"
+        ],
+        "description": "A controlled parent that refuses the change keeps its value: React restores the radio, and the\nbox stays where the value is.",
+        "summary": "Contract test: a refused change leaves the radio and the box on the old value."
+      }
+    }
+  }
+}

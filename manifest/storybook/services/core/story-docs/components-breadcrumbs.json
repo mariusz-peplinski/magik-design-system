@@ -1,0 +1,41 @@
+{
+  "components": {
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "name": "Breadcrumbs",
+      "path": "./src/components/Breadcrumbs/Breadcrumbs.stories.tsx",
+      "import": "import { BreadcrumbItem, Breadcrumbs } from 'magik-design-system/react';",
+      "stories": {
+        "components-breadcrumbs--default": {
+          "id": "components-breadcrumbs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Breadcrumbs label=\"Breadcrumbs\">\n  <BreadcrumbItem href=\"#crumbs\">Pracownia Źdźbło</BreadcrumbItem>\n  <BreadcrumbItem href=\"#crumbs\">Runs</BreadcrumbItem>\n  <BreadcrumbItem>GŻ-412</BreadcrumbItem>\n</Breadcrumbs>;",
+          "template": [
+            "const Default = () => <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Breadcrumbs\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbItem href=\"#crumbs\">Pracownia Źdźbło</BreadcrumbItem>\n  <BreadcrumbItem href=\"#crumbs\">Runs</BreadcrumbItem>\n  <BreadcrumbItem>GŻ-412</BreadcrumbItem>\n</Breadcrumbs>;"
+          ],
+          "description": "The way back up from a page deep in the hierarchy: links to the levels above, then the current\npage as plain text.",
+          "summary": "Links to the levels above, ending with the current page (no `href`)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

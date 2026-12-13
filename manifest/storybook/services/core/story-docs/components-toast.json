@@ -1,0 +1,56 @@
+{
+  "components": {
+    "components-toast": {
+      "id": "components-toast",
+      "name": "ToastRegion",
+      "path": "./src/components/Toast/Toast.stories.tsx",
+      "import": "import { Button, ToastRegion } from 'magik-design-system/react';",
+      "stories": {
+        "components-toast--show-toast": {
+          "id": "components-toast--show-toast",
+          "name": "Show Toast",
+          "snippet": "const ShowToast = () => (\n  <>\n    <Button size=\"sm\" onClick={() => toast('Paused run GŻ-412.')}>\n      Plain toast\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Link to GŻ-412 copied.', 'ok')}>\n      OK\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Rate limit at 82%.', 'warn')}>\n      Warning\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Could not copy the link.', 'error')}>\n      Error\n    </Button>\n  </>\n);",
+          "template": [
+            "const ShowToast = () => (\n  <>\n    <Button size=\"sm\" onClick={() => toast('Paused run GŻ-412.')}>\n      Plain toast\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Link to GŻ-412 copied.', 'ok')}>\n      OK\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Rate limit at 82%.', 'warn')}>\n      Warning\n    </Button>{' '}\n    <Button size=\"sm\" onClick={() => toast('Could not copy the link.', 'error')}>\n      Error\n    </Button>\n  </>\n);"
+          ],
+          "description": "A short confirmation after an action, which leaves by itself: call `toast()` in the handler,\nwith a tone for a result (`ok`, `warn`, `error`) or none for plain news. Import it with the\ncomponents: `import { toast } from 'magik-design-system/react';`.",
+          "summary": "Show a toast from a click handler with `toast(message, tone)`."
+        },
+        "components-toast--at-the-root": {
+          "id": "components-toast--at-the-root",
+          "name": "At The Root",
+          "snippet": "const AtTheRoot = () => (\n  <>\n    <ToastRegion />\n    <Button size=\"sm\" onClick={() => toast('Exported the log as a numbered text file.')}>\n      Export log\n    </Button>\n  </>\n);",
+          "template": [
+            "const AtTheRoot = () => (\n  <>\n    <ToastRegion />\n    <Button size=\"sm\" onClick={() => toast('Exported the log as a numbered text file.')}>\n      Export log\n    </Button>\n  </>\n);"
+          ],
+          "description": "The region mounted once at the root of the app, so it is in the page before the first toast\nand screen readers announce that one too.",
+          "summary": "Mount `ToastRegion` once at the app root; `toast()` fills it."
+        },
+        "components-toast--until-dismissed": {
+          "id": "components-toast--until-dismissed",
+          "name": "Until Dismissed",
+          "snippet": "const UntilDismissed = function Render() {\n  const [handle, setHandle] = useState<ReturnType<typeof toast>>(null);\n  return (\n    <>\n      <Button size=\"sm\" disabled={handle !== null} onClick={() => setHandle(toast('Exporting the log…', { timeout: 0 }))}>\n        Export log\n      </Button>{' '}\n      <Button\n        size=\"sm\"\n        disabled={handle === null}\n        onClick={() => {\n          handle?.dismiss();\n          setHandle(null);\n        }}\n      >\n        Finish\n      </Button>\n    </>\n  );\n};",
+          "template": [
+            "const UntilDismissed = function Render() {\n  const [handle, setHandle] = useState<ReturnType<typeof toast>>(null);\n  return (\n    <>\n      <Button size=\"sm\" disabled={handle !== null} onClick={() => setHandle(toast('Exporting the log…', { timeout: 0 }))}>\n        Export log\n      </Button>{' '}\n      <Button\n        size=\"sm\"\n        disabled={handle === null}\n        onClick={() => {\n          handle?.dismiss();\n          setHandle(null);\n        }}\n      >\n        Finish\n      </Button>\n    </>\n  );\n};"
+          ],
+          "description": "A toast that stays until the work it reports is over: `timeout: 0`, then `dismiss()` on the\nhandle.",
+          "summary": "A toast that stays (`timeout: 0`) until you call `dismiss()`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-toast": {
+      "components-toast--survives-rerender": {
+        "id": "components-toast--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RegionHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RegionHarness />;"
+        ],
+        "description": "Proves the React/script contract: `toast()` lands in the React-rendered region (the live region\nis in the page first), the script's toasts survive the region's re-renders, the oldest leaves\npast `max`, and `dismiss()` removes one.",
+        "summary": "Contract test: toasts fill the React region, survive re-renders, cap at `max`, dismiss."
+      }
+    }
+  }
+}

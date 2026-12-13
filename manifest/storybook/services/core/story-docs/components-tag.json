@@ -1,0 +1,145 @@
+{
+  "components": {
+    "components-tag": {
+      "id": "components-tag",
+      "name": "Tag",
+      "path": "./src/components/Tag/Tag.stories.tsx",
+      "import": "import { Tag, Text } from 'magik-design-system/react';",
+      "stories": {
+        "components-tag--default": {
+          "id": "components-tag--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Tag color=\"cyan\">database</Tag>;",
+          "template": [
+            "const Default = () => <Tag",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"cyan\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "database"
+            },
+            "</Tag>;"
+          ],
+          "description": "The category of an item in a list, a card or a row: a palette square and a word.",
+          "summary": "Category of an item: a palette square + word."
+        },
+        "components-tag--inline": {
+          "id": "components-tag--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => <Text as=\"h4\" variant=\"heading\" style={{ margin: 0 }}>\n  Incident review: <Tag inline color=\"red\">checkout</Tag>\n</Text>;",
+          "template": [
+            "const Inline = () => <Text as=\"h4\" variant=\"heading\" style={{ margin: 0 }}>\n  Incident review: <Tag",
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "text": " inline",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"red\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "inline",
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "checkout"
+            },
+            "</Tag>\n</Text>;"
+          ],
+          "description": "A tag inside a heading, a speaker line or an @mention: it keeps its square but takes the\nheading's font, size and colour.",
+          "summary": "Tag inside a heading or sentence (`inline`): takes the text's font and colour."
+        },
+        "components-tag--outline": {
+          "id": "components-tag--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Tag outline>draft</Tag>;",
+          "template": [
+            "const Outline = () => <Tag",
+            {
+              "kind": "attr",
+              "arg": "outline",
+              "text": " outline",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "outline",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "draft"
+            },
+            "</Tag>;"
+          ],
+          "description": "A provisional category, such as a draft: a hollow square.",
+          "summary": "Provisional category (`outline`): a hollow square."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-tag": {
+      "components-tag--colors": {
+        "id": "components-tag--colors",
+        "name": "Colors",
+        "snippet": "const Colors = () => (\n  <>\n    <Tag color=\"cyan\">database</Tag> <Tag color=\"violet\">search</Tag> <Tag color=\"orange\">invoices</Tag>{' '}\n    <Tag color=\"green\">docs</Tag> <Tag color=\"yellow\">billing</Tag> <Tag color=\"blue\">api</Tag>{' '}\n    <Tag color=\"red\">incident</Tag> <Tag>dependencies</Tag>\n  </>\n);",
+        "template": [
+          "const Colors = () => (\n  <>\n    <Tag color=\"cyan\">database</Tag> <Tag color=\"violet\">search</Tag> <Tag color=\"orange\">invoices</Tag>{' '}\n    <Tag color=\"green\">docs</Tag> <Tag color=\"yellow\">billing</Tag> <Tag color=\"blue\">api</Tag>{' '}\n    <Tag color=\"red\">incident</Tag> <Tag>dependencies</Tag>\n  </>\n);"
+        ],
+        "description": "Every palette colour, as a row of tags tells categories apart. Without `color` the square is\ngrey.",
+        "summary": "The seven palette colours and the grey default."
+      },
+      "components-tag--in-sentence": {
+        "id": "components-tag--in-sentence",
+        "name": "In Sentence",
+        "snippet": "const InSentence = () => (\n  <Text as=\"p\" variant=\"ui\" style={{ margin: 0 }}>\n    Handed over to <Tag inline color=\"violet\">@sójka-2</Tag> at 14:02, with <Tag inline color=\"cyan\">database</Tag> locked.\n  </Text>\n);",
+        "template": [
+          "const InSentence = () => (\n  <Text as=\"p\" variant=\"ui\" style={{ margin: 0 }}>\n    Handed over to <Tag inline color=\"violet\">@sójka-2</Tag> at 14:02, with <Tag inline color=\"cyan\">database</Tag> locked.\n  </Text>\n);"
+        ],
+        "description": "",
+        "summary": "Inline tags inside a sentence: an @mention and a category."
+      }
+    }
+  }
+}

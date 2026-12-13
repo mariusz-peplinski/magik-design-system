@@ -1,0 +1,17 @@
+{
+  "$description": "Checks that enforce guideline rules and are not listed elsewhere. The manifest builder (tools/build/manifest.mjs, guidelineChecks) gives each rule of manifest/rules.json its `checks` from three sources: lint/rules.json (each lint rule's `enforces`), tools/core/audit/check.mjs (RULES[...].ids, as audit/<rule>), and this file. Keys are check ids: lint rule ids and doctor/<check> as a `magik doctor --json` finding names them in `rule`; audit/<rule> for the `rule` of a `magik audit` finding; values are guideline rule ids of manifest/rules.json. The builder warns about guideline ids that no longer exist. Hand-edited by whoever writes lint/ or the doctor.",
+  "$notes": {
+    "doctor/integrity": "Enforces the package contract (no edits, patches or overrides of the installed package). guidelines.md says it in prose after the Adjustable axes ('propose it in the design-system repo instead of patching it into one product'), which is not a rule record, so it maps to no guideline id.",
+    "doctor/agents, doctor/setup, scan-disables, typescript/ban-ts-comment": "Setup and process checks (the agent instructions are current, the stylesheet is imported, every check stays on): no guideline record states them.",
+    "audit/axe/color-contrast": "magik audit runs axe when the project has it (@axe-core/playwright or axe-core); tools/core/audit/run.mjs (axeFindings) maps this one axe rule to the contrast guideline, and axe rules are not in check.mjs RULES, so it is listed here.",
+    "jsx-a11y/*": "In the oxlint agent preset only (lint/oxlint/preset.mjs); ESLint has no jsx-a11y plugin there, so under --engine eslint these do not run."
+  },
+  "audit/axe/color-contrast": ["fixed.accessibility.text-contrast-4-5-1"],
+  "doctor/shadows": ["adjustable.new-components"],
+  "jsx-a11y/click-events-have-key-events": ["fixed.accessibility.every-interactive-element-has-a"],
+  "jsx-a11y/interactive-supports-focus": ["fixed.accessibility.every-interactive-element-has-a"],
+  "jsx-a11y/no-static-element-interactions": ["fixed.accessibility.every-interactive-element-has-a"],
+  "jsx-a11y/tabindex-no-positive": ["fixed.accessibility.every-interactive-element-has-a"],
+  "jsx-a11y/no-aria-hidden-on-focusable": ["fixed.accessibility.every-interactive-element-has-a"],
+  "jsx-a11y/no-distracting-elements": ["forbidden.transition-all-bouncy-springs"]
+}

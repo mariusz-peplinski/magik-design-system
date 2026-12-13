@@ -1,0 +1,302 @@
+{
+  "components": {
+    "components-characterbar": {
+      "id": "components-characterbar",
+      "name": "CharacterBar",
+      "path": "./src/components/CharacterBar/CharacterBar.stories.tsx",
+      "import": "import { CharacterBar, CharacterBarRow, Spinner } from 'magik-design-system/react';",
+      "stories": {
+        "components-characterbar--value": {
+          "id": "components-characterbar--value",
+          "name": "Value",
+          "snippet": "const Value = () => <CharacterBarRow label=\"64%\">\n  <CharacterBar value={64} cells={24} />\n</CharacterBarRow>;",
+          "template": [
+            "const Value = () => <CharacterBarRow label=\"64%\">\n  <CharacterBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={64}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cells",
+              "text": " cells={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "cells"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</CharacterBarRow>;"
+          ],
+          "description": "A share in one line, with its number next to it as text: the bar is a picture of the number,\nnot a replacement for it.",
+          "summary": "A share (0–100) as squares, with its number next to it."
+        },
+        "components-characterbar--segments": {
+          "id": "components-characterbar--segments",
+          "name": "Segments",
+          "snippet": "const Segments = () => <CharacterBarRow label=\"share of run time\">\n  <CharacterBar\n    value={[4, 78, 18]}\n    colors={['cyan', 'ink', 'violet']}\n    cells={24}\n  />\n</CharacterBarRow>;",
+          "template": [
+            "const Segments = () => <CharacterBarRow label=\"share of run time\">\n  <CharacterBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={[4, 78, 18]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "colors",
+              "text": "\n    colors={['cyan', 'ink', 'violet']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cells",
+              "text": "\n    cells={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "colors",
+                "cells"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</CharacterBarRow>;"
+          ],
+          "description": "Shares of one whole, such as the time each phase of a run took. Segments are told apart only by\ncolour, so give every segment a colour and key them with a Legend.",
+          "summary": "Coloured segments of one whole; key them with a Legend."
+        },
+        "components-characterbar--indeterminate": {
+          "id": "components-characterbar--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => <CharacterBarRow\n  label={\n    <>\n      <Spinner /> loading\n    </>\n  }\n>\n  <CharacterBar value=\"indeterminate\" cells={24} />\n</CharacterBarRow>;",
+          "template": [
+            "const Indeterminate = () => <CharacterBarRow\n  label={\n    <>\n      <Spinner /> loading\n    </>\n  }\n>\n  <CharacterBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"indeterminate\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cells",
+              "text": " cells={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "cells"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</CharacterBarRow>;"
+          ],
+          "description": "Work whose size is not known yet: three cells scan across the bar. The script animates it,\npauses it off screen and holds it still under reduced motion.",
+          "summary": "Scanning bar for work of unknown size."
+        },
+        "components-characterbar--planned": {
+          "id": "components-characterbar--planned",
+          "name": "Planned",
+          "snippet": "const Planned = () => <CharacterBarRow label=\"47 done · 8 queued\">\n  <CharacterBar value={55} plan={25} cells={24} />\n</CharacterBarRow>;",
+          "template": [
+            "const Planned = () => <CharacterBarRow label=\"47 done · 8 queued\">\n  <CharacterBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={55}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "plan",
+              "text": " plan={25}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cells",
+              "text": " cells={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "plan",
+                "cells"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</CharacterBarRow>;"
+          ],
+          "description": "Work that is done and work that is queued: planned cells are `▫` in the bar colour, between\nthe done cells and the rest.",
+          "summary": "Done cells, then planned cells, then the rest."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-characterbar": {
+      "components-characterbar--warn": {
+        "id": "components-characterbar--warn",
+        "name": "Warn",
+        "snippet": "const Warn = () => <CharacterBarRow label=\"82% of limit\">\n  <CharacterBar value={82} tone=\"warn\" cells={24} />\n</CharacterBarRow>;",
+        "template": [
+          "const Warn = () => <CharacterBarRow label=\"82% of limit\">\n  <CharacterBar",
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": " value={82}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"warn\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "cells",
+            "text": " cells={24}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "tone",
+              "cells"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</CharacterBarRow>;"
+        ],
+        "description": "Near a limit: the bar takes the warn colour.",
+        "summary": "Warn colour, near a limit."
+      },
+      "components-characterbar--danger": {
+        "id": "components-characterbar--danger",
+        "name": "Danger",
+        "snippet": "const Danger = () => <CharacterBarRow label=\"96% of disk\">\n  <CharacterBar value={96} tone=\"danger\" cells={24} />\n</CharacterBarRow>;",
+        "template": [
+          "const Danger = () => <CharacterBarRow label=\"96% of disk\">\n  <CharacterBar",
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": " value={96}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"danger\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "cells",
+            "text": " cells={24}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "tone",
+              "cells"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</CharacterBarRow>;"
+        ],
+        "description": "At or over a limit: the bar takes the danger colour.",
+        "summary": "Danger colour, at or over a limit."
+      },
+      "components-characterbar--complete": {
+        "id": "components-characterbar--complete",
+        "name": "Complete",
+        "snippet": "const Complete = () => <CharacterBarRow label=\"100% ✓\">\n  <CharacterBar value={100} cells={24} />\n</CharacterBarRow>;",
+        "template": [
+          "const Complete = () => <CharacterBarRow label=\"100% ✓\">\n  <CharacterBar",
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": " value={100}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "cells",
+            "text": " cells={24}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "value",
+              "cells"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n</CharacterBarRow>;"
+        ],
+        "description": "A finished share fills every cell; under 100 the last cell always stays open.",
+        "summary": "Complete: every cell filled."
+      },
+      "components-characterbar--matches-script": {
+        "id": "components-characterbar--matches-script",
+        "name": "Matches Script",
+        "snippet": "const MatchesScript = () => <div data-testid=\"lab\" />;",
+        "template": [
+          "const MatchesScript = () => <div data-testid=\"lab\" />;"
+        ],
+        "description": "The cells js/magik.js draws, for the demo's bars and the edge cases of its rounding, equal the\ncells the component renders before the script runs (its port of `drawBar`).",
+        "summary": "Contract test: the component's cells equal the script's for the same settings."
+      },
+      "components-characterbar--survives-rerender": {
+        "id": "components-characterbar--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: the script owns the cells (innerHTML), React\nre-renders do not touch them, a new value, plan or segments redraw the same element, the scan\nkeeps moving through re-renders, and a new cell count mounts a fresh element.",
+        "summary": "Contract test: script-drawn cells survive re-renders; value changes redraw in place."
+      }
+    }
+  }
+}

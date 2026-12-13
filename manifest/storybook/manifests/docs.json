@@ -1,0 +1,212 @@
+{
+  "v": 1,
+  "docs": {
+    "for-agents--docs": {
+      "id": "for-agents--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/for-agents--docs.json#/components/for-agents--docs/docs/for-agents--docs"
+      },
+      "title": "For agents",
+      "summary": "How Magik is prepared for AI coding agents: what the package ships (usage metadata, manifest, llms.txt, the magik command line, the MCP server, lint rules, magik doctor, magik audit, magik init), how an agent uses each part, and what each enforcement layer catches and cannot see."
+    },
+    "foundations-ascii--docs": {
+      "id": "foundations-ascii--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-ascii--docs.json#/components/foundations-ascii--docs/docs/foundations-ascii--docs"
+      },
+      "title": "Foundations/Ascii",
+      "summary": "How to use and build ASCII in Magik: the covered glyph set (Source Code Pro plus Magik Glyphs for braille and ▪▫), never the shades ░▒▓, squares for bars, three grey tones, at most one accent glyph, static first frame, 6-12 fps and at most 12 fps, pause off-screen, reduced motion, Magik.ascii.animate."
+    },
+    "foundations-colour--docs": {
+      "id": "foundations-colour--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-colour--docs.json#/components/foundations-colour--docs/docs/foundations-colour--docs"
+      },
+      "title": "Foundations/Colour",
+      "summary": "Magik colour rules: greys plus one accent moment (#ff0066) per view, primary button is inverse ink not accent, dark text on accent, status in palette colours as glyph + word, danger is outlined red, extended colours for data and status only, all colour through --mg-* tokens. Token values are on the Tokens/Colour page."
+    },
+    "foundations-contrast--docs": {
+      "id": "foundations-contrast--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-contrast--docs.json#/components/foundations-contrast--docs/docs/foundations-contrast--docs"
+      },
+      "title": "Foundations/Contrast",
+      "summary": "Magik contrast rule: text is at least 4.5:1 on the surface it sits on, in all four themes; white on #ff0066 fails so text on accent is dark; check with node scripts/contrast.mjs after touching tokens."
+    },
+    "foundations-layers--docs": {
+      "id": "foundations-layers--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-layers--docs.json#/components/foundations-layers--docs/docs/foundations-layers--docs"
+      },
+      "title": "Foundations/Layers",
+      "summary": "Magik depth is tone plus a 1px line, never shadows: three planes (.mg-layer-0 frame, .mg-layer-1 panel, .mg-layer-2 raised), --mg-plate-bg for plate notches, the dialog scrim as the only translucency."
+    },
+    "foundations-marks--docs": {
+      "id": "foundations-marks--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-marks--docs.json#/components/foundations-marks--docs/docs/foundations-marks--docs"
+      },
+      "title": "Foundations/Marks",
+      "summary": "Magik marks and where each is allowed: the ^ caret (wordmark, current item, kickers, row hover, list bullets only), the section rule ──┤ LABEL ├── (one per section), registration + marks (one or two framed objects per view), the plate."
+    },
+    "foundations-motion--docs": {
+      "id": "foundations-motion--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-motion--docs.json#/components/foundations-motion--docs/docs/foundations-motion--docs"
+      },
+      "title": "Foundations/Motion",
+      "summary": "Magik motion rules: 140-240 ms, --mg-ease, explicit properties only (never transition: all), motion explains a state change and never loops for decoration, everything off under prefers-reduced-motion. Durations 140/180/240 ms."
+    },
+    "foundations-print--docs": {
+      "id": "foundations-print--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-print--docs.json#/components/foundations-print--docs/docs/foundations-print--docs"
+      },
+      "title": "Foundations/Print",
+      "summary": "How Magik prints: under .mg every theme prints black on white (the one place colour tokens are re-declared), .mg-noprint hides navigation and toolbars, ASCII fields are left off, .mg-print-flow lets a long list or chat log break across pages."
+    },
+    "foundations-shape--docs": {
+      "id": "foundations-shape--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-shape--docs.json#/components/foundations-shape--docs/docs/foundations-shape--docs"
+      },
+      "title": "Foundations/Shape",
+      "summary": "Magik shape rules: radii 2px marks, 3px controls, 4px panels and nothing rounder, no pills or circles; lines 1px; focus ring 2px accent with a 2px offset."
+    },
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-spacing--docs.json#/components/foundations-spacing--docs/docs/foundations-spacing--docs"
+      },
+      "title": "Foundations/Spacing",
+      "summary": "Magik spacing: a 4px base, the scale --mg-space-1 to 9 (4 to 128px), the fine steps (6, 10, 14, 18, 20, 22, 28px), controls 28/34/36px high, table rows 44px, --mg-section 136px (72-160px on a site). Spacing goes through tokens where a step exists."
+    },
+    "foundations-tokens-colour--docs": {
+      "id": "foundations-tokens-colour--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-colour--docs.json#/components/foundations-tokens-colour--docs/docs/foundations-tokens-colour--docs"
+      },
+      "title": "Foundations/Tokens/Colour",
+      "summary": "Every --mg-* colour token with its literal value in the four themes (dark-cool, light-cool, dark-warm, light-warm) and what it is for: neutrals, accent ramp, status roles, categorical palette, derived roles."
+    },
+    "foundations-tokens-motion--docs": {
+      "id": "foundations-tokens-motion--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-motion--docs.json#/components/foundations-tokens-motion--docs/docs/foundations-tokens-motion--docs"
+      },
+      "title": "Foundations/Tokens/Motion",
+      "summary": "Motion tokens: durations 140/180/240 ms and the easing curves (--mg-ease for everything new)."
+    },
+    "foundations-tokens-shape--docs": {
+      "id": "foundations-tokens-shape--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-shape--docs.json#/components/foundations-tokens-shape--docs/docs/foundations-tokens-shape--docs"
+      },
+      "title": "Foundations/Tokens/Shape",
+      "summary": "Shape tokens: corner radii (2px marks, 3px controls, 4px panels), line width 1px, focus ring width 2px."
+    },
+    "foundations-tokens-size--docs": {
+      "id": "foundations-tokens-size--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-size--docs.json#/components/foundations-tokens-size--docs/docs/foundations-tokens-size--docs"
+      },
+      "title": "Foundations/Tokens/Size",
+      "summary": "Size tokens: control heights (24/28/34, input 36), row 44, rail 216, drawer, detail, inset, wrap, and z-index levels."
+    },
+    "foundations-tokens-spacing--docs": {
+      "id": "foundations-tokens-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-spacing--docs.json#/components/foundations-tokens-spacing--docs/docs/foundations-tokens-spacing--docs"
+      },
+      "title": "Foundations/Tokens/Spacing",
+      "summary": "Spacing tokens: the 4px-base scale --mg-space-1 to 9 (4 to 128px), the fine steps, and --mg-section."
+    },
+    "foundations-tokens-type--docs": {
+      "id": "foundations-tokens-type--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-tokens-type--docs.json#/components/foundations-tokens-type--docs/docs/foundations-tokens-type--docs"
+      },
+      "title": "Foundations/Tokens/Type",
+      "summary": "Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, measure, ASCII size."
+    },
+    "foundations-type--docs": {
+      "id": "foundations-type--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-type--docs.json#/components/foundations-type--docs/docs/foundations-type--docs"
+      },
+      "title": "Foundations/Type",
+      "summary": "Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
+    },
+    "guidelines-adjustable--docs": {
+      "id": "guidelines-adjustable--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guidelines-adjustable--docs.json#/components/guidelines-adjustable--docs/docs/guidelines-adjustable--docs"
+      },
+      "title": "Guidelines/Adjustable",
+      "summary": "The Adjustable rules of Magik: what a product may change without permission, with default and allowed range for each (grey temperature, theme, density, section whitespace, sidebar width, line length, display size, accent shades and frequency, ASCII, ornament face, layout)."
+    },
+    "guidelines-bending--docs": {
+      "id": "guidelines-bending--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guidelines-bending--docs.json#/components/guidelines-bending--docs/docs/guidelines-bending--docs"
+      },
+      "title": "Guidelines/Bending",
+      "summary": "How to make a product feel like itself without breaking Magik: the six axes you may move along (temperature, density, ASCII role, layout and rhythm, which extended colours, display voice) and what to do when a change is on none of them."
+    },
+    "guidelines-fixed--docs": {
+      "id": "guidelines-fixed--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guidelines-fixed--docs.json#/components/guidelines-fixed--docs/docs/guidelines-fixed--docs"
+      },
+      "title": "Guidelines/Fixed",
+      "summary": "The Fixed rules of Magik, the brand: break one and the result is no longer Magik. Every rule is labelled Must or Must not. Covers colour, tokens, depth, type, shape, marks, ASCII, motion and accessibility."
+    },
+    "guidelines-forbidden--docs": {
+      "id": "guidelines-forbidden--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guidelines-forbidden--docs.json#/components/guidelines-forbidden--docs/docs/guidelines-forbidden--docs"
+      },
+      "title": "Guidelines/Forbidden",
+      "summary": "Things that look tempting and are always wrong in Magik: accent-filled primary buttons, shadows and gradients, pills, bento grids, mono for prose, emoji, transition: all, hard-coded hex, prefers-color-scheme as the only theme switch. Every item is Must not."
+    },
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
+      "title": "Introduction",
+      "summary": "What Magik is (a monochrome, dark-first design system of mg-* CSS classes, --mg-* tokens, one optional script and a React component library), the three imports for a React app, the class mg root, the four themes and how to switch them, and where the rules and tokens are."
+    },
+    "philosophy--docs": {
+      "id": "philosophy--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/philosophy--docs.json#/components/philosophy--docs/docs/philosophy--docs"
+      },
+      "title": "Philosophy",
+      "summary": "Why Magik looks the way it does: five ideas (content is the interface, one colour has one job, depth is tone not light, two voices Sans and Mono, ASCII is the ornament) and what it should feel like."
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "components": {
+    "components-progress": {
+      "id": "components-progress",
+      "path": "./src/components/Progress/Progress.stories.tsx",
+      "name": "Progress",
+      "description": "A progress line: a label and a value in Mono above a 4px track (`role=\"progressbar\"`) whose fill\nshows the share done. Without a `value` it runs as indeterminate. For a textual bar of\ncharacters, see the character bar.",
+      "summary": "4px progress line with a label and a Mono value; `tone` warn/danger near a limit; no value = indeterminate.",
+      "jsDocTags": {
+        "summary": [
+          "4px progress line with a label and a Mono value; `tone` warn/danger near a limit; no value = indeterminate."
+        ],
+        "useWhen": [
+          "Showing how far known work has got (a migration at 64%) or how full a resource is (disk, rate limit).",
+          "Work whose length is unknown but which should show as a bar: leave `value` out."
+        ],
+        "alternative": [
+          "Spinner: activity of unknown length, as one character next to a word.",
+          "CharacterBar: a textual bar of characters, for ASCII-styled panels and segments."
+        ],
+        "see": [
+          "docs/components.md#progress"
+        ],
+        "import": [
+          "import { Progress } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Progress",
+        "exportName": "Progress",
+        "filePath": "src/components/Progress/Progress.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What is measured (\"Migration\", \"Disk\"): the visible label and the progress bar's accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How far it is, from 0 to `max`. Leave it out while the amount is unknown: the bar runs as\nindeterminate and the value reads `…`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value of a full bar.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"warn\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Colour of the fill: `warn` near a limit (a rate limit at 82%), `danger` at or over it (a disk\nat 96%).",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "valueText": {
+            "name": "valueText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The value as shown at the end of the head, in Mono. Defaults to the percentage (\"64%\"), or `…`\nwhile indeterminate.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/Progress/Progress.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What is measured (\"Migration\", \"Disk\"): the visible label and the progress bar's accessible name.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "How far it is, from 0 to `max`. Leave it out while the amount is unknown: the bar runs as\nindeterminate and the value reads `…`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The value of a full bar.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Colour of the fill: `warn` near a limit (a rate limit at 82%), `danger` at or over it (a disk\nat 96%).",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"warn\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "warn",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"warn\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "valueText": {
+          "name": "valueText",
+          "description": "The value as shown at the end of the head, in Mono. Defaults to the percentage (\"64%\"), or `…`\nwhile indeterminate.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

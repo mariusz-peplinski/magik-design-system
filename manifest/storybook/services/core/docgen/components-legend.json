@@ -1,0 +1,294 @@
+{
+  "components": {
+    "components-legend": {
+      "id": "components-legend",
+      "path": "./src/components/Legend/Legend.stories.tsx",
+      "name": "Legend",
+      "description": "A legend: the key of a stacked character bar or a chart. Each item is a swatch glyph in the\nsegment's colour, the name of the segment and its value, so a segment is never told by colour\nalone. Its items follow the bar's `colors`, in the same order.",
+      "summary": "Key of a segmented CharacterBar: square swatch in the segment's colour, name and value.",
+      "jsDocTags": {
+        "summary": [
+          "Key of a segmented CharacterBar: square swatch in the segment's colour, name and value."
+        ],
+        "useWhen": [
+          "A CharacterBar has segments, or a chart has series, that need names."
+        ],
+        "must": [
+          "Name every segment in words: the swatch is aria-hidden and colour alone carries nothing."
+        ],
+        "see": [
+          "docs/components.md#legend",
+          "docs/ascii.md#colour"
+        ],
+        "import": [
+          "import { Legend } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Legend",
+        "exportName": "Legend",
+        "filePath": "src/components/Legend/Legend.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`LegendItem` elements, one per segment, in the bar's order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/Legend/Legend.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "LegendItem": {
+          "name": "LegendItem",
+          "path": "./src/components/Legend/Legend.tsx",
+          "description": "One entry of a `Legend`: the swatch in the segment's colour, its name and its value.",
+          "summary": "One legend entry: coloured square swatch, name, value.",
+          "import": "import { LegendItem } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One legend entry: coloured square swatch, name, value."
+            ],
+            "useWhen": [
+              "Each segment of a stacked CharacterBar needs its key: swatch, name, value."
+            ],
+            "see": [
+              "docs/components.md#legend"
+            ],
+            "import": [
+              "import { LegendItem } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "LegendItem",
+            "exportName": "LegendItem",
+            "filePath": "src/components/Legend/Legend.tsx",
+            "props": {
+              "color": {
+                "name": "color",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"ink\" | \"mute\"",
+                  "value": [
+                    {
+                      "value": "\"red\""
+                    },
+                    {
+                      "value": "\"orange\""
+                    },
+                    {
+                      "value": "\"yellow\""
+                    },
+                    {
+                      "value": "\"green\""
+                    },
+                    {
+                      "value": "\"cyan\""
+                    },
+                    {
+                      "value": "\"blue\""
+                    },
+                    {
+                      "value": "\"violet\""
+                    },
+                    {
+                      "value": "\"ink\""
+                    },
+                    {
+                      "value": "\"mute\""
+                    }
+                  ]
+                },
+                "description": "The segment's colour, as in the bar's `colors`: a palette name, `ink` or `mute`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LegendItemProps",
+                  "fileName": "src/components/Legend/Legend.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "LegendItemProps",
+                    "fileName": "src/components/Legend/Legend.tsx"
+                  }
+                ]
+              },
+              "glyph": {
+                "name": "glyph",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"▪\" | \"▫\"",
+                  "value": [
+                    {
+                      "value": "\"▪\""
+                    },
+                    {
+                      "value": "\"▫\""
+                    }
+                  ]
+                },
+                "description": "The swatch: `▪` for a done or filled segment, `▫` for a planned one, as the bar draws them.",
+                "defaultValue": {
+                  "value": "'▪'"
+                },
+                "parent": {
+                  "name": "LegendItemProps",
+                  "fileName": "src/components/Legend/Legend.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "LegendItemProps",
+                    "fileName": "src/components/Legend/Legend.tsx"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The segment's value, in Mono after its name (\"0:29\", \"12%\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LegendItemProps",
+                  "fileName": "src/components/Legend/Legend.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "LegendItemProps",
+                    "fileName": "src/components/Legend/Legend.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The segment's name (\"backup\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LegendItemProps",
+                  "fileName": "src/components/Legend/Legend.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "LegendItemProps",
+                    "fileName": "src/components/Legend/Legend.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "color": {
+              "name": "color",
+              "description": "The segment's colour, as in the bar's `colors`: a palette name, `ink` or `mute`.",
+              "type": {
+                "required": true,
+                "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"ink\" | \"mute\"",
+                "name": "enum",
+                "value": [
+                  "red",
+                  "orange",
+                  "yellow",
+                  "green",
+                  "cyan",
+                  "blue",
+                  "violet",
+                  "ink",
+                  "mute"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\" | \"ink\" | \"mute\""
+                }
+              }
+            },
+            "glyph": {
+              "name": "glyph",
+              "description": "The swatch: `▪` for a done or filled segment, `▫` for a planned one, as the bar draws them.",
+              "type": {
+                "required": false,
+                "raw": "\"▪\" | \"▫\"",
+                "name": "enum",
+                "value": [
+                  "▪",
+                  "▫"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"▪\" | \"▫\""
+                },
+                "defaultValue": {
+                  "summary": "'▪'"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "The segment's value, in Mono after its name (\"0:29\", \"12%\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The segment's name (\"backup\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`LegendItem` elements, one per segment, in the bar's order.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

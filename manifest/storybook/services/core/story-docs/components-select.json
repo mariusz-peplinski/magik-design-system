@@ -1,0 +1,110 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "path": "./src/components/Select/Select.stories.tsx",
+      "import": "import { Field, Select } from 'magik-design-system/react';",
+      "stories": {
+        "components-select--default": {
+          "id": "components-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field label=\"Executor\">\n  <Select>\n    <option>agent · sójka-2</option>\n    <option>agent · puchacz</option>\n    <option>Zofia Żak</option>\n  </Select>\n</Field>;",
+          "template": [
+            "const Default = () => <Field label=\"Executor\">\n  <Select",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <option>agent · sójka-2</option>\n    <option>agent · puchacz</option>\n    <option>Zofia Żak</option>\n  </Select>\n</Field>;"
+          ],
+          "description": "A value from a short fixed list, with its label: the Field gives the select its id.",
+          "summary": "Drop-down in a Field, with a label."
+        },
+        "components-select--small": {
+          "id": "components-select--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Field label=\"Small select\">\n  <Select size=\"sm\">\n    <option>Sort: newest</option>\n    <option>Sort: oldest</option>\n  </Select>\n</Field>;",
+          "template": [
+            "const Small = () => <Field label=\"Small select\">\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <option>Sort: newest</option>\n    <option>Sort: oldest</option>\n  </Select>\n</Field>;"
+          ],
+          "description": "A compact drop-down for sorting or a toolbar, as wide as its text.",
+          "summary": "Small (30px) select for sorting and toolbars."
+        },
+        "components-select--in-chip": {
+          "id": "components-select--in-chip",
+          "name": "In Chip",
+          "snippet": "const InChip = () => <Select size=\"xs\" aria-label=\"Model\">\n  <option>large</option>\n  <option>small</option>\n</Select>;",
+          "template": [
+            "const InChip = () => <Select",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xs\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Model\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <option>large</option>\n  <option>small</option>\n</Select>;"
+          ],
+          "description": "Inside a chip, where the chip's label says what it is: 24px, named with `aria-label`. See the\nChip stories for the whole chip.",
+          "summary": "Extra-small (24px) select for a chip, named with aria-label."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-select": {
+      "components-select--controlled-and-uncontrolled": {
+        "id": "components-select--controlled-and-uncontrolled",
+        "name": "Controlled And Uncontrolled",
+        "snippet": "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Executor\">\n      <Select defaultValue=\"b\" className=\"extra\" data-testid=\"native\">\n        <option value=\"a\">agent · sójka-2</option>\n        <option value=\"b\">agent · puchacz</option>\n      </Select>\n    </Field>\n  </>\n);",
+        "template": [
+          "const ControlledAndUncontrolled = () => (\n  <>\n    <ControlledHarness />\n    <Field label=\"Executor\">\n      <Select defaultValue=\"b\" className=\"extra\" data-testid=\"native\">\n        <option value=\"a\">agent · sójka-2</option>\n        <option value=\"b\">agent · puchacz</option>\n      </Select>\n    </Field>\n  </>\n);"
+        ],
+        "description": "Proves the select is a plain native control: controlled (`value` + `onChange`) follows the\nparent, uncontrolled (`defaultValue`) keeps its own choice, and `className` lands on the\nwrapper while `ref` and the rest land on the `<select>`.",
+        "summary": "Contract test: controlled and uncontrolled use; className on the wrapper."
+      }
+    }
+  }
+}

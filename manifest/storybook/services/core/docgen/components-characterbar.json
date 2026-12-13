@@ -1,0 +1,375 @@
+{
+  "components": {
+    "components-characterbar": {
+      "id": "components-characterbar",
+      "path": "./src/components/CharacterBar/CharacterBar.stories.tsx",
+      "name": "CharacterBar",
+      "description": "A character bar: a quantity in one line of squares, whole cells only. `▪` is done, `▫` in the\nline tone is what is left, `▫` in the bar colour is planned. Several values are segments, told\napart only by colour; `'indeterminate'` scans.\n\nThe component renders the cells itself, so the bar is complete on the server and without the\nscript; js/magik.js then owns them. It redraws when `value`, `plan` or `colors` change (React\nrenders the same cells, so the two never disagree) and animates the indeterminate scan, which\npauses off screen and stops under reduced motion. Changing `cells` mounts a fresh element,\nbecause the script does not watch it. The bar is `aria-hidden`: the number goes next to it as\ntext, in a `CharacterBarRow` or a table cell.",
+      "summary": "One-line bar of squares ▪▫ for a share, planned work or coloured segments; aria-hidden, with its number next to it.",
+      "jsDocTags": {
+        "summary": [
+          "One-line bar of squares ▪▫ for a share, planned work or coloured segments; aria-hidden, with its number next to it."
+        ],
+        "useWhen": [
+          "A quantity or share sits in one line: a table cell, a detail panel, a log line, a status line.",
+          "Shares of one whole (time per phase), as coloured segments keyed by a Legend."
+        ],
+        "alternative": [
+          "Progress: a 4px line with `role=\"progressbar\"`, for the progress of one task in a form or panel.",
+          "Spinner: work of unknown length that needs no bar."
+        ],
+        "must": [
+          "Put the number or share next to the bar as text (CharacterBarRow, a table cell): the bar is aria-hidden.",
+          "Give segments their colours (`colors`) and key them with a Legend: segments are told apart by colour, never by glyph."
+        ],
+        "mustNot": [
+          "Draw a bar with the shades `░▒▓` or other glyphs: only the squares `▪▫`, which the component writes for you."
+        ],
+        "see": [
+          "docs/components.md#character-bars",
+          "docs/ascii.md#colour",
+          "docs/guidelines.md#ascii"
+        ],
+        "import": [
+          "import { CharacterBar } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "CharacterBar",
+        "exportName": "CharacterBar",
+        "filePath": "src/components/CharacterBar/CharacterBar.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number | readonly number[] | \"indeterminate\""
+            },
+            "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\r\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\r\nand one under 100 never fills the last cell.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharacterBarValueProps",
+              "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CharacterBarValueProps",
+                "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+              }
+            ]
+          },
+          "plan": {
+            "name": "plan",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Planned cells after the value, as `▫` in the bar colour (`data-mg-plan`), 0–100.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharacterBarValueProps",
+              "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CharacterBarValueProps",
+                "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+              }
+            ]
+          },
+          "colors": {
+            "name": "colors",
+            "required": false,
+            "type": {
+              "name": "readonly CharacterBarColor[] | undefined",
+              "element": {
+                "name": "enum",
+                "raw": "\"blue\" | \"cyan\" | \"green\" | \"ink\" | \"mute\" | \"orange\" | \"red\" | \"violet\" | \"yellow\"",
+                "value": [
+                  {
+                    "value": "\"blue\""
+                  },
+                  {
+                    "value": "\"cyan\""
+                  },
+                  {
+                    "value": "\"green\""
+                  },
+                  {
+                    "value": "\"ink\""
+                  },
+                  {
+                    "value": "\"mute\""
+                  },
+                  {
+                    "value": "\"orange\""
+                  },
+                  {
+                    "value": "\"red\""
+                  },
+                  {
+                    "value": "\"violet\""
+                  },
+                  {
+                    "value": "\"yellow\""
+                  }
+                ]
+              }
+            },
+            "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\r\nnever by a different glyph; key them with a `Legend` in the same colours.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharacterBarSegmentsProps",
+              "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CharacterBarSegmentsProps",
+                "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+              }
+            ]
+          },
+          "cells": {
+            "name": "cells",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\r\nonly. Tables use 6, rows and panels 16 to 28.",
+            "defaultValue": {
+              "value": "24"
+            },
+            "parent": {
+              "name": "CharacterBarCommonProps",
+              "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CharacterBarCommonProps",
+                "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"warn\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "A status colour for the whole bar: `warn` near a limit, `danger` at or over it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharacterBarCommonProps",
+              "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CharacterBarCommonProps",
+                "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CharacterBarRow": {
+          "name": "CharacterBarRow",
+          "path": "./src/components/CharacterBar/CharacterBar.tsx",
+          "description": "A row of a character bar and its number as text, in Mono. The text is what screen readers get:\nthe bar itself is `aria-hidden`.",
+          "summary": "A CharacterBar with its number as text, in one Mono row.",
+          "import": "import { CharacterBarRow } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "A CharacterBar with its number as text, in one Mono row."
+            ],
+            "useWhen": [
+              "A bar's number must be readable as text beside it: in a table cell, a detail panel, a log line."
+            ],
+            "see": [
+              "docs/components.md#character-bars"
+            ],
+            "import": [
+              "import { CharacterBarRow } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "CharacterBarRow",
+            "exportName": "CharacterBarRow",
+            "filePath": "src/components/CharacterBar/CharacterBar.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The bar's number or share as text (\"64%\", \"47 done · 8 queued\"): its text alternative.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CharacterBarRowProps",
+                  "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CharacterBarRowProps",
+                    "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The `CharacterBar`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CharacterBarRowProps",
+                  "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CharacterBarRowProps",
+                    "fileName": "src/components/CharacterBar/CharacterBar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "The bar's number or share as text (\"64%\", \"47 done · 8 queued\"): its text alternative.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The `CharacterBar`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\r\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\r\nand one under 100 never fills the last cell.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "number | readonly number[] | \"indeterminate\""
+          },
+          "table": {
+            "type": {
+              "summary": "number | readonly number[] | \"indeterminate\""
+            }
+          }
+        },
+        "plan": {
+          "name": "plan",
+          "description": "Planned cells after the value, as `▫` in the bar colour (`data-mg-plan`), 0–100.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "colors": {
+          "name": "colors",
+          "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\r\nnever by a different glyph; key them with a `Legend` in the same colours.",
+          "type": {
+            "required": false,
+            "raw": "readonly CharacterBarColor[] | undefined",
+            "name": "array",
+            "value": {
+              "raw": "\"blue\" | \"cyan\" | \"green\" | \"ink\" | \"mute\" | \"orange\" | \"red\" | \"violet\" | \"yellow\"",
+              "name": "enum",
+              "value": [
+                "blue",
+                "cyan",
+                "green",
+                "ink",
+                "mute",
+                "orange",
+                "red",
+                "violet",
+                "yellow"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CharacterBarColor[] | undefined"
+            }
+          }
+        },
+        "cells": {
+          "name": "cells",
+          "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\r\nonly. Tables use 6, rows and panels 16 to 28.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "24"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "A status colour for the whole bar: `warn` near a limit, `danger` at or over it.",
+          "type": {
+            "required": false,
+            "raw": "\"warn\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "warn",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"warn\" | \"danger\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

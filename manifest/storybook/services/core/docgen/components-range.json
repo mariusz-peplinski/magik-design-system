@@ -1,0 +1,41 @@
+{
+  "components": {
+    "components-range": {
+      "id": "components-range",
+      "path": "./src/components/Range/Range.stories.tsx",
+      "name": "Range",
+      "description": "A native slider for a value picked by feel: a size, a zoom, a volume. A 1px track and an ink\nthumb, with no fill and no accent. It is a real `<input type=\"range\">`: the arrow keys, Home\nand End move it, and `value` + `onChange` (controlled) or `defaultValue` (uncontrolled) work as\nusual (`onChange` runs on every move). js/magik.js does nothing to it.\n\nWhen the number matters, put a Mono readout or a Stepper next to it and keep the two in step\nfrom your code (the Stepper beside the `Field`, not inside it: both would take the field's id).\nInside a `Field` it takes the field's label; without one, give it `aria-label`.",
+      "summary": "Native slider (input type=\"range\") for a value picked by feel; 1px track, ink thumb, no fill.",
+      "jsDocTags": {
+        "summary": [
+          "Native slider (input type=\"range\") for a value picked by feel; 1px track, ink thumb, no fill."
+        ],
+        "useWhen": [
+          "A value is picked by feel and seen at once: a sample size, a zoom, a volume."
+        ],
+        "alternative": [
+          "Stepper: an exact small number."
+        ],
+        "must": [
+          "Give the slider an `aria-label` or a label (a Field)."
+        ],
+        "should": [
+          "Put a Mono readout or a Stepper next to it when the number matters, and keep the two in step from your code."
+        ],
+        "see": [
+          "docs/components.md#range"
+        ],
+        "import": [
+          "import { Range } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Range",
+        "exportName": "Range",
+        "filePath": "src/components/Range/Range.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

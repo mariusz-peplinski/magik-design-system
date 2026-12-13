@@ -1,0 +1,418 @@
+{
+ "$comment": "Frozen by lint/test-data/freeze.mjs (hand table, classes from css/ by block), same shape as manifest/components.json",
+ "components": [
+  {
+   "name": "Button",
+   "import": "import { Button } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-btn"
+   },
+   "classes": [
+    "mg-btn",
+    "mg-btn--danger",
+    "mg-btn--ghost",
+    "mg-btn--icon",
+    "mg-btn--primary",
+    "mg-btn--secondary",
+    "mg-btn--sm",
+    "mg-btn--xs",
+    "mg-btn__glyph"
+   ],
+   "replaces": [
+    {
+     "selector": "button.mg-btn",
+     "element": "button",
+     "className": "mg-btn",
+     "component": "Button"
+    }
+   ]
+  },
+  {
+   "name": "Menu",
+   "import": "import { Menu } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-menu"
+   },
+   "classes": [
+    "mg-menu",
+    "mg-menu--split",
+    "mg-menu--static",
+    "mg-menu__hint",
+    "mg-menu__label",
+    "mg-menu__list",
+    "mg-menu__list--end",
+    "mg-menu__list--split",
+    "mg-menu__list--up",
+    "mg-menu__pane",
+    "mg-menu__pane--groups"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "MenuItem",
+   "import": "import { MenuItem } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-menu__item"
+   },
+   "classes": [
+    "mg-menu__item"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "MenuSeparator",
+   "import": "import { MenuSeparator } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-menu__sep"
+   },
+   "classes": [
+    "mg-menu__sep"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "Spinner",
+   "import": "import { Spinner } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-spinner"
+   },
+   "classes": [
+    "mg-spinner"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "Dialog",
+   "import": "import { Dialog } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-dialog"
+   },
+   "classes": [
+    "mg-dialog",
+    "mg-dialog--lg",
+    "mg-dialog--md",
+    "mg-dialog--overflow",
+    "mg-dialog--static",
+    "mg-dialog--xl",
+    "mg-dialog__body",
+    "mg-dialog__figure",
+    "mg-dialog__footer",
+    "mg-dialog__text",
+    "mg-dialog__title"
+   ],
+   "replaces": [
+    {
+     "selector": "dialog.mg-dialog",
+     "element": "dialog",
+     "className": "mg-dialog",
+     "component": "Dialog"
+    }
+   ]
+  },
+  {
+   "name": "Input",
+   "import": "import { Input } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-input"
+   },
+   "classes": [
+    "mg-input",
+    "mg-input--mono",
+    "mg-input--sample",
+    "mg-input--sm",
+    "mg-input--xs"
+   ],
+   "replaces": [
+    {
+     "selector": "input.mg-input",
+     "element": "input",
+     "className": "mg-input",
+     "component": "Input"
+    },
+    {
+     "selector": "input[type=text].mg-input",
+     "element": "input[type=text]",
+     "className": "mg-input",
+     "component": "Input"
+    },
+    {
+     "selector": "input[type=email].mg-input",
+     "element": "input[type=email]",
+     "className": "mg-input",
+     "component": "Input"
+    },
+    {
+     "selector": "input[type=password].mg-input",
+     "element": "input[type=password]",
+     "className": "mg-input",
+     "component": "Input"
+    },
+    {
+     "selector": "input[type=number].mg-input",
+     "element": "input[type=number]",
+     "className": "mg-input",
+     "component": "Input"
+    },
+    {
+     "selector": "input[type=search].mg-input",
+     "element": "input[type=search]",
+     "className": "mg-input",
+     "component": "Input"
+    }
+   ]
+  },
+  {
+   "name": "Textarea",
+   "import": "import { Textarea } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-input--textarea"
+   },
+   "classes": [
+    "mg-input--textarea"
+   ],
+   "replaces": [
+    {
+     "selector": "textarea.mg-input--textarea",
+     "element": "textarea",
+     "className": "mg-input--textarea",
+     "component": "Textarea"
+    }
+   ]
+  },
+  {
+   "name": "Select",
+   "import": "import { Select } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-select"
+   },
+   "classes": [
+    "mg-select",
+    "mg-select--sm",
+    "mg-select--xs"
+   ],
+   "replaces": [
+    {
+     "selector": "select.mg-select",
+     "element": "select",
+     "className": "mg-select",
+     "component": "Select"
+    }
+   ]
+  },
+  {
+   "name": "Table",
+   "import": "import { Table } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-table"
+   },
+   "classes": [
+    "mg-table",
+    "mg-table--cards",
+    "mg-table--fixed",
+    "mg-table--interactive",
+    "mg-table--reading",
+    "mg-table--wrap",
+    "mg-table__cell--end",
+    "mg-table__cell--meta",
+    "mg-table__cell--title",
+    "mg-table__id",
+    "mg-table__meta",
+    "mg-table__mono",
+    "mg-table__num",
+    "mg-table__rowbtn",
+    "mg-table__sub",
+    "mg-table__title",
+    "mg-table-wrap",
+    "mg-table-empty"
+   ],
+   "replaces": [
+    {
+     "selector": "table.mg-table",
+     "element": "table",
+     "className": "mg-table",
+     "component": "Table"
+    }
+   ]
+  },
+  {
+   "name": "Disclosure",
+   "import": "import { Disclosure } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-disclosure"
+   },
+   "classes": [
+    "mg-disclosure",
+    "mg-disclosure__body",
+    "mg-disclosure__meta",
+    "mg-disclosure__summary"
+   ],
+   "replaces": [
+    {
+     "selector": "details.mg-disclosure",
+     "element": "details",
+     "className": "mg-disclosure",
+     "component": "Disclosure"
+    }
+   ]
+  },
+  {
+   "name": "Checkbox",
+   "import": "import { Checkbox } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-check"
+   },
+   "classes": [
+    "mg-check",
+    "mg-check__box"
+   ],
+   "replaces": [
+    {
+     "selector": "input[type=checkbox].mg-check",
+     "element": "input[type=checkbox]",
+     "className": "mg-check",
+     "component": "Checkbox"
+    }
+   ]
+  },
+  {
+   "name": "Radio",
+   "import": "import { Radio } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-radio"
+   },
+   "classes": [
+    "mg-radio",
+    "mg-radio__box"
+   ],
+   "replaces": [
+    {
+     "selector": "input[type=radio].mg-radio",
+     "element": "input[type=radio]",
+     "className": "mg-radio",
+     "component": "Radio"
+    }
+   ]
+  },
+  {
+   "name": "Range",
+   "import": "import { Range } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-range"
+   },
+   "classes": [
+    "mg-range"
+   ],
+   "replaces": [
+    {
+     "selector": "input[type=range].mg-range",
+     "element": "input[type=range]",
+     "className": "mg-range",
+     "component": "Range"
+    }
+   ]
+  },
+  {
+   "name": "Progress",
+   "import": "import { Progress } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-progress"
+   },
+   "classes": [
+    "mg-progress",
+    "mg-progress--danger",
+    "mg-progress--indeterminate",
+    "mg-progress--warn",
+    "mg-progress__fill",
+    "mg-progress__head",
+    "mg-progress__track",
+    "mg-progress__value"
+   ],
+   "replaces": [
+    {
+     "selector": "progress.mg-progress",
+     "element": "progress",
+     "className": "mg-progress",
+     "component": "Progress"
+    }
+   ]
+  },
+  {
+   "name": "Kbd",
+   "import": "import { Kbd } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-kbd"
+   },
+   "classes": [
+    "mg-kbd"
+   ],
+   "replaces": [
+    {
+     "selector": "kbd.mg-kbd",
+     "element": "kbd",
+     "className": "mg-kbd",
+     "component": "Kbd"
+    }
+   ]
+  },
+  {
+   "name": "Tag",
+   "import": "import { Tag } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-tag"
+   },
+   "classes": [
+    "mg-tag",
+    "mg-tag--blue",
+    "mg-tag--cyan",
+    "mg-tag--green",
+    "mg-tag--inline",
+    "mg-tag--orange",
+    "mg-tag--outline",
+    "mg-tag--red",
+    "mg-tag--violet",
+    "mg-tag--yellow"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "Status",
+   "import": "import { Status } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-status"
+   },
+   "classes": [
+    "mg-status",
+    "mg-status--done",
+    "mg-status--error",
+    "mg-status--lg",
+    "mg-status--paused",
+    "mg-status--plain",
+    "mg-status--review",
+    "mg-status--run",
+    "mg-status--stopped",
+    "mg-status--wait",
+    "mg-status--warn",
+    "mg-status__glyph"
+   ],
+   "replaces": []
+  },
+  {
+   "name": "Card",
+   "import": "import { Card } from 'magik-design-system/react';",
+   "renders": {
+    "rootClass": "mg-card"
+   },
+   "classes": [
+    "mg-card",
+    "mg-card--raised",
+    "mg-card__actions",
+    "mg-card__body",
+    "mg-card__head",
+    "mg-card__meta",
+    "mg-card__meta--mono",
+    "mg-card__title"
+   ],
+   "replaces": []
+  }
+ ]
+}

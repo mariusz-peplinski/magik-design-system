@@ -1,0 +1,80 @@
+{
+  "components": {
+    "components-fieldset": {
+      "id": "components-fieldset",
+      "name": "Fieldset",
+      "path": "./src/components/Fieldset/Fieldset.stories.tsx",
+      "import": "import { Checkbox, Fieldset, Radio } from 'magik-design-system/react';",
+      "stories": {
+        "components-fieldset--radio-group": {
+          "id": "components-fieldset--radio-group",
+          "name": "Radio Group",
+          "snippet": "const RadioGroup = () => <Fieldset legend=\"When the run fails\">\n  <Radio name=\"fieldset-fail\" value=\"stop\" defaultChecked>\n    Stop and keep the backup\n  </Radio>\n  <Radio name=\"fieldset-fail\" value=\"retry\">\n    Retry once\n  </Radio>\n  <Radio name=\"fieldset-fail\" value=\"agent\" disabled>\n    Ask an agent (disabled)\n  </Radio>\n</Fieldset>;",
+          "template": [
+            "const RadioGroup = () => <Fieldset",
+            {
+              "kind": "attr",
+              "arg": "legend",
+              "text": " legend=\"When the run fails\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "legend",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Radio name=\"fieldset-fail\" value=\"stop\" defaultChecked>\n    Stop and keep the backup\n  </Radio>\n  <Radio name=\"fieldset-fail\" value=\"retry\">\n    Retry once\n  </Radio>\n  <Radio name=\"fieldset-fail\" value=\"agent\" disabled>\n    Ask an agent (disabled)\n  </Radio>\n</Fieldset>;"
+          ],
+          "description": "Radios that answer one question, under a legend that asks it. Screen readers announce the\nlegend with each choice.",
+          "summary": "Radio group under a legend."
+        },
+        "components-fieldset--checkbox-group": {
+          "id": "components-fieldset--checkbox-group",
+          "name": "Checkbox Group",
+          "snippet": "const CheckboxGroup = () => <Fieldset legend=\"Notify me about\">\n  <Checkbox defaultChecked>Failed runs</Checkbox>\n  <Checkbox>Finished runs</Checkbox>\n</Fieldset>;",
+          "template": [
+            "const CheckboxGroup = () => <Fieldset",
+            {
+              "kind": "attr",
+              "arg": "legend",
+              "text": " legend=\"Notify me about\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "legend",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Checkbox defaultChecked>Failed runs</Checkbox>\n  <Checkbox>Finished runs</Checkbox>\n</Fieldset>;"
+          ],
+          "description": "Checkboxes that belong together, under one legend.",
+          "summary": "Group of checkboxes under a legend."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-fieldset": {
+      "components-fieldset--disabled": {
+        "id": "components-fieldset--disabled",
+        "name": "Disabled",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Fieldset/Fieldset.stories.tsx: (58:10)\n> 58 |   render: RadioGroup.input.render,\n     |           ^"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "components": {
+    "components-asciiart": {
+      "id": "components-asciiart",
+      "name": "AsciiArt",
+      "path": "./src/components/AsciiArt/AsciiArt.stories.tsx",
+      "import": "import { AsciiArt, AsciiTone } from 'magik-design-system/react';",
+      "stories": {
+        "components-asciiart--tones": {
+          "id": "components-asciiart--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => <AsciiArt>\n  <AsciiTone tone=\"far\">{'   .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n  <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=*</AsciiTone>\n  <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n  <AsciiTone tone=\"mid\">*=</AsciiTone>\n  <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n  <AsciiTone tone=\"far\">-:.</AsciiTone>\n</AsciiArt>;",
+          "template": [
+            "const Tones = () => <AsciiArt",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AsciiTone tone=\"far\">{'   .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n  <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=*</AsciiTone>\n  <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n  <AsciiTone tone=\"mid\">*=</AsciiTone>\n  <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n  <AsciiTone tone=\"far\">-:.</AsciiTone>\n</AsciiArt>;"
+          ],
+          "description": "A small piece of art in the three greys: far for the bulk, mid for structure, near for the few\nbrightest cells. Decorative, so hidden from screen readers.",
+          "summary": "Static art in three grey tones, aria-hidden."
+        },
+        "components-asciiart--accent": {
+          "id": "components-asciiart--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => <AsciiArt>\n  <AsciiTone tone=\"far\">{'. . . .'}</AsciiTone>\n  <AsciiTone tone=\"mid\">{' - - ='}</AsciiTone>\n  <AsciiTone tone=\"accent\">{' ^'}</AsciiTone>\n</AsciiArt>;",
+          "template": [
+            "const Accent = () => <AsciiArt",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AsciiTone tone=\"far\">{'. . . .'}</AsciiTone>\n  <AsciiTone tone=\"mid\">{' - - ='}</AsciiTone>\n  <AsciiTone tone=\"accent\">{' ^'}</AsciiTone>\n</AsciiArt>;"
+          ],
+          "description": "The one accent: a single glyph or short run that marks the subject, here the head of a trail.\nEverything else stays grey.",
+          "summary": "At most one accent glyph, on the subject."
+        },
+        "components-asciiart--glyphs": {
+          "id": "components-asciiart--glyphs",
+          "name": "Glyphs",
+          "snippet": "const Glyphs = () => <AsciiArt decorative={false}>\n  <AsciiTone tone=\"far\">{' .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*</AsciiTone>\n  <AsciiTone tone=\"near\">#%@</AsciiTone>\n  {'      ramp, far → near\\n'}\n  <AsciiTone tone=\"near\">▁▂▃▄▅▆▇█</AsciiTone>\n  {'        blocks (sparks, charts)\\n'}\n  <AsciiTone tone=\"near\">▪▪▪</AsciiTone>\n  <AsciiTone tone=\"far\">▫▫</AsciiTone>\n  {'           squares (character bars)\\n'}\n  <AsciiTone tone=\"mid\">─│┌┐└┘├┤┬┴┼</AsciiTone>\n  {'     box drawing\\n'}\n  <AsciiTone tone=\"near\">← ↑ → ↓ ✓ × » · …</AsciiTone>\n  {'  marks\\n'}\n  <AsciiTone tone=\"near\">⠁⡀⣀⣤⣶⣿</AsciiTone>\n  {'          braille (spinners)'}\n</AsciiArt>;",
+          "template": [
+            "const Glyphs = () => <AsciiArt",
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "decorative",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AsciiTone tone=\"far\">{' .:-'}</AsciiTone>\n  <AsciiTone tone=\"mid\">=+*</AsciiTone>\n  <AsciiTone tone=\"near\">#%@</AsciiTone>\n  {'      ramp, far → near\\n'}\n  <AsciiTone tone=\"near\">▁▂▃▄▅▆▇█</AsciiTone>\n  {'        blocks (sparks, charts)\\n'}\n  <AsciiTone tone=\"near\">▪▪▪</AsciiTone>\n  <AsciiTone tone=\"far\">▫▫</AsciiTone>\n  {'           squares (character bars)\\n'}\n  <AsciiTone tone=\"mid\">─│┌┐└┘├┤┬┴┼</AsciiTone>\n  {'     box drawing\\n'}\n  <AsciiTone tone=\"near\">← ↑ → ↓ ✓ × » · …</AsciiTone>\n  {'  marks\\n'}\n  <AsciiTone tone=\"near\">⠁⡀⣀⣤⣶⣿</AsciiTone>\n  {'          braille (spinners)'}\n</AsciiArt>;"
+          ],
+          "description": "The glyphs Magik draws with, by family, as a reference: the ramp in its three tones, blocks,\nsquares, box drawing, marks and braille. Here the characters are the content, so the art is not\nhidden from screen readers.",
+          "summary": "Reference of the covered glyphs (ramp, blocks, squares, box drawing, marks, braille)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

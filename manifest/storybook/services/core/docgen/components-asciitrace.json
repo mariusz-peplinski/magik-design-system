@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-asciitrace": {
+      "id": "components-asciitrace",
+      "path": "./src/components/AsciiTrace/AsciiTrace.stories.tsx",
+      "name": "AsciiTrace",
+      "description": "A trace: a noisy ridge drawn in the ASCII ramp, the footer signature of a site or a quiet echo\nof uptime. Static by default; `live` lets it drift. It is decoration (`aria-hidden`).\n\njs/magik.js draws it from the width it has and owns what it draws, so React writes the content\nonce (the first frame with `columns`, nothing otherwise) and never again. The script reads the\nsettings once, so changing any prop mounts a fresh element.",
+      "summary": "Decorative ASCII ridge (footer signature), drawn by js/magik.js to its width; `live` drifts at 6 fps.",
+      "jsDocTags": {
+        "summary": [
+          "Decorative ASCII ridge (footer signature), drawn by js/magik.js to its width; `live` drifts at 6 fps."
+        ],
+        "useWhen": [
+          "A site needs a quiet signature mark: a footer, the end of an article, an uptime echo."
+        ],
+        "avoidWhen": [
+          "The screen is a working app view: apps get marks and micro-texture, not decorative pieces."
+        ],
+        "alternative": [
+          "AsciiField: a large living texture for a hero, one per page.",
+          "AsciiPiece: a piece of your own subject, animated by js/magik.js."
+        ],
+        "must": [
+          "Load js/magik.js (`import 'magik-design-system'`): it draws the trace; without it only a `columns` first frame is there."
+        ],
+        "see": [
+          "docs/components.md#trace",
+          "docs/ascii.md#frame-0-in-the-markup"
+        ],
+        "import": [
+          "import { AsciiTrace } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AsciiTrace",
+        "exportName": "AsciiTrace",
+        "filePath": "src/components/AsciiTrace/AsciiTrace.tsx",
+        "props": {
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Let the ridge drift slowly, at 6 fps (`data-mg-live`). It pauses off screen and in hidden\ntabs, and stays on its first frame under reduced motion.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AsciiTraceProps",
+              "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiTraceProps",
+                "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+              }
+            ]
+          },
+          "peak": {
+            "name": "peak",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Where the ridge peaks, 0 (start) to 1 (end) (`data-mg-peak`). The script's default is 0.62.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiTraceProps",
+              "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiTraceProps",
+                "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height in rows (`data-mg-rows`). The script's default is 2.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiTraceProps",
+              "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiTraceProps",
+                "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+              }
+            ]
+          },
+          "seed": {
+            "name": "seed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Seed of the noise (`data-mg-seed`): the same seed draws the same ridge at the same width. The script's default is 2026.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiTraceProps",
+              "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiTraceProps",
+                "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Fix the width in characters and put the first frame in the markup, so the trace is there on\nthe server, without the script and under reduced motion. The script keeps that frame while\nthe trace is this many columns wide, and redraws it to fit otherwise. Without `columns` the\ntrace fills its box and appears when the script runs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiTraceProps",
+              "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiTraceProps",
+                "fileName": "src/components/AsciiTrace/AsciiTrace.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "live": {
+          "name": "live",
+          "description": "Let the ridge drift slowly, at 6 fps (`data-mg-live`). It pauses off screen and in hidden\ntabs, and stays on its first frame under reduced motion.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "peak": {
+          "name": "peak",
+          "description": "Where the ridge peaks, 0 (start) to 1 (end) (`data-mg-peak`). The script's default is 0.62.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Height in rows (`data-mg-rows`). The script's default is 2.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "seed": {
+          "name": "seed",
+          "description": "Seed of the noise (`data-mg-seed`): the same seed draws the same ridge at the same width. The script's default is 2026.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Fix the width in characters and put the first frame in the markup, so the trace is there on\nthe server, without the script and under reduced motion. The script keeps that frame while\nthe trace is this many columns wide, and redraws it to fit otherwise. Without `columns` the\ntrace fills its box and appears when the script runs.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

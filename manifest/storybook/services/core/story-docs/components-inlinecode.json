@@ -1,0 +1,23 @@
+{
+  "components": {
+    "components-inlinecode": {
+      "id": "components-inlinecode",
+      "name": "InlineCode",
+      "path": "./src/components/InlineCode/InlineCode.stories.tsx",
+      "import": "import { InlineCode } from 'magik-design-system/react';",
+      "stories": {
+        "components-inlinecode--in-sentence": {
+          "id": "components-inlinecode--in-sentence",
+          "name": "In Sentence",
+          "snippet": "const InSentence = () => (\n  <p>\n    The <InlineCode>?q=</InlineCode> parameter accepts both spellings.\n  </p>\n);",
+          "template": [
+            "const InSentence = () => (\n  <p>\n    The <InlineCode>?q=</InlineCode> parameter accepts both spellings.\n  </p>\n);"
+          ],
+          "description": "A parameter, path or token named inside a sentence: it keeps its exact spelling and reads as\ncode without breaking the line.",
+          "summary": "Code inside a sentence (`?q=`), framed in Mono."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

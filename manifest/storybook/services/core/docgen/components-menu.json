@@ -1,0 +1,780 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "path": "./src/components/Menu/Menu.stories.tsx",
+      "name": "Menu",
+      "description": "A button that opens a list of actions. js/magik.js opens and closes it and adds the keyboard:\nArrowDown or ArrowUp on the trigger opens it on the first or last item, arrows, Home and End\nmove between items, Escape closes it and returns focus to the trigger. One menu is open at a\ntime, an outside click closes it, choosing an item closes it, and the open list is kept inside\nthe window.\n\nThe open state belongs to the script: the list renders once with `hidden` and the trigger with\n`aria-expanded=\"false\"`, and React never writes them again. Use `onOpenChange` to follow it.\nWithout js/magik.js the trigger does nothing.",
+      "summary": "Button that opens a list of actions (role=\"menu\"); the script supplies open/close, outside click and arrow keys.",
+      "jsDocTags": {
+        "summary": [
+          "Button that opens a list of actions (role=\"menu\"); the script supplies open/close, outside click and arrow keys."
+        ],
+        "useWhen": [
+          "Several actions on one object sit behind one trigger: a labelled \"Actions\" button, or a quiet `…` in a row or toolbar."
+        ],
+        "avoidWhen": [
+          "Choosing a value (a provider, then a model): the docs give that a listbox popup (`role=\"listbox\"`, the chosen value `aria-selected`), which this `role=\"menu\"` of actions does not render."
+        ],
+        "alternative": [
+          "Button: one or two actions that fit in place.",
+          "Listbox and split menus (`role=\"listbox\"`, `mg-menu--split`, not yet React components): choosing a value, such as provider → model."
+        ],
+        "must": [
+          "Load js/magik.js once in the app (`import 'magik-design-system'`): it opens the menu and supplies the keyboard; without it the trigger does nothing.",
+          "Give a destructive item `danger` (red, with `×`)."
+        ],
+        "mustNot": [
+          "Control the open state from React: the script owns `hidden` and `aria-expanded`; follow `onOpenChange`."
+        ],
+        "see": [
+          "docs/components.md#menu",
+          "docs/install.md#menus-rendered-by-a-framework"
+        ],
+        "import": [
+          "import { Menu } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/components/Menu/Menu.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\r\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "listLabel": {
+            "name": "listLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\r\nsuch as \"Task actions\". Defaults to `label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"secondary\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\r\nmenu in a row or toolbar.",
+            "defaultValue": {
+              "value": "'secondary'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "The trigger's height.",
+            "defaultValue": {
+              "value": "'sm'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "glyph": {
+            "name": "glyph",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A glyph on the trigger (`…` for \"More actions\"). Required with `iconOnly`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "iconOnly": {
+            "name": "iconOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A square trigger that shows only `glyph`; `label` becomes its `aria-label`. Has no chevron.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "chevron": {
+            "name": "chevron",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\r\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\r\nwindow.",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"down\" | \"up\"",
+              "value": [
+                {
+                  "value": "\"down\""
+                },
+                {
+                  "value": "\"up\""
+                }
+              ]
+            },
+            "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\r\nof the screen. The script still flips the list when the other side has more room.",
+            "defaultValue": {
+              "value": "'down'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "keepOpen": {
+            "name": "keepOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\r\na group, then choose.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"off\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"off\""
+                }
+              ]
+            },
+            "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\r\nkeeps the open list inside the window and any clipping ancestor.",
+            "defaultValue": {
+              "value": "'auto'"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "static": {
+            "name": "static",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\r\nstates or a list inside a panel.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\r\nso there is no `open` prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`MenuItem` and `MenuSeparator` elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/Menu/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "MenuItem": {
+          "name": "MenuItem",
+          "path": "./src/components/Menu/Menu.tsx",
+          "description": "One action in a `Menu` (`role=\"menuitem\"`). Choosing it runs `onClick` and closes the menu\n(unless the menu has `keepOpen`). Disabled items are skipped by the arrow keys.",
+          "summary": "One action row of a Menu; `danger` for a destructive action (red, with ×).",
+          "import": "import { MenuItem } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "One action row of a Menu; `danger` for a destructive action (red, with ×)."
+            ],
+            "useWhen": [
+              "Each action a Menu offers; `danger` for the destructive one."
+            ],
+            "see": [
+              "docs/components.md#menu"
+            ],
+            "import": [
+              "import { MenuItem } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "MenuItem",
+            "exportName": "MenuItem",
+            "filePath": "src/components/Menu/Menu.tsx",
+            "props": {
+              "danger": {
+                "name": "danger",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "A destructive action: red, with `×` before the label. Put it last, after a `MenuSeparator`.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "src/components/Menu/Menu.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "src/components/Menu/Menu.tsx"
+                  }
+                ]
+              },
+              "shortcut": {
+                "name": "shortcut",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A one-key shortcut shown as a key cap at the end of the row (`D`). It does not bind the key.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "src/components/Menu/Menu.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "src/components/Menu/Menu.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The action, as a verb (\"Duplicate\", \"Delete task\").",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "src/components/Menu/Menu.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "src/components/Menu/Menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "danger": {
+              "name": "danger",
+              "description": "A destructive action: red, with `×` before the label. Put it last, after a `MenuSeparator`.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "shortcut": {
+              "name": "shortcut",
+              "description": "A one-key shortcut shown as a key cap at the end of the row (`D`). It does not bind the key.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The action, as a verb (\"Duplicate\", \"Delete task\").",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "MenuSeparator": {
+          "name": "MenuSeparator",
+          "path": "./src/components/Menu/Menu.tsx",
+          "description": "A line between groups of items in a `Menu`.",
+          "summary": "Divider between groups of Menu items, as before a destructive item.",
+          "import": "import { MenuSeparator } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Divider between groups of Menu items, as before a destructive item."
+            ],
+            "useWhen": [
+              "Setting a group of Menu items apart, such as the destructive action at the end."
+            ],
+            "see": [
+              "docs/components.md#menu"
+            ],
+            "import": [
+              "import { MenuSeparator } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "MenuSeparator",
+            "exportName": "MenuSeparator",
+            "filePath": "src/components/Menu/Menu.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\r\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "listLabel": {
+          "name": "listLabel",
+          "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\r\nsuch as \"Task actions\". Defaults to `label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\r\nmenu in a row or toolbar.",
+          "type": {
+            "required": false,
+            "raw": "\"secondary\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "secondary",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"secondary\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "'secondary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The trigger's height.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "'sm'"
+            }
+          }
+        },
+        "glyph": {
+          "name": "glyph",
+          "description": "A glyph on the trigger (`…` for \"More actions\"). Required with `iconOnly`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "iconOnly": {
+          "name": "iconOnly",
+          "description": "A square trigger that shows only `glyph`; `label` becomes its `aria-label`. Has no chevron.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "chevron": {
+          "name": "chevron",
+          "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\r\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\r\nwindow.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\r\nof the screen. The script still flips the list when the other side has more room.",
+          "type": {
+            "required": false,
+            "raw": "\"down\" | \"up\"",
+            "name": "enum",
+            "value": [
+              "down",
+              "up"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"down\" | \"up\""
+            },
+            "defaultValue": {
+              "summary": "'down'"
+            }
+          }
+        },
+        "keepOpen": {
+          "name": "keepOpen",
+          "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\r\na group, then choose.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\r\nkeeps the open list inside the window and any clipping ancestor.",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"off\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"off\""
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            }
+          }
+        },
+        "static": {
+          "name": "static",
+          "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\r\nstates or a list inside a panel.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\r\nso there is no `open` prop.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`MenuItem` and `MenuSeparator` elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "components": {
+    "components-blockchart": {
+      "id": "components-blockchart",
+      "path": "./src/components/BlockChart/BlockChart.stories.tsx",
+      "name": "BlockChart",
+      "description": "A block chart: one column per value in eighth blocks `▁▂▃▄▅▆▇█`, several rows high, with a\ndotted top where a column is empty. Put it in an `AsciiFigure` (a plate with the range in the\ncaption and the first and last time on its axis).\n\njs/magik.js draws it into the `pre` from the width it has, so the component renders the `pre`\nempty and never touches what the script draws: without the script only the summary is there.\nThe script redraws when `values` or `max` change and when the chart is resized; changing `rows`\nmounts a fresh element, because the script does not watch it.",
+      "summary": "Multi-row chart of values in eighth blocks, drawn by js/magik.js to its width; aria-hidden, with a required text summary.",
+      "jsDocTags": {
+        "summary": [
+          "Multi-row chart of values in eighth blocks, drawn by js/magik.js to its width; aria-hidden, with a required text summary."
+        ],
+        "useWhen": [
+          "A series deserves a figure of its own: progress over time, a count per hour."
+        ],
+        "alternative": [
+          "Sparkline: the same kind of series in one line of text, next to its figure."
+        ],
+        "must": [
+          "Load js/magik.js (`import 'magik-design-system'`): it draws the chart; without it only the summary is there.",
+          "Give the chart a `summary` that says what it shows: the chart and its axis are hidden from screen readers."
+        ],
+        "should": [
+          "Put it in an AsciiFigure with the range in `captionMeta` and the first and last time on its `axis`."
+        ],
+        "see": [
+          "docs/components.md#block-chart",
+          "docs/guidelines.md#ascii"
+        ],
+        "import": [
+          "import { BlockChart } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "BlockChart",
+        "exportName": "BlockChart",
+        "filePath": "src/components/BlockChart/BlockChart.tsx",
+        "props": {
+          "values": {
+            "name": "values",
+            "required": true,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "The values, oldest first (`data-mg-blockchart`): one column per value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockChartProps",
+              "fileName": "src/components/BlockChart/BlockChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockChartProps",
+                "fileName": "src/components/BlockChart/BlockChart.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value of a full column (`data-mg-max`). Defaults to the largest value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockChartProps",
+              "fileName": "src/components/BlockChart/BlockChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockChartProps",
+                "fileName": "src/components/BlockChart/BlockChart.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height in rows (`data-mg-rows`); each row is eight steps of an eighth block.",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "BlockChartProps",
+              "fileName": "src/components/BlockChart/BlockChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockChartProps",
+                "fileName": "src/components/BlockChart/BlockChart.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the chart shows, for screen readers (rendered after the chart as `mg-sr` text): \"From\n14:02 to 14:14, 47 of 59 tables were migrated.\" The chart itself is aria-hidden.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockChartProps",
+              "fileName": "src/components/BlockChart/BlockChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockChartProps",
+                "fileName": "src/components/BlockChart/BlockChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "values": {
+          "name": "values",
+          "description": "The values, oldest first (`data-mg-blockchart`): one column per value.",
+          "type": {
+            "required": true,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The value of a full column (`data-mg-max`). Defaults to the largest value.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Height in rows (`data-mg-rows`); each row is eight steps of an eighth block.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "What the chart shows, for screen readers (rendered after the chart as `mg-sr` text): \"From\n14:02 to 14:14, 47 of 59 tables were migrated.\" The chart itself is aria-hidden.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

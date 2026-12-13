@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-themetoggle": {
+      "id": "components-themetoggle",
+      "path": "./src/components/ThemeToggle/ThemeToggle.stories.tsx",
+      "name": "ThemeToggle",
+      "description": "A theme toggle: a quiet button that switches between the dark and the light theme\n(`data-mg-set-theme=\"toggle\"`). js/magik.js does the switching and owns `aria-pressed`, which it\nsets while the theme is light; React never writes it. The button stays hidden until the script\nruns (`mg-js-only`), since without the script it cannot work.",
+      "summary": "Light-theme switch (ghost button), handled by js/magik.js; hidden until the script runs.",
+      "jsDocTags": {
+        "summary": [
+          "Light-theme switch (ghost button), handled by js/magik.js; hidden until the script runs."
+        ],
+        "useWhen": [
+          "A site or app lets the person switch between the dark and the light theme, usually at the end of a Nav."
+        ],
+        "must": [
+          "Label it for the light theme (\"Light theme\"): it is pressed while the theme is light.",
+          "Load js/magik.js once in the app (`import 'magik-design-system'`): it switches the theme and shows the button."
+        ],
+        "see": [
+          "docs/components.md#site-nav",
+          "docs/install.md#themes"
+        ],
+        "import": [
+          "import { ThemeToggle } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ThemeToggle",
+        "exportName": "ThemeToggle",
+        "filePath": "src/components/ThemeToggle/ThemeToggle.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Height of the button.",
+            "defaultValue": {
+              "value": "'sm'"
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label. The button is a switch for the light theme, pressed while the theme is light, so\nthe label names the light theme.",
+            "defaultValue": {
+              "value": "'Light theme'"
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Height of the button.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "'sm'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The label. The button is a switch for the light theme, pressed while the theme is light, so\nthe label names the light theme.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'Light theme'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

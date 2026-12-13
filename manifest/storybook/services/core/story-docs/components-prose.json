@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-prose": {
+      "id": "components-prose",
+      "name": "Prose",
+      "path": "./src/components/Prose/Prose.stories.tsx",
+      "import": "import { Prose, ProseFine, ProseMeta, ProseTitle } from 'magik-design-system/react';",
+      "stories": {
+        "components-prose--article": {
+          "id": "components-prose--article",
+          "name": "Article",
+          "snippet": "const Article = () => <Prose as=\"article\">\n  <ProseMeta>6 December 2026 · release 0.9 “Źdźbło” · 4 min read</ProseMeta>\n  <ProseTitle>Search finally understands diacritics</ProseTitle>\n  <p>\n    Until now the query “zolc” did not find “żółć”, and “Lodz” missed “Łódź”. From 0.9 the search compares text after\n    folding characters to their base form, so both spellings find both.\n  </p>\n  <p>\n    The API filters changed too: <code>?q=</code> accepts either spelling. The details, with the list of exceptions, are\n    in the <a href=\"#prose\">search documentation</a>.\n  </p>\n  <h3>What else changed</h3>\n  <ul>\n    <li>Runs longer than 10 minutes get a progress marker.</li>\n    <li>\n      An agent can mark an entry as “needs a human”.\n      <ul>\n        <li>The entry moves to the Inbox with the agent’s question.</li>\n      </ul>\n    </li>\n    <li>Exporting the log to a text file keeps the line numbers.</li>\n  </ul>\n  <blockquote>\n    <p>“Zażółć gęślą jaźń” now passes the whole pipeline without a single question mark.</p>\n    <footer>— from the release notes</footer>\n  </blockquote>\n  <ProseFine>Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</ProseFine>\n</Prose>;",
+          "template": [
+            "const Article = () => <Prose",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"article\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ProseMeta>6 December 2026 · release 0.9 “Źdźbło” · 4 min read</ProseMeta>\n  <ProseTitle>Search finally understands diacritics</ProseTitle>\n  <p>\n    Until now the query “zolc” did not find “żółć”, and “Lodz” missed “Łódź”. From 0.9 the search compares text after\n    folding characters to their base form, so both spellings find both.\n  </p>\n  <p>\n    The API filters changed too: <code>?q=</code> accepts either spelling. The details, with the list of exceptions, are\n    in the <a href=\"#prose\">search documentation</a>.\n  </p>\n  <h3>What else changed</h3>\n  <ul>\n    <li>Runs longer than 10 minutes get a progress marker.</li>\n    <li>\n      An agent can mark an entry as “needs a human”.\n      <ul>\n        <li>The entry moves to the Inbox with the agent’s question.</li>\n      </ul>\n    </li>\n    <li>Exporting the log to a text file keeps the line numbers.</li>\n  </ul>\n  <blockquote>\n    <p>“Zażółć gęślą jaźń” now passes the whole pipeline without a single question mark.</p>\n    <footer>— from the release notes</footer>\n  </blockquote>\n  <ProseFine>Pchnąć w tę łódź jeża lub ośm skrzyń fig. 0123456789 → ← ↑ ↓ — „ ” ‚ ’ … × § &amp;</ProseFine>\n</Prose>;"
+          ],
+          "description": "An article: meta line, title, paragraphs, a list with a nested level, a quote and the small\nprint. The plain elements are styled by Prose; only the title, meta and small print are parts.",
+          "summary": "Article or release notes: title, meta, headings, lists, quote, small print."
+        },
+        "components-prose--dense": {
+          "id": "components-prose--dense",
+          "name": "Dense",
+          "snippet": "const Dense = () => <Prose dense style={{ maxWidth: 640 }}>\n  <h1>\n    Migration plan for <code>faktury</code>\n  </h1>\n  <p>\n    The table has 2.1 M rows. Copy it in batches so no lock lasts longer than a second, then switch reads with{' '}\n    <code>CREATE OR REPLACE VIEW</code>. The night export reads through the view, so it keeps working.\n  </p>\n  <h2>Steps</h2>\n  <ol>\n    <li>\n      Create <code>faktury_v2</code> with the new <code>waluta</code> column.\n    </li>\n    <li>\n      Copy in batches of 50 000:\n      <ul>\n        <li>\n          ordered by <code>id</code>, so a restart resumes where it stopped;\n        </li>\n        <li>\n          with <code>statement_timeout</code> at 1 s.\n        </li>\n      </ul>\n    </li>\n    <li>Swap the view and keep the old table for a week.</li>\n  </ol>\n  <h3>Batch query</h3>\n  <pre>\n    <code>{\"INSERT INTO faktury_v2 (id, kwota, waluta)\\nSELECT id, kwota, 'PLN' FROM faktury\\nWHERE id > $1 ORDER BY id LIMIT 50000;\"}</code>\n  </pre>\n  <h4>Expected timing</h4>\n  <table>\n    <thead>\n      <tr><th>Step</th><th>Rows</th><th>Time</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Copy</td><td>2 140 000</td><td>~11 min</td></tr>\n      <tr><td>Index</td><td>2 140 000</td><td>~3 min</td></tr>\n      <tr><td>Swap</td><td>–</td><td>&lt; 1 s</td></tr>\n    </tbody>\n  </table>\n  <blockquote>\n    <p>Run it outside 02:00–04:00: the export job locks the same table.</p>\n  </blockquote>\n  <hr />\n  <ul>\n    <li>\n      Backup: <code>faktury-2026-12-08.dump</code>, 2.1 GB ✓\n    </li>\n    <li>\n      Rollback: drop <code>faktury_v2</code>; nothing else changes.\n    </li>\n  </ul>\n</Prose>;",
+          "template": [
+            "const Dense = () => <Prose",
+            {
+              "kind": "attr",
+              "arg": "dense",
+              "text": " dense",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ maxWidth: 640 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dense",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <h1>\n    Migration plan for <code>faktury</code>\n  </h1>\n  <p>\n    The table has 2.1 M rows. Copy it in batches so no lock lasts longer than a second, then switch reads with{' '}\n    <code>CREATE OR REPLACE VIEW</code>. The night export reads through the view, so it keeps working.\n  </p>\n  <h2>Steps</h2>\n  <ol>\n    <li>\n      Create <code>faktury_v2</code> with the new <code>waluta</code> column.\n    </li>\n    <li>\n      Copy in batches of 50 000:\n      <ul>\n        <li>\n          ordered by <code>id</code>, so a restart resumes where it stopped;\n        </li>\n        <li>\n          with <code>statement_timeout</code> at 1 s.\n        </li>\n      </ul>\n    </li>\n    <li>Swap the view and keep the old table for a week.</li>\n  </ol>\n  <h3>Batch query</h3>\n  <pre>\n    <code>{\"INSERT INTO faktury_v2 (id, kwota, waluta)\\nSELECT id, kwota, 'PLN' FROM faktury\\nWHERE id > $1 ORDER BY id LIMIT 50000;\"}</code>\n  </pre>\n  <h4>Expected timing</h4>\n  <table>\n    <thead>\n      <tr><th>Step</th><th>Rows</th><th>Time</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Copy</td><td>2 140 000</td><td>~11 min</td></tr>\n      <tr><td>Index</td><td>2 140 000</td><td>~3 min</td></tr>\n      <tr><td>Swap</td><td>–</td><td>&lt; 1 s</td></tr>\n    </tbody>\n  </table>\n  <blockquote>\n    <p>Run it outside 02:00–04:00: the export job locks the same table.</p>\n  </blockquote>\n  <hr />\n  <ul>\n    <li>\n      Backup: <code>faktury-2026-12-08.dump</code>, 2.1 GB ✓\n    </li>\n    <li>\n      Rollback: drop <code>faktury_v2</code>; nothing else changes.\n    </li>\n  </ul>\n</Prose>;"
+          ],
+          "description": "A chat answer or tool output: dense prose, 14/22, headings in small steps, compact code and\ntables, grey carets. It fills its container, so the container sets the width.",
+          "summary": "Chat answer or tool output in dense prose; the container sets the width."
+        },
+        "components-prose--rendered-markdown": {
+          "id": "components-prose--rendered-markdown",
+          "name": "Rendered Markdown",
+          "snippet": "const RenderedMarkdown = () => (\n  <Prose\n    dense\n    html=\"<p>Three steps. The export reads through the view, so it keeps working.</p><ol><li>Create <code>faktury_v2</code> on Postgres 17.</li><li>Copy in batches of 50 000 rows.</li><li>Swap the view <code>faktury</code> to the new table.</li></ol>\"\n  />\n);",
+          "template": [
+            "const RenderedMarkdown = () => (\n  <Prose",
+            {
+              "kind": "attr",
+              "arg": "dense",
+              "text": "\n    dense",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "html",
+              "text": "\n    html=\"<p>Three steps. The export reads through the view, so it keeps working.</p><ol><li>Create <code>faktury_v2</code> on Postgres 17.</li><li>Copy in batches of 50 000 rows.</li><li>Swap the view <code>faktury</code> to the new table.</li></ol>\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dense",
+                "html"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The output of a Markdown renderer as an HTML string, set with `html`. Sanitize it first when a\nperson or a model wrote the Markdown.",
+          "summary": "Rendered Markdown passed as an HTML string (`html`)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-prose": {
+      "components-prose--reading": {
+        "id": "components-prose--reading",
+        "name": "Reading",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Prose/Prose.stories.tsx: (142:10)\n> 142 |   render: Article.input.render,\n      |           ^"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "components": {
+    "components-layer": {
+      "id": "components-layer",
+      "path": "./src/components/Layer/Layer.stories.tsx",
+      "name": "Layer",
+      "description": "One of the three planes that give Magik its depth: frame (`0`), panel (`1`) and raised (`2`),\nset apart by surface tone and a 1px line, never by shadows. Each plane also sets\n`--mg-plate-bg`, so plate notches drawn on it match its tone. Inner planes take no padding of\ntheir own: give them the room they need.",
+      "summary": "A depth plane: 0 frame (window, sidebar), 1 panel (lists), 2 raised (detail, dialog); tone + 1px line.",
+      "jsDocTags": {
+        "summary": [
+          "A depth plane: 0 frame (window, sidebar), 1 panel (lists), 2 raised (detail, dialog); tone + 1px line."
+        ],
+        "useWhen": [
+          "A layout of your own needs the frame, panel or raised plane: an app shell, a list panel, a detail panel."
+        ],
+        "alternative": [
+          "Window: the whole layered app shell (frame, sidebar, list panel, raised detail) in one component.",
+          "Card: one item of content on the panel plane, with a head and actions."
+        ],
+        "mustNot": [
+          "Add shadows, gradients, blur or glow for depth: depth is the three planes and 1px lines."
+        ],
+        "should": [
+          "Nest the planes in order: raised inside panel inside frame."
+        ],
+        "see": [
+          "docs/components.md#layers",
+          "docs/guidelines.md#depth"
+        ],
+        "import": [
+          "import { Layer } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Layer",
+        "exportName": "Layer",
+        "filePath": "src/components/Layer/Layer.tsx",
+        "props": {
+          "level": {
+            "name": "level",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "The plane (`mg-layer-<level>`). `0` the frame: window, sidebar. `1` the panel: lists, with a 1px\nline and the panel radius. `2` raised: detail panel, dialog, menu, toast, with a stronger line.\nIn light themes the raised plane is paper, lighter than the page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LayerProps",
+              "fileName": "src/components/Layer/Layer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayerProps",
+                "fileName": "src/components/Layer/Layer.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"section\" | \"aside\" | \"article\" | \"main\" | \"nav\" | \"header\" | \"footer\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"section\""
+                },
+                {
+                  "value": "\"aside\""
+                },
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"main\""
+                },
+                {
+                  "value": "\"nav\""
+                },
+                {
+                  "value": "\"header\""
+                },
+                {
+                  "value": "\"footer\""
+                }
+              ]
+            },
+            "description": "The element.",
+            "defaultValue": {
+              "value": "'div'"
+            },
+            "parent": {
+              "name": "LayerProps",
+              "fileName": "src/components/Layer/Layer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayerProps",
+                "fileName": "src/components/Layer/Layer.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content of the plane.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LayerProps",
+              "fileName": "src/components/Layer/Layer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayerProps",
+                "fileName": "src/components/Layer/Layer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "level": {
+          "name": "level",
+          "description": "The plane (`mg-layer-<level>`). `0` the frame: window, sidebar. `1` the panel: lists, with a 1px\nline and the panel radius. `2` raised: detail panel, dialog, menu, toast, with a stronger line.\nIn light themes the raised plane is paper, lighter than the page.",
+          "type": {
+            "required": true,
+            "raw": "0 | 1 | 2",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The element.",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"section\" | \"aside\" | \"article\" | \"main\" | \"nav\" | \"header\" | \"footer\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "section",
+              "aside",
+              "article",
+              "main",
+              "nav",
+              "header",
+              "footer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"section\" | \"aside\" | \"article\" | \"main\" | \"nav\" | \"header\" | \"footer\""
+            },
+            "defaultValue": {
+              "summary": "'div'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the plane.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

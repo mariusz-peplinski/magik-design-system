@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-asciifigure": {
+      "id": "components-asciifigure",
+      "name": "AsciiFigure",
+      "path": "./src/components/AsciiFigure/AsciiFigure.stories.tsx",
+      "import": "import { AsciiArt, AsciiFigure, AsciiTone } from 'magik-design-system/react';",
+      "stories": {
+        "components-asciifigure--plate": {
+          "id": "components-asciifigure--plate",
+          "name": "Plate",
+          "snippet": "const Plate = () => <AsciiFigure\n  plate\n  caption=\"State after abort\"\n  description=\"47 of 59 tables migrated; the 2.1 GB backup is complete.\"\n>\n  <AsciiArt>\n    <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n    <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n    <AsciiTone tone=\"ink\">│</AsciiTone>\n    <AsciiTone tone=\"far\">····</AsciiTone>\n    <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n    {'\\n'}\n    <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n    <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n    <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;",
+          "template": [
+            "const Plate = () => <AsciiFigure",
+            {
+              "kind": "attr",
+              "arg": "plate",
+              "text": "\n  plate",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"State after abort\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"47 of 59 tables migrated; the 2.1 GB backup is complete.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plate",
+                "caption",
+                "description",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <AsciiArt>\n    <AsciiTone tone=\"mid\">{'tables '}</AsciiTone>\n    <AsciiTone tone=\"near\">███████████████████▌</AsciiTone>\n    <AsciiTone tone=\"ink\">│</AsciiTone>\n    <AsciiTone tone=\"far\">····</AsciiTone>\n    <AsciiTone tone=\"mid\">{'  47/59'}</AsciiTone>\n    {'\\n'}\n    <AsciiTone tone=\"mid\">{'copy   '}</AsciiTone>\n    <AsciiTone tone=\"near\">████████████████████████</AsciiTone>\n    <AsciiTone tone=\"mid\">{'  2.1 GB ✓'}</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;"
+          ],
+          "description": "A state the reader should see at a glance, drawn in characters inside a plate whose caption is\nnotched into the frame. The art carries data, so the figure says the same in its description.",
+          "summary": "Plate with data-carrying art and its text alternative."
+        },
+        "components-asciifigure--with-axis": {
+          "id": "components-asciifigure--with-axis",
+          "name": "With Axis",
+          "snippet": "const WithAxis = () => <AsciiFigure\n  axis={['0', 't']}\n  caption=\"Fig. 1 — density toward the source\"\n>\n  <AsciiArt>\n    <AsciiTone tone=\"far\">{'      .  .:.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=*</AsciiTone>\n    <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n    <AsciiTone tone=\"mid\">*=</AsciiTone>\n    <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n      .  .:.'}</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;",
+          "template": [
+            "const WithAxis = () => <AsciiFigure",
+            {
+              "kind": "attr",
+              "arg": "axis",
+              "text": "\n  axis={['0', 't']}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"Fig. 1 — density toward the source\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "axis",
+                "caption",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <AsciiArt>\n    <AsciiTone tone=\"far\">{'      .  .:.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=*</AsciiTone>\n    <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n    <AsciiTone tone=\"mid\">*=</AsciiTone>\n    <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n      .  .:.'}</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;"
+          ],
+          "description": "An illustration with an axis under it and a numbered caption below, as in an article. It is\ndecoration, so it has no description.",
+          "summary": "Decorative figure with an axis and a caption below."
+        },
+        "components-asciifigure--small": {
+          "id": "components-asciifigure--small",
+          "name": "Small",
+          "snippet": "const Small = () => <AsciiFigure plate size=\"sm\" caption=\"Small step\">\n  <AsciiArt>\n    <AsciiTone tone=\"far\">{'   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=*</AsciiTone>\n    <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n    <AsciiTone tone=\"mid\">*=</AsciiTone>\n    <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">-:.</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;",
+          "template": [
+            "const Small = () => <AsciiFigure",
+            {
+              "kind": "attr",
+              "arg": "plate",
+              "text": " plate",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": " caption=\"Small step\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plate",
+                "size",
+                "caption",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AsciiArt>\n    <AsciiTone tone=\"far\">{'   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">{'-:.\\n .:'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=*</AsciiTone>\n    <AsciiTone tone=\"near\">#%@%#</AsciiTone>\n    <AsciiTone tone=\"mid\">*=</AsciiTone>\n    <AsciiTone tone=\"far\">{':.\\n   .:-'}</AsciiTone>\n    <AsciiTone tone=\"mid\">=+*+=</AsciiTone>\n    <AsciiTone tone=\"far\">-:.</AsciiTone>\n  </AsciiArt>\n</AsciiFigure>;"
+          ],
+          "description": "A small plate at 10/12, for a step in a sequence or a dense piece.",
+          "summary": "Small plate (10/12)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

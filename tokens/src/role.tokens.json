@@ -1,0 +1,81 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "role": {
+    "$type": "color",
+    "$description": "Roles: what a colour is for (status, layers, states, focus). Defaults are dark; theme/light overrides the layer roles. In CSS they are re-declared on every themed element, so islands recompute them.",
+    "ok": {
+      "$value": "{color.c.green}",
+      "$description": "Status done / success (= --mg-c-green): status labels, alerts, toasts, log lines. Always glyph + word, never the accent."
+    },
+    "warn": {
+      "$value": "{color.c.yellow}",
+      "$description": "Status warning (= --mg-c-yellow): status labels, alerts, toasts, warn bars and progress, log lines."
+    },
+    "danger": {
+      "$value": "{color.c.red}",
+      "$description": "Status error and destructive actions (= --mg-c-red): the outlined danger button, invalid fields, error status, alerts and toasts."
+    },
+    "info": {
+      "$value": "{color.c.blue}",
+      "$description": "Status running / info (= --mg-c-blue): the running status, info alerts and toasts, log lines and spinner."
+    },
+    "frame": {
+      "$value": "{color.bg}",
+      "$description": "Layer 0 (.mg-layer-0): window, sidebar, drawer. The page bg in dark; surface-2, the darkest plane, in light."
+    },
+    "panel": {
+      "$value": "{color.surface}",
+      "$description": "Layer 1 (.mg-layer-1): lists, cards, the window main area, the current sidebar item. = surface."
+    },
+    "raised": {
+      "$value": "{color.surface-2}",
+      "$description": "Layer 2 (.mg-layer-2): detail panel, dialog, menu, palette, toasts, message bubbles. surface-2 in dark, paper in light."
+    },
+    "selected": {
+      "$value": "{role.raised}",
+      "$description": "The current or selected table row: it sits on the detail panel's plane (= raised)."
+    },
+    "surface-3": {
+      "$value": "{neutral.dark.surface-3}",
+      "$description": "Highlight on a raised layer: the selected palette option. Raised mixed with 7% ink (6% in light).",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {role.raised}, {color.ink} 7%)" } }
+    },
+    "hover": {
+      "$value": "{neutral.dark.hover}",
+      "$description": "Hover wash over any layer: ink at 5% (4% in light). Secondary and ghost buttons, menu items, interactive rows, checks.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.ink} 5%, transparent)" } }
+    },
+    "press": {
+      "$value": "{neutral.dark.press}",
+      "$description": "Pressed wash: ink at 9% (8% in light). Active and aria-pressed buttons, selected chips, stepper buttons.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.ink} 9%, transparent)" } }
+    },
+    "field": {
+      "$value": "{color.surface}",
+      "$description": "Input fill (.mg-input, .mg-composer): surface in dark, paper in light."
+    },
+    "code-bg": {
+      "$value": "{color.surface}",
+      "$description": "Code block background (.mg-code, prose pre). = surface."
+    },
+    "scrim": {
+      "$value": "{neutral.dark.scrim}",
+      "$description": "Backdrop of dialogs, drawers and the palette: bg at 72% in dark, ink at 24% in light. The one translucency the system allows.",
+      "$extensions": { "magik-design-system": { "css": "color-mix(in oklab, {color.bg} 72%, transparent)" } }
+    },
+    "focus": {
+      "$value": "{color.accent}",
+      "$description": "Focus ring colour (2px outline, 2px offset) on every interactive element. = accent."
+    },
+    "selection": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0, 0.4], "alpha": 0.36, "hex": "#ff0066" },
+      "$description": "Text selection background (::selection): the accent at 36%.",
+      "$extensions": {
+        "magik-design-system": {
+          "css": "color-mix(in oklab, {color.accent} 36%, transparent)",
+          "derive": "mix"
+        }
+      }
+    }
+  }
+}

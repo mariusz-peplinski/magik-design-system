@@ -1,0 +1,166 @@
+{
+  "components": {
+    "components-pager": {
+      "id": "components-pager",
+      "name": "Pager",
+      "path": "./src/components/Pager/Pager.stories.tsx",
+      "import": "import { Pager } from 'magik-design-system/react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-pager--first-page": {
+          "id": "components-pager--first-page",
+          "name": "First Page",
+          "snippet": "const FirstPage = () => <Pager page={1} pageSize={6} total={48} />;",
+          "template": [
+            "const FirstPage = () => <Pager",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={6}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={48}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageSize",
+                "total"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The first page of a list: the ← is disabled, → goes on.",
+          "summary": "First page of a list: \"1–6 of 48\", ← disabled."
+        },
+        "components-pager--controlled": {
+          "id": "components-pager--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function Render() {\n  const [page, setPage] = useState(2);\n  return <Pager page={page} pageSize={6} total={48} onPageChange={setPage} />;\n};",
+          "template": [
+            "const Controlled = function Render() {\n  const [page, setPage] = useState(2);\n  return <Pager page={page} pageSize={6} total={48} onPageChange={setPage} />;\n};"
+          ],
+          "description": "A pager kept in the app's state: `page` and `onPageChange`.",
+          "summary": "Controlled pager: `page` + `onPageChange` step through the list."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-pager": {
+      "components-pager--own-label": {
+        "id": "components-pager--own-label",
+        "name": "Own Label",
+        "snippet": "const OwnLabel = () => (\n  <Pager\n    page={2}\n    pageSize={6}\n    total={48}\n    previousLabel=\"Poprzednia strona\"\n    nextLabel=\"Następna strona\"\n  >\n    7–12 z 48\n  </Pager>\n);",
+        "template": [
+          "const OwnLabel = () => (\n  <Pager",
+          {
+            "kind": "attr",
+            "arg": "page",
+            "text": "\n    page={2}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageSize",
+            "text": "\n    pageSize={6}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "total",
+            "text": "\n    total={48}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "previousLabel",
+            "text": "\n    previousLabel=\"Poprzednia strona\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "nextLabel",
+            "text": "\n    nextLabel=\"Następna strona\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "page",
+              "pageSize",
+              "total",
+              "previousLabel",
+              "nextLabel",
+              "children"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  >",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    7–12 z 48",
+            "space": "\n    "
+          },
+          "\n  </Pager>\n);"
+        ],
+        "description": "The range in the product's language, given as children.",
+        "summary": "Own range text in another language: \"7–12 z 48\"."
+      },
+      "components-pager--stepping": {
+        "id": "components-pager--stepping",
+        "name": "Stepping",
+        "snippet": "const Stepping = (args) => {\n  const [page, setPage] = useState(args.page);\n  return (\n    <Pager\n      pageSize={6} total={48}\n      page={page}\n      onPageChange={(p) => {\n        args.onPageChange?.(p);\n        setPage(p);\n      }}\n    />\n  );\n};",
+        "template": [
+          "const Stepping = (args) => {\n  const [page, setPage] = useState(args.page);\n  return (\n    <Pager",
+          {
+            "kind": "attr",
+            "arg": "pageSize",
+            "text": "\n      pageSize={6}",
+            "space": "\n      "
+          },
+          {
+            "kind": "attr",
+            "arg": "total",
+            "text": " total={48}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "page",
+              "onPageChange",
+              "pageSize",
+              "total"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          "\n      page={page}\n      onPageChange={(p) => {\n        args.onPageChange?.(p);\n        setPage(p);\n      }}\n    />\n  );\n};"
+        ],
+        "description": "Keyboard and pointer: the arrows step through the pages and disable at the ends.",
+        "summary": "Interaction test: arrows step pages and disable at the first and the last page."
+      }
+    }
+  }
+}

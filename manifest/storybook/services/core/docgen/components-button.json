@@ -1,0 +1,448 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "name": "Button",
+      "description": "A button for an action, in four weights and three heights. With `href` it renders a link that\nlooks like a button.\n\nPrimary is inverse ink, never accent-filled, one per view. Secondary is outlined, ghost is\nbare. Destructive is outlined in palette red and always carries `×` and a verb. Disabled is\ndashed on framed buttons; ghost and icon buttons only turn grey.",
+      "summary": "Action button: primary (inverse ink, one per view), secondary, ghost or danger (red outline with ×).",
+      "jsDocTags": {
+        "summary": [
+          "Action button: primary (inverse ink, one per view), secondary, ghost or danger (red outline with ×)."
+        ],
+        "useWhen": [
+          "A person triggers an action: create, save, run, pause, abort, open a dialog.",
+          "Navigation that should look like an action: give it `href` and it renders a link."
+        ],
+        "alternative": [
+          "Menu: several actions behind one trigger; the trigger is this button with a chevron.",
+          "Link: a plain link, ink with an accent underline, for navigation rather than an action."
+        ],
+        "must": [
+          "Use `variant=\"primary\"` for at most one action per view.",
+          "Give a destructive action `variant=\"danger\"` and a verb that names what is destroyed (\"Abort run\"); the component adds the `×`.",
+          "Put `confirm` on a Delete that appears where a pointer rests (revealed message actions)."
+        ],
+        "mustNot": [
+          "Fill a button with the accent colour: primary is inverse ink, danger is outlined in red.",
+          "Keep an armed state of your own for `confirm`; js/magik.js arms it and lets the second click through to `onClick`.",
+          "Use an emoji or an icon font as `glyph`: glyphs come from the bundled Mono font.",
+          "Set the label in Mono: buttons are Sans."
+        ],
+        "should": [
+          "Keep `size=\"xs\"` (24px) for chips and tight toolbars."
+        ],
+        "see": [
+          "docs/components.md#buttons",
+          "docs/guidelines.md#colour",
+          "AGENTS.md (confirm-once)"
+        ],
+        "import": [
+          "import { Button } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/Button/Button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\r\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
+            "defaultValue": {
+              "value": "'secondary'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Height: `md` 34px, `sm` 28px, `xs` 24px. `xs` is for chips and tight toolbars.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "glyph": {
+            "name": "glyph",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\r\nan icon font. Ignored on `danger`, which always shows `×`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconOnly": {
+            "name": "iconOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\r\naccessible name; `children` are not rendered.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "chevron": {
+            "name": "chevron",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add the trailing chevron of a button that opens a menu or a list.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "shortcut": {
+            "name": "shortcut",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\r\nIt greys out with the button when disabled. It does not bind the keys.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "confirm": {
+            "name": "confirm",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Ask once before acting: the first click arms the button and announces this text to screen\r\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\r\narmed state of your own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\r\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label: a verb, in Sans. On `danger`, the verb of what is destroyed (\"Abort run\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string | undefined"
+            },
+            "description": "Render a link that looks like a button. Omit for a `<button>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\r\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "ghost",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'secondary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height: `md` 34px, `sm` 28px, `xs` 24px. `xs` is for chips and tight toolbars.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "glyph": {
+          "name": "glyph",
+          "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\r\nan icon font. Ignored on `danger`, which always shows `×`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "iconOnly": {
+          "name": "iconOnly",
+          "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\r\naccessible name; `children` are not rendered.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "chevron": {
+          "name": "chevron",
+          "description": "Add the trailing chevron of a button that opens a menu or a list.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shortcut": {
+          "name": "shortcut",
+          "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\r\nIt greys out with the button when disabled. It does not bind the keys.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "confirm": {
+          "name": "confirm",
+          "description": "Ask once before acting: the first click arms the button and announces this text to screen\r\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\r\narmed state of your own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "pressed": {
+          "name": "pressed",
+          "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\r\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The label: a verb, in Sans. On `danger`, the verb of what is destroyed (\"Abort run\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Render a link that looks like a button. Omit for a `<button>`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

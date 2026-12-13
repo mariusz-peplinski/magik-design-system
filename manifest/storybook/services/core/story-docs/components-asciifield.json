@@ -1,0 +1,134 @@
+{
+  "components": {
+    "components-asciifield": {
+      "id": "components-asciifield",
+      "name": "AsciiField",
+      "path": "./src/components/AsciiField/AsciiField.stories.tsx",
+      "import": "import { AsciiField } from 'magik-design-system/react';",
+      "stories": {
+        "components-asciifield--toward-target": {
+          "id": "components-asciifield--toward-target",
+          "name": "Toward Target",
+          "snippet": "const TowardTarget = () => {\n  const id = useId();\n  return (\n    <div style={{ position: 'relative', height: 300, overflow: 'hidden' }}>\n      <AsciiField target={id} style={{ position: 'absolute', inset: 0 }} />\n      <div id={id} style={{ position: 'absolute', left: '50%', top: '50%', width: 260, transform: 'translate(-50%, -50%)' }}>\n        <span>GŻ-412</span>\n        <p style={{ margin: '4px 0 0' }}>Migrate database to Postgres 17</p>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const TowardTarget = () => {\n  const id = useId();\n  return (\n    <div style={{ position: 'relative', height: 300, overflow: 'hidden' }}>\n      <AsciiField",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target",
+                "style"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " target={id} style={{ position: 'absolute', inset: 0 }} />\n      <div id={id} style={{ position: 'absolute', left: '50%', top: '50%', width: 260, transform: 'translate(-50%, -50%)' }}>\n        <span>GŻ-412</span>\n        <p style={{ margin: '4px 0 0' }}>Migrate database to Postgres 17</p>\n      </div>\n    </div>\n  );\n};"
+          ],
+          "description": "The hero of a site: the field fills the box behind the one thing the page is about, and its\ndensity rises toward it. The target is any element with an id; the field leaves a hole where it\nsits.",
+          "summary": "Hero field whose density rises toward a target element."
+        },
+        "components-asciifield--free": {
+          "id": "components-asciifield--free",
+          "name": "Free",
+          "snippet": "const Free = () => (\n  <AsciiField fps={6} style={{ width: '100%', height: 160 }} />\n);",
+          "template": [
+            "const Free = () => (\n  <AsciiField",
+            {
+              "kind": "attr",
+              "arg": "fps",
+              "text": " fps={6}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: '100%', height: 160 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fps",
+                "style"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A field on its own, as a section break: it rises toward its centre. Here a little slower, at\n6 fps.",
+          "summary": "Free field (section break), rising toward its centre, at 6 fps."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-asciifield": {
+      "components-asciifield--first-frame": {
+        "id": "components-asciifield--first-frame",
+        "name": "First Frame",
+        "snippet": "const FirstFrame = () => (\n  <AsciiField\n    firstFrame={[' .  .  :  .\\n:  .   .  :', '   -  =\\n  =  -', '      #']}\n    style={{ width: 240, height: 42 }}\n  />\n);",
+        "template": [
+          "const FirstFrame = () => (\n  <AsciiField",
+          {
+            "kind": "attr",
+            "arg": "firstFrame",
+            "text": "\n    firstFrame={[' .  .  :  .\\n:  .   .  :', '   -  =\\n  =  -', '      #']}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "style",
+            "text": "\n    style={{ width: 240, height: 42 }}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "firstFrame",
+              "style"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "Frame 0 in the markup: the field shows the given layers before the script runs, without it and\nunder reduced motion, until the script's first tick. Copy them from what the script drew at the\nfield's size.",
+        "summary": "First frame in the markup, for a hero that must be there without the script."
+      },
+      "components-asciifield--survives-rerender": {
+        "id": "components-asciifield--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: the script adds and animates the three tone\nlayers, re-renders keep the box and its layers and do not stop the animation, and a new setting\nmounts a fresh field.",
+        "summary": "Contract test: the animated field survives re-renders; a new setting mounts a fresh field."
+      },
+      "components-asciifield--target-from-use-id": {
+        "id": "components-asciifield--target-from-use-id",
+        "name": "Target From Use Id",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/AsciiField/AsciiField.stories.tsx: (140:10)\n> 140 |   render: TowardTarget.input.render,\n      |           ^"
+        }
+      },
+      "components-asciifield--first-frame-written-once": {
+        "id": "components-asciifield--first-frame-written-once",
+        "name": "First Frame Written Once",
+        "snippet": "const FirstFrameWrittenOnce = () => <FirstFrameHarness />;",
+        "template": [
+          "const FirstFrameWrittenOnce = () => <FirstFrameHarness />;"
+        ],
+        "description": "Proves that React writes `firstFrame` once: the script keeps it until its first tick, then\ndraws; re-renders never put frame 0 back.",
+        "summary": "Contract test: firstFrame is written once; re-renders do not reset the drawing."
+      }
+    }
+  }
+}

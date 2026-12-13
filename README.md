@@ -1,6 +1,6 @@
 # ^ magik design system
 
-Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small script. No build step.
+Monochrome, dark first, one accent, ASCII for ornament. Plain CSS, one small script, and typed React components over them. Prepared for AI coding agents: they can look it up, and what they write gets checked.
 
 ![App example, dark](docs/screenshots/app-dark.png)
 
@@ -13,12 +13,13 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS and one small 
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.4.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
 ```
 
-```ts
+```tsx
 import 'magik-design-system/dist/magik.css'; // one flat file, for any bundler
 import 'magik-design-system'; // optional behaviours
+import { Button, Dialog, Status } from 'magik-design-system/react'; // 70 components
 ```
 
 ```html
@@ -27,7 +28,23 @@ import 'magik-design-system'; // optional behaviours
 <html class="mg" data-mg-temp="warm">
 ```
 
+React is optional (a peer dependency, 18 or later). Without it the classes below are the interface; the plain CSS line without the React and agent tooling is [magik-css](https://github.com/mariusz-peplinski/magik-css).
+
 Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `magik.css`, or copy `dist/` too and link `dist/magik.min.css`, one minified file. More in [docs/install.md](docs/install.md).
+
+## For agents
+
+No model has Magik in its training data, so an agent left alone invents props, classes and tokens. The package ships the lookups and the checks against that:
+
+```sh
+npx magik init --all                    # AGENTS.md block, CLAUDE.md, MCP config, lint, hooks, skill, CI
+npx magik search "confirm deleting a run"  # which component for an intent, or that there is none
+npx magik show Dialog                   # props, rules, examples
+npx magik doctor                        # every deterministic check, with rules the project cannot weaken
+npx magik audit http://localhost:4173   # what the running app renders outside Magik, in four themes
+```
+
+`npx magik mcp` serves the same over MCP. What each part does, what it catches and what it cannot see: [docs/agents.md](docs/agents.md). An empty project with all of it set up, and a harness that measures whether it helps: [magik-starter](https://github.com/mariusz-peplinski/magik-starter).
 
 ## Look
 
@@ -35,7 +52,7 @@ Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `
 npm run demo   # http://127.0.0.1:4319/demo/
 ```
 
-Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/) · [app screen](https://mariusz-peplinski.github.io/magik-design-system/demo/app.html) · [site page](https://mariusz-peplinski.github.io/magik-design-system/demo/site.html) · [specimen archive](https://mariusz-peplinski.github.io/magik-design-system/archive/specimens/)
+Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/) · [Storybook](https://mariusz-peplinski.github.io/magik-design-system/storybook/) · [app screen](https://mariusz-peplinski.github.io/magik-design-system/demo/app.html) · [site page](https://mariusz-peplinski.github.io/magik-design-system/demo/site.html) · [specimen archive](https://mariusz-peplinski.github.io/magik-design-system/archive/specimens/)
 
 ![Colour tokens](docs/screenshots/c-colour.png)
 
@@ -75,12 +92,17 @@ Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/
 | | |
 |---|---|
 | [AGENTS.md](AGENTS.md) | entry point for coding agents |
+| [docs/agents.md](docs/agents.md) | what the package ships for agents, and what each layer catches |
+| [docs/react.md](docs/react.md) | every React component: props, rules, examples (generated) |
+| [llms.txt](llms.txt) | the rules and the index in 11 KB; [llms-full.txt](llms-full.txt) holds everything |
 | [docs/guidelines.md](docs/guidelines.md) | fixed, adjustable, forbidden |
 | [docs/components.md](docs/components.md) | every component with markup |
 | [docs/ascii.md](docs/ascii.md) | building ASCII figures and animation |
 | [docs/install.md](docs/install.md) | install, themes, script API |
 | [docs/philosophy.md](docs/philosophy.md) | why it looks like this |
-| [tokens/tokens.json](tokens/tokens.json) | tokens for tooling |
+| [tokens/tokens.json](tokens/tokens.json) | tokens for tooling; [tokens/tokens.dtcg.json](tokens/tokens.dtcg.json) is the same in DTCG 2025.10 |
+| [docs/dev/conventions.md](docs/dev/conventions.md) | working on the React components |
+| [docs/dev/gaps.md](docs/dev/gaps.md) | what the React line does not have yet |
 | [archive/specimens](archive/specimens) | the seven variants this was chosen from |
 
 MIT, including the Magik Glyphs face. IBM Plex Sans is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)), Source Code Pro too ([fonts/OFL-SourceCodePro.txt](fonts/OFL-SourceCodePro.txt), unmodified, Reserved Font Name "Source"), and so is the ornament face, [Old English Gothic Pixel PL](https://github.com/mariusz-peplinski/old-english-gothic-pixel-pl) ([fonts/OFL-OldEnglishGothicPixelPL.txt](fonts/OFL-OldEnglishGothicPixelPL.txt)).

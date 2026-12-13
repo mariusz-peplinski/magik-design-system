@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-contenttable": {
+      "id": "components-contenttable",
+      "name": "ContentTable",
+      "path": "./src/components/ContentTable/ContentTable.stories.tsx",
+      "import": "import { ContentTable, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from 'magik-design-system/react';",
+      "stories": {
+        "components-contenttable--changelog": {
+          "id": "components-contenttable--changelog",
+          "name": "Changelog",
+          "snippet": "const Changelog = () => <ContentTable>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Version</TableHeaderCell>\n      <TableHeaderCell>What changed</TableHeaderCell>\n      <TableHeaderCell>Who should care</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">0.9 · 6.12.2026</TableHeaderCell>\n      <TableCell label=\"What changed\">Search folds diacritics, so “zolw” finds “Żółw”. Old saved searches keep working; the index is rebuilt on first start.</TableCell>\n      <TableCell label=\"Who should care\">Anyone with Polish, Czech or German data.</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">0.8 · 21.11.2026</TableHeaderCell>\n      <TableCell label=\"What changed\">The log keeps 18 months instead of 12.</TableCell>\n      <TableCell label=\"Who should care\">Admins planning disk space.</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;",
+          "template": [
+            "const Changelog = () => <ContentTable",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Version</TableHeaderCell>\n      <TableHeaderCell>What changed</TableHeaderCell>\n      <TableHeaderCell>Who should care</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">0.9 · 6.12.2026</TableHeaderCell>\n      <TableCell label=\"What changed\">Search folds diacritics, so “zolw” finds “Żółw”. Old saved searches keep working; the index is rebuilt on first start.</TableCell>\n      <TableCell label=\"Who should care\">Anyone with Polish, Czech or German data.</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">0.8 · 21.11.2026</TableHeaderCell>\n      <TableCell label=\"What changed\">The log keeps 18 months instead of 12.</TableCell>\n      <TableCell label=\"Who should care\">Admins planning disk space.</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;"
+          ],
+          "description": "A changelog: each version is a row header in Mono, the cells are sentences that wrap. Each\ncell's `label` is its column name, shown above it when the row stacks below 560px.",
+          "summary": "Changelog-style reading table: mono row headers, wrapping sentences, labels for stacked rows."
+        },
+        "components-contenttable--reading": {
+          "id": "components-contenttable--reading",
+          "name": "Reading",
+          "snippet": "const Reading = () => <ContentTable reading>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Years</TableHeaderCell>\n      <TableHeaderCell>Client</TableHeaderCell>\n      <TableHeaderCell>Work</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">2024–2026</TableHeaderCell>\n      <TableCell label=\"Client\" sub=\"Poland. Invoicing for small firms\">Pracownia Źdźbło</TableCell>\n      <TableCell label=\"Work\">Moved twelve years of invoices to Postgres 17 without a night of downtime.</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">2021–2024</TableHeaderCell>\n      <TableCell label=\"Client\" sub=\"Remote. Logs for agent runs\">Gżegżółka</TableCell>\n      <TableCell label=\"Work\">Search that folds diacritics, and the run log people still read half a year later.</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;",
+          "template": [
+            "const Reading = () => <ContentTable",
+            {
+              "kind": "attr",
+              "arg": "reading",
+              "text": " reading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Years</TableHeaderCell>\n      <TableHeaderCell>Client</TableHeaderCell>\n      <TableHeaderCell>Work</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">2024–2026</TableHeaderCell>\n      <TableCell label=\"Client\" sub=\"Poland. Invoicing for small firms\">Pracownia Źdźbło</TableCell>\n      <TableCell label=\"Work\">Moved twelve years of invoices to Postgres 17 without a night of downtime.</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\" variant=\"mono\">2021–2024</TableHeaderCell>\n      <TableCell label=\"Client\" sub=\"Remote. Logs for agent runs\">Gżegżółka</TableCell>\n      <TableCell label=\"Work\">Search that folds diacritics, and the run log people still read half a year later.</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;"
+          ],
+          "description": "On a site or document page (`.mg-reading`), cells take the reading size. A two-line cell puts a\ntitle over a muted line with `sub`: a company over what it does.",
+          "summary": "Reading-size table on a document page, with two-line cells (title over a muted line)."
+        },
+        "components-contenttable--aligned": {
+          "id": "components-contenttable--aligned",
+          "name": "Aligned",
+          "snippet": "const Aligned = () => <ContentTable reading>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Plan</TableHeaderCell>\n      <TableHeaderCell align=\"center\">Seats</TableHeaderCell>\n      <TableHeaderCell align=\"right\">Price a month</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Solo</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">1</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">29 zł</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Studio</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">5</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">119 zł</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Redakcja</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">20</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">1 240 zł</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;",
+          "template": [
+            "const Aligned = () => <ContentTable",
+            {
+              "kind": "attr",
+              "arg": "reading",
+              "text": " reading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Plan</TableHeaderCell>\n      <TableHeaderCell align=\"center\">Seats</TableHeaderCell>\n      <TableHeaderCell align=\"right\">Price a month</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Solo</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">1</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">29 zł</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Studio</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">5</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">119 zł</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableHeaderCell scope=\"row\">Redakcja</TableHeaderCell>\n      <TableCell label=\"Seats\" align=\"center\">20</TableCell>\n      <TableCell label=\"Price a month\" align=\"right\">1 240 zł</TableCell>\n    </TableRow>\n  </TableBody>\n</ContentTable>;"
+          ],
+          "description": "Columns aligned as a Markdown table aligns them (`|:-:|`, `|--:|`): `align` on the header and on\neach cell. Right-aligned columns get tabular figures.",
+          "summary": "Centred and right-aligned columns (prices, counts) with `align`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-contenttable": {
+      "components-contenttable--stacked": {
+        "id": "components-contenttable--stacked",
+        "name": "Stacked",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/ContentTable/ContentTable.stories.tsx: (123:10)\n> 123 |   render: Changelog.input.render,\n      |           ^"
+        }
+      }
+    }
+  }
+}

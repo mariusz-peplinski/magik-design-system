@@ -1,0 +1,493 @@
+{
+  "components": {
+    "components-switch": {
+      "id": "components-switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "A switch: a rectangular track with a square knob, the label, and a state word (on / off). It is\na real `<input type=\"checkbox\" role=\"switch\">` and works with CSS alone: the keyboard (Space),\nforms and `checked` + `onChange` (controlled) or `defaultChecked` (uncontrolled) work as usual.",
+      "summary": "Native checkbox switch (role=\"switch\") with a rectangular track and an on/off word; works without the script.",
+      "jsDocTags": {
+        "summary": [
+          "Native checkbox switch (role=\"switch\") with a rectangular track and an on/off word; works without the script."
+        ],
+        "useWhen": [
+          "A setting takes effect at once: notifications, a night export, a mode."
+        ],
+        "alternative": [
+          "Checkbox: an option inside a form that is saved with the form.",
+          "SwitchButton: the button form, toggled by js/magik.js, which fires `magik:toggle`."
+        ],
+        "see": [
+          "docs/components.md#switch"
+        ],
+        "import": [
+          "import { Switch } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/Switch/Switch.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label: the setting it turns on or off (\"E-mail on failure\"). Clicking it toggles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchOwnProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchOwnProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "on": {
+            "name": "on",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The state word shown after the label while on (`data-on`), in small capitals.",
+            "defaultValue": {
+              "value": "'on'"
+            },
+            "parent": {
+              "name": "SwitchOwnProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchOwnProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "off": {
+            "name": "off",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The state word shown after the label while off (`data-off`).",
+            "defaultValue": {
+              "value": "'off'"
+            },
+            "parent": {
+              "name": "SwitchOwnProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchOwnProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the `<label class=\"mg-switch\">` that wraps the track, the label and the state\nword. Every other prop, and `ref`, go to the control inside.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchOwnProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchOwnProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of the label, like `className`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchOwnProps",
+              "fileName": "src/components/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchOwnProps",
+                "fileName": "src/components/Switch/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "SwitchButton": {
+          "name": "SwitchButton",
+          "path": "./src/components/Switch/Switch.tsx",
+          "description": "The button form of the switch: a `<button role=\"switch\" aria-checked>` drawn as the track, that\njs/magik.js toggles on click, Space and Enter, firing `magik:toggle` (`detail.checked`) on it.\nThe state belongs to the script: the button renders `aria-checked` once, from\n`defaultChecked`, and React never writes it again. Follow it with `onCheckedChange`. Without\nthe script it does nothing.",
+          "summary": "Switch as a button that js/magik.js toggles (`magik:toggle`); uncontrolled only.",
+          "import": "import { SwitchButton } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Switch as a button that js/magik.js toggles (`magik:toggle`); uncontrolled only."
+            ],
+            "useWhen": [
+              "The page listens for `magik:toggle`, or the switch is not part of a form."
+            ],
+            "alternative": [
+              "Switch: the checkbox form, which works without the script and can be controlled."
+            ],
+            "must": [
+              "Load js/magik.js once in the app (`import 'magik-design-system'`): it toggles the button; without it the switch does nothing."
+            ],
+            "mustNot": [
+              "Control its state from React: the script owns `aria-checked`; follow `onCheckedChange`."
+            ],
+            "see": [
+              "docs/components.md#switch"
+            ],
+            "import": [
+              "import { SwitchButton } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "SwitchButton",
+            "exportName": "SwitchButton",
+            "filePath": "src/components/Switch/Switch.tsx",
+            "props": {
+              "defaultChecked": {
+                "name": "defaultChecked",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether it starts on. Rendered once: after that js/magik.js owns `aria-checked`, so a later\nchange of this prop does nothing.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "SwitchButtonProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchButtonProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "onCheckedChange": {
+                "name": "onCheckedChange",
+                "required": false,
+                "type": {
+                  "name": "(checked: boolean) => void"
+                },
+                "description": "Called when js/magik.js turns it on or off. Read only: the script owns the state, so there is\nno `checked` prop; for a switch your state drives, use `Switch`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwitchButtonProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchButtonProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The label: the setting it turns on or off (\"E-mail on failure\"). Clicking it toggles.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwitchOwnProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchOwnProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "on": {
+                "name": "on",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The state word shown after the label while on (`data-on`), in small capitals.",
+                "defaultValue": {
+                  "value": "'on'"
+                },
+                "parent": {
+                  "name": "SwitchOwnProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchOwnProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "off": {
+                "name": "off",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The state word shown after the label while off (`data-off`).",
+                "defaultValue": {
+                  "value": "'off'"
+                },
+                "parent": {
+                  "name": "SwitchOwnProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchOwnProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Classes for the `<label class=\"mg-switch\">` that wraps the track, the label and the state\nword. Every other prop, and `ref`, go to the control inside.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwitchOwnProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchOwnProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "Inline style of the label, like `className`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SwitchOwnProps",
+                  "fileName": "src/components/Switch/Switch.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "SwitchOwnProps",
+                    "fileName": "src/components/Switch/Switch.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "defaultChecked": {
+              "name": "defaultChecked",
+              "description": "Whether it starts on. Rendered once: after that js/magik.js owns `aria-checked`, so a later\nchange of this prop does nothing.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "onCheckedChange": {
+              "name": "onCheckedChange",
+              "description": "Called when js/magik.js turns it on or off. Read only: the script owns the state, so there is\nno `checked` prop; for a switch your state drives, use `Switch`.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(checked: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(checked: boolean) => void"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The label: the setting it turns on or off (\"E-mail on failure\"). Clicking it toggles.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "on": {
+              "name": "on",
+              "description": "The state word shown after the label while on (`data-on`), in small capitals.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "'on'"
+                }
+              }
+            },
+            "off": {
+              "name": "off",
+              "description": "The state word shown after the label while off (`data-off`).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "'off'"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Classes for the `<label class=\"mg-switch\">` that wraps the track, the label and the state\nword. Every other prop, and `ref`, go to the control inside.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline style of the label, like `className`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The label: the setting it turns on or off (\"E-mail on failure\"). Clicking it toggles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "on": {
+          "name": "on",
+          "description": "The state word shown after the label while on (`data-on`), in small capitals.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'on'"
+            }
+          }
+        },
+        "off": {
+          "name": "off",
+          "description": "The state word shown after the label while off (`data-off`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'off'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the `<label class=\"mg-switch\">` that wraps the track, the label and the state\nword. Every other prop, and `ref`, go to the control inside.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline style of the label, like `className`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

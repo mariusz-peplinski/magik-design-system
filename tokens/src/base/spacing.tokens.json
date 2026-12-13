@@ -1,0 +1,81 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "spacing": {
+    "$type": "dimension",
+    "$description": "Spacing: the 4px scale 1–9, the fine steps components use inside controls and rows, and the space between site sections.",
+    "space": {
+      "1": {
+        "$value": { "value": 4, "unit": "px" },
+        "$description": "Space scale 4px (step 1 of 1–9): glyph-grid cell gap and padding."
+      },
+      "2": {
+        "$value": { "value": 8, "unit": "px" },
+        "$description": "Space scale 8px: gaps in buttons, chips, tags, kickers, toasts, crumbs and key-value rows; ASCII caption margin."
+      },
+      "3": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "Space scale 12px: glyph-grid cell padding, the gap of a system message."
+      },
+      "4": {
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Space scale 16px: callout, sample field and mono frame padding; the first table column inset."
+      },
+      "5": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "Space scale 24px: callout padding and the space under a section rule."
+      },
+      "6": {
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "Space scale 32px: the margin around .mg-rule and <hr>."
+      },
+      "7": {
+        "$value": { "value": 48, "unit": "px" },
+        "$description": "Space scale 48px: the margin around a callout in prose."
+      },
+      "8": {
+        "$value": { "value": 64, "unit": "px" },
+        "$description": "Space scale 64px, for layouts; no component uses it."
+      },
+      "9": {
+        "$value": { "value": 128, "unit": "px" },
+        "$description": "Space scale 128px, for layouts; no component uses it."
+      },
+      "$description": "The 4px scale, steps 1–9 (4 to 128px).",
+      "fine": {
+        "6": {
+          "$value": { "value": 6, "unit": "px" },
+          "$description": "Fine step 6px inside controls and rows: small-button, status and card-action gaps, nav link and status padding, prose offsets."
+        },
+        "10": {
+          "$value": { "value": 10, "unit": "px" },
+          "$description": "Fine step 10px, the most used: small button, input and chip padding, sidebar and toast padding, row gaps, prose list items."
+        },
+        "14": {
+          "$value": { "value": 14, "unit": "px" },
+          "$description": "Fine step 14px: button and segment padding, plate, card body and code padding, alert, legend and window-bar gaps."
+        },
+        "18": {
+          "$value": { "value": 18, "unit": "px" },
+          "$description": "Fine step 18px: palette search, empty and foot padding, prose table cells, mono frame and detail panel padding."
+        },
+        "20": {
+          "$value": { "value": 20, "unit": "px" },
+          "$description": "Fine step 20px: plate, empty state, dialog figure, window foot and detail padding; inline nav gap; blockquote indent."
+        },
+        "22": {
+          "$value": { "value": 22, "unit": "px" },
+          "$description": "Fine step 22px: sidebar gap, window top bar, timeline item and sample frame padding, detail group spacing."
+        },
+        "28": {
+          "$value": { "value": 28, "unit": "px" },
+          "$description": "Fine step 28px: dialog body padding, nav gap, interactive table first-column inset, prose title, hr and figure margins."
+        },
+        "$description": "Fine steps (6–28px) for the insides of controls and rows."
+      }
+    },
+    "section": {
+      "$value": { "value": 136, "unit": "px" },
+      "$description": "Space between page sections on a site; a site may re-declare it, 72–160px. No component uses it."
+    }
+  }
+}

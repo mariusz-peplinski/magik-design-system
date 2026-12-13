@@ -1,0 +1,336 @@
+{
+  "components": {
+    "components-figure": {
+      "id": "components-figure",
+      "path": "./src/components/Figure/Figure.stories.tsx",
+      "name": "Figure",
+      "description": "A framed image, screenshot or text sample with a caption (`figure.mg-figure`): a 1px line and the\npanel radius, never a shadow. The frame inside is a `Frame`. Inside `Prose` a figure gets room\nabove and below.",
+      "summary": "Captioned figure: a Frame (image, screenshot, text sample or terminal output) with an optional number and caption.",
+      "jsDocTags": {
+        "summary": [
+          "Captioned figure: a Frame (image, screenshot, text sample or terminal output) with an optional number and caption."
+        ],
+        "useWhen": [
+          "An image, a screenshot, a type specimen or terminal output is shown with a caption."
+        ],
+        "alternative": [
+          "Frame: the frame alone, without a caption.",
+          "Card: one item of content with a title, meta and actions."
+        ],
+        "mustNot": [
+          "Give a figure a shadow: depth is a 1px line and the panel radius."
+        ],
+        "see": [
+          "docs/components.md#figure-and-frame"
+        ],
+        "import": [
+          "import { Figure } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Figure",
+        "exportName": "Figure",
+        "filePath": "src/components/Figure/Figure.tsx",
+        "props": {
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The caption under the frame (`mg-figure__cap`), in the small mute tone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FigureProps",
+              "fileName": "src/components/Figure/Figure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FigureProps",
+                "fileName": "src/components/Figure/Figure.tsx"
+              }
+            ]
+          },
+          "number": {
+            "name": "number",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The figure's number before the caption, in Mono (`mg-figure__num`): `\"Fig. 2\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FigureProps",
+              "fileName": "src/components/Figure/Figure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FigureProps",
+                "fileName": "src/components/Figure/Figure.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "One `Frame`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FigureProps",
+              "fileName": "src/components/Figure/Figure.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FigureProps",
+                "fileName": "src/components/Figure/Figure.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Frame": {
+          "name": "Frame",
+          "path": "./src/components/Figure/Figure.tsx",
+          "description": "A 1px frame with the panel radius around an image, video, iframe or canvas, a text sample or\nterminal output (`mg-frame`). Used on its own or inside a `Figure`.",
+          "summary": "Frame around a picture, a text sample (`sample`) or terminal output (`mono`); `crop` lines shots up, `href` links it.",
+          "import": "import { Frame } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Frame around a picture, a text sample (`sample`) or terminal output (`mono`); `crop` lines shots up, `href` links it."
+            ],
+            "useWhen": [
+              "A screenshot, picture, type specimen or excerpt of output needs an edge, with or without a caption."
+            ],
+            "alternative": [
+              "Figure: the same frame with a number and caption.",
+              "CodeBlock: code with a caption and a copy button."
+            ],
+            "should": [
+              "Keep a cropped `mono` excerpt short, or link it to the full output with `href`."
+            ],
+            "see": [
+              "docs/components.md#figure-and-frame"
+            ],
+            "import": [
+              "import { Frame } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Frame",
+            "exportName": "Frame",
+            "filePath": "src/components/Figure/Figure.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"media\" | \"sample\" | \"mono\"",
+                  "value": [
+                    {
+                      "value": "\"media\""
+                    },
+                    {
+                      "value": "\"sample\""
+                    },
+                    {
+                      "value": "\"mono\""
+                    }
+                  ]
+                },
+                "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\r\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\r\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\r\nits line breaks and scrolls sideways.",
+                "defaultValue": {
+                  "value": "'media'"
+                },
+                "parent": {
+                  "name": "FrameProps",
+                  "fileName": "src/components/Figure/Figure.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FrameProps",
+                    "fileName": "src/components/Figure/Figure.tsx"
+                  }
+                ]
+              },
+              "crop": {
+                "name": "crop",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\r\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\r\na picture; on paper the frame grows to show all of it.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "FrameProps",
+                  "fileName": "src/components/Figure/Figure.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FrameProps",
+                    "fileName": "src/components/Figure/Figure.tsx"
+                  }
+                ]
+              },
+              "href": {
+                "name": "href",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\r\na focus ring.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FrameProps",
+                  "fileName": "src/components/Figure/Figure.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FrameProps",
+                    "fileName": "src/components/Figure/Figure.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The image, video, text sample or output.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FrameProps",
+                  "fileName": "src/components/Figure/Figure.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FrameProps",
+                    "fileName": "src/components/Figure/Figure.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\r\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\r\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\r\nits line breaks and scrolls sideways.",
+              "type": {
+                "required": false,
+                "raw": "\"media\" | \"sample\" | \"mono\"",
+                "name": "enum",
+                "value": [
+                  "media",
+                  "sample",
+                  "mono"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"media\" | \"sample\" | \"mono\""
+                },
+                "defaultValue": {
+                  "summary": "'media'"
+                }
+              }
+            },
+            "crop": {
+              "name": "crop",
+              "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\r\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\r\na picture; on paper the frame grows to show all of it.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "href": {
+              "name": "href",
+              "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\r\na focus ring.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The image, video, text sample or output.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "caption": {
+          "name": "caption",
+          "description": "The caption under the frame (`mg-figure__cap`), in the small mute tone.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "number": {
+          "name": "number",
+          "description": "The figure's number before the caption, in Mono (`mg-figure__num`): `\"Fig. 2\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "One `Frame`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

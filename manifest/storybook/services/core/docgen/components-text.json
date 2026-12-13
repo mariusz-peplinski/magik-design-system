@@ -1,0 +1,334 @@
+{
+  "components": {
+    "components-text": {
+      "id": "components-text",
+      "path": "./src/components/Text/Text.stories.tsx",
+      "name": "Text",
+      "description": "Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,\nheadings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.\nUnder `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain\nparagraphs need no Text.",
+      "summary": "Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.",
+      "jsDocTags": {
+        "summary": [
+          "Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element."
+        ],
+        "useWhen": [
+          "Text outside a component needs a step of the type scale: a page heading, an intro, a caps label, a measured value."
+        ],
+        "alternative": [
+          "Ornament: the one blackletter heading of a site or document.",
+          "Prose: rendered Markdown, where the elements carry the sizes."
+        ],
+        "must": [
+          "Use `hero` at most once per page, for a name or a masthead line of a few short words on a site's first screen."
+        ],
+        "mustNot": [
+          "Use `mono` for prose, labels or buttons: Mono is for IDs, numbers, times, shortcuts, code and ASCII."
+        ],
+        "should": [
+          "Take emphasis from size and space, not bold: headings are light or regular weight."
+        ],
+        "see": [
+          "docs/components.md#type-scale",
+          "docs/guidelines.md#type"
+        ],
+        "import": [
+          "import { Text } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/components/Text/Text.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"hero\" | \"display\" | \"title\" | \"quote\" | \"heading\" | \"subhead\" | \"lead\" | \"body\" | \"ui\" | \"small\" | \"label\" | \"mono\"",
+              "value": [
+                {
+                  "value": "\"hero\""
+                },
+                {
+                  "value": "\"display\""
+                },
+                {
+                  "value": "\"title\""
+                },
+                {
+                  "value": "\"quote\""
+                },
+                {
+                  "value": "\"heading\""
+                },
+                {
+                  "value": "\"subhead\""
+                },
+                {
+                  "value": "\"lead\""
+                },
+                {
+                  "value": "\"body\""
+                },
+                {
+                  "value": "\"ui\""
+                },
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "\"mono\""
+                }
+              ]
+            },
+            "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\r\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\r\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\r\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\r\nnumbers and times.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"span\" | \"p\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\" | \"figcaption\" | \"label\" | \"time\" | \"strong\" | \"em\"",
+              "value": [
+                {
+                  "value": "\"span\""
+                },
+                {
+                  "value": "\"p\""
+                },
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                },
+                {
+                  "value": "\"blockquote\""
+                },
+                {
+                  "value": "\"figcaption\""
+                },
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "\"time\""
+                },
+                {
+                  "value": "\"strong\""
+                },
+                {
+                  "value": "\"em\""
+                }
+              ]
+            },
+            "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\r\nheading, `p` for a paragraph).",
+            "defaultValue": {
+              "value": "'p' for `lead`, `body` and `quote`; 'span' for the rest"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "htmlFor": {
+            "name": "htmlFor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For `as=\"label\"`: the id of the control it names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "dateTime": {
+            "name": "dateTime",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For `as=\"time\"`: the machine-readable date or time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/Text/Text.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\r\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\r\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\r\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\r\nnumbers and times.",
+          "type": {
+            "required": true,
+            "raw": "\"hero\" | \"display\" | \"title\" | \"quote\" | \"heading\" | \"subhead\" | \"lead\" | \"body\" | \"ui\" | \"small\" | \"label\" | \"mono\"",
+            "name": "enum",
+            "value": [
+              "hero",
+              "display",
+              "title",
+              "quote",
+              "heading",
+              "subhead",
+              "lead",
+              "body",
+              "ui",
+              "small",
+              "label",
+              "mono"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hero\" | \"display\" | \"title\" | \"quote\" | \"heading\" | \"subhead\" | \"lead\" | \"body\" | \"ui\" | \"small\" | \"label\" | \"mono\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\r\nheading, `p` for a paragraph).",
+          "type": {
+            "required": false,
+            "raw": "\"span\" | \"p\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\" | \"figcaption\" | \"label\" | \"time\" | \"strong\" | \"em\"",
+            "name": "enum",
+            "value": [
+              "span",
+              "p",
+              "div",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "blockquote",
+              "figcaption",
+              "label",
+              "time",
+              "strong",
+              "em"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"span\" | \"p\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\" | \"figcaption\" | \"label\" | \"time\" | \"strong\" | \"em\""
+            },
+            "defaultValue": {
+              "summary": "'p' for `lead`, `body` and `quote`; 'span' for the rest"
+            }
+          }
+        },
+        "htmlFor": {
+          "name": "htmlFor",
+          "description": "For `as=\"label\"`: the id of the control it names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dateTime": {
+          "name": "dateTime",
+          "description": "For `as=\"time\"`: the machine-readable date or time.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

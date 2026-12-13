@@ -1,0 +1,223 @@
+{
+  "components": {
+    "components-asciipiece": {
+      "id": "components-asciipiece",
+      "path": "./src/components/AsciiPiece/AsciiPiece.stories.tsx",
+      "name": "AsciiPiece",
+      "description": "A piece of your own: ASCII of the product's own subject (runs leaving trails, a write head\nmoving over a log, a signal settling), drawn by a pure `frame(t)` and animated on js/magik.js's\nclock. It renders `frame(0)` as one `pre` per tone, stacked in `.mg-ascii__layers` and as large\nas its widest layer; the script then writes the layers, at most 12 times a second and only when\nthey change, and pauses off screen, in hidden tabs, under reduced motion and when `paused`.\n\nReact writes each layer once: `frame(0)` is read when the piece mounts and never again, and the\nscript owns the layers from then on. The latest `frame` is used on every tick, so an inline\nfunction does not restart the piece; for a different piece (another subject, another size), give\nit a new `key`. A loop that keeps state between frames (one recorded as changes per step) fits\nthe `useAsciiAnimation` hook on markup of your own instead, since `frame(0)` here must give the\nsame layers every time it is called. The piece is decoration (`aria-hidden`); put it in an\n`AsciiFigure` with a caption.",
+      "summary": "Your own animated ASCII piece: a pure frame(t), frame 0 in the markup, run on Magik's clock (≤12 fps).",
+      "jsDocTags": {
+        "summary": [
+          "Your own animated ASCII piece: a pure frame(t), frame 0 in the markup, run on Magik's clock (≤12 fps)."
+        ],
+        "useWhen": [
+          "The page has a subject of its own to draw, where another system would use an illustration or a loading shimmer."
+        ],
+        "avoidWhen": [
+          "A ready-made piece fits: AsciiTrace, AsciiField, CharacterBar, Sparkline, Spinner."
+        ],
+        "alternative": [
+          "AsciiArt: the same art without motion.",
+          "useAsciiAnimation: animate markup of your own (a single `pre`, a sized field)."
+        ],
+        "must": [
+          "Keep `frame` pure: a function of `t` only, no DOM access, randomness only from a seed.",
+          "Give the piece a new `key` when its subject or size changes: frame 0 is read once, at mount.",
+          "Draw only with glyphs Source Code Pro or Magik Glyphs contain, in the three greys and at most one accent."
+        ],
+        "mustNot": [
+          "Run faster than 12 fps or reach for requestAnimationFrame: `fps` is clamped to 1–12."
+        ],
+        "should": [
+          "Change little per frame: aim for a mean under 5% of cells (`useAsciiAnimation(...).stats().mean`).",
+          "Make the loop long (20 s or more) or invisible."
+        ],
+        "see": [
+          "docs/components.md#your-own-piece",
+          "docs/ascii.md#your-own-piece",
+          "docs/ascii.md#motion"
+        ],
+        "import": [
+          "import { AsciiPiece } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AsciiPiece",
+        "exportName": "AsciiPiece",
+        "filePath": "src/components/AsciiPiece/AsciiPiece.tsx",
+        "props": {
+          "frame": {
+            "name": "frame",
+            "required": true,
+            "type": {
+              "name": "AsciiFrameFunction"
+            },
+            "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\r\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\r\non the server, without the script and under reduced motion.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiPieceProps",
+              "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiPieceProps",
+                "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+              }
+            ]
+          },
+          "tones": {
+            "name": "tones",
+            "required": false,
+            "type": {
+              "name": "readonly AsciiPieceTone[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"accent\" | \"far\" | \"mid\" | \"near\"",
+                "value": [
+                  {
+                    "value": "\"accent\""
+                  },
+                  {
+                    "value": "\"far\""
+                  },
+                  {
+                    "value": "\"mid\""
+                  },
+                  {
+                    "value": "\"near\""
+                  }
+                ]
+              }
+            },
+            "description": "The tone of each layer, in the order `frame` returns them.",
+            "defaultValue": {
+              "value": "['far', 'mid', 'near']"
+            },
+            "parent": {
+              "name": "AsciiPieceProps",
+              "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiPieceProps",
+                "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+              }
+            ]
+          },
+          "fps": {
+            "name": "fps",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Frames per second, 1–12 (js/magik.js clamps it); the script's default is 8.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AsciiPieceProps",
+              "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiPieceProps",
+                "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hold the piece on its current frame (`data-mg-paused`); time resumes where it stopped.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AsciiPieceProps",
+              "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AsciiPieceProps",
+                "fileName": "src/components/AsciiPiece/AsciiPiece.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "frame": {
+          "name": "frame",
+          "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\r\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\r\non the server, without the script and under reduced motion.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "AsciiFrameFunction"
+          },
+          "table": {
+            "type": {
+              "summary": "AsciiFrameFunction"
+            }
+          }
+        },
+        "tones": {
+          "name": "tones",
+          "description": "The tone of each layer, in the order `frame` returns them.",
+          "type": {
+            "required": false,
+            "raw": "readonly AsciiPieceTone[]",
+            "name": "array",
+            "value": {
+              "raw": "\"accent\" | \"far\" | \"mid\" | \"near\"",
+              "name": "enum",
+              "value": [
+                "accent",
+                "far",
+                "mid",
+                "near"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AsciiPieceTone[]"
+            },
+            "defaultValue": {
+              "summary": "['far', 'mid', 'near']"
+            }
+          }
+        },
+        "fps": {
+          "name": "fps",
+          "description": "Frames per second, 1–12 (js/magik.js clamps it); the script's default is 8.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Hold the piece on its current frame (`data-mg-paused`); time resumes where it stopped.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

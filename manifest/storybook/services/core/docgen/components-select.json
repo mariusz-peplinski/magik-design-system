@@ -1,0 +1,196 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "path": "./src/components/Select/Select.stories.tsx",
+      "name": "Select",
+      "description": "A native drop-down, filled like `Input`, with a CSS chevron drawn by its wrapper. It is a\nreal `<select>`: the keyboard, `value` and `onChange` (controlled) or `defaultValue`\n(uncontrolled) work as usual. Inside a `Field` it takes the field's id, hint and error by\nitself; without one, give it `aria-label`.\n\nThe wrapper is a `<div>`, or a `<span>` at `size=\"xs\"`, so it can sit inside a chip.",
+      "summary": "Native drop-down with the CSS chevron; wrap it in Field, or give it aria-label inside a chip.",
+      "jsDocTags": {
+        "summary": [
+          "Native drop-down with the CSS chevron; wrap it in Field, or give it aria-label inside a chip."
+        ],
+        "useWhen": [
+          "A person picks one value from a short fixed list: an executor, a sort order, a model."
+        ],
+        "alternative": [
+          "Radio (in a Fieldset): a few choices that should all stay visible.",
+          "SegmentedControl: switching between a few views.",
+          "Menu: actions, not a value."
+        ],
+        "should": [
+          "Use `size=\"xs\"` only inside a chip."
+        ],
+        "see": [
+          "docs/components.md#select-and-textarea",
+          "docs/components.md#chip"
+        ],
+        "import": [
+          "import { Select } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/components/Select/Select.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\r\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\r\ndrop-down.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/Select/Select.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\r\nother prop, and `ref`, go to the native `<select>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/Select/Select.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of the wrapper, like `className`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/Select/Select.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The `<option>` (and `<optgroup>`) elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/Select/Select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\r\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\r\ndrop-down.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\r\nother prop, and `ref`, go to the native `<select>`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline style of the wrapper, like `className`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The `<option>` (and `<optgroup>`) elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

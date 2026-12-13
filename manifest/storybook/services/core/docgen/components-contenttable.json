@@ -1,0 +1,672 @@
+{
+  "components": {
+    "components-contenttable": {
+      "id": "components-contenttable",
+      "path": "./src/components/ContentTable/ContentTable.stories.tsx",
+      "name": "ContentTable",
+      "description": "A table for reading, not for scanning rows (`mg-table--wrap`): text wraps, rows grow and cells sit\nat the top. Row headers (`TableHeaderCell scope=\"row\"`) are in ink; add `variant=\"mono\"` for\ndates and IDs. Inside a wrapper narrower than 560px every row stacks, each cell under its column\nname from its `label`; the header row is then hidden from sight only, so screen readers still\nget it. Column alignment (`align=\"right\"`, `align=\"center\"`) is kept, right-aligned columns get\ntabular figures; in a stacked row an `align` attribute gives way and an inline `text-align`\nkeeps its side. A two-line cell puts a title over a muted line (`sub` on the cell).\n\nBuilt from the same parts as `Table`: `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`,\n`TableCell`. Props and `ref` go to the `<table>`.",
+      "summary": "Reading table (changelog, plans, references): text wraps, rows stack under column labels below 560px.",
+      "jsDocTags": {
+        "summary": [
+          "Reading table (changelog, plans, references): text wraps, rows stack under column labels below 560px."
+        ],
+        "useWhen": [
+          "Text people read: a changelog, a price list, references, a comparison in a document."
+        ],
+        "avoidWhen": [
+          "Many rows to scan, select and open: a reading table is not for scanning rows (use `Table`)."
+        ],
+        "alternative": [
+          "Table: many records to scan, select and open.",
+          "KeyValueList: the facts of one thing."
+        ],
+        "should": [
+          "Give every `TableCell` a `label` with its column name: a stacked row shows it above the value.",
+          "Keep `roles` on: some browsers drop table semantics from rows shown as blocks.",
+          "Use `reading` in reading mode (`mg-reading` on the root, or inside `Reading`): sites and documents."
+        ],
+        "see": [
+          "docs/components.md#content-table"
+        ],
+        "import": [
+          "import { ContentTable } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ContentTable",
+        "exportName": "ContentTable",
+        "filePath": "src/components/ContentTable/ContentTable.tsx",
+        "props": {
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the table lists, for screen readers only (a `<caption>` with `mg-sr`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentTableProps",
+              "fileName": "src/components/ContentTable/ContentTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentTableProps",
+                "fileName": "src/components/ContentTable/ContentTable.tsx"
+              }
+            ]
+          },
+          "reading": {
+            "name": "reading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\r\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\r\nsmall.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContentTableProps",
+              "fileName": "src/components/ContentTable/ContentTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentTableProps",
+                "fileName": "src/components/ContentTable/ContentTable.tsx"
+              }
+            ]
+          },
+          "roles": {
+            "name": "roles",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\r\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\r\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\r\n`TableCell`, which read it from here.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ContentTableProps",
+              "fileName": "src/components/ContentTable/ContentTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentTableProps",
+                "fileName": "src/components/ContentTable/ContentTable.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`TableHead` and `TableBody`, built from the Table parts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContentTableProps",
+              "fileName": "src/components/ContentTable/ContentTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContentTableProps",
+                "fileName": "src/components/ContentTable/ContentTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "TableHead": {
+          "name": "TableHead",
+          "path": "./src/components/Table/Table.tsx",
+          "description": "The head of a table (`<thead>`), holding one `TableRow` of `TableHeaderCell`s.",
+          "summary": "Table head (`thead`): one row of column headers.",
+          "import": "import { TableHead } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Table head (`thead`): one row of column headers."
+            ],
+            "useWhen": [
+              "The column headers of a Table."
+            ],
+            "see": [
+              "docs/components.md#table"
+            ],
+            "import": [
+              "import { TableHead } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TableHead",
+            "exportName": "TableHead",
+            "filePath": "src/components/Table/Table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableBody": {
+          "name": "TableBody",
+          "path": "./src/components/Table/Table.tsx",
+          "description": "The body of a table (`<tbody>`), holding its `TableRow`s.",
+          "summary": "Table body (`tbody`): the rows.",
+          "import": "import { TableBody } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Table body (`tbody`): the rows."
+            ],
+            "useWhen": [
+              "The rows of a Table."
+            ],
+            "see": [
+              "docs/components.md#table"
+            ],
+            "import": [
+              "import { TableBody } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TableBody",
+            "exportName": "TableBody",
+            "filePath": "src/components/Table/Table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableRow": {
+          "name": "TableRow",
+          "path": "./src/components/Table/Table.tsx",
+          "description": "One row (`<tr>`). In a `select` table a click anywhere on it makes it current; give its title\ncell a `TableRowButton`, which the arrow keys move the focus to.",
+          "summary": "Table row; `defaultCurrent` marks the row that starts as current.",
+          "import": "import { TableRow } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Table row; `defaultCurrent` marks the row that starts as current."
+            ],
+            "useWhen": [
+              "Each record of a Table, and the one row of column headers in a TableHead."
+            ],
+            "see": [
+              "docs/components.md#table"
+            ],
+            "import": [
+              "import { TableRow } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TableRow",
+            "exportName": "TableRow",
+            "filePath": "src/components/Table/Table.tsx",
+            "props": {
+              "defaultCurrent": {
+                "name": "defaultCurrent",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TableRowProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableRowProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "defaultCurrent": {
+              "name": "defaultCurrent",
+              "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            }
+          }
+        },
+        "TableHeaderCell": {
+          "name": "TableHeaderCell",
+          "path": "./src/components/Table/Table.tsx",
+          "description": "A header cell (`<th>`) with its `scope`: a column header, or a row header.",
+          "summary": "Header cell: column header (`scope=\"col\"`) or row header (`scope=\"row\"`).",
+          "import": "import { TableHeaderCell } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Header cell: column header (`scope=\"col\"`) or row header (`scope=\"row\"`)."
+            ],
+            "useWhen": [
+              "A column header in a TableHead, or the header of a row (`scope=\"row\"`)."
+            ],
+            "see": [
+              "docs/components.md#table",
+              "docs/components.md#content-table"
+            ],
+            "import": [
+              "import { TableHeaderCell } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TableHeaderCell",
+            "exportName": "TableHeaderCell",
+            "filePath": "src/components/Table/Table.tsx",
+            "props": {
+              "scope": {
+                "name": "scope",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"col\" | \"row\"",
+                  "value": [
+                    {
+                      "value": "\"col\""
+                    },
+                    {
+                      "value": "\"row\""
+                    }
+                  ]
+                },
+                "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+                "defaultValue": {
+                  "value": "'col'"
+                },
+                "parent": {
+                  "name": "TableHeaderCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableHeaderCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"mono\" | \"num\"",
+                  "value": [
+                    {
+                      "value": "\"mono\""
+                    },
+                    {
+                      "value": "\"num\""
+                    }
+                  ]
+                },
+                "description": "`mono` for dates and IDs (`mg-table__mono`), `num` for right-aligned figures (`mg-table__num`).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableHeaderCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableHeaderCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              },
+              "sub": {
+                "name": "sub",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "A second, muted line under the text (`mg-table__sub`); the text becomes the title line.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableHeaderCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableHeaderCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "scope": {
+              "name": "scope",
+              "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+              "type": {
+                "required": false,
+                "raw": "\"col\" | \"row\"",
+                "name": "enum",
+                "value": [
+                  "col",
+                  "row"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"col\" | \"row\""
+                },
+                "defaultValue": {
+                  "summary": "'col'"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "`mono` for dates and IDs (`mg-table__mono`), `num` for right-aligned figures (`mg-table__num`).",
+              "type": {
+                "required": false,
+                "raw": "\"mono\" | \"num\"",
+                "name": "enum",
+                "value": [
+                  "mono",
+                  "num"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"mono\" | \"num\""
+                }
+              }
+            },
+            "sub": {
+              "name": "sub",
+              "description": "A second, muted line under the text (`mg-table__sub`); the text becomes the title line.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "TableCell": {
+          "name": "TableCell",
+          "path": "./src/components/Table/Table.tsx",
+          "description": "A data cell (`<td>`).",
+          "summary": "Data cell: `variant` for IDs, meta, mono and figures; `card` for its place in card rows; `label` for stacked rows.",
+          "import": "import { TableCell } from 'magik-design-system/react';",
+          "jsDocTags": {
+            "summary": [
+              "Data cell: `variant` for IDs, meta, mono and figures; `card` for its place in card rows; `label` for stacked rows."
+            ],
+            "useWhen": [
+              "Each value of a Table row."
+            ],
+            "see": [
+              "docs/components.md#table",
+              "docs/components.md#content-table"
+            ],
+            "import": [
+              "import { TableCell } from 'magik-design-system/react';"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TableCell",
+            "exportName": "TableCell",
+            "filePath": "src/components/Table/Table.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"id\" | \"meta\" | \"mono\" | \"num\"",
+                  "value": [
+                    {
+                      "value": "\"id\""
+                    },
+                    {
+                      "value": "\"meta\""
+                    },
+                    {
+                      "value": "\"mono\""
+                    },
+                    {
+                      "value": "\"num\""
+                    }
+                  ]
+                },
+                "description": "How the value is set: `id` (`mg-table__id`), `meta` (`mg-table__meta`), `mono` (`mg-table__mono`), `num` (`mg-table__num`).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              },
+              "card": {
+                "name": "card",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"title\" | \"meta\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"title\""
+                    },
+                    {
+                      "value": "\"meta\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              },
+              "sub": {
+                "name": "sub",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "A second, muted line under the value (`mg-table__sub`); the value becomes the title line.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "src/components/Table/Table.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "src/components/Table/Table.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "How the value is set: `id` (`mg-table__id`), `meta` (`mg-table__meta`), `mono` (`mg-table__mono`), `num` (`mg-table__num`).",
+              "type": {
+                "required": false,
+                "raw": "\"id\" | \"meta\" | \"mono\" | \"num\"",
+                "name": "enum",
+                "value": [
+                  "id",
+                  "meta",
+                  "mono",
+                  "num"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"id\" | \"meta\" | \"mono\" | \"num\""
+                }
+              }
+            },
+            "card": {
+              "name": "card",
+              "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+              "type": {
+                "required": false,
+                "raw": "\"title\" | \"meta\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "title",
+                  "meta",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"title\" | \"meta\" | \"end\""
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "sub": {
+              "name": "sub",
+              "description": "A second, muted line under the value (`mg-table__sub`); the value becomes the title line.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "caption": {
+          "name": "caption",
+          "description": "What the table lists, for screen readers only (a `<caption>` with `mg-sr`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "reading": {
+          "name": "reading",
+          "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\r\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\r\nsmall.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "roles": {
+          "name": "roles",
+          "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\r\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\r\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\r\n`TableCell`, which read it from here.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "`TableHead` and `TableBody`, built from the Table parts.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

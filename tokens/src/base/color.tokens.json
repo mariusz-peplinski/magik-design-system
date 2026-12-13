@@ -1,0 +1,214 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "Colours that are the same in every theme: the accent and its ramp, the Baba extended palette fills and tints, text on fills.",
+    "accent": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0, 0.4], "hex": "#ff0066" },
+      "$description": "The brand accent, \"look here / this is active\": focus ring, current item, selected tab, link underline, the ^ mark. Never a status, never a filled primary button."
+    },
+    "on-accent": {
+      "$value": { "colorSpace": "srgb", "components": [0.0392, 0.0392, 0.0392], "hex": "#0a0a0a" },
+      "$description": "Text on an accent fill: always dark (white on #ff0066 fails contrast)."
+    },
+    "accent-soft": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0, 0.4], "alpha": 0.16, "hex": "#ff0066" },
+      "$description": "Accent tint (the accent at 16% over transparent) for a soft accent background; no component uses it.",
+      "$extensions": {
+        "magik-design-system": {
+          "css": "color-mix(in oklab, {color.accent} 16%, transparent)",
+          "derive": "mix"
+        }
+      }
+    },
+    "accent-100": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0.9373, 0.9451], "hex": "#ffeff1" },
+      "$description": "Accent ramp 100: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-200": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0.8431, 0.8627], "hex": "#ffd7dc" },
+      "$description": "Accent ramp 200: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-300": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0.7216, 0.7569], "hex": "#ffb8c1" },
+      "$description": "Accent ramp 300: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-400": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0.5137, 0.6], "hex": "#ff8399" },
+      "$description": "Accent ramp 400: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-500": {
+      "$value": { "colorSpace": "srgb", "components": [1, 0, 0.4], "hex": "#ff0066" },
+      "$description": "Accent ramp 500: OKLCH at the constant hue of --mg-accent (500 is the accent itself), for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-600": {
+      "$value": { "colorSpace": "srgb", "components": [0.8314, 0, 0.3255], "hex": "#d40053" },
+      "$description": "Accent ramp 600: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-700": {
+      "$value": { "colorSpace": "srgb", "components": [0.6549, 0, 0.251], "hex": "#a70040" },
+      "$description": "Accent ramp 700: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-800": {
+      "$value": { "colorSpace": "srgb", "components": [0.4863, 0, 0.1804], "hex": "#7c002e" },
+      "$description": "Accent ramp 800: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "accent-900": {
+      "$value": { "colorSpace": "srgb", "components": [0.3373, 0, 0.1137], "hex": "#56001d" },
+      "$description": "Accent ramp 900: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only.",
+      "$extensions": { "magik-design-system": { "derive": "accent-ramp" } }
+    },
+    "c": {
+      "$description": "Extended palette (Baba Is Dark): saturated fills and their 16% tints; per-theme text colours are in theme/*.",
+      "red-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.8784, 0.3922, 0.4745], "hex": "#e06479" },
+        "$description": "Baba red fill, saturated and used sparingly: status, category and chart fills, the red swatch, the pressed and armed destructive button. Text on it is --mg-on-fill; seed of --mg-c-red."
+      },
+      "orange-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.898, 0.5922, 0.298], "hex": "#e5974c" },
+        "$description": "Baba orange fill, saturated and used sparingly: status, category and chart fills, the orange swatch. Text on it is --mg-on-fill; seed of --mg-c-orange."
+      },
+      "yellow-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.8784, 0.7216, 0.3608], "hex": "#e0b85c" },
+        "$description": "Baba yellow fill, saturated and used sparingly: status, category and chart fills, the yellow swatch. Text on it is --mg-on-fill; seed of --mg-c-yellow."
+      },
+      "green-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.5529, 0.7059, 0.3373], "hex": "#8db456" },
+        "$description": "Baba green fill, saturated and used sparingly: status, category and chart fills, the green swatch. Text on it is --mg-on-fill; seed of --mg-c-green."
+      },
+      "cyan-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.4235, 0.7804, 0.8431], "hex": "#6cc7d7" },
+        "$description": "Baba cyan fill, saturated and used sparingly: status, category and chart fills, the cyan swatch. Text on it is --mg-on-fill; seed of --mg-c-cyan."
+      },
+      "blue-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.349, 0.6235, 0.8471], "hex": "#599fd8" },
+        "$description": "Baba blue fill, saturated and used sparingly: status, category and chart fills, the blue swatch. Text on it is --mg-on-fill; seed of --mg-c-blue."
+      },
+      "violet-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.8275, 0.5294, 0.7608], "hex": "#d387c2" },
+        "$description": "Baba violet fill, saturated and used sparingly: status, category and chart fills, the violet swatch. Text on it is --mg-on-fill; seed of --mg-c-violet."
+      },
+      "neutral-fill": {
+        "$value": { "colorSpace": "srgb", "components": [0.5412, 0.5608, 0.5961], "hex": "#8a8f98" },
+        "$description": "Not a palette colour: the grey to store for \"no hue\" (a plain tag, the neutral swatch); the fills' lightness at OKLab chroma 0.015."
+      },
+      "red-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.3922, 0.4745],
+          "alpha": 0.16,
+          "hex": "#e06479"
+        },
+        "$description": "Red tint (the fill at 16%): hover background of a destructive button. --mg-c-red and --mg-danger keep 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.red-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "orange-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.5922, 0.298],
+          "alpha": 0.16,
+          "hex": "#e5974c"
+        },
+        "$description": "Orange tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-orange keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.orange-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "yellow-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.7216, 0.3608],
+          "alpha": 0.16,
+          "hex": "#e0b85c"
+        },
+        "$description": "Yellow tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-yellow keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.yellow-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "green-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5529, 0.7059, 0.3373],
+          "alpha": 0.16,
+          "hex": "#8db456"
+        },
+        "$description": "Green tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-green keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.green-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "cyan-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4235, 0.7804, 0.8431],
+          "alpha": 0.16,
+          "hex": "#6cc7d7"
+        },
+        "$description": "Cyan tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-cyan keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.cyan-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "blue-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.349, 0.6235, 0.8471],
+          "alpha": 0.16,
+          "hex": "#599fd8"
+        },
+        "$description": "Blue tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-blue keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.blue-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      },
+      "violet-soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8275, 0.5294, 0.7608],
+          "alpha": 0.16,
+          "hex": "#d387c2"
+        },
+        "$description": "Violet tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-violet keeps 4.5:1 on it.",
+        "$extensions": {
+          "magik-design-system": {
+            "css": "color-mix(in oklab, {color.c.violet-fill} 16%, transparent)",
+            "derive": "mix"
+          }
+        }
+      }
+    },
+    "on-fill": {
+      "$value": { "colorSpace": "srgb", "components": [0.0392, 0.0392, 0.0392], "hex": "#0a0a0a" },
+      "$description": "Text on any --mg-c-*-fill: always dark."
+    }
+  }
+}

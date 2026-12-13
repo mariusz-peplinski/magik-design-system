@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-motion--docs": {
+      "id": "foundations-motion--docs",
+      "name": "foundations-motion--docs",
+      "docs": {
+        "foundations-motion--docs": {
+          "id": "foundations-motion--docs",
+          "name": "Docs",
+          "path": "./stories/Foundations/Motion.mdx",
+          "title": "Foundations/Motion",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta\n  title=\"Foundations/Motion\"\n  summary=\"Magik motion rules: 140-240 ms, --mg-ease, explicit properties only (never transition: all), motion explains a state change and never loops for decoration, everything off under prefers-reduced-motion. Durations 140/180/240 ms.\"\n/>\n\n# Motion\n\n140–240 ms, always on named properties, everything stops under reduced motion. Literal durations and curves: **Foundations / Tokens / Motion**.\n\n## Rules\n\n- **Must** keep motion to 140–240 ms with `--mg-ease`, on explicit properties only.\n- **Must not** use `transition: all`, bouncy springs, hover-scale on cards, parallax, scroll-jacking or looping decorative animation.\n- **Must** use motion to explain a state change (selection moved, panel opened, row became current).\n- **Must not** loop motion for decoration, except ASCII fields.\n- **Must** disable all motion under `prefers-reduced-motion`.\n\n## Durations\n\n| Token | Used for |\n|---|---|\n| `--mg-dur-fast` (140ms) | hover and colour transitions of links, buttons, fields, checks, chips, menu items |\n| `--mg-dur-base` (180ms) | indicators, switch knob, check marks, current-item markers; closing of toasts, dialogs, drawers and palette; tab panels |\n| `--mg-dur-slow` (240ms) | opening of dialogs, drawers, palette and toasts; sliding indicators, progress fill, registration marks |\n\n## Curves\n\n| Token | Used for |\n|---|---|\n| `--mg-ease` | every transition; the default for anything new |\n| `--mg-ease-out` | things that arrive: dialog, drawer, palette, menu and toast entrances, new log entries, registration marks |\n| `--mg-ease-back` | a small overshoot for the switch knob and the check and radio marks; the only springy curve |\n\n## ASCII motion\n\nAnimated ASCII runs at 6–12 fps for fields and at most 12 fps for spinners; see Foundations / ASCII.\n",
+          "summary": "Magik motion rules: 140-240 ms, --mg-ease, explicit properties only (never transition: all), motion explains a state change and never loops for decoration, everything off under prefers-reduced-motion. Durations 140/180/240 ms."
+        }
+      }
+    }
+  }
+}

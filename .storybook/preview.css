@@ -1,0 +1,7 @@
+/* Storybook's docs pages are dark (theme.ts), but a story follows the Theme toolbar. The canvas a
+   story sits on in a docs page takes the surface and ink of the current Magik theme, so a light
+   story is not drawn on Storybook's dark page. */
+.docs-story {
+  background: var(--mg-bg);
+  color: var(--mg-ink);
+}

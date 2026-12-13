@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="For agents"
+  summary="How Magik is prepared for AI coding agents: what the package ships (usage metadata, manifest, llms.txt, the magik command line, the MCP server, lint rules, magik doctor, magik audit, magik init), how an agent uses each part, and what each enforcement layer catches and cannot see."
+/>
+
+# For agents
+
+No model has Magik in its training data. An agent that builds a screen with it will, by default, invent props, classes and tokens that look plausible, rebuild by hand what already exists, and improvise when something is missing. This page lists what the package ships against that and what each part tells an agent.
+
+The full guide is `docs/agents.md` in the package.
+
+## One source, many channels
+
+Everything an agent reads is generated from four sources: the components and their JSDoc, their stories, the guidelines and the tokens. Nothing is written twice by hand.
+
+| What | Where | What it tells an agent |
+|---|---|---|
+| Usage metadata | JSDoc tags on every component (`@useWhen`, `@avoidWhen`, `@alternative`, `@must`, `@mustNot`) | When to use a component, when not, and what to use instead. You see it on every component page here. |
+| Manifest | `manifest/` in the package | The same facts as data: props, story code, the classes each component renders, 58 rules with a level, generic UI names mapped to Magik. |
+| `llms.txt` | Package root, 11 KB | The hard rules, a component index and the token families, small enough to load whole. |
+| `AGENTS.md` block | Written into a project by `npx magik init` | A four-step protocol, the hard rules and a line per component, always in the agent's context. |
+| Command line | `npx magik search`, `show`, `token nearest`, `rules`, `gap` | Answers one question at a time, in text or `--json`. |
+| MCP server | `npx magik mcp` | The same answers as tools, and Storybook's docs tools without a Storybook server. |
+| Lint | `magik-design-system/oxlint`, `/eslint`, `/stylelint` | What is wrong in a file, and the replacement, in the message. |
+| `magik doctor` | `npx magik doctor` | Every deterministic check in one command, with rules the project cannot weaken. |
+| `magik audit` | `npx magik audit <url>` | What the running app renders outside Magik, in all four themes. |
+
+## The loop
+
+1. **Look it up.** `npx magik search "confirm deleting a run"` (MCP: `magik_plan`). The answer starts with a verdict: use this component, read these candidates, only classes exist, or Magik has nothing.
+2. **Read the entry.** `npx magik show Dialog` (MCP: `docs-show`): the import, the props, the rules, the code of each story on this site.
+3. **Write with components and tokens only.** For a raw value, `npx magik token nearest "#ff0055"` names the closest token in each theme.
+4. **Get checked after each edit.** A hook lints the edited file in under a second and hands the findings back. Without hooks: `magik_validate`, or `npx magik doctor --file <path>`.
+5. **Report what is missing.** `npx magik gap "date picker"` records it in the project's `MAGIK-GAPS.md`. Never build a one-off component that imitates the design system.
+6. **Finish with `npx magik doctor`.** CI runs it again from a clean install, and `npx magik audit` on the built app.
+
+## Two servers, one set of tools
+
+This Storybook serves an MCP endpoint at `/mcp` while it runs in development (`npm run storybook`). It is for people who work on Magik itself: it can list, show, preview and test stories.
+
+A product that installs Magik has no Storybook server. For it, the package ships its own server (`npx magik mcp`, stdio). It serves Storybook's three docs tools (`docs-list`, `docs-show`, `docs-show-story`) from the manifest built with this site, and adds six tools that compute on the project: `magik_plan`, `magik_search_tokens`, `magik_nearest_token`, `magik_rules`, `magik_validate`, `magik_report_gap`.
+
+## What each layer catches
+
+| Layer | When | Catches | Cannot see |
+|---|---|---|---|
+| `AGENTS.md` block | Always in context | Nothing: it prevents. | Whether it was followed. |
+| Lookups (command line, MCP) | When the agent asks | Invented props and components, at the source. | An agent that does not ask. |
+| Edit hook | After each edit | Raw colours, unknown tokens, hand-written `mg-*` classes, raw elements, forbidden styles, disable comments. | Other files; anything at run time. |
+| `magik doctor` in CI | Every pull request | The same across the project, plus look-alike components, an edited package and unapproved disables. | Layout; run-time values. |
+| `magik audit` in CI | Every pull request | Rendered colours, fonts, radii, shadows and classes in four themes. | Pages and states it did not open. |
+| Review | Before merge | Hierarchy, density, whether the accent is earned. | — |
+
+Hooks are feedback, not a barrier. The gate is CI on a clean install, with the workflow and the lint configs behind a human review.
+
+A deterministic check covers 15 of the 30 Fixed rules, 5 of the 16 Adjustable ones and 8 of the 12 Forbidden ones. The rest ("monochrome first", "motion explains a state change") need a reviewer.
+
+## Start a project
+
+```sh
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+npx magik init --all
+```
+
+`init` writes the `AGENTS.md` block, `CLAUDE.md`, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own, and `npx magik init --check` fails in CI when the block is older than the installed package.

@@ -1,0 +1,392 @@
+{
+  "components": {
+    "components-chip": {
+      "id": "components-chip",
+      "path": "./src/components/Chip/Chip.stories.tsx",
+      "name": "Chip",
+      "description": "A 34px framed item in a row of choices: a tag square in a palette colour, a label, an\noptional Mono meta value, and either inline controls at the extra-small size or a remove `×`.\nWith `pressed` it renders a toggle button instead, as in a row of filters.\n\nDisabled is grey, never dashed. On a chip with controls, `disabled` sets `aria-disabled`, and\nonly the inert parts show the not-allowed cursor; controls that still work keep theirs.",
+      "summary": "Framed item with a palette tag square, label and meta; with controls or a remove ×, or a toggle with `pressed`.",
+      "jsDocTags": {
+        "summary": [
+          "Framed item with a palette tag square, label and meta; with controls or a remove ×, or a toggle with `pressed`."
+        ],
+        "useWhen": [
+          "A row of attached items (files, tables, context) that can be removed or tuned in place.",
+          "A row of filters that toggle on and off (`pressed`)."
+        ],
+        "alternative": [
+          "Tag: a static label in a palette colour, not a control.",
+          "Checkbox: an option in a form, not a row of filters."
+        ],
+        "should": [
+          "Put controls inside a chip at the extra-small size: `Select size=\"xs\"`, `Stepper size=\"xs\"`, `Button size=\"xs\"`."
+        ],
+        "see": [
+          "docs/components.md#chip"
+        ],
+        "import": [
+          "import { Chip } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Chip",
+        "exportName": "Chip",
+        "filePath": "src/components/Chip/Chip.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label: what the chip stands for (\"database\", \"Needs review\"). Plain text, so it can be cut short with an ellipsis.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipOwnProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipOwnProps",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A short Mono value after the label: a count or a size (\"12\", \"4.2 kB\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipOwnProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipOwnProps",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\"",
+              "value": [
+                {
+                  "value": "\"red\""
+                },
+                {
+                  "value": "\"orange\""
+                },
+                {
+                  "value": "\"yellow\""
+                },
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"cyan\""
+                },
+                {
+                  "value": "\"blue\""
+                },
+                {
+                  "value": "\"violet\""
+                }
+              ]
+            },
+            "description": "The palette colour of the tag square. Without it the square is the neutral grey.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipOwnProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipOwnProps",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Height: `md` 34px, `sm` 28px, as in the composer.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ChipOwnProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipOwnProps",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\r\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\r\nor a control inside keeps working unless you disable it too.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChipOwnProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipOwnProps",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\r\n`onClick`: the chip keeps no state of its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipAsToggleProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            },
+            "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\r\nlist in it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipAsSpanProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "removeLabel": {
+            "name": "removeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The remove button's accessible name. Defaults to \"Remove <label>\" when `label` is a string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipAsSpanProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\r\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipAsSpanProps",
+              "fileName": "src/components/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/Chip/Chip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The label: what the chip stands for (\"database\", \"Needs review\"). Plain text, so it can be cut short with an ellipsis.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "A short Mono value after the label: a count or a size (\"12\", \"4.2 kB\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The palette colour of the tag square. Without it the square is the neutral grey.",
+          "type": {
+            "required": false,
+            "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\"",
+            "name": "enum",
+            "value": [
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "cyan",
+              "blue",
+              "violet"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height: `md` 34px, `sm` 28px, as in the composer.",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\r\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\r\nor a control inside keeps working unless you disable it too.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "pressed": {
+          "name": "pressed",
+          "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\r\n`onClick`: the chip keeps no state of its own.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\r\nlist in it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "The remove button's accessible name. Defaults to \"Remove <label>\" when `label` is a string.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\r\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

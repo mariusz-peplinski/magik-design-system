@@ -1,0 +1,469 @@
+{
+  "components": {
+    "components-composer": {
+      "id": "components-composer",
+      "path": "./src/components/Composer/Composer.stories.tsx",
+      "name": "Composer",
+      "description": "The prompt box of a chat (`form.mg-composer`): a textarea that grows with its text, an options\nrow and one primary send button that shows its keys. The frame takes the focus ring while the\ntextarea has focus. It is a real form: the send button submits it, and so does the send key in\nthe textarea (Ctrl+Enter by default, where Enter adds a line), which the component handles.\n\nEnter in a single-line input of the options row (a stepper value, for example) submits the\nwhole composer: that is the browser's implicit submission, so stop it in that input's `keydown`\nif it should not send. Props and `ref` go to the `<form>`.",
+      "summary": "Chat prompt box: growing textarea, options row and a primary Send (Ctrl+Enter, or Enter with `sendKey`).",
+      "jsDocTags": {
+        "summary": [
+          "Chat prompt box: growing textarea, options row and a primary Send (Ctrl+Enter, or Enter with `sendKey`)."
+        ],
+        "useWhen": [
+          "Writing the next message to a person or an agent, with options for the answer (model, effort, attachments)."
+        ],
+        "alternative": [
+          "Input or Textarea (in a Field): a form field that is not a message."
+        ],
+        "should": [
+          "Size the options row's controls to fit it: `--sm` chips and `--xs` buttons, selects, steppers and segmented controls.",
+          "Stop Enter in a single-line input of the options row in its `keydown` if it should not send the message."
+        ],
+        "see": [
+          "docs/components.md#composer"
+        ],
+        "import": [
+          "import { Composer } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Composer",
+        "exportName": "Composer",
+        "filePath": "src/components/Composer/Composer.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The textarea's accessible name (`aria-label`).",
+            "defaultValue": {
+              "value": "'Message'"
+            },
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder of the textarea: what to write, and how (\"Use `backticks` for names.\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text, for a controlled composer; pair it with `onValueChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The first text of an uncontrolled composer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the new text on every change of the textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\r\nits text).",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "sendKey": {
+            "name": "sendKey",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ctrl-enter\" | \"enter\"",
+              "value": [
+                {
+                  "value": "\"ctrl-enter\""
+                },
+                {
+                  "value": "\"enter\""
+                }
+              ]
+            },
+            "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\r\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
+            "defaultValue": {
+              "value": "'ctrl-enter'"
+            },
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "sendLabel": {
+            "name": "sendLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The send button's label.",
+            "defaultValue": {
+              "value": "'Send'"
+            },
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Turn the textarea and the send button off, for example while an answer is being written.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "onSend": {
+            "name": "onSend",
+            "required": false,
+            "type": {
+              "name": "(text: string, event: SubmitEvent<HTMLFormElement>) => void"
+            },
+            "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\r\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\r\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          },
+          "inputProps": {
+            "name": "inputProps",
+            "required": false,
+            "type": {
+              "name": "DetailedHTMLProps<TextareaHTMLAttributes<HTMLTextAreaElement>, HTMLTextAreaElement>"
+            },
+            "description": "Other attributes and a `ref` for the `<textarea>` (`name`, `maxLength`, `onKeyDown`, …).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposerProps",
+              "fileName": "src/components/Composer/Composer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComposerProps",
+                "fileName": "src/components/Composer/Composer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The textarea's accessible name (`aria-label`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Message'"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder of the textarea: what to write, and how (\"Use `backticks` for names.\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The text, for a controlled composer; pair it with `onValueChange`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The first text of an uncontrolled composer.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new text on every change of the textarea.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\r\nits text).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "sendKey": {
+          "name": "sendKey",
+          "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\r\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
+          "type": {
+            "required": false,
+            "raw": "\"ctrl-enter\" | \"enter\"",
+            "name": "enum",
+            "value": [
+              "ctrl-enter",
+              "enter"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ctrl-enter\" | \"enter\""
+            },
+            "defaultValue": {
+              "summary": "'ctrl-enter'"
+            }
+          }
+        },
+        "sendLabel": {
+          "name": "sendLabel",
+          "description": "The send button's label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'Send'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Turn the textarea and the send button off, for example while an answer is being written.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSend": {
+          "name": "onSend",
+          "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\r\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(text: string, event: SubmitEvent<HTMLFormElement>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string, event: SubmitEvent<HTMLFormElement>) => void"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\r\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "inputProps": {
+          "name": "inputProps",
+          "description": "Other attributes and a `ref` for the `<textarea>` (`name`, `maxLength`, `onKeyDown`, …).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DetailedHTMLProps<TextareaHTMLAttributes<HTMLTextAreaElement>, HTMLTextAreaElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "DetailedHTMLProps<TextareaHTMLAttributes<HTMLTextAreaElement>, HTMLTextAreaElement>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

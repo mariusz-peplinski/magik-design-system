@@ -1,0 +1,619 @@
+{
+  "components": {
+    "components-dialog": {
+      "id": "components-dialog",
+      "path": "./src/components/Dialog/Dialog.stories.tsx",
+      "name": "Dialog",
+      "description": "A native modal `<dialog class=\"mg-dialog\">` with a title, an optional description, a body and a\nfooter. js/magik.js opens it with `showModal()` and closes it with a fade both ways; Escape, the\nbackdrop, a `data-mg-close` button and a submit button all close it, and the native `close`\nevent carries the submitter's `value` as `returnValue`.\n\nThe body and the footer sit inside one `form method=\"dialog\"`; the body scrolls when it is tall\nand the footer stays in view. Focus starts on `[data-mg-autofocus]`, else the first text field,\nelse the `data-mg-close` button, else the first control arrow keys do not change; it returns to\nthe opener on close.\n\nDrive it with `open` and follow it with `onOpenChange`: the dialog closes itself on Escape, the\nbackdrop and submit, and reports it. Without js/magik.js `open` still calls `showModal()` and\n`close()`, without the fade, the focus rules or the backdrop click.",
+      "summary": "Modal dialog (native `<dialog>`): title, description, scrolling body, footer; opened and closed through `open`.",
+      "jsDocTags": {
+        "summary": [
+          "Modal dialog (native `<dialog>`): title, description, scrolling body, footer; opened and closed through `open`."
+        ],
+        "useWhen": [
+          "A decision or a short form must be finished before going on: confirm a destructive action, edit settings, rename."
+        ],
+        "avoidWhen": [
+          "The content is navigation or a list of filters at the side of a narrow layout: use Drawer."
+        ],
+        "alternative": [
+          "Drawer: an off-canvas panel (sidebar, filters) for narrow layouts.",
+          "CommandPalette: a searchable list of commands.",
+          "Menu: a few actions on one object, without a form."
+        ],
+        "must": [
+          "Load js/magik.js once in the app (`import 'magik-design-system'`): it supplies the fade, the focus rules and the backdrop click.",
+          "Put `data-mg-autofocus` on the control that should get focus; React's `autoFocus` writes no attribute the dialog can see.",
+          "Set `busy` while a request is in flight, so Escape, the backdrop and submit buttons cannot close it.",
+          "Update your `open` state in `onOpenChange`: the dialog closes itself on Escape, the backdrop and submit."
+        ],
+        "mustNot": [
+          "Render it with the HTML `open` attribute: that opens it without the backdrop, focus trap or fade."
+        ],
+        "shouldNot": [
+          "Put a menu or popover in a scrolling body; put it in the footer, or use `overflow` on a short dialog."
+        ],
+        "see": [
+          "docs/components.md#dialog",
+          "docs/install.md#dialogs-controlled-by-a-framework"
+        ],
+        "import": [
+          "import { Dialog } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Dialog",
+        "exportName": "Dialog",
+        "filePath": "src/components/Dialog/Dialog.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title (`mg-dialog__title`), a question or the name of the task (\"Abort run GŻ-412?\"). It\nis the dialog's accessible name (`aria-labelledby`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "One or two sentences under the title (`mg-dialog__text`): what happens and what is kept. It\nbecomes the dialog's accessible description (`aria-describedby`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The buttons (`mg-dialog__footer`), placed after the scrolling body so they stay in view and may\nhold a `Menu`. A `<Button type=\"submit\" value=\"…\">` closes the dialog with that `returnValue`;\none with `data-mg-close=\"\"` (or `data-mg-close=\"value\"`) closes it too. In JSX a bare\n`data-mg-close` writes `\"true\"`, which becomes the `returnValue`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open. Changing it opens the dialog as a modal (`Magik.dialog.open`) or\ncloses it with the fade (`Magik.dialog.close`). Leave it undefined for a dialog opened only by\n`data-mg-open` openers or a `hotkey`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "OpenChangeHandler"
+            },
+            "description": "Called when the dialog opens or closes by anything other than the `open` prop: Escape, the\nbackdrop, `data-mg-close`, a submit button (with its `value` as `returnValue`), an opener with\n`data-mg-open`, a `hotkey`. Set your `open` state here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Width: `default` 460px, `md` 560px, `lg` 720px, `xl` 960px.",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "overflow": {
+            "name": "overflow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Turn the body's scroll off (`mg-dialog--overflow`), for a short dialog with a menu or popover\nin its body. Without it a tall body scrolls and clips what sticks out of it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "busy": {
+            "name": "busy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A request is in flight (`data-mg-busy`): Escape, the backdrop, `data-mg-close` and submit\nbuttons do not close it. Setting `open` to false still closes it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "backdrop": {
+            "name": "backdrop",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"close\" | \"static\"",
+              "value": [
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"static\""
+                }
+              ]
+            },
+            "description": "`static` keeps the dialog open on a click on the backdrop (`data-mg-backdrop=\"static\"`).",
+            "defaultValue": {
+              "value": "'close'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "scroll": {
+            "name": "scroll",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"reveal\" | \"start\"",
+              "value": [
+                {
+                  "value": "\"reveal\""
+                },
+                {
+                  "value": "\"start\""
+                }
+              ]
+            },
+            "description": "`start` opens the body at its top even when the focused field is further down\n(`data-mg-scroll=\"start\"`); by default it scrolls just far enough to show that field.",
+            "defaultValue": {
+              "value": "'reveal'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "hotkey": {
+            "name": "hotkey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A shortcut that opens and closes it (`data-mg-hotkey`), such as `\"mod+k\"` (Ctrl or ⌘).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "static": {
+            "name": "static",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draw the panel in place, not as a modal (`mg-dialog--static`, `role=\"presentation\"`), for\ndocumentation. `open`, `busy`, `backdrop`, `scroll` and `hotkey` do nothing then.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "titleAs": {
+            "name": "titleAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"p\""
+                }
+              ]
+            },
+            "description": "The element of the title.",
+            "defaultValue": {
+              "value": "'h2' ('p' when static)"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The body (`mg-dialog__body`), under the title and description: fields, a figure, a list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/Dialog/Dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title (`mg-dialog__title`), a question or the name of the task (\"Abort run GŻ-412?\"). It\nis the dialog's accessible name (`aria-labelledby`).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "One or two sentences under the title (`mg-dialog__text`): what happens and what is kept. It\nbecomes the dialog's accessible description (`aria-describedby`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "The buttons (`mg-dialog__footer`), placed after the scrolling body so they stay in view and may\nhold a `Menu`. A `<Button type=\"submit\" value=\"…\">` closes the dialog with that `returnValue`;\none with `data-mg-close=\"\"` (or `data-mg-close=\"value\"`) closes it too. In JSX a bare\n`data-mg-close` writes `\"true\"`, which becomes the `returnValue`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the dialog is open. Changing it opens the dialog as a modal (`Magik.dialog.open`) or\ncloses it with the fade (`Magik.dialog.close`). Leave it undefined for a dialog opened only by\n`data-mg-open` openers or a `hotkey`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog opens or closes by anything other than the `open` prop: Escape, the\nbackdrop, `data-mg-close`, a submit button (with its `value` as `returnValue`), an opener with\n`data-mg-open`, a `hotkey`. Set your `open` state here.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OpenChangeHandler"
+          },
+          "table": {
+            "type": {
+              "summary": "OpenChangeHandler"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Width: `default` 460px, `md` 560px, `lg` 720px, `xl` 960px.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "overflow": {
+          "name": "overflow",
+          "description": "Turn the body's scroll off (`mg-dialog--overflow`), for a short dialog with a menu or popover\nin its body. Without it a tall body scrolls and clips what sticks out of it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "A request is in flight (`data-mg-busy`): Escape, the backdrop, `data-mg-close` and submit\nbuttons do not close it. Setting `open` to false still closes it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "backdrop": {
+          "name": "backdrop",
+          "description": "`static` keeps the dialog open on a click on the backdrop (`data-mg-backdrop=\"static\"`).",
+          "type": {
+            "required": false,
+            "raw": "\"close\" | \"static\"",
+            "name": "enum",
+            "value": [
+              "close",
+              "static"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"close\" | \"static\""
+            },
+            "defaultValue": {
+              "summary": "'close'"
+            }
+          }
+        },
+        "scroll": {
+          "name": "scroll",
+          "description": "`start` opens the body at its top even when the focused field is further down\n(`data-mg-scroll=\"start\"`); by default it scrolls just far enough to show that field.",
+          "type": {
+            "required": false,
+            "raw": "\"reveal\" | \"start\"",
+            "name": "enum",
+            "value": [
+              "reveal",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"reveal\" | \"start\""
+            },
+            "defaultValue": {
+              "summary": "'reveal'"
+            }
+          }
+        },
+        "hotkey": {
+          "name": "hotkey",
+          "description": "A shortcut that opens and closes it (`data-mg-hotkey`), such as `\"mod+k\"` (Ctrl or ⌘).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "static": {
+          "name": "static",
+          "description": "Draw the panel in place, not as a modal (`mg-dialog--static`, `role=\"presentation\"`), for\ndocumentation. `open`, `busy`, `backdrop`, `scroll` and `hotkey` do nothing then.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "titleAs": {
+          "name": "titleAs",
+          "description": "The element of the title.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "p"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\""
+            },
+            "defaultValue": {
+              "summary": "'h2' ('p' when static)"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The body (`mg-dialog__body`), under the title and description: fields, a figure, a list.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

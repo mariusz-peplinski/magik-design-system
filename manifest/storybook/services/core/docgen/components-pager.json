@@ -1,0 +1,270 @@
+{
+  "components": {
+    "components-pager": {
+      "id": "components-pager",
+      "path": "./src/components/Pager/Pager.stories.tsx",
+      "name": "Pager",
+      "description": "A pager: ← and → buttons around the range shown, in Mono (\"1–6 of 48\"). The arrows are disabled\non the first and the last page.",
+      "summary": "← / → icon buttons around a Mono range (\"1–6 of 48\"); arrows disable at the ends.",
+      "jsDocTags": {
+        "summary": [
+          "← / → icon buttons around a Mono range (\"1–6 of 48\"); arrows disable at the ends."
+        ],
+        "useWhen": [
+          "A table or list is split into pages and the person steps through them."
+        ],
+        "see": [
+          "docs/components.md#pager"
+        ],
+        "import": [
+          "import { Pager } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Pager",
+        "exportName": "Pager",
+        "filePath": "src/components/Pager/Pager.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The page shown, counted from 1.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "pageSize": {
+            "name": "pageSize",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Items per page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "total": {
+            "name": "total",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Items in all.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "onPageChange": {
+            "name": "onPageChange",
+            "required": false,
+            "type": {
+              "name": "(page: number) => void"
+            },
+            "description": "Called with the page to show when a person presses an arrow.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "previousLabel": {
+            "name": "previousLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the ← button.",
+            "defaultValue": {
+              "value": "'Previous page'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "nextLabel": {
+            "name": "nextLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the → button.",
+            "defaultValue": {
+              "value": "'Next page'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The range between the arrows, in Mono. Defaults to \"1–6 of 48\" from `page`, `pageSize` and\n`total`; give your own in the product's language.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/Pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/Pager/Pager.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "The page shown, counted from 1.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": "Items per page.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "Items in all.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onPageChange": {
+          "name": "onPageChange",
+          "description": "Called with the page to show when a person presses an arrow.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number) => void"
+            }
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "The accessible name of the ← button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Previous page'"
+            }
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "The accessible name of the → button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Next page'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The range between the arrows, in Mono. Defaults to \"1–6 of 48\" from `page`, `pageSize` and\n`total`; give your own in the product's language.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

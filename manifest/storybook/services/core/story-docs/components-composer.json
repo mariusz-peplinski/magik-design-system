@@ -1,0 +1,175 @@
+{
+  "components": {
+    "components-composer": {
+      "id": "components-composer",
+      "name": "Composer",
+      "path": "./src/components/Composer/Composer.stories.tsx",
+      "import": "import { Chip, Composer, Menu, MenuItem, Segment, SegmentedControl, Select } from 'magik-design-system/react';",
+      "stories": {
+        "components-composer--default": {
+          "id": "components-composer--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const [text, setText] = useState('');\n  return <Composer\n    placeholder=\"Describe the task. Use `backticks` for names.\"\n    value={text}\n    onValueChange={setText}\n    onSend={() => setText('')}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const [text, setText] = useState('');\n  return <Composer",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Describe the task. Use `backticks` for names.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "onSend",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    value={text}\n    onValueChange={setText}\n    onSend={() => setText('')}\n  />;\n};"
+          ],
+          "description": "The prompt box of a chat, controlled: keep the text in state and clear it in `onSend`.\nCtrl+Enter sends from the textarea; Enter adds a line.",
+          "summary": "Controlled prompt box: Ctrl+Enter or Send calls onSend; clear the text there."
+        },
+        "components-composer--with-options": {
+          "id": "components-composer--with-options",
+          "name": "With Options",
+          "snippet": "const WithOptions = () => (\n  <Composer\n    placeholder=\"Describe the task. Use `backticks` for names.\"\n    options={<Menu label=\"Attach\" variant=\"ghost\" size=\"xs\" glyph=\"+\" side=\"up\" chevron={false}>\n      <MenuItem>File…</MenuItem>\n      <MenuItem>Run log</MenuItem>\n    </Menu>}\n  />\n);",
+          "template": [
+            "const WithOptions = () => (\n  <Composer",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Describe the task. Use `backticks` for names.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={<Menu label=\"Attach\" variant=\"ghost\" size=\"xs\" glyph=\"+\" side=\"up\" chevron={false}>\n      <MenuItem>File…</MenuItem>\n      <MenuItem>Run log</MenuItem>\n    </Menu>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "options"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Options for the answer in the row before Send, at the row's sizes: here an Attach menu (ghost,\nextra small, opening upward because the composer sits at the bottom of the screen).",
+          "summary": "Options row with an Attach menu (xs, opens upward)."
+        },
+        "components-composer--enter-sends": {
+          "id": "components-composer--enter-sends",
+          "name": "Enter Sends",
+          "snippet": "const EnterSends = () => <Composer sendKey=\"enter\" placeholder=\"Ask sójka-2\" />;",
+          "template": [
+            "const EnterSends = () => <Composer",
+            {
+              "kind": "attr",
+              "arg": "sendKey",
+              "text": " sendKey=\"enter\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Ask sójka-2\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sendKey",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "For chats where Enter sends: Shift+Enter adds a line, and the send button shows Enter.",
+          "summary": "Enter sends, Shift+Enter adds a line."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-composer": {
+      "components-composer--full-options": {
+        "id": "components-composer--full-options",
+        "name": "Full Options",
+        "snippet": "const FullOptions = () => (\n  <Composer\n    placeholder=\"Describe the task. Use `backticks` for names.\"\n    onSend={() => {}}\n    options={<>\n      <Menu label=\"Attach\" variant=\"ghost\" size=\"xs\" glyph=\"+\" side=\"up\" chevron={false}>\n        <MenuItem>File…</MenuItem>\n        <MenuItem>Run log</MenuItem>\n      </Menu>\n      <Chip size=\"sm\" color=\"violet\" label=\"schema.sql\" onRemove={() => {}} />\n      <Select size=\"xs\" aria-label=\"Model\">\n        <option>large</option>\n        <option>small</option>\n      </Select>\n      <SegmentedControl size=\"xs\" label=\"Effort\" defaultValue=\"high\">\n        <Segment value=\"low\">Low</Segment>\n        <Segment value=\"high\">High</Segment>\n      </SegmentedControl>\n    </>}\n  />\n);",
+        "template": [
+          "const FullOptions = () => (\n  <Composer",
+          {
+            "kind": "attr",
+            "arg": "placeholder",
+            "text": "\n    placeholder=\"Describe the task. Use `backticks` for names.\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "onSend",
+            "text": "\n    onSend={() => {}}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "options",
+            "text": "\n    options={<>\n      <Menu label=\"Attach\" variant=\"ghost\" size=\"xs\" glyph=\"+\" side=\"up\" chevron={false}>\n        <MenuItem>File…</MenuItem>\n        <MenuItem>Run log</MenuItem>\n      </Menu>\n      <Chip size=\"sm\" color=\"violet\" label=\"schema.sql\" onRemove={() => {}} />\n      <Select size=\"xs\" aria-label=\"Model\">\n        <option>large</option>\n        <option>small</option>\n      </Select>\n      <SegmentedControl size=\"xs\" label=\"Effort\" defaultValue=\"high\">\n        <Segment value=\"low\">Low</Segment>\n        <Segment value=\"high\">High</Segment>\n      </SegmentedControl>\n    </>}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "placeholder",
+              "onSend",
+              "options"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n);"
+        ],
+        "description": "The composer of the demo: an Attach menu, an attached file as a chip, a model select and an\neffort switch, all at the options row's small sizes (`sm` chips, `xs` controls).",
+        "summary": "Full options row: attach menu, file chip, model select, effort switch."
+      },
+      "components-composer--keyboard-shortcut": {
+        "id": "components-composer--keyboard-shortcut",
+        "name": "Keyboard Shortcut",
+        "snippet": "const KeyboardShortcut = () => <SendHarness />;",
+        "template": [
+          "const KeyboardShortcut = () => <SendHarness />;"
+        ],
+        "description": "Keyboard contract: Enter in the textarea adds a line, Ctrl+Enter submits the form and `onSend`\ngets the text; the Send button submits too.",
+        "summary": "Keyboard contract: Enter adds a line, Ctrl+Enter sends, Send button sends."
+      },
+      "components-composer--enter-sends-keyboard": {
+        "id": "components-composer--enter-sends-keyboard",
+        "name": "Enter Sends Keyboard",
+        "snippet": "const EnterSendsKeyboard = () => <SendHarness sendKey=\"enter\" />;",
+        "template": [
+          "const EnterSendsKeyboard = () => <SendHarness sendKey=\"enter\" />;"
+        ],
+        "description": "Keyboard contract with `sendKey=\"enter\"`: Enter sends, Shift+Enter adds a line.",
+        "summary": "Keyboard contract: Enter sends, Shift+Enter adds a line."
+      }
+    }
+  }
+}

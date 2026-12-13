@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-ornament": {
+      "id": "components-ornament",
+      "name": "Ornament",
+      "path": "./src/components/Ornament/Ornament.stories.tsx",
+      "import": "import { Ornament } from 'magik-design-system/react';",
+      "stories": {
+        "components-ornament--masthead": {
+          "id": "components-ornament--masthead",
+          "name": "Masthead",
+          "snippet": "const Masthead = () => <Ornament as=\"h1\" size=\"lg\">Księga śladów</Ornament>;",
+          "template": [
+            "const Masthead = () => <Ornament",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Księga śladów"
+            },
+            "</Ornament>;"
+          ],
+          "description": "The masthead of a site or a document: the page's `h1`, at the largest of the three sizes. It is\nthe page's only ornament heading.",
+          "summary": "Masthead of a site or document: the one ornament heading, as the `h1`, at 80px."
+        },
+        "components-ornament--chapter": {
+          "id": "components-ornament--chapter",
+          "name": "Chapter",
+          "snippet": "const Chapter = () => <Ornament as=\"h2\">Zażółć gęślą jaźń</Ornament>;",
+          "template": [
+            "const Chapter = () => <Ornament",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h2\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Zażółć gęślą jaźń"
+            },
+            "</Ornament>;"
+          ],
+          "description": "A chapter opening in a long document, at the default 60px.",
+          "summary": "Chapter opening at the default 60px."
+        },
+        "components-ornament--small": {
+          "id": "components-ornament--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <Ornament as=\"h3\" size=\"sm\">\n    Rozdział 4: „Żadnych cieni”\n  </Ornament>\n);",
+          "template": [
+            "const Small = () => (\n  <Ornament",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h3\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Rozdział 4: „Żadnych cieni”",
+              "space": "\n    "
+            },
+            "\n  </Ornament>\n);"
+          ],
+          "description": "The smallest size, 40px, for a shorter heading with Polish quotes; the font has „ ” and the dashes.",
+          "summary": "Smallest size (40px), with Polish quotes."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

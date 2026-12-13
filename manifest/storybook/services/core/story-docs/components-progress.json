@@ -1,0 +1,217 @@
+{
+  "components": {
+    "components-progress": {
+      "id": "components-progress",
+      "name": "Progress",
+      "path": "./src/components/Progress/Progress.stories.tsx",
+      "import": "import { Progress } from 'magik-design-system/react';",
+      "stories": {
+        "components-progress--default": {
+          "id": "components-progress--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Progress label=\"Migration\" value={64} />;",
+          "template": [
+            "const Default = () => <Progress",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Migration\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={64}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Known work and how far it has got: the label, the percentage in Mono, and the fill.",
+          "summary": "Known work at 64%: label, value in Mono, neutral fill."
+        },
+        "components-progress--indeterminate": {
+          "id": "components-progress--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => <Progress label=\"Loading log\" />;",
+          "template": [
+            "const Indeterminate = () => <Progress",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Loading log\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Work of unknown length shown as a bar: leave `value` out.",
+          "summary": "Unknown amount: no `value`, an indeterminate fill and `…`."
+        },
+        "components-progress--danger": {
+          "id": "components-progress--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Progress label=\"Disk\" value={96} tone=\"danger\" />;",
+          "template": [
+            "const Danger = () => <Progress",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disk\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={96}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "tone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A resource at or over its limit: the danger fill. Use `warn` while it only comes close.",
+          "summary": "At a limit (`tone=\"danger\"`); `warn` while it comes close."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-progress": {
+      "components-progress--warning": {
+        "id": "components-progress--warning",
+        "name": "Warning",
+        "snippet": "const Warning = () => <Progress label=\"Rate limit\" value={82} tone=\"warn\" />;",
+        "template": [
+          "const Warning = () => <Progress",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Rate limit\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": " value={82}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "tone",
+            "text": " tone=\"warn\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "value",
+              "tone"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />;"
+        ],
+        "description": "A resource close to its limit.",
+        "summary": "Near a limit (`tone=\"warn\"`)."
+      },
+      "components-progress--counted": {
+        "id": "components-progress--counted",
+        "name": "Counted",
+        "snippet": "const Counted = () => (\n  <Progress label=\"Files copied\" value={32} max={50} valueText=\"32 of 50\" />\n);",
+        "template": [
+          "const Counted = () => (\n  <Progress",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Files copied\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "value",
+            "text": " value={32}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "max",
+            "text": " max={50}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "valueText",
+            "text": " valueText=\"32 of 50\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "value",
+              "max",
+              "valueText"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />\n);"
+        ],
+        "description": "Counted work, with `max` and the value in its own words.",
+        "summary": "Counted work (`max`, `valueText`): \"32 of 50\"."
+      },
+      "components-progress--follows-value": {
+        "id": "components-progress--follows-value",
+        "name": "Follows Value",
+        "snippet": "const FollowsValue = () => <GrowingHarness />;",
+        "template": [
+          "const FollowsValue = () => <GrowingHarness />;"
+        ],
+        "description": "The value, the bar's ARIA state and the fill follow a new `value`.",
+        "summary": "Contract test: value text, `aria-valuenow` and the fill follow `value`."
+      }
+    }
+  }
+}

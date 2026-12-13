@@ -1,0 +1,309 @@
+{
+  "components": {
+    "components-message": {
+      "id": "components-message",
+      "name": "Message",
+      "path": "./src/components/Message/Message.stories.tsx",
+      "import": "import { Button, Mention, Message, Status } from 'magik-design-system/react';",
+      "stories": {
+        "components-message--agent-answer": {
+          "id": "components-message--agent-answer",
+          "name": "Agent Answer",
+          "snippet": "const AgentAnswer = () => <Message\n  variant=\"agent\"\n  name=\"sójka-2\"\n  swatch=\"violet\"\n  meta=\"14:03 · 12 s · 1 840 tok\"\n  actions={<>\n    <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n    <Button variant=\"ghost\" size=\"xs\">Retry</Button>\n  </>}\n>\n  <p>Three steps. The export reads through the view, so it keeps working.</p>\n  <ol>\n    <li>Create <code>faktury_v2</code> on Postgres 17.</li>\n    <li>Copy in batches of 50 000 rows.</li>\n    <li>Swap the view <code>faktury</code> to the new table.</li>\n  </ol>\n</Message>;",
+          "template": [
+            "const AgentAnswer = () => <Message",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"agent\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n  name=\"sójka-2\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "swatch",
+              "text": "\n  swatch=\"violet\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n  meta=\"14:03 · 12 s · 1 840 tok\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<>\n    <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n    <Button variant=\"ghost\" size=\"xs\">Retry</Button>\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "name",
+                "swatch",
+                "meta",
+                "actions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <p>Three steps. The export reads through the view, so it keeps working.</p>\n  <ol>\n    <li>Create <code>faktury_v2</code> on Postgres 17.</li>\n    <li>Copy in batches of 50 000 rows.</li>\n    <li>Swap the view <code>faktury</code> to the new table.</li>\n  </ol>\n</Message>;"
+          ],
+          "description": "An agent's answer: not a bubble but a speaker line (the name as an inline tag in the agent's\ncolour, the mono meta, the actions) over a dense-prose body the full width of the thread.",
+          "summary": "Agent answer: speaker line (name tag, meta, actions) over a dense Markdown body."
+        },
+        "components-message--user-message": {
+          "id": "components-message--user-message",
+          "name": "User Message",
+          "snippet": "const UserMessage = () => (\n  <Message variant=\"user\" label=\"You · 14:02\">\n    {'Plan the migration of `faktury` to Postgres 17.\\nKeep the night export working.'}\n  </Message>\n);",
+          "template": [
+            "const UserMessage = () => (\n  <Message",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"user\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"You · 14:02\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {'Plan the migration of `faktury` to Postgres 17.\\nKeep the night export working.'}",
+              "space": "\n    "
+            },
+            "\n  </Message>\n);"
+          ],
+          "description": "What you wrote: a bubble on the right under a small caps label. A plain-text body keeps the\nline breaks of the text as typed.",
+          "summary": "Your own message: right-aligned bubble with a label; plain text keeps its line breaks."
+        },
+        "components-message--revealed-actions": {
+          "id": "components-message--revealed-actions",
+          "name": "Revealed Actions",
+          "snippet": "const RevealedActions = () => <Message\n  variant=\"user\"\n  name=\"You\"\n  meta=\"14:06\"\n  revealActions\n  markdown\n  actions={<>\n    <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n    <Button variant=\"danger\" size=\"xs\" confirm=\"Click again to delete the message\">Delete</Button>\n  </>}\n>\n  <p>\n    <Mention swatch=\"violet\">@sójka-2</Mention> check the row counts; <Mention swatch=\"cyan\">@puchacz</Mention> review\n    the swap.\n  </p>\n</Message>;",
+          "template": [
+            "const RevealedActions = () => <Message",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"user\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n  name=\"You\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n  meta=\"14:06\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "revealActions",
+              "text": "\n  revealActions",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "markdown",
+              "text": "\n  markdown",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<>\n    <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n    <Button variant=\"danger\" size=\"xs\" confirm=\"Click again to delete the message\">Delete</Button>\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "name",
+                "meta",
+                "revealActions",
+                "markdown",
+                "actions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <p>\n    <Mention swatch=\"violet\">@sójka-2</Mention> check the row counts; <Mention swatch=\"cyan\">@puchacz</Mention> review\n    the swap.\n  </p>\n</Message>;"
+          ],
+          "description": "Actions that show only on hover and keyboard focus, so the name and meta have the whole line. A\nDelete there sits where a pointer may come to rest: give it `confirm`, so the first click arms\nit and only a second, separate click runs `onClick`.",
+          "summary": "Revealed actions with a confirm-once Delete (acts on the second click)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-message": {
+      "components-message--system": {
+        "id": "components-message--system",
+        "name": "System",
+        "snippet": "const System = () => (\n  <Message variant=\"system\">\n    Session started · Pracownia Źdźbło · agent sójka-2\n  </Message>\n);",
+        "template": [
+          "const System = () => (\n  <Message",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"system\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Session started · Pracownia Źdźbło · agent sójka-2",
+            "space": "\n    "
+          },
+          "\n  </Message>\n);"
+        ],
+        "description": "A notice from the system across the thread: a session started, a person joined.",
+        "summary": "Quiet system notice across the thread."
+      },
+      "components-message--other-person": {
+        "id": "components-message--other-person",
+        "name": "Other Person",
+        "snippet": "const OtherPerson = () => (\n  <Message label=\"Łukasz Dąb · 14:03\">\n    Zażółć gęślą jaźń: the export must keep “ł” in file names.\n  </Message>\n);",
+        "template": [
+          "const OtherPerson = () => (\n  <Message",
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"Łukasz Dąb · 14:03\"",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "label",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">",
+          {
+            "kind": "text",
+            "arg": "children",
+            "text": "\n    Zażółć gęślą jaźń: the export must keep “ł” in file names.",
+            "space": "\n    "
+          },
+          "\n  </Message>\n);"
+        ],
+        "description": "Another person in the thread: a bubble on the left under their label.",
+        "summary": "Another person's message: bubble on the left with a label."
+      },
+      "components-message--user-markdown": {
+        "id": "components-message--user-markdown",
+        "name": "User Markdown",
+        "snippet": "const UserMarkdown = () => <Message variant=\"user\" label=\"You · 14:05\" markdown>\n  <p>Good. Before the swap, check:</p>\n  <ul>\n    <li>row counts per year</li>\n    <li>\n      file names with <code>ł</code>\n    </li>\n  </ul>\n</Message>;",
+        "template": [
+          "const UserMarkdown = () => <Message",
+          {
+            "kind": "attr",
+            "arg": "variant",
+            "text": " variant=\"user\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "label",
+            "text": " label=\"You · 14:05\"",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "markdown",
+            "text": " markdown",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "variant",
+              "label",
+              "markdown",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">\n  <p>Good. Before the swap, check:</p>\n  <ul>\n    <li>row counts per year</li>\n    <li>\n      file names with <code>ł</code>\n    </li>\n  </ul>\n</Message>;"
+        ],
+        "description": "Your message with a Markdown body: the bubble holds dense prose, which wraps normally.",
+        "summary": "Your message with a Markdown body (dense prose in the bubble)."
+      },
+      "components-message--narrow-thread": {
+        "id": "components-message--narrow-thread",
+        "name": "Narrow Thread",
+        "snippet": "const NarrowThread = () => (\n  <>\n    <Message\n      variant=\"agent\"\n      name=\"puchacz\"\n      swatch=\"cyan\"\n      meta=\"8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok\"\n      revealActions\n      actions={\n        <>\n          <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n          <Button variant=\"danger\" size=\"xs\" confirm=\"Click again to delete the message\">Delete</Button>\n        </>\n      }\n    >\n      <p>\n        The swap is safe once the counts match. <Mention>@You</Mention>, the night export needs no change.\n      </p>\n    </Message>\n    <Message\n      variant=\"agent\"\n      name=\"sójka-2\"\n      swatch=\"violet\"\n      status={<Status tone=\"error\">Error</Status>}\n      meta=\"8.12.2026, 14:08:40 · sójka-large · 3 s\"\n      revealActions\n      actions={<Button variant=\"ghost\" size=\"xs\">Retry</Button>}\n    >\n      <p>The copy stopped: the connection to Postgres 17 was refused.</p>\n    </Message>\n  </>\n);",
+        "template": [
+          "const NarrowThread = () => (\n  <>\n    <Message\n      variant=\"agent\"\n      name=\"puchacz\"\n      swatch=\"cyan\"\n      meta=\"8.12.2026, 14:07:12 · puchacz-large · 41 s · 3 120 tok\"\n      revealActions\n      actions={\n        <>\n          <Button variant=\"ghost\" size=\"xs\">Copy</Button>\n          <Button variant=\"danger\" size=\"xs\" confirm=\"Click again to delete the message\">Delete</Button>\n        </>\n      }\n    >\n      <p>\n        The swap is safe once the counts match. <Mention>@You</Mention>, the night export needs no change.\n      </p>\n    </Message>\n    <Message\n      variant=\"agent\"\n      name=\"sójka-2\"\n      swatch=\"violet\"\n      status={<Status tone=\"error\">Error</Status>}\n      meta=\"8.12.2026, 14:08:40 · sójka-large · 3 s\"\n      revealActions\n      actions={<Button variant=\"ghost\" size=\"xs\">Retry</Button>}\n    >\n      <p>The copy stopped: the connection to Postgres 17 was refused.</p>\n    </Message>\n  </>\n);"
+        ],
+        "description": "The narrow thread of the demo: revealed actions, a long meta cut from its end (its `title` holds\nthe full text), and a failed answer with a `Status` label between the name and the meta.",
+        "summary": "Narrow thread: cut meta with title, failed answer with a status label."
+      },
+      "components-message--reveal-on-focus": {
+        "id": "components-message--reveal-on-focus",
+        "name": "Reveal On Focus",
+        "snippet": "const RevealOnFocus = () => <DeleteHarness />;",
+        "template": [
+          "const RevealOnFocus = () => <DeleteHarness />;"
+        ],
+        "description": "Keyboard contract of revealed actions: hidden (no pointer events) until the message is hovered\nor has focus; Tab reaches them and shows them. The Delete carries `data-mg-confirm`; a click from\ncode (as here) is not asked twice, by design, so arming is checked with real clicks outside this\ntest. Two messages with speaker lines in one thread pass the landmark checks.",
+        "summary": "Contract test: Tab reveals the actions; Delete has confirm and reaches onClick."
+      }
+    }
+  }
+}

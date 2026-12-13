@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-glyphgrid": {
+      "id": "components-glyphgrid",
+      "name": "GlyphGrid",
+      "path": "./src/components/GlyphGrid/GlyphGrid.stories.tsx",
+      "import": "import { GlyphGrid, GlyphGridItem } from 'magik-design-system/react';",
+      "stories": {
+        "components-glyphgrid--specimen": {
+          "id": "components-glyphgrid--specimen",
+          "name": "Specimen",
+          "snippet": "const Specimen = () => <GlyphGrid font=\"ornament\" size={60}>\n  {POLISH.map((glyph) => (\n    <GlyphGridItem key={glyph} glyph={glyph} />\n  ))}\n</GlyphGrid>;",
+          "template": [
+            "const Specimen = () => <GlyphGrid",
+            {
+              "kind": "attr",
+              "arg": "font",
+              "text": " font=\"ornament\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={60}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "font",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  {POLISH.map((glyph) => (\n    <GlyphGridItem key={glyph} glyph={glyph} />\n  ))}\n</GlyphGrid>;"
+          ],
+          "description": "A specimen of a face's characters, here the Polish letters and punctuation of the ornament\nface at 60px. The caption under each glyph is its code point, filled in by the item.",
+          "summary": "Font specimen: characters of one face, each with its code point."
+        },
+        "components-glyphgrid--named": {
+          "id": "components-glyphgrid--named",
+          "name": "Named",
+          "snippet": "const Named = () => <GlyphGrid>\n  <GlyphGridItem glyph=\"^\" code=\"current\" />\n  <GlyphGridItem glyph=\"✓\" code=\"done\" />\n  <GlyphGridItem glyph=\"×\" code=\"error\" />\n  <GlyphGridItem glyph=\"▪\" code=\"bar fill\" />\n  <GlyphGridItem glyph=\"▫\" code=\"bar empty\" />\n  <GlyphGridItem glyph=\"…\" code=\"more\" />\n</GlyphGrid>;",
+          "template": [
+            "const Named = () => <GlyphGrid",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <GlyphGridItem glyph=\"^\" code=\"current\" />\n  <GlyphGridItem glyph=\"✓\" code=\"done\" />\n  <GlyphGridItem glyph=\"×\" code=\"error\" />\n  <GlyphGridItem glyph=\"▪\" code=\"bar fill\" />\n  <GlyphGridItem glyph=\"▫\" code=\"bar empty\" />\n  <GlyphGridItem glyph=\"…\" code=\"more\" />\n</GlyphGrid>;"
+          ],
+          "description": "The marks an interface may use, in the default Mono face, captioned with what they are for\ninstead of a code point.",
+          "summary": "Glyph set captioned with names instead of code points."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-glyphgrid": {
+      "components-glyphgrid--compact": {
+        "id": "components-glyphgrid--compact",
+        "name": "Compact",
+        "snippet": "const Compact = () => <GlyphGrid size={28} cellWidth={64}>\n  {Array.from('⣀⣤⣶⣿⡇⠿⠛⠉', (glyph) => (\n    <GlyphGridItem key={glyph} glyph={glyph} />\n  ))}\n</GlyphGrid>;",
+        "template": [
+          "const Compact = () => <GlyphGrid",
+          {
+            "kind": "attr",
+            "arg": "size",
+            "text": " size={28}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "cellWidth",
+            "text": " cellWidth={64}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "size",
+              "cellWidth",
+              "children"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          ">\n  {Array.from('⣀⣤⣶⣿⡇⠿⠛⠉', (glyph) => (\n    <GlyphGridItem key={glyph} glyph={glyph} />\n  ))}\n</GlyphGrid>;"
+        ],
+        "description": "Narrower cells and smaller glyphs, for a long set such as a full braille block.",
+        "summary": "Smaller glyphs and narrower cells for long sets."
+      }
+    }
+  }
+}

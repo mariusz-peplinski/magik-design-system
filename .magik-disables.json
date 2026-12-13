@@ -1,0 +1,19 @@
+{
+  "allow": [
+    {
+      "path": "lint/fixtures/bad/**",
+      "pattern": "seed:",
+      "reason": "Seeded cheats of the lint fixtures; lint/run-fixtures.mjs asserts that each one is caught."
+    },
+    {
+      "path": "lint/test/scan-disables.test.mjs",
+      "pattern": "/./",
+      "reason": "Test input of scan-disables: directives inside string literals."
+    },
+    {
+      "path": "lint/stylelint/test/stylelint.test.mjs",
+      "pattern": "stylelint-disable",
+      "reason": "Test input of the stylelint disable reports: directives inside string literals."
+    }
+  ]
+}

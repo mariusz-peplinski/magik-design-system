@@ -1,0 +1,1100 @@
+{
+  "name": "Magik Design System",
+  "version": "0.5.0",
+  "color": {
+    "themes": [
+      {
+        "id": "dark-cool",
+        "name": "Dark, cool"
+      },
+      {
+        "id": "light-cool",
+        "name": "Light, cool"
+      },
+      {
+        "id": "dark-warm",
+        "name": "Dark, warm"
+      },
+      {
+        "id": "light-warm",
+        "name": "Light, warm"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "mg-accent",
+        "value": "#ff0066",
+        "usage": "The brand accent, \"look here / this is active\": focus ring, current item, selected tab, link underline, the ^ mark. Never a status, never a filled primary button."
+      },
+      {
+        "name": "mg-on-accent",
+        "value": "#0a0a0a",
+        "usage": "Text on an accent fill: always dark (white on #ff0066 fails contrast)."
+      },
+      {
+        "name": "mg-accent-soft",
+        "value": "#ff006629",
+        "usage": "Accent tint (the accent at 16% over transparent) for a soft accent background; no component uses it."
+      },
+      {
+        "name": "mg-accent-100",
+        "value": "#ffeff1",
+        "usage": "Accent ramp 100: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-200",
+        "value": "#ffd7dc",
+        "usage": "Accent ramp 200: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-300",
+        "value": "#ffb8c1",
+        "usage": "Accent ramp 300: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-400",
+        "value": "#ff8399",
+        "usage": "Accent ramp 400: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-500",
+        "value": "#ff0066",
+        "usage": "Accent ramp 500: OKLCH at the constant hue of --mg-accent (500 is the accent itself), for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-600",
+        "value": "#d40053",
+        "usage": "Accent ramp 600: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-700",
+        "value": "#a70040",
+        "usage": "Accent ramp 700: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-800",
+        "value": "#7c002e",
+        "usage": "Accent ramp 800: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-accent-900",
+        "value": "#56001d",
+        "usage": "Accent ramp 900: OKLCH at the constant hue of --mg-accent, for hover and pressed shades, soft backgrounds and charts. Same hue only."
+      },
+      {
+        "name": "mg-c-red-fill",
+        "value": "#e06479",
+        "usage": "Baba red fill, saturated and used sparingly: status, category and chart fills, the red swatch, the pressed and armed destructive button. Text on it is --mg-on-fill; seed of --mg-c-red."
+      },
+      {
+        "name": "mg-c-orange-fill",
+        "value": "#e5974c",
+        "usage": "Baba orange fill, saturated and used sparingly: status, category and chart fills, the orange swatch. Text on it is --mg-on-fill; seed of --mg-c-orange."
+      },
+      {
+        "name": "mg-c-yellow-fill",
+        "value": "#e0b85c",
+        "usage": "Baba yellow fill, saturated and used sparingly: status, category and chart fills, the yellow swatch. Text on it is --mg-on-fill; seed of --mg-c-yellow."
+      },
+      {
+        "name": "mg-c-green-fill",
+        "value": "#8db456",
+        "usage": "Baba green fill, saturated and used sparingly: status, category and chart fills, the green swatch. Text on it is --mg-on-fill; seed of --mg-c-green."
+      },
+      {
+        "name": "mg-c-cyan-fill",
+        "value": "#6cc7d7",
+        "usage": "Baba cyan fill, saturated and used sparingly: status, category and chart fills, the cyan swatch. Text on it is --mg-on-fill; seed of --mg-c-cyan."
+      },
+      {
+        "name": "mg-c-blue-fill",
+        "value": "#599fd8",
+        "usage": "Baba blue fill, saturated and used sparingly: status, category and chart fills, the blue swatch. Text on it is --mg-on-fill; seed of --mg-c-blue."
+      },
+      {
+        "name": "mg-c-violet-fill",
+        "value": "#d387c2",
+        "usage": "Baba violet fill, saturated and used sparingly: status, category and chart fills, the violet swatch. Text on it is --mg-on-fill; seed of --mg-c-violet."
+      },
+      {
+        "name": "mg-c-neutral-fill",
+        "value": "#8a8f98",
+        "usage": "Not a palette colour: the grey to store for \"no hue\" (a plain tag, the neutral swatch); the fills' lightness at OKLab chroma 0.015."
+      },
+      {
+        "name": "mg-c-red-soft",
+        "value": "#e0647929",
+        "usage": "Red tint (the fill at 16%): hover background of a destructive button. --mg-c-red and --mg-danger keep 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-orange-soft",
+        "value": "#e5974c29",
+        "usage": "Orange tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-orange keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-yellow-soft",
+        "value": "#e0b85c29",
+        "usage": "Yellow tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-yellow keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-green-soft",
+        "value": "#8db45629",
+        "usage": "Green tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-green keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-cyan-soft",
+        "value": "#6cc7d729",
+        "usage": "Cyan tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-cyan keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-blue-soft",
+        "value": "#599fd829",
+        "usage": "Blue tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-blue keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-c-violet-soft",
+        "value": "#d387c229",
+        "usage": "Violet tint (the fill at 16%) for a soft status or category background; no component uses it. --mg-c-violet keeps 4.5:1 on it."
+      },
+      {
+        "name": "mg-on-fill",
+        "value": "#0a0a0a",
+        "usage": "Text on any --mg-c-*-fill: always dark."
+      },
+      {
+        "name": "mg-ok",
+        "value": "{mg-c-green}",
+        "usage": "Status done / success (= --mg-c-green): status labels, alerts, toasts, log lines. Always glyph + word, never the accent."
+      },
+      {
+        "name": "mg-warn",
+        "value": "{mg-c-yellow}",
+        "usage": "Status warning (= --mg-c-yellow): status labels, alerts, toasts, warn bars and progress, log lines."
+      },
+      {
+        "name": "mg-danger",
+        "value": "{mg-c-red}",
+        "usage": "Status error and destructive actions (= --mg-c-red): the outlined danger button, invalid fields, error status, alerts and toasts."
+      },
+      {
+        "name": "mg-info",
+        "value": "{mg-c-blue}",
+        "usage": "Status running / info (= --mg-c-blue): the running status, info alerts and toasts, log lines and spinner."
+      },
+      {
+        "name": "mg-frame",
+        "value": {
+          "dark-cool": "{mg-bg}",
+          "light-cool": "{mg-surface-2}",
+          "dark-warm": "{mg-bg}",
+          "light-warm": "{mg-surface-2}"
+        },
+        "usage": "Layer 0 (.mg-layer-0): window, sidebar, drawer. The page bg in dark; surface-2, the darkest plane, in light."
+      },
+      {
+        "name": "mg-panel",
+        "value": "{mg-surface}",
+        "usage": "Layer 1 (.mg-layer-1): lists, cards, the window main area, the current sidebar item. = surface."
+      },
+      {
+        "name": "mg-raised",
+        "value": {
+          "dark-cool": "{mg-surface-2}",
+          "light-cool": "{mg-paper}",
+          "dark-warm": "{mg-surface-2}",
+          "light-warm": "{mg-paper}"
+        },
+        "usage": "Layer 2 (.mg-layer-2): detail panel, dialog, menu, palette, toasts, message bubbles. surface-2 in dark, paper in light."
+      },
+      {
+        "name": "mg-selected",
+        "value": "{mg-raised}",
+        "usage": "The current or selected table row: it sits on the detail panel's plane (= raised)."
+      },
+      {
+        "name": "mg-surface-3",
+        "value": {
+          "dark-cool": "#2a2c30",
+          "light-cool": "#eeefef",
+          "dark-warm": "#2f2f2d",
+          "light-warm": "#eeeeec"
+        },
+        "usage": "Highlight on a raised layer: the selected palette option. Raised mixed with 7% ink (6% in light)."
+      },
+      {
+        "name": "mg-hover",
+        "value": {
+          "dark-cool": "#eceef10d",
+          "light-cool": "#1011140a",
+          "dark-warm": "#ededea0d",
+          "light-warm": "#1111110a"
+        },
+        "usage": "Hover wash over any layer: ink at 5% (4% in light). Secondary and ghost buttons, menu items, interactive rows, checks."
+      },
+      {
+        "name": "mg-press",
+        "value": {
+          "dark-cool": "#eceef117",
+          "light-cool": "#10111414",
+          "dark-warm": "#ededea17",
+          "light-warm": "#11111114"
+        },
+        "usage": "Pressed wash: ink at 9% (8% in light). Active and aria-pressed buttons, selected chips, stepper buttons."
+      },
+      {
+        "name": "mg-field",
+        "value": {
+          "dark-cool": "{mg-surface}",
+          "light-cool": "{mg-paper}",
+          "dark-warm": "{mg-surface}",
+          "light-warm": "{mg-paper}"
+        },
+        "usage": "Input fill (.mg-input, .mg-composer): surface in dark, paper in light."
+      },
+      {
+        "name": "mg-code-bg",
+        "value": "{mg-surface}",
+        "usage": "Code block background (.mg-code, prose pre). = surface."
+      },
+      {
+        "name": "mg-scrim",
+        "value": {
+          "dark-cool": "#0f1012b8",
+          "light-cool": "#1011143d",
+          "dark-warm": "#111110b8",
+          "light-warm": "#1111113d"
+        },
+        "usage": "Backdrop of dialogs, drawers and the palette: bg at 72% in dark, ink at 24% in light. The one translucency the system allows."
+      },
+      {
+        "name": "mg-focus",
+        "value": "{mg-accent}",
+        "usage": "Focus ring colour (2px outline, 2px offset) on every interactive element. = accent."
+      },
+      {
+        "name": "mg-selection",
+        "value": "#ff00665c",
+        "usage": "Text selection background (::selection): the accent at 36%."
+      },
+      {
+        "name": "mg-bg",
+        "value": {
+          "dark-cool": "#0f1012",
+          "light-cool": "#f6f7f9",
+          "dark-warm": "#111110",
+          "light-warm": "#f7f7f5"
+        },
+        "usage": "Page background (.mg, body). Also the text of the primary button and tooltips (inverse ink); meta theme-color follows it."
+      },
+      {
+        "name": "mg-surface",
+        "value": {
+          "dark-cool": "#16181b",
+          "light-cool": "#eef0f3",
+          "dark-warm": "#1a1a19",
+          "light-warm": "#efefec"
+        },
+        "usage": "First surface above the page: the panel layer (--mg-panel), code blocks, fields in dark, inline code and avatars."
+      },
+      {
+        "name": "mg-surface-2",
+        "value": {
+          "dark-cool": "#1e2024",
+          "light-cool": "#e4e7eb",
+          "dark-warm": "#232321",
+          "light-warm": "#e6e6e2"
+        },
+        "usage": "Second surface: the raised layer in dark, the frame in light; the checked segment and the segment indicator."
+      },
+      {
+        "name": "mg-paper",
+        "value": {
+          "dark-cool": "{mg-surface-2}",
+          "light-cool": "#ffffff",
+          "dark-warm": "{mg-surface-2}",
+          "light-warm": "#fefefc"
+        },
+        "usage": "Highest plane: equals surface-2 in dark; in light it is lighter than the page and carries the raised layer and fields."
+      },
+      {
+        "name": "mg-line",
+        "value": {
+          "dark-cool": "#282b30",
+          "light-cool": "#d6d9de",
+          "dark-warm": "#2c2c2a",
+          "light-warm": "#d5d5d2"
+        },
+        "usage": "Divider: 1px lines between rows, around fields, cards and code, under tables, <hr>, the progress track."
+      },
+      {
+        "name": "mg-line-strong",
+        "value": {
+          "dark-cool": "#3d4148",
+          "light-cool": "#b4b9c1",
+          "dark-warm": "#45453f",
+          "light-warm": "#a9a9a4"
+        },
+        "usage": "Stronger line: control, plate and frame borders, rules, scrollbar thumbs, range track; the far tone of ASCII fields."
+      },
+      {
+        "name": "mg-ink",
+        "value": {
+          "dark-cool": "#eceef1",
+          "light-cool": "#101114",
+          "dark-warm": "#ededea",
+          "light-warm": "#111111"
+        },
+        "usage": "Strongest text: headings and values. Fill of the primary button, checked controls and tooltips (inverse ink)."
+      },
+      {
+        "name": "mg-ink-2",
+        "value": {
+          "dark-cool": "#c5cad3",
+          "light-cool": "#363a41",
+          "dark-warm": "#c9c9c5",
+          "light-warm": "#3a3a38"
+        },
+        "usage": "Body text: the default text colour under .mg, lead and body copy, control labels; the near tone of ASCII fields."
+      },
+      {
+        "name": "mg-mute",
+        "value": {
+          "dark-cool": "#8a8f98",
+          "light-cool": "#5f646d",
+          "dark-warm": "#8d8d89",
+          "light-warm": "#666663"
+        },
+        "usage": "Meta, labels and hints: small text, captions, counts, field underlines, neutral tags and status; the mid tone of ASCII fields."
+      },
+      {
+        "name": "mg-accent-text",
+        "value": {
+          "dark-cool": "#ff5f82",
+          "light-cool": "#c1004b",
+          "dark-warm": "#ff5f82",
+          "light-warm": "#c1004b"
+        },
+        "usage": "The accent as text, moved in lightness to 4.5:1 on every surface: the ^ caret, current-item markers, link hover, prose bullets."
+      },
+      {
+        "name": "mg-c-red",
+        "value": {
+          "dark-cool": "#f17488",
+          "light-cool": "#a62f49",
+          "dark-warm": "#f17488",
+          "light-warm": "#a62f49"
+        },
+        "usage": "Red as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-danger."
+      },
+      {
+        "name": "mg-c-orange",
+        "value": {
+          "dark-cool": "#e5974c",
+          "light-cool": "#8d5000",
+          "dark-warm": "#e5974c",
+          "light-warm": "#8d5000"
+        },
+        "usage": "Orange as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code strings."
+      },
+      {
+        "name": "mg-c-yellow",
+        "value": {
+          "dark-cool": "#e0b85c",
+          "light-cool": "#7b5c00",
+          "dark-warm": "#e0b85c",
+          "light-warm": "#7b5c00"
+        },
+        "usage": "Yellow as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-warn."
+      },
+      {
+        "name": "mg-c-green",
+        "value": {
+          "dark-cool": "#8db456",
+          "light-cool": "#486900",
+          "dark-warm": "#8db456",
+          "light-warm": "#486900"
+        },
+        "usage": "Green as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-ok."
+      },
+      {
+        "name": "mg-c-cyan",
+        "value": {
+          "dark-cool": "#6cc7d7",
+          "light-cool": "#006b79",
+          "dark-warm": "#6cc7d7",
+          "light-warm": "#006b79"
+        },
+        "usage": "Cyan as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code functions."
+      },
+      {
+        "name": "mg-c-blue",
+        "value": {
+          "dark-cool": "#5fa5df",
+          "light-cool": "#166297",
+          "dark-warm": "#5fa5df",
+          "light-warm": "#166297"
+        },
+        "usage": "Blue as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour; --mg-info."
+      },
+      {
+        "name": "mg-c-violet",
+        "value": {
+          "dark-cool": "#d487c2",
+          "light-cool": "#8c457d",
+          "dark-warm": "#d487c2",
+          "light-warm": "#8c457d"
+        },
+        "usage": "Violet as text, the fill's hue moved in lightness to 4.5:1 on every surface: tag, chip, bar and legend colour, code keywords, the review status."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [
+      {
+        "family": "IBM Plex Sans",
+        "file": "fonts/IBMPlexSans-Light.woff2",
+        "weight": "300",
+        "style": "normal"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "file": "fonts/IBMPlexSans-Regular.woff2",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "file": "fonts/IBMPlexSans-Italic.woff2",
+        "weight": "400",
+        "style": "italic"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "file": "fonts/IBMPlexSans-Medium.woff2",
+        "weight": "500",
+        "style": "normal"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "file": "fonts/IBMPlexSans-SemiBold.woff2",
+        "weight": "600",
+        "style": "normal"
+      },
+      {
+        "family": "Source Code Pro",
+        "file": "fonts/SourceCodePro-Regular.woff2",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "family": "Source Code Pro",
+        "file": "fonts/SourceCodePro-Medium.woff2",
+        "weight": "500",
+        "style": "normal"
+      },
+      {
+        "family": "Magik Glyphs",
+        "file": "fonts/MagikGlyphs-Regular.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+25AA-25AB, U+2800-28FF"
+      },
+      {
+        "family": "Old English Gothic Pixel PL",
+        "file": "fonts/OldEnglishGothicPixelPL-Regular.woff2",
+        "weight": "400",
+        "style": "normal"
+      }
+    ],
+    "families": {
+      "sans": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, -apple-system, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"Magik Glyphs\", \"Source Code Pro\", ui-monospace, \"Cascadia Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+      "ornament": "\"Old English Gothic Pixel PL\", \"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Sans",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "mg-text-display",
+            "fontSize": "88px",
+            "lineHeight": 0.98,
+            "fontWeight": 300,
+            "letterSpacing": "-0.042em",
+            "usage": "Hero h1; fluid in CSS. In CSS the size is clamp(44px, 4.6vw + 22px, 88px)."
+          },
+          {
+            "name": "mg-text-hero",
+            "fontSize": "132px",
+            "lineHeight": 0.98,
+            "fontWeight": 300,
+            "letterSpacing": "-0.042em",
+            "usage": "A site's one statement on its first screen, once per page; fluid in CSS. In CSS the size is clamp(66px, 6.9vw + 33px, 132px)."
+          },
+          {
+            "name": "mg-text-title",
+            "fontSize": "36px",
+            "lineHeight": "40px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.03em",
+            "usage": "Article h2, page title."
+          },
+          {
+            "name": "mg-text-quote",
+            "fontSize": "23px",
+            "lineHeight": "32px",
+            "fontWeight": 300,
+            "letterSpacing": "-0.022em",
+            "usage": "Blockquote."
+          },
+          {
+            "name": "mg-text-heading",
+            "fontSize": "19px",
+            "lineHeight": "26px",
+            "fontWeight": 500,
+            "letterSpacing": "-0.018em",
+            "usage": "h3."
+          },
+          {
+            "name": "mg-text-subhead",
+            "fontSize": "15px",
+            "lineHeight": "20px",
+            "fontWeight": 500,
+            "letterSpacing": "-0.01em",
+            "usage": "Small headings in panels, h4."
+          },
+          {
+            "name": "mg-text-lead",
+            "fontSize": "18px",
+            "lineHeight": "28px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "usage": "Lead paragraph."
+          },
+          {
+            "name": "mg-text-body",
+            "fontSize": "16px",
+            "lineHeight": "27px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "usage": "Long text."
+          },
+          {
+            "name": "mg-text-ui",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "usage": "Interface text."
+          },
+          {
+            "name": "mg-text-small",
+            "fontSize": "12.5px",
+            "lineHeight": "17px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.01em",
+            "usage": "Hints, meta."
+          },
+          {
+            "name": "mg-text-label",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 500,
+            "letterSpacing": "0.12em",
+            "usage": "Section rules and caps labels (uppercase). Text is uppercase."
+          }
+        ]
+      },
+      {
+        "name": "Ornament",
+        "family": "ornament",
+        "styles": [
+          {
+            "name": "mg-text-ornament--sm",
+            "fontSize": "40px",
+            "lineHeight": 1.35,
+            "fontWeight": 400,
+            "letterSpacing": "0",
+            "usage": "Ornament heading, small (40px)."
+          },
+          {
+            "name": "mg-text-ornament",
+            "fontSize": "60px",
+            "lineHeight": 1.35,
+            "fontWeight": 400,
+            "letterSpacing": "0",
+            "usage": "One decorative heading per page on a site or document (60px)."
+          },
+          {
+            "name": "mg-text-ornament--lg",
+            "fontSize": "80px",
+            "lineHeight": 1.35,
+            "fontWeight": 400,
+            "letterSpacing": "0",
+            "usage": "Ornament heading, large (80px)."
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "mg-text-mono",
+            "fontSize": "12.5px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "letterSpacing": "0",
+            "usage": "IDs, times, numbers (tabular figures)."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "mg-space-1",
+        "value": "4px",
+        "usage": "Space scale 4px (step 1 of 1–9): glyph-grid cell gap and padding."
+      },
+      {
+        "name": "mg-space-2",
+        "value": "8px",
+        "usage": "Space scale 8px: gaps in buttons, chips, tags, kickers, toasts, crumbs and key-value rows; ASCII caption margin."
+      },
+      {
+        "name": "mg-space-3",
+        "value": "12px",
+        "usage": "Space scale 12px: glyph-grid cell padding, the gap of a system message."
+      },
+      {
+        "name": "mg-space-4",
+        "value": "16px",
+        "usage": "Space scale 16px: callout, sample field and mono frame padding; the first table column inset."
+      },
+      {
+        "name": "mg-space-5",
+        "value": "24px",
+        "usage": "Space scale 24px: callout padding and the space under a section rule."
+      },
+      {
+        "name": "mg-space-6",
+        "value": "32px",
+        "usage": "Space scale 32px: the margin around .mg-rule and <hr>."
+      },
+      {
+        "name": "mg-space-7",
+        "value": "48px",
+        "usage": "Space scale 48px: the margin around a callout in prose."
+      },
+      {
+        "name": "mg-space-8",
+        "value": "64px",
+        "usage": "Space scale 64px, for layouts; no component uses it."
+      },
+      {
+        "name": "mg-space-9",
+        "value": "128px",
+        "usage": "Space scale 128px, for layouts; no component uses it."
+      },
+      {
+        "name": "mg-space-fine-6",
+        "value": "6px",
+        "usage": "Fine step 6px inside controls and rows: small-button, status and card-action gaps, nav link and status padding, prose offsets."
+      },
+      {
+        "name": "mg-space-fine-10",
+        "value": "10px",
+        "usage": "Fine step 10px, the most used: small button, input and chip padding, sidebar and toast padding, row gaps, prose list items."
+      },
+      {
+        "name": "mg-space-fine-14",
+        "value": "14px",
+        "usage": "Fine step 14px: button and segment padding, plate, card body and code padding, alert, legend and window-bar gaps."
+      },
+      {
+        "name": "mg-space-fine-18",
+        "value": "18px",
+        "usage": "Fine step 18px: palette search, empty and foot padding, prose table cells, mono frame and detail panel padding."
+      },
+      {
+        "name": "mg-space-fine-20",
+        "value": "20px",
+        "usage": "Fine step 20px: plate, empty state, dialog figure, window foot and detail padding; inline nav gap; blockquote indent."
+      },
+      {
+        "name": "mg-space-fine-22",
+        "value": "22px",
+        "usage": "Fine step 22px: sidebar gap, window top bar, timeline item and sample frame padding, detail group spacing."
+      },
+      {
+        "name": "mg-space-fine-28",
+        "value": "28px",
+        "usage": "Fine step 28px: dialog body padding, nav gap, interactive table first-column inset, prose title, hr and figure margins."
+      },
+      {
+        "name": "mg-section",
+        "value": "136px",
+        "usage": "Space between page sections on a site; a site may re-declare it, 72–160px. No component uses it."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "mg-radius-mark",
+        "value": "2px",
+        "usage": "2px corners of small marks: kbd, checkbox, status label; also plates, callouts, inline code, switch track, segment items."
+      },
+      {
+        "name": "mg-radius-control",
+        "value": "3px",
+        "usage": "3px corners of controls: buttons, fields, menus, segments; also nav links, chips, steppers, scrollbar thumbs."
+      },
+      {
+        "name": "mg-radius-panel",
+        "value": "4px",
+        "usage": "4px corners of panels: window, dialog, palette, menu lists, cards, code blocks, toasts. Nothing in the system is rounder."
+      }
+    ]
+  },
+  "size": {
+    "tokens": [
+      {
+        "name": "mg-control-xs",
+        "value": "24px",
+        "usage": "24px controls, only inside chips and dense rows (.mg-btn--xs, .mg-input--xs, xs segments and steppers, swatches)."
+      },
+      {
+        "name": "mg-control-sm",
+        "value": "28px",
+        "usage": "28px small controls (.mg-btn--sm, segment items, small chips, range, small stepper, disclosure summary)."
+      },
+      {
+        "name": "mg-control-md",
+        "value": "34px",
+        "usage": "34px default control height (.mg-btn, .mg-chip, stepper, small tabs). A product may re-declare it on its root, 28–36px."
+      },
+      {
+        "name": "mg-input-h",
+        "value": "36px",
+        "usage": "36px height of text fields (.mg-input)."
+      },
+      {
+        "name": "mg-row",
+        "value": "44px",
+        "usage": "44px table row height (.mg-table td). A product may re-declare it on its root, 36–48px."
+      },
+      {
+        "name": "mg-row-head",
+        "value": "38px",
+        "usage": "38px table header row height (.mg-table th)."
+      },
+      {
+        "name": "mg-tab-h",
+        "value": "46px",
+        "usage": "46px height of a tab (.mg-tabs__tab)."
+      },
+      {
+        "name": "mg-rail",
+        "value": "216px",
+        "usage": "Sidebar width, adjustable 200–280px. Only .mg-window reads it; an app with its own shell uses var(--mg-rail) for its sidebar column."
+      },
+      {
+        "name": "mg-drawer",
+        "value": "320px",
+        "usage": "Off-canvas drawer width (.mg-drawer), capped at the viewport minus 48px."
+      },
+      {
+        "name": "mg-detail",
+        "value": "360px",
+        "usage": "Detail panel width: the last column of .mg-window__body."
+      },
+      {
+        "name": "mg-inset",
+        "value": "10px",
+        "usage": "Gap between a layer and its parent's edge (margins of the window main area and the detail panel)."
+      },
+      {
+        "name": "mg-wrap",
+        "value": "1232px",
+        "usage": "Page content width of a site; no component uses it (demo/site.html does)."
+      },
+      {
+        "name": "mg-line-w",
+        "value": "1px",
+        "usage": "Width of every line: borders, rules, dividers, <hr>, outlines of swatches and glyph cells, the range track. Lines are 1px."
+      },
+      {
+        "name": "mg-focus-w",
+        "value": "2px",
+        "usage": "Width of the focus ring on every interactive element (2px outline with a 2px offset)."
+      }
+    ]
+  },
+  "typeScale": {
+    "tokens": [
+      {
+        "name": "mg-weight-light",
+        "value": "300",
+        "usage": "300: display and hero headings and quotes (.mg-text-display, .mg-text-hero, .mg-text-quote, prose blockquote)."
+      },
+      {
+        "name": "mg-weight-regular",
+        "value": "400",
+        "usage": "400: the default weight of .mg; titles, lead, body, UI, small and mono text; base h1 and h2."
+      },
+      {
+        "name": "mg-weight-medium",
+        "value": "500",
+        "usage": "500: h3–h6 and table headers in the base; labels, kickers, buttons, subheads, the current nav, sidebar or menu item."
+      },
+      {
+        "name": "mg-weight-semibold",
+        "value": "600",
+        "usage": "600: <b> and <strong>, the wordmark, avatars, prose h4 and the headings of dense prose."
+      },
+      {
+        "name": "mg-text-display",
+        "value": "88px",
+        "usage": "Hero h1 (.mg-text-display), weight 300, fluid 44–88px. $value is the largest size (viewport 1435px and up); the CSS is a clamp()."
+      },
+      {
+        "name": "mg-text-hero",
+        "value": "132px",
+        "usage": "1.5 × display for a site's one statement on its first screen (.mg-text-hero), weight 300, fluid 66–132px. $value is the largest size."
+      },
+      {
+        "name": "mg-text-ornament-sm",
+        "value": "40px",
+        "usage": "Ornament size .mg-text-ornament--sm, and every ornament below 640px: 40px. Ornament sizes are whole multiples of 20px (one font pixel is 1/20 em)."
+      },
+      {
+        "name": "mg-text-ornament",
+        "value": "60px",
+        "usage": "Default ornament size (.mg-text-ornament): 60px, so one font pixel is 3px. Never a size off the 20px grid."
+      },
+      {
+        "name": "mg-text-ornament-lg",
+        "value": "80px",
+        "usage": "Ornament size .mg-text-ornament--lg: 80px (4px font pixels); 60px below 640px."
+      },
+      {
+        "name": "mg-text-title",
+        "value": "36px",
+        "usage": "Article h2 and page titles (.mg-text-title, .mg-prose__title, base h1), weight 400."
+      },
+      {
+        "name": "mg-text-quote",
+        "value": "23px",
+        "usage": "Blockquote size, weight 300 (.mg-text-quote, prose blockquote); also prose h2 and base h2."
+      },
+      {
+        "name": "mg-text-heading",
+        "value": "19px",
+        "usage": "h3, weight 500 (.mg-text-heading, prose and base h3, timeline titles)."
+      },
+      {
+        "name": "mg-text-lead",
+        "value": "18px",
+        "usage": "Lead paragraph size (.mg-text-lead), weight 400 in ink-2."
+      },
+      {
+        "name": "mg-text-body",
+        "value": "16px",
+        "usage": "Long text: .mg-text-body, .mg-prose, reading tables; under .mg-reading it becomes the running text size."
+      },
+      {
+        "name": "mg-text-subhead",
+        "value": "15px",
+        "usage": "Small headings in panels and h4, weight 500 (.mg-text-subhead, card and drawer titles, prose and base h4)."
+      },
+      {
+        "name": "mg-text-ui",
+        "value": "14px",
+        "usage": "Interface text (.mg-text-ui): fields, checks, switches, sidebar, tables, menus, dialogs; the running text size under .mg."
+      },
+      {
+        "name": "mg-text-control",
+        "value": "13.5px",
+        "usage": "Text in buttons, tabs and menus; also table cells, disclosure summaries and message names."
+      },
+      {
+        "name": "mg-text-small",
+        "value": "12.5px",
+        "usage": "Hints and meta (.mg-text-small): field labels and hints, tags, table IDs and sub-lines, captions, <small>."
+      },
+      {
+        "name": "mg-text-label",
+        "value": "12px",
+        "usage": "Section rules and caps labels (.mg-text-label, kickers, .mg-rule, status labels, base h5/h6)."
+      },
+      {
+        "name": "mg-text-micro",
+        "value": "11px",
+        "usage": "Kbd, counts and notches: .mg-kbd, .mg-count, plate and callout labels, ASCII captions, menu group labels."
+      },
+      {
+        "name": "mg-text-mono",
+        "value": "12.5px",
+        "usage": "IDs, times and numbers in Mono (.mg-text-mono, stepper and progress values, .mg-input--mono)."
+      },
+      {
+        "name": "mg-text-base",
+        "value": "14px",
+        "usage": "Running text size under .mg, set on body (never on <html>); = text-ui, .mg-reading switches it to text-body. In CSS: var(--mg-text-ui)."
+      },
+      {
+        "name": "mg-leading-display",
+        "value": "0.98",
+        "usage": "Line height of display and hero text, unitless (.mg-text-display, .mg-text-hero)."
+      },
+      {
+        "name": "mg-leading-ornament",
+        "value": "1.35",
+        "usage": "Line height of the ornament face, unitless: 27 font pixels, so Ż clears a g on the line above."
+      },
+      {
+        "name": "mg-leading-title",
+        "value": "40px",
+        "usage": "Line height of title text (.mg-text-title, .mg-prose__title, base h1)."
+      },
+      {
+        "name": "mg-leading-quote",
+        "value": "32px",
+        "usage": "Line height of quote-size text (.mg-text-quote, prose h2 and blockquote, base h2)."
+      },
+      {
+        "name": "mg-leading-heading",
+        "value": "26px",
+        "usage": "Line height of h3 (.mg-text-heading, prose and base h3)."
+      },
+      {
+        "name": "mg-leading-lead",
+        "value": "28px",
+        "usage": "Line height of the lead paragraph (.mg-text-lead)."
+      },
+      {
+        "name": "mg-leading-body",
+        "value": "27px",
+        "usage": "Line height of long text (.mg-text-body, .mg-prose, reading tables, running text under .mg-reading)."
+      },
+      {
+        "name": "mg-leading-subhead",
+        "value": "20px",
+        "usage": "Line height of subheads (.mg-text-subhead, card and drawer titles, h4)."
+      },
+      {
+        "name": "mg-leading-ui",
+        "value": "20px",
+        "usage": "Line height of interface text and of running text under .mg."
+      },
+      {
+        "name": "mg-leading-small",
+        "value": "17px",
+        "usage": "Line height of small text (.mg-text-small, hints, captions, card meta)."
+      },
+      {
+        "name": "mg-leading-label",
+        "value": "16px",
+        "usage": "Line height of caps labels (.mg-text-label, kickers, .mg-rule, base h5/h6)."
+      },
+      {
+        "name": "mg-leading-mono",
+        "value": "20px",
+        "usage": "Line height of mono text (.mg-text-mono)."
+      },
+      {
+        "name": "mg-leading-base",
+        "value": "20px",
+        "usage": "Running line height under .mg; = leading-ui, .mg-reading switches it to leading-body (16/27). In CSS: var(--mg-leading-ui)."
+      },
+      {
+        "name": "mg-tracking-display",
+        "value": "-0.042em",
+        "usage": "Letter-spacing of display and hero text, in em (-0.042em)."
+      },
+      {
+        "name": "mg-tracking-title",
+        "value": "-0.03em",
+        "usage": "Letter-spacing of title text, in em (.mg-text-title, .mg-prose__title, base h1)."
+      },
+      {
+        "name": "mg-tracking-quote",
+        "value": "-0.022em",
+        "usage": "Letter-spacing of quote-size text, in em (.mg-text-quote, prose h2 and blockquote, base h2)."
+      },
+      {
+        "name": "mg-tracking-heading",
+        "value": "-0.018em",
+        "usage": "Letter-spacing of h3, in em (.mg-text-heading, prose and base h3)."
+      },
+      {
+        "name": "mg-tracking-ui",
+        "value": "-0.01em",
+        "usage": "Letter-spacing of interface, body, lead, small and subhead text and of running text under .mg, in em."
+      },
+      {
+        "name": "mg-tracking-caps",
+        "value": "0.12em",
+        "usage": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6)."
+      },
+      {
+        "name": "mg-measure",
+        "value": "680px",
+        "usage": "Line length of .mg-prose (max-width). A product may re-declare it on its root, 560–840px."
+      },
+      {
+        "name": "mg-measure-reading",
+        "value": "760px",
+        "usage": "Line length of .mg-prose inside .mg-reading (it replaces --mg-measure there)."
+      },
+      {
+        "name": "mg-ascii-size-sm",
+        "value": "10px",
+        "usage": "ASCII art font size, sm step (.mg-ascii--sm): small plates and dense fields."
+      },
+      {
+        "name": "mg-ascii-leading-sm",
+        "value": "12px",
+        "usage": "ASCII art line height, sm step (.mg-ascii--sm)."
+      },
+      {
+        "name": "mg-ascii-size-md",
+        "value": "12px",
+        "usage": "ASCII art font size, md step: the default of plates and fields (.mg-ascii--md)."
+      },
+      {
+        "name": "mg-ascii-leading-md",
+        "value": "14px",
+        "usage": "ASCII art line height, md step (.mg-ascii--md, the default)."
+      },
+      {
+        "name": "mg-ascii-size",
+        "value": "12px",
+        "usage": "ASCII art font size in use (.mg-ascii__art): md, and .mg-ascii--sm switches it to sm. Set it on a piece instead of a font size. In CSS: var(--mg-ascii-size-md)."
+      },
+      {
+        "name": "mg-ascii-leading",
+        "value": "14px",
+        "usage": "ASCII art line height in use (.mg-ascii__art); follows the size step (md 14px, sm 12px). In CSS: var(--mg-ascii-leading-md)."
+      }
+    ]
+  },
+  "zIndex": {
+    "tokens": [
+      {
+        "name": "mg-z-menu",
+        "value": "30",
+        "usage": "Stacking level of popover menus and tooltips (.mg-menu__list, .mg-tooltip__bubble)."
+      },
+      {
+        "name": "mg-z-toast",
+        "value": "60",
+        "usage": "Stacking level of the toast stack (.mg-toasts), above menus."
+      }
+    ]
+  }
+}

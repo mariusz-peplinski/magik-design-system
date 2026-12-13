@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-blockchart": {
+      "id": "components-blockchart",
+      "name": "BlockChart",
+      "path": "./src/components/BlockChart/BlockChart.stories.tsx",
+      "import": "import { AsciiFigure, BlockChart } from 'magik-design-system/react';",
+      "stories": {
+        "components-blockchart--in-plate": {
+          "id": "components-blockchart--in-plate",
+          "name": "In Plate",
+          "snippet": "const InPlate = () => <AsciiFigure plate caption=\"Tables over time\" captionMeta=\"0–59\" axis={['14:02', '14:14']} style={{ maxWidth: 380 }}>\n  <BlockChart\n    values={[0, 4, 9, 15, 21, 26, 31, 38, 41, 43, 45, 47]}\n    max={59}\n    rows={5}\n    summary=\"From 14:02 to 14:14, 47 of 59 tables were migrated.\"\n  />\n</AsciiFigure>;",
+          "template": [
+            "const InPlate = () => <AsciiFigure plate caption=\"Tables over time\" captionMeta=\"0–59\" axis={['14:02', '14:14']} style={{ maxWidth: 380 }}>\n  <BlockChart",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={[0, 4, 9, 15, 21, 26, 31, 38, 41, 43, 45, 47]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={59}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary=\"From 14:02 to 14:14, 47 of 59 tables were migrated.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values",
+                "max",
+                "rows",
+                "summary"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</AsciiFigure>;"
+          ],
+          "description": "A series that deserves a figure of its own, in a plate with its range in the caption and the\nfirst and last time on the axis. The summary is what screen readers get.",
+          "summary": "Chart in a plate: range in the caption, times on the axis, text summary."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-blockchart": {
+      "components-blockchart--short": {
+        "id": "components-blockchart--short",
+        "name": "Short",
+        "snippet": "const Short = () => <AsciiFigure plate caption=\"Runs per hour\" style={{ maxWidth: 260 }}>\n  <BlockChart\n    values={[3, 8, 2, 6, 9, 4, 7, 5]}\n    rows={3}\n    summary=\"Runs per hour, from 3 to 9; 5 in the last hour.\"\n  />\n</AsciiFigure>;",
+        "template": [
+          "const Short = () => <AsciiFigure plate caption=\"Runs per hour\" style={{ maxWidth: 260 }}>\n  <BlockChart",
+          {
+            "kind": "attr",
+            "arg": "values",
+            "text": "\n    values={[3, 8, 2, 6, 9, 4, 7, 5]}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "rows",
+            "text": "\n    rows={3}",
+            "space": "\n    "
+          },
+          {
+            "kind": "attr",
+            "arg": "summary",
+            "text": "\n    summary=\"Runs per hour, from 3 to 9; 5 in the last hour.\"",
+            "space": "\n    "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "values",
+              "rows",
+              "summary"
+            ],
+            "separator": "\n    ",
+            "text": "",
+            "space": "\n    "
+          },
+          "\n  />\n</AsciiFigure>;"
+        ],
+        "description": "A lower chart: three rows, for a panel with less room.",
+        "summary": "Three rows high, for a smaller panel."
+      },
+      "components-blockchart--survives-rerender": {
+        "id": "components-blockchart--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness />;"
+        ],
+        "description": "Proves the React/script contract under StrictMode: React renders the `pre` empty and never\ntouches the columns the script draws; new values or a new max redraw the same element, a new\nwidth redraws it, and a new height mounts a fresh element.",
+        "summary": "Contract test: script-drawn chart survives re-renders; data, max and width redraw in place."
+      }
+    }
+  }
+}

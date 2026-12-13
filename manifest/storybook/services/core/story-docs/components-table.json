@@ -1,0 +1,249 @@
+{
+  "components": {
+    "components-table": {
+      "id": "components-table",
+      "name": "Table",
+      "path": "./src/components/Table/Table.stories.tsx",
+      "import": "import {\n  CharacterBar,\n  Status,\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeaderCell,\n  TableMono,\n  TableRow,\n  TableRowButton,\n} from 'magik-design-system/react';",
+      "stories": {
+        "components-table--interactive": {
+          "id": "components-table--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <Table\n  caption=\"Runs in Pracownia Źdźbło. Choose a row to see its details.\"\n  interactive\n  fixed\n  cards\n  select\n  columnWidths={[96, undefined, 150, 112]}\n>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>ID</TableHeaderCell>\n      <TableHeaderCell>Task</TableHeaderCell>\n      <TableHeaderCell>Executor</TableHeaderCell>\n      <TableHeaderCell>When</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow defaultCurrent data-id=\"GŻ-412\">\n      <TableCell variant=\"id\">GŻ-412</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-2</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">12 min ago</TableCell>\n    </TableRow>\n    <TableRow data-id=\"GŻ-411\">\n      <TableCell variant=\"id\">GŻ-411</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Review PR: “diacritics in search”</TableRowButton></TableCell>\n      <TableCell card=\"meta\">Zofia Żak</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">1 h ago</TableCell>\n    </TableRow>\n    <TableRow data-id=\"GŻ-409\">\n      <TableCell variant=\"id\">GŻ-409</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · puchacz</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">today, 03:12</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+          "template": [
+            "const Interactive = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n  caption=\"Runs in Pracownia Źdźbło. Choose a row to see its details.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n  interactive",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixed",
+              "text": "\n  fixed",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "cards",
+              "text": "\n  cards",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "select",
+              "text": "\n  select",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnWidths",
+              "text": "\n  columnWidths={[96, undefined, 150, 112]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "interactive",
+                "fixed",
+                "cards",
+                "select",
+                "columnWidths",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>ID</TableHeaderCell>\n      <TableHeaderCell>Task</TableHeaderCell>\n      <TableHeaderCell>Executor</TableHeaderCell>\n      <TableHeaderCell>When</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow defaultCurrent data-id=\"GŻ-412\">\n      <TableCell variant=\"id\">GŻ-412</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-2</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">12 min ago</TableCell>\n    </TableRow>\n    <TableRow data-id=\"GŻ-411\">\n      <TableCell variant=\"id\">GŻ-411</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Review PR: “diacritics in search”</TableRowButton></TableCell>\n      <TableCell card=\"meta\">Zofia Żak</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">1 h ago</TableCell>\n    </TableRow>\n    <TableRow data-id=\"GŻ-409\">\n      <TableCell variant=\"id\">GŻ-409</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · puchacz</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">today, 03:12</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+          ],
+          "description": "A list of records to scan and open: rows react to the pointer, the current row sits on the\nraised plane, and js/magik.js moves it with a click or ↑ ↓ j k. Below 640px the rows turn into\ncards. Mark the row that starts as current with `defaultCurrent`.",
+          "summary": "Runs to scan and open: current row moved by click and ↑ ↓ j k; cards when narrow."
+        },
+        "components-table--figures": {
+          "id": "components-table--figures",
+          "name": "Figures",
+          "snippet": "const Figures = () => <Table caption=\"Invoices exported per month\">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Month</TableHeaderCell>\n      <TableHeaderCell variant=\"num\">Invoices</TableHeaderCell>\n      <TableHeaderCell variant=\"num\">Failed</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableCell>October</TableCell>\n      <TableCell variant=\"num\">1 204</TableCell>\n      <TableCell variant=\"num\">3</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>November</TableCell>\n      <TableCell variant=\"num\">1 377</TableCell>\n      <TableCell variant=\"num\">0</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+          "template": [
+            "const Figures = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": " caption=\"Invoices exported per month\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Month</TableHeaderCell>\n      <TableHeaderCell variant=\"num\">Invoices</TableHeaderCell>\n      <TableHeaderCell variant=\"num\">Failed</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableCell>October</TableCell>\n      <TableCell variant=\"num\">1 204</TableCell>\n      <TableCell variant=\"num\">3</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>November</TableCell>\n      <TableCell variant=\"num\">1 377</TableCell>\n      <TableCell variant=\"num\">0</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+          ],
+          "description": "Figures to read, not records to open: no hover, no current row. Number columns, header\nincluded, are right-aligned in tabular figures.",
+          "summary": "Read-only table of figures: right-aligned numbers, no selection."
+        },
+        "components-table--follow-selection": {
+          "id": "components-table--follow-selection",
+          "name": "Follow Selection",
+          "snippet": "const FollowSelection = () => {\n  const [current, setCurrent] = useState('GŻ-412');\n  return (\n    <>\n      <Table\n        caption=\"Runs. Choose a row to see its details.\"\n        interactive\n        select\n        onRowSelect={({ row }) => setCurrent(row.dataset.id ?? '')}\n      >\n        <TableHead>\n          <TableRow>\n            <TableHeaderCell>ID</TableHeaderCell>\n            <TableHeaderCell>Task</TableHeaderCell>\n          </TableRow>\n        </TableHead>\n        <TableBody>\n          <TableRow defaultCurrent data-id=\"GŻ-412\">\n            <TableCell variant=\"id\">GŻ-412</TableCell>\n            <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n          </TableRow>\n          <TableRow data-id=\"GŻ-409\">\n            <TableCell variant=\"id\">GŻ-409</TableCell>\n            <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n      <p>Details of {current}</p>\n    </>\n  );\n};",
+          "template": [
+            "const FollowSelection = () => {\n  const [current, setCurrent] = useState('GŻ-412');\n  return (\n    <>\n      <Table",
+            {
+              "kind": "attr",
+              "arg": "caption",
+              "text": "\n        caption=\"Runs. Choose a row to see its details.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n        interactive",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "select",
+              "text": "\n        select",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRowSelect",
+                "caption",
+                "interactive",
+                "select",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        onRowSelect={({ row }) => setCurrent(row.dataset.id ?? '')}\n      >\n        <TableHead>\n          <TableRow>\n            <TableHeaderCell>ID</TableHeaderCell>\n            <TableHeaderCell>Task</TableHeaderCell>\n          </TableRow>\n        </TableHead>\n        <TableBody>\n          <TableRow defaultCurrent data-id=\"GŻ-412\">\n            <TableCell variant=\"id\">GŻ-412</TableCell>\n            <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n          </TableRow>\n          <TableRow data-id=\"GŻ-409\">\n            <TableCell variant=\"id\">GŻ-409</TableCell>\n            <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n      <p>Details of {current}</p>\n    </>\n  );\n};"
+          ],
+          "description": "Showing the details of the current row: follow `onRowSelect` and keep the chosen record in your\nown state. There is no need to write `aria-current` back from that state: js/magik.js has moved it.",
+          "summary": "Follow the current row with `onRowSelect` (master–detail) without owning `aria-current`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-table": {
+      "components-table--runs-with-status": {
+        "id": "components-table--runs-with-status",
+        "name": "Runs With Status",
+        "snippet": "const RunsWithStatus = () => <Table\n  caption=\"Runs in Pracownia Źdźbło. Choose a row to see its details.\"\n  interactive\n  fixed\n  cards\n  select\n  columnWidths={[96, undefined, 150, 144, 132, 112]}\n>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>ID</TableHeaderCell>\n      <TableHeaderCell>Task</TableHeaderCell>\n      <TableHeaderCell>Executor</TableHeaderCell>\n      <TableHeaderCell>Status</TableHeaderCell>\n      <TableHeaderCell>Progress</TableHeaderCell>\n      <TableHeaderCell>When</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow defaultCurrent>\n      <TableCell variant=\"id\">GŻ-412</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-2</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"run\">Running</Status>\n      </TableCell>\n      <TableCell card=\"meta\">\n        <CharacterBar value={64} cells={6} />{' '}\n        <TableMono>64%</TableMono>\n      </TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">12 min ago</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-411</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Review PR: “diacritics in search”</TableRowButton></TableCell>\n      <TableCell card=\"meta\">Zofia Żak</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"review\">In review</Status>\n      </TableCell>\n      <TableCell card=\"meta\">—</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">1 h ago</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-409</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · puchacz</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"error\">Error</Status>\n      </TableCell>\n      <TableCell card=\"meta\">—</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">today, 03:12</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-408</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Update dependencies (week 49)</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-1</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"done\">Done</Status>\n      </TableCell>\n      <TableCell card=\"meta\">\n        <CharacterBar value={100} cells={6} />{' '}\n        <TableMono>100%</TableMono>\n      </TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">yesterday</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+        "template": [
+          "const RunsWithStatus = () => <Table",
+          {
+            "kind": "attr",
+            "arg": "caption",
+            "text": "\n  caption=\"Runs in Pracownia Źdźbło. Choose a row to see its details.\"",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "interactive",
+            "text": "\n  interactive",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "fixed",
+            "text": "\n  fixed",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "cards",
+            "text": "\n  cards",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "select",
+            "text": "\n  select",
+            "space": "\n  "
+          },
+          {
+            "kind": "attr",
+            "arg": "columnWidths",
+            "text": "\n  columnWidths={[96, undefined, 150, 144, 132, 112]}",
+            "space": "\n  "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "caption",
+              "interactive",
+              "fixed",
+              "cards",
+              "select",
+              "columnWidths",
+              "children"
+            ],
+            "separator": "\n  ",
+            "text": "",
+            "space": "\n  "
+          },
+          "\n>\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>ID</TableHeaderCell>\n      <TableHeaderCell>Task</TableHeaderCell>\n      <TableHeaderCell>Executor</TableHeaderCell>\n      <TableHeaderCell>Status</TableHeaderCell>\n      <TableHeaderCell>Progress</TableHeaderCell>\n      <TableHeaderCell>When</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow defaultCurrent>\n      <TableCell variant=\"id\">GŻ-412</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Migrate database to Postgres 17</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-2</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"run\">Running</Status>\n      </TableCell>\n      <TableCell card=\"meta\">\n        <CharacterBar value={64} cells={6} />{' '}\n        <TableMono>64%</TableMono>\n      </TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">12 min ago</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-411</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Review PR: “diacritics in search”</TableRowButton></TableCell>\n      <TableCell card=\"meta\">Zofia Żak</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"review\">In review</Status>\n      </TableCell>\n      <TableCell card=\"meta\">—</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">1 h ago</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-409</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Night invoice export</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · puchacz</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"error\">Error</Status>\n      </TableCell>\n      <TableCell card=\"meta\">—</TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">today, 03:12</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell variant=\"id\">GŻ-408</TableCell>\n      <TableCell card=\"title\"><TableRowButton>Update dependencies (week 49)</TableRowButton></TableCell>\n      <TableCell card=\"meta\">agent · sójka-1</TableCell>\n      <TableCell card=\"end\">\n        <Status tone=\"done\">Done</Status>\n      </TableCell>\n      <TableCell card=\"meta\">\n        <CharacterBar value={100} cells={6} />{' '}\n        <TableMono>100%</TableMono>\n      </TableCell>\n      <TableCell variant=\"meta\" card=\"meta\">yesterday</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+        ],
+        "description": "The run list of the demo: a `Status` label and a `CharacterBar` with its percentage in the\ncells, as in the demo.",
+        "summary": "The documented run list with status labels, bars and percentages."
+      },
+      "components-table--cards": {
+        "id": "components-table--cards",
+        "name": "Cards",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Table/Table.stories.tsx: (213:10)\n> 213 |   render: Interactive.input.render,\n      |           ^"
+        }
+      },
+      "components-table--keyboard-navigation": {
+        "id": "components-table--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected render to be an arrow function or function expression\nsrc/components/Table/Table.stories.tsx: (227:10)\n> 227 |   render: Interactive.input.render,\n      |           ^"
+        }
+      },
+      "components-table--survives-rerender": {
+        "id": "components-table--survives-rerender",
+        "name": "Survives Rerender",
+        "snippet": "const SurvivesRerender = () => <RerenderHarness controlled={false} />;",
+        "template": [
+          "const SurvivesRerender = () => <RerenderHarness controlled={false} />;"
+        ],
+        "description": "Proves the React/script contract: with `defaultCurrent`, a parent that re-renders on\n`onRowSelect` (and for any other reason) leaves the current row where the script put it.",
+        "summary": "Contract test: parent re-renders keep the row the script made current."
+      },
+      "components-table--controlled-follows-script": {
+        "id": "components-table--controlled-follows-script",
+        "name": "Controlled Follows Script",
+        "snippet": "const ControlledFollowsScript = () => <RerenderHarness controlled />;",
+        "template": [
+          "const ControlledFollowsScript = () => <RerenderHarness controlled />;"
+        ],
+        "description": "Checks the other model: `aria-current` written from parent state that follows `onRowSelect`\nagrees with the script, so the two never leave two current rows. `defaultCurrent` stays the\ndocumented way, because state that does not follow every move would disagree with the DOM.",
+        "summary": "Contract test: aria-current from state that follows onRowSelect does not fight the script."
+      }
+    }
+  }
+}

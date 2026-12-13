@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Guidelines/Forbidden"
+  summary="Things that look tempting and are always wrong in Magik: accent-filled primary buttons, shadows and gradients, pills, bento grids, mono for prose, emoji, transition: all, hard-coded hex, prefers-color-scheme as the only theme switch. Every item is Must not."
+/>
+
+# Forbidden
+
+Things that look tempting and are always wrong here. Every item is **Must not**.
+
+## Colour
+
+- **Must not** fill the primary button with the accent, use the accent as success or error, or set accent body text on large areas.
+- **Must not** use colour as the only carrier of meaning.
+- **Must not** use hard-coded hex values, ad-hoc greys, a second accent colour, or tinted greys outside the two temperatures.
+- **Must not** put more than one primary button in a view, or more than one accent-coloured element competing for attention.
+
+## Depth and shape
+
+- **Must not** use shadows, gradients, glassmorphism, blur, glow or neon.
+- **Must not** use pills, fully round avatars as decoration, or a radius above 4px.
+
+## Layout patterns
+
+- **Must not** use bento grids, icon-title-blurb feature cards, stat-banner rows, logo strips or pill badges above headings.
+
+## Type
+
+- **Must not** use Mono for prose, labels or buttons "because it looks technical".
+- **Must not** use the ornament face anywhere but one heading: not in app chrome, not in body text, not in several headings of one page, not at sizes off its 20px grid, not in capitals only.
+- **Must not** use emoji or icon fonts as decoration. Glyphs come from the Mono font or are drawn in CSS.
+
+## Motion
+
+- **Must not** use `transition: all`, bouncy springs, hover-scale on cards, parallax, scroll-jacking or looping decorative animation.
+
+## Theme
+
+- **Must not** use `prefers-color-scheme` as the only theme switch.

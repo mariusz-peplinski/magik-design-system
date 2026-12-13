@@ -1,0 +1,74 @@
+{
+  "components": {
+    "components-inlinecode": {
+      "id": "components-inlinecode",
+      "path": "./src/components/InlineCode/InlineCode.stories.tsx",
+      "name": "InlineCode",
+      "description": "Code in running text: a parameter, a path, a token or a command, framed in Mono at a slightly\nsmaller size than the text around it.",
+      "summary": "Code, a path or a parameter inside running text, framed in Mono.",
+      "jsDocTags": {
+        "summary": [
+          "Code, a path or a parameter inside running text, framed in Mono."
+        ],
+        "useWhen": [
+          "A short piece of code sits inside a sentence of UI text or prose."
+        ],
+        "avoidWhen": [
+          "The code is longer than a line or should be copied: use a `CodeBlock`."
+        ],
+        "alternative": [
+          "Kbd: a key on the keyboard, not code.",
+          "CodeBlock: several lines of code, with a caption and a copy button."
+        ],
+        "see": [
+          "docs/components.md#keys-and-inline-code"
+        ],
+        "import": [
+          "import { InlineCode } from 'magik-design-system/react';"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "InlineCode",
+        "exportName": "InlineCode",
+        "filePath": "src/components/InlineCode/InlineCode.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The code, a parameter, a path or a token name, as written: `?q=`, `--mg-ink`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineCodeProps",
+              "fileName": "src/components/InlineCode/InlineCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InlineCodeProps",
+                "fileName": "src/components/InlineCode/InlineCode.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The code, a parameter, a path or a token name, as written: `?q=`, `--mg-ink`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

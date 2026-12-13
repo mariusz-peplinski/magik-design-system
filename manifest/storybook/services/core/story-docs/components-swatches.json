@@ -1,0 +1,96 @@
+{
+  "components": {
+    "components-swatches": {
+      "id": "components-swatches",
+      "name": "Swatches",
+      "path": "./src/components/Swatches/Swatches.stories.tsx",
+      "import": "import { Swatch, Swatches } from 'magik-design-system/react';",
+      "stories": {
+        "components-swatches--tag-colour": {
+          "id": "components-swatches--tag-colour",
+          "name": "Tag Colour",
+          "snippet": "const TagColour = () => <Swatches label=\"Tag colour\" defaultValue=\"green\">\n  <Swatch color=\"red\" label=\"Red\" />\n  <Swatch color=\"orange\" label=\"Orange\" />\n  <Swatch color=\"yellow\" label=\"Yellow\" />\n  <Swatch color=\"green\" label=\"Green\" />\n  <Swatch color=\"cyan\" label=\"Cyan\" />\n  <Swatch color=\"blue\" label=\"Blue\" />\n  <Swatch color=\"violet\" label=\"Violet (in use)\" title=\"Violet, in use\" disabled />\n</Swatches>;",
+          "template": [
+            "const TagColour = () => <Swatches",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Tag colour\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"green\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Swatch color=\"red\" label=\"Red\" />\n  <Swatch color=\"orange\" label=\"Orange\" />\n  <Swatch color=\"yellow\" label=\"Yellow\" />\n  <Swatch color=\"green\" label=\"Green\" />\n  <Swatch color=\"cyan\" label=\"Cyan\" />\n  <Swatch color=\"blue\" label=\"Blue\" />\n  <Swatch color=\"violet\" label=\"Violet (in use)\" title=\"Violet, in use\" disabled />\n</Swatches>;"
+          ],
+          "description": "A colour for a tag or a label, picked from the seven palette colours. A colour that cannot be\npicked stays visible, disabled, with the reason in its name.",
+          "summary": "The seven palette colours as a radio group; one disabled with its reason."
+        },
+        "components-swatches--stored-as-hex": {
+          "id": "components-swatches--stored-as-hex",
+          "name": "Stored As Hex",
+          "snippet": "const StoredAsHex = () => <Swatches\n  label=\"Persona colour\"\n  defaultValue=\"#8a8f98\"\n>\n  <Swatch color=\"none\" label=\"No colour\" />\n  <Swatch color=\"neutral\" label=\"Grey\" value=\"#8a8f98\" />\n  <Swatch color=\"red\" label=\"Red\" value=\"#e06479\" />\n  <Swatch color=\"green\" label=\"Green\" value=\"#8db456\" />\n  <Swatch color=\"blue\" label=\"Blue\" value=\"#599fd8\" />\n</Swatches>;",
+          "template": [
+            "const StoredAsHex = () => <Swatches",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Persona colour\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"#8a8f98\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Swatch color=\"none\" label=\"No colour\" />\n  <Swatch color=\"neutral\" label=\"Grey\" value=\"#8a8f98\" />\n  <Swatch color=\"red\" label=\"Red\" value=\"#e06479\" />\n  <Swatch color=\"green\" label=\"Green\" value=\"#8db456\" />\n  <Swatch color=\"blue\" label=\"Blue\" value=\"#599fd8\" />\n</Swatches>;"
+          ],
+          "description": "A colour stored as a hex fill, with \"no colour\" and the neutral grey first. The neutral fill is\n`#8a8f98` in every theme; for `none` store nothing.",
+          "summary": "Swatches that store hex fills, with \"no colour\" and neutral grey first."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "components-swatches": {
+      "components-swatches--keyboard-navigation": {
+        "id": "components-swatches--keyboard-navigation",
+        "name": "Keyboard Navigation",
+        "snippet": "const KeyboardNavigation = () => {\n  picked.mockClear();\n  return (\n    <>\n      <Swatches label=\"Tag colour\" defaultValue=\"cyan\">\n        <Swatch color=\"green\" label=\"Green\" />\n        <Swatch color=\"cyan\" label=\"Cyan\" />\n        <Swatch color=\"violet\" label=\"Violet (in use)\" title=\"Violet, in use\" disabled />\n        <Swatch color=\"blue\" label=\"Blue\" />\n      </Swatches>\n      <ControlledHarness />\n    </>\n  );\n};",
+        "template": [
+          "const KeyboardNavigation = () => {\n  picked.mockClear();\n  return (\n    <>\n      <Swatches label=\"Tag colour\" defaultValue=\"cyan\">\n        <Swatch color=\"green\" label=\"Green\" />\n        <Swatch color=\"cyan\" label=\"Cyan\" />\n        <Swatch color=\"violet\" label=\"Violet (in use)\" title=\"Violet, in use\" disabled />\n        <Swatch color=\"blue\" label=\"Blue\" />\n      </Swatches>\n      <ControlledHarness />\n    </>\n  );\n};"
+        ],
+        "description": "Proves the group is native radios: Tab lands on the chosen swatch, the arrow keys move the\nchoice and skip a disabled one, every swatch is named and titled, and a controlled `value`\nfollows `onValueChange`.",
+        "summary": "Keyboard contract: arrows move the choice; controlled value; names and tooltips."
+      }
+    }
+  }
+}
