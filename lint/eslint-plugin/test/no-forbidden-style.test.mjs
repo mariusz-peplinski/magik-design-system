@@ -13,6 +13,9 @@ ruleTester.run('magik/no-forbidden-style', rule, {
     tsx('const a = <div style={{ zIndex: "var(--mg-z-menu)" }} />;'),
     tsx('const a = <div style={{ fontWeight: "var(--mg-weight-semibold)", lineHeight: "var(--mg-leading-ui)" }} />;'),
     tsx('const a = <div style={{ fontWeight: "normal", lineHeight: 1 }} />;'),
+    tsx('const a = <div style={{ fontSize: "var(--mg-ascii-size)" }} />;'),
+    tsx('const a = <div style={{ fontSize: "calc(var(--mg-text-ui) + var(--mg-space-1))" }} />;'),
+    tsx('const a = <div style={{ fontSize: "var(--app-size)" }} />;'),
     tsx('const a = <div style={{ filter: "grayscale(1)" }} />;'),
     tsx('const a = <div style={{ width: "linear" }} />;'),
     // linear and steps() are fine for progress and frames
@@ -55,6 +58,11 @@ ruleTester.run('magik/no-forbidden-style', rule, {
       errors: [{ messageId: 'fontSize', data: { prop: 'font-size', value: '14px', hint: ': the nearest step to 14px is var(--mg-text-ui) (14px)' } }],
     }),
     tsx('const a = <div style={{ fontSize: "0.875rem" }} />;', { errors: errs('fontSize') }),
+    // a token of another family as a font size
+    tsx('const a = <div style={{ fontSize: "var(--mg-space-6)" }} />;', {
+      errors: [{ messageId: 'fontSizeFamily', data: { prop: 'font-size', value: 'var(--mg-space-6)', token: '--mg-space-6', px: ' (32px)', hint: ': the nearest step to 32px is var(--mg-text-title) (36px)' } }],
+    }),
+    tsx('const a = <div style={{ fontSize: "var(--mg-row)" }} />;', { errors: errs('fontSizeFamily') }),
     // weight and line height
     tsx('const a = <div style={{ fontWeight: 700 }} />;', {
       errors: [{ messageId: 'fontWeight', data: { prop: 'font-weight', value: '700', hint: '; the nearest to 700 is var(--mg-weight-semibold) (600)' } }],

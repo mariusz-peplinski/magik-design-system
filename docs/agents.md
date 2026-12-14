@@ -102,10 +102,12 @@ this in place, plus a harness that measures whether it helps.
    `npx magik audit dist`. The audit is in the protocol because an agent does not run it
    unprompted (0 of 96 test runs with the tool at hand; 16 of 22 when it was a clause of the last
    protocol step, 58 of 60 as the closing section of the block, which is how the block carries
-   it), and it is the only check that sees the rendered page. Lint reads what is written: a
-   spacing token used as a font size is a token, and passes. In CI `doctor` runs with `--ci`,
-   and `audit` runs on the built app again, which is the gate that does not depend on the
-   agent.
+   it), and it is the only check that sees the rendered page. Lint reads what is written. It
+   reports a token of another family as a font size (`font-size: var(--mg-space-6)`, which one
+   test run in 30 wrote and the lint of that time passed); a size that arrives through the
+   project's own custom property, the `font` shorthand or a style set at run time it does not
+   see, and the audit does. In CI `doctor` runs with `--ci`, and `audit` runs on the built app
+   again, which is the gate that does not depend on the agent.
 
 The messages are written for a model that will act on them. A finding names the rule, what is
 wrong, and the replacement:
@@ -182,11 +184,11 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/no-unknown-token` | `var(--mg-…)` that does not exist, with the nearest real name. |
 | `magik/no-mg-class` | A hand-written `mg-*` class, and which component renders it. |
 | `magik/prefer-component` | A raw `<button>`, `<input>`, `<dialog>`… where a component exists. |
-| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all`, a literal font weight or line height in a style object. |
+| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all`, a literal font weight or line height, a font size from a token of another family, in a style object. |
 | `magik/one-primary-action` | Two primary buttons in one view. |
 | `magik/no-accent-misuse` | The accent as a fill or as a status colour. |
 | `magik/no-emoji-icon` | Emoji used as icons. |
-| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (the two values that reached the rendered page in our tests after everything else was clean; Magik has no bold). |
+| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (the two values that reached the rendered page in our tests after everything else was clean; Magik has no bold), and a `font-size` from a token that is not a type size (`var(--mg-space-6)`). |
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |

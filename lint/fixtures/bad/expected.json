@@ -51,6 +51,7 @@
     { "id": "css-size-without-leading", "file": "src/styles.css", "violation": "a type-scale size with no line height (36px type on inherited 20px lines)", "expect": ["magik/paired-leading"] },
     { "id": "css-raw-weight", "file": "src/styles.css", "violation": "a literal font weight above the scale (bold)", "expect": ["magik/only-tokens"] },
     { "id": "css-raw-leading", "file": "src/styles.css", "violation": "a literal line height beside a type-scale size", "expect": ["magik/only-tokens"] },
+    { "id": "css-size-from-spacing", "file": "src/styles.css", "violation": "a spacing token used as a font size (a token, but not of the type scale)", "expect": ["magik/only-tokens"] },
     { "id": "css-color-scheme", "file": "src/styles.css", "violation": "prefers-color-scheme as the only theme switch", "expect": ["magik/no-forbidden"] }
   ]
 }

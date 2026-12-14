@@ -122,6 +122,27 @@ describe('magik/only-tokens: font weight and line height', () => {
   });
 });
 
+describe('magik/only-tokens: a font size from another family of tokens', () => {
+  it('reports a spacing, control or layout token used as a font size, with its pixels and the nearest step', async () => {
+    const w = await lint('.a { font-size: var(--mg-space-6); line-height: var(--mg-leading-title); }\n.b { font-size: var(--mg-control-md); line-height: 1; }\n.c { font-size: calc(var(--mg-space-4) * 2); line-height: 1; }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
+    assert.match(w[0].text, /--mg-space-6 \(32px\) is not a type size/);
+    assert.match(w[0].text, /nearest step to 32px is var\(--mg-text-title\) \(36px\)/);
+    assert.match(w[0].text, /line height that pairs with it/);
+    assert.equal(w[0].column, 17);
+  });
+  it('accepts the type scale, the ASCII size, a component parameter, an own property, and a sum that starts from a size', async () => {
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-title); line-height: var(--mg-leading-title); }\n.b { font-size: var(--mg-ascii-size); line-height: var(--mg-ascii-leading); }\n.c { font-size: var(--mg-glyphs-size, 40px); line-height: 1; }\n.d { font-size: var(--app-size); }\n.e { font-size: calc(var(--mg-text-ui) + var(--mg-space-1)); line-height: 1; }'), []);
+  });
+  it('leaves a token that does not exist to magik/known-token, and reports it once', async () => {
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-space-99); }'), ['magik/known-token']);
+  });
+  it('the corrected size with no line height is then caught by magik/paired-leading', async () => {
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-space-6); }'), ['magik/only-tokens']);
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-title); }'), ['magik/paired-leading']);
+  });
+});
+
 describe('magik/paired-leading', () => {
   it('reports a type-scale size in a rule with no line height, with the paired token', async () => {
     const w = await lint('.stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; }');

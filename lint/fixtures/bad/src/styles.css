@@ -35,6 +35,7 @@
 .stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; } /* seed:css-size-without-leading */
 .stat__label { font-weight: 700; } /* seed:css-raw-weight */
 .stat__note { font-size: var(--mg-text-small); line-height: 1.1; } /* seed:css-raw-leading */
+.stat__unit { font-size: var(--mg-space-6); line-height: var(--mg-leading-title); } /* seed:css-size-from-spacing */
 
 @media (prefers-color-scheme: dark) { /* seed:css-color-scheme */
   .card { background: var(--mg-panel); }

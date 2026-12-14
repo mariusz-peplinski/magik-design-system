@@ -58,6 +58,10 @@ export const KINDS = {
     category: 'token',
     text: "Literal font size '{{value}}' in '{{prop}}': use the type scale{{hint}} (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…).",
   },
+  fontSizeFamily: {
+    category: 'token',
+    text: "{{token}}{{px}} is not a type size, and '{{prop}}: {{value}}' takes it as one. Font sizes come from the type scale{{hint}}; set the line height that pairs with it in the same rule (var(--mg-leading-*), `npx magik tokens leading`), or use the component that sets both (<Text variant=\"…\">).",
+  },
   fontWeight: {
     category: 'token',
     text: "Literal font weight '{{value}}' in '{{prop}}': use var(--mg-weight-regular) (400), var(--mg-weight-medium) (500) or var(--mg-weight-semibold) (600){{hint}}. Magik has no bold: 600 is its heaviest weight, and emphasis comes from size and space.",
@@ -161,6 +165,15 @@ function numericTokens(data, family, unit = '') {
   }
   return out;
 }
+/** The first value of a token (`mg-space-6` -> `32px`), or undefined. */
+function tokenValue(data, name) {
+  for (const [n, list] of data?.tokenValues ?? []) if (n === name) return list[0]?.value;
+  return undefined;
+}
+
+/** Tokens and component parameters that are font sizes: the type scale, the ASCII size, --mg-glyphs-size… */
+const isSizeToken = (name, data) => /^mg-text-/.test(name) || /^mg-ascii-size/.test(name) || Boolean(data?.internalProps?.has(name));
+
 const nearest = (list, n) => list.reduce((a, b) => (Math.abs(b.n - n) < Math.abs(a.n - n) ? b : a));
 
 function minZ(data) {
@@ -319,6 +332,32 @@ export function checkDeclaration(prop, value, data) {
         hint = `: the nearest step to ${Math.round(asPx * 10) / 10}px is var(--${best.name}) (${best.px}px)`;
       }
       add('fontSize', n.value, { hint });
+    }
+    // A token of another family (spacing, control height, layout width) is a token, so the check
+    // above passes it, and it renders as type of that many pixels on the inherited lines. Own
+    // custom properties cannot be judged here; a value that starts from a size token
+    // (calc(var(--mg-text-ui) + var(--mg-space-1))) is left alone.
+    const others = [];
+    let sized = false;
+    valueParser.walk(top, (n) => {
+      if (!isVar(n)) return undefined;
+      const name = (n.nodes.find((x) => x.type === 'word')?.value ?? '').slice(2);
+      if (!name.startsWith('mg-') || isSizeToken(name, data)) sized = true;
+      else if (data?.tokenNames?.has(name)) others.push({ name, text: valueParser.stringify(n) }); // an unknown name is magik/known-token's
+      return false; // not into the fallback
+    });
+    if (!sized) {
+      const scale = textScale(data);
+      for (const { name, text } of others) {
+        const m = /^([\d.]+)px$/.exec(tokenValue(data, name) ?? '');
+        const asPx = m ? Number(m[1]) : undefined;
+        const best = asPx !== undefined && scale.length ? scale.reduce((a, b) => (Math.abs(b.px - asPx) < Math.abs(a.px - asPx) ? b : a)) : null;
+        add('fontSizeFamily', text, {
+          token: `--${name}`,
+          px: asPx !== undefined ? ` (${asPx}px)` : '',
+          hint: best ? `: the nearest step to ${asPx}px is var(--${best.name}) (${best.px}px)` : ' (var(--mg-text-ui), var(--mg-text-title)…; `npx magik tokens text`)',
+        });
+      }
     }
     return out;
   }

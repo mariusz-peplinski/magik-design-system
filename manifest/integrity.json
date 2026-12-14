@@ -347,7 +347,7 @@
     "lint/eslint-plugin/rules/prefer-component.mjs": "f03807fff8d8e5fc7d4557ec5a32862ce112bd9ca375b961da0d5ed89d80c49d",
     "lint/eslint-plugin/utils.mjs": "d0a80e4035177a1ef7c40e7090aa55bf50523df12a4258584eec5ea75b457738",
     "lint/eslint/preset.mjs": "babe3b06b0176ff7d8bf3aaa6e76072d9c88f253241b2a6caf565c7c7ccaedc0",
-    "lint/forbidden.mjs": "61f3a99c169f98da6112c0e93b15c59900897c487b8dc018033440913911352f",
+    "lint/forbidden.mjs": "a7d021180677d5450e68876d8178679e3719c582e0718cbcc9e022080cd18aea",
     "lint/glyphs.mjs": "ee56efac715cef9041f86eb3bb0ea04d79cae2e2e882ec0a4c5e73311719a618",
     "lint/levels.mjs": "9b26dd285b4c3cf54ad4fc72cdcdeff36ad0b3edec350fde3d09792561a1a1d8",
     "lint/oxlint/oxlintrc.example.json": "ba6e384f30555576682130de76e2185b52073daec4dd7b5de42c66dec74f358c",
