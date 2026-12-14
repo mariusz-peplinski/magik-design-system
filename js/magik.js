@@ -1,4 +1,4 @@
-/* magik-design-system 0.5.0 */
+/* magik-design-system 0.6.0 */
 /* Magik Design System · magik.js (optional behaviours)
    Plain script, no dependencies, no build step. The only global is window.Magik.
 

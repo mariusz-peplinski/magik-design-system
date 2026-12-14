@@ -205,7 +205,7 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |
-| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. It was the one fault left in our tests: 17 of 100 Sonnet runs with 0.5.0 ended with it on the rendered page, and 0 of 100 with this rule and the rest of 0.6.0. |
+| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. It was the fault behind every failed run in our last tests: 17 of 100 Sonnet runs with 0.5.0 ended with it on the rendered page, and none of 100 with 0.6.0. The closing section of the block did most of that on its own (60 of 60 with the 0.5.0 lint); the rule reports the same fault without a build. |
 
 The JS rules are one plugin that runs under oxlint (its JS plugin support) and under ESLint, with
 the same findings. oxlint is the default because it is several times faster than ESLint on the same

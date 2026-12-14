@@ -61,8 +61,9 @@ function rewrite(css, dir) {
 
 const js = readFileSync(resolve(ROOT, 'js', 'magik.js'), 'utf8');
 const jsVersion = (js.match(/version:\s*'([^']+)'/) || [])[1];
-if (jsVersion !== version) {
-  console.error(`js/magik.js says version ${jsVersion}, package.json says ${version}. Update the script first.`);
+const jsBanner = (js.match(/^\/\* magik-design-system (\S+) \*\//) || [])[1];
+if (jsVersion !== version || jsBanner !== version) {
+  console.error(`js/magik.js says version ${jsVersion} (banner on line 1: ${jsBanner}), package.json says ${version}. Update both in the script first.`);
   process.exit(1);
 }
 
