@@ -45,7 +45,7 @@
             "type": {
               "name": "number | readonly number[] | \"indeterminate\""
             },
-            "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\r\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\r\nand one under 100 never fills the last cell.",
+            "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\nand one under 100 never fills the last cell.",
             "defaultValue": null,
             "parent": {
               "name": "CharacterBarValueProps",
@@ -116,7 +116,7 @@
                 ]
               }
             },
-            "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\r\nnever by a different glyph; key them with a `Legend` in the same colours.",
+            "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\nnever by a different glyph; key them with a `Legend` in the same colours.",
             "defaultValue": null,
             "parent": {
               "name": "CharacterBarSegmentsProps",
@@ -135,7 +135,7 @@
             "type": {
               "name": "number"
             },
-            "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\r\nonly. Tables use 6, rows and panels 16 to 28.",
+            "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\nonly. Tables use 6, rows and panels 16 to 28.",
             "defaultValue": {
               "value": "24"
             },
@@ -281,7 +281,7 @@
       "argTypes": {
         "value": {
           "name": "value",
-          "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\r\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\r\nand one under 100 never fills the last cell.",
+          "description": "What the bar shows (`data-mg-bar`): a share 0–100; several shares, one per segment, which\nneed `colors`; or `'indeterminate'`, which scans. A share above 0 shows at least one cell,\nand one under 100 never fills the last cell.",
           "type": {
             "required": true,
             "name": "other",
@@ -308,7 +308,7 @@
         },
         "colors": {
           "name": "colors",
-          "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\r\nnever by a different glyph; key them with a `Legend` in the same colours.",
+          "description": "One colour per segment, in order (`data-mg-colors`). Segments are told apart by colour,\nnever by a different glyph; key them with a `Legend` in the same colours.",
           "type": {
             "required": false,
             "raw": "readonly CharacterBarColor[] | undefined",
@@ -337,7 +337,7 @@
         },
         "cells": {
           "name": "cells",
-          "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\r\nonly. Tables use 6, rows and panels 16 to 28.",
+          "description": "Width of the bar in cells (`data-mg-cells`). A cell is one square; the bar shows whole cells\nonly. Tables use 6, rows and panels 16 to 28.",
           "type": {
             "required": false,
             "name": "number"

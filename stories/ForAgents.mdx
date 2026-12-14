@@ -60,10 +60,19 @@ A deterministic check covers 15 of the 30 Fixed rules, 5 of the 16 Adjustable on
 ## Start a project
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 npx magik init --all
 ```
 
 The second line is not optional. An agent treats the rules of an installed package as information and the rules in the project's own `AGENTS.md` as rules: asked for something Magik forbids, it complied in 30 of 30 test runs with the package alone, and built the request from Magik's components in 20 of 20 with the block that `init` writes.
 
 `init` writes the `AGENTS.md` block, `CLAUDE.md`, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own, and `npx magik init --check` fails in CI when the block is older than the installed package.
+
+## Starter
+
+[magik-starter](https://github.com/mariusz-peplinski/magik-starter) is an empty React and Vite project where `init --all` has already run. It adds Playwright tests that run the audit and axe on the built app, and a harness that measures whether the setup changes what an agent produces.
+
+```sh
+git clone --depth 1 https://github.com/mariusz-peplinski/magik-starter.git my-app
+cd my-app && npm install && npm run check
+```

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Breadcrumbs/Breadcrumbs.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Breadcrumbs/Breadcrumbs.tsx or its stories. -->
 # Breadcrumbs
 
 Path to the current page: an ordered list of links in a labelled nav; the last item is the current page.

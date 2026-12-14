@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/AsciiPiece/AsciiPiece.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/AsciiPiece/AsciiPiece.tsx or its stories. -->
 # AsciiPiece
 
 Your own animated ASCII piece: a pure frame(t), frame 0 in the markup, run on Magik's clock (≤12 fps).

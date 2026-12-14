@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Status/Status.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Status/Status.tsx or its stories. -->
 # Status
 
 Status of a run or task: glyph + word in the status colour (run, review, error, done, wait, warn, paused, stopped).

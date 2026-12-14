@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Disclosure/Disclosure.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Disclosure/Disclosure.tsx or its stories. -->
 # Disclosure
 
 Native details/summary that folds away a log or detail; a meta count or duration on the right.

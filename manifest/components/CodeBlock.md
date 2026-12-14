@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/CodeBlock/CodeBlock.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/CodeBlock/CodeBlock.tsx or its stories. -->
 # CodeBlock
 
 Code block with caption and Copy button (js/magik.js); `CodeLine` numbers lines, `compact` for chat and cards.

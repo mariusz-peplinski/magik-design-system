@@ -35,7 +35,7 @@
             "type": {
               "name": "string"
             },
-            "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\r\nplaceholder unless you give another. A search field shows no label of its own.",
+            "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\nplaceholder unless you give another. A search field shows no label of its own.",
             "defaultValue": null,
             "parent": {
               "name": "SearchProps",
@@ -54,7 +54,7 @@
             "type": {
               "name": "string"
             },
-            "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\r\nonly shows the key; bind it yourself.",
+            "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\nonly shows the key; bind it yourself.",
             "defaultValue": null,
             "parent": {
               "name": "SearchProps",
@@ -73,7 +73,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"search\">`.",
+            "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\nthe native `<input type=\"search\">`.",
             "defaultValue": null,
             "parent": {
               "name": "SearchProps",
@@ -146,7 +146,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\r\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\r\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
+                "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
                 "defaultValue": null,
                 "parent": {
                   "name": "SearchTriggerProps",
@@ -165,7 +165,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\r\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\r\nneeds.",
+                "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\nneeds.",
                 "defaultValue": {
                   "value": "'Search'"
                 },
@@ -189,7 +189,7 @@
                     "name": "string"
                   }
                 },
-                "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\r\nbind the keys (put `data-mg-hotkey` on the palette for that).",
+                "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\nbind the keys (put `data-mg-hotkey` on the palette for that).",
                 "defaultValue": null,
                 "parent": {
                   "name": "SearchTriggerProps",
@@ -207,7 +207,7 @@
           "argTypes": {
             "opens": {
               "name": "opens",
-              "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\r\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\r\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
+              "description": "The id of the command palette (or dialog) it opens, bare, without `#` (`data-mg-open`).\njs/magik.js opens it with `showModal()` and returns focus here when it closes. (Named\n`opens`, not `open`: on `Dialog`, `Drawer` and `CommandPalette`, `open` is their own state.)",
               "type": {
                 "required": false,
                 "name": "string"
@@ -220,7 +220,7 @@
             },
             "label": {
               "name": "label",
-              "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\r\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\r\nneeds.",
+              "description": "The word for what it does. The visible text is this word with `…`; the accessible name is\nthe word and the keys (\"Search, Ctrl K\"), so it contains the visible text, as speech input\nneeds.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -236,7 +236,7 @@
             },
             "shortcut": {
               "name": "shortcut",
-              "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\r\nbind the keys (put `data-mg-hotkey` on the palette for that).",
+              "description": "The palette's shortcut, one entry per key: `['Ctrl', 'K']`. Shown as key caps; it does not\nbind the keys (put `data-mg-hotkey` on the palette for that).",
               "type": {
                 "required": false,
                 "raw": "readonly string[]",
@@ -257,7 +257,7 @@
       "argTypes": {
         "label": {
           "name": "label",
-          "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\r\nplaceholder unless you give another. A search field shows no label of its own.",
+          "description": "What is searched (\"Search runs\"): the field's accessible name (`aria-label`), and its\nplaceholder unless you give another. A search field shows no label of its own.",
           "type": {
             "required": true,
             "name": "string"
@@ -270,7 +270,7 @@
         },
         "shortcut": {
           "name": "shortcut",
-          "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\r\nonly shows the key; bind it yourself.",
+          "description": "A key hint at the right end of the field (`/`), as a key cap hidden from screen readers. It\nonly shows the key; bind it yourself.",
           "type": {
             "required": false,
             "name": "string"
@@ -283,7 +283,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"search\">`.",
+          "description": "Classes for the wrapper (`mg-search`), the box you lay out. Every other prop, and `ref`, go to\nthe native `<input type=\"search\">`.",
           "type": {
             "required": false,
             "name": "string"

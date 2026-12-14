@@ -153,7 +153,7 @@
                 "type": {
                   "name": "boolean"
                 },
-                "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\r\nafter the log was shown, not on the ones it opens with.",
+                "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\nafter the log was shown, not on the ones it opens with.",
                 "defaultValue": {
                   "value": "false"
                 },
@@ -240,7 +240,7 @@
             },
             "isNew": {
               "name": "isNew",
-              "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\r\nafter the log was shown, not on the ones it opens with.",
+              "description": "The entry has just arrived: it rises in (`mg-log__entry--new`). Set it only on entries added\nafter the log was shown, not on the ones it opens with.",
               "type": {
                 "required": false,
                 "name": "boolean"

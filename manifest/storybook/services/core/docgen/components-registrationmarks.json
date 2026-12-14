@@ -41,7 +41,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\r\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\r\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
+            "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
             "defaultValue": {
               "value": "false"
             },
@@ -204,7 +204,7 @@
       "argTypes": {
         "hover": {
           "name": "hover",
-          "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\r\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\r\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
+          "description": "Keep the marks hidden and tucked in until the frame is hovered or holds keyboard focus\n(`mg-reg--hover`); then they move out. Inside a `RegistrationScope`, any link or button of the\ncard moves them too. On touch screens they stay out; under reduced motion they only fade.",
           "type": {
             "required": false,
             "name": "boolean"

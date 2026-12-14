@@ -43,7 +43,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "What the rows are and what choosing one does (\"Runs in Pracownia Źdźbło. Choose a row to see\r\nits details.\"). Rendered as a `<caption>` for screen readers only (`mg-sr`).",
+            "description": "What the rows are and what choosing one does (\"Runs in Pracownia Źdźbło. Choose a row to see\nits details.\"). Rendered as a `<caption>` for screen readers only (`mg-sr`).",
             "defaultValue": null,
             "parent": {
               "name": "TableProps",
@@ -65,7 +65,7 @@
                 "name": "TableColumnWidth"
               }
             },
-            "description": "Widths of the columns, in order, as a `<colgroup>`. A number is in pixels; `undefined` leaves a\r\ncolumn to take the rest (the title column). Use with `fixed`.",
+            "description": "Widths of the columns, in order, as a `<colgroup>`. A number is in pixels; `undefined` leaves a\ncolumn to take the rest (the title column). Use with `fixed`.",
             "defaultValue": null,
             "parent": {
               "name": "TableProps",
@@ -84,7 +84,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Rows react to the pointer: hover, and the `^` in the first cell that stands in accent on the\r\ncurrent row (`mg-table--interactive`).",
+            "description": "Rows react to the pointer: hover, and the `^` in the first cell that stands in accent on the\ncurrent row (`mg-table--interactive`).",
             "defaultValue": {
               "value": "false"
             },
@@ -105,7 +105,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Fixed layout (`mg-table--fixed`): columns keep the widths of `columnWidths` whatever the\r\ncontent, and long text is cut with an ellipsis.",
+            "description": "Fixed layout (`mg-table--fixed`): columns keep the widths of `columnWidths` whatever the\ncontent, and long text is cut with an ellipsis.",
             "defaultValue": {
               "value": "false"
             },
@@ -126,7 +126,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Turn rows into cards when the table's wrapper is narrower than 640px (`mg-table--cards`). Mark\r\nthe cells with `card` so they find their place in the card.",
+            "description": "Turn rows into cards when the table's wrapper is narrower than 640px (`mg-table--cards`). Mark\nthe cells with `card` so they find their place in the card.",
             "defaultValue": {
               "value": "false"
             },
@@ -147,7 +147,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Let js/magik.js move the current row (`data-mg-select`): a click on a row, or ↑ ↓ j k from a\r\nrow, makes it current and fires `magik:select` (see `onRowSelect`). Use with `interactive`.",
+            "description": "Let js/magik.js move the current row (`data-mg-select`): a click on a row, or ↑ ↓ j k from a\nrow, makes it current and fires `magik:select` (see `onRowSelect`). Use with `interactive`.",
             "defaultValue": {
               "value": "false"
             },
@@ -168,7 +168,7 @@
             "type": {
               "name": "(detail: TableRowSelectDetail, event: CustomEvent<TableRowSelectDetail>) => void"
             },
-            "description": "Called when js/magik.js makes another row current (the `magik:select` event of this table).\r\nRead only: the script owns `aria-current` on the rows, so there is no `current` prop. Find your\r\nrecord from the row, for example from a `data-*` attribute you put on `TableRow`.",
+            "description": "Called when js/magik.js makes another row current (the `magik:select` event of this table).\nRead only: the script owns `aria-current` on the rows, so there is no `current` prop. Find your\nrecord from the row, for example from a `data-*` attribute you put on `TableRow`.",
             "defaultValue": null,
             "parent": {
               "name": "TableProps",
@@ -290,7 +290,7 @@
                 "type": {
                   "name": "boolean"
                 },
-                "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+                "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\nlater change of this prop is ignored.",
                 "defaultValue": {
                   "value": "false"
                 },
@@ -310,7 +310,7 @@
           "argTypes": {
             "defaultCurrent": {
               "name": "defaultCurrent",
-              "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+              "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\nlater change of this prop is ignored.",
               "type": {
                 "required": false,
                 "name": "boolean"
@@ -367,7 +367,7 @@
                     }
                   ]
                 },
-                "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+                "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\ncontent tables, in ink).",
                 "defaultValue": {
                   "value": "'col'"
                 },
@@ -434,7 +434,7 @@
           "argTypes": {
             "scope": {
               "name": "scope",
-              "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+              "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\ncontent tables, in ink).",
               "type": {
                 "required": false,
                 "raw": "\"col\" | \"row\"",
@@ -565,7 +565,7 @@
                     }
                   ]
                 },
-                "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+                "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
                 "defaultValue": null,
                 "parent": {
                   "name": "TableCellProps",
@@ -584,7 +584,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+                "description": "The column name shown above the value when a content table stacks its rows below 560px\n(`data-label`). Repeat the column header's text.",
                 "defaultValue": null,
                 "parent": {
                   "name": "TableCellProps",
@@ -641,7 +641,7 @@
             },
             "card": {
               "name": "card",
-              "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+              "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
               "type": {
                 "required": false,
                 "raw": "\"title\" | \"meta\" | \"end\"",
@@ -660,7 +660,7 @@
             },
             "label": {
               "name": "label",
-              "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+              "description": "The column name shown above the value when a content table stacks its rows below 560px\n(`data-label`). Repeat the column header's text.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -747,7 +747,7 @@
       "argTypes": {
         "caption": {
           "name": "caption",
-          "description": "What the rows are and what choosing one does (\"Runs in Pracownia Źdźbło. Choose a row to see\r\nits details.\"). Rendered as a `<caption>` for screen readers only (`mg-sr`).",
+          "description": "What the rows are and what choosing one does (\"Runs in Pracownia Źdźbło. Choose a row to see\nits details.\"). Rendered as a `<caption>` for screen readers only (`mg-sr`).",
           "type": {
             "required": false,
             "name": "other",
@@ -761,7 +761,7 @@
         },
         "columnWidths": {
           "name": "columnWidths",
-          "description": "Widths of the columns, in order, as a `<colgroup>`. A number is in pixels; `undefined` leaves a\r\ncolumn to take the rest (the title column). Use with `fixed`.",
+          "description": "Widths of the columns, in order, as a `<colgroup>`. A number is in pixels; `undefined` leaves a\ncolumn to take the rest (the title column). Use with `fixed`.",
           "type": {
             "required": false,
             "raw": "readonly TableColumnWidth[]",
@@ -779,7 +779,7 @@
         },
         "interactive": {
           "name": "interactive",
-          "description": "Rows react to the pointer: hover, and the `^` in the first cell that stands in accent on the\r\ncurrent row (`mg-table--interactive`).",
+          "description": "Rows react to the pointer: hover, and the `^` in the first cell that stands in accent on the\ncurrent row (`mg-table--interactive`).",
           "type": {
             "required": false,
             "name": "boolean"
@@ -795,7 +795,7 @@
         },
         "fixed": {
           "name": "fixed",
-          "description": "Fixed layout (`mg-table--fixed`): columns keep the widths of `columnWidths` whatever the\r\ncontent, and long text is cut with an ellipsis.",
+          "description": "Fixed layout (`mg-table--fixed`): columns keep the widths of `columnWidths` whatever the\ncontent, and long text is cut with an ellipsis.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -811,7 +811,7 @@
         },
         "cards": {
           "name": "cards",
-          "description": "Turn rows into cards when the table's wrapper is narrower than 640px (`mg-table--cards`). Mark\r\nthe cells with `card` so they find their place in the card.",
+          "description": "Turn rows into cards when the table's wrapper is narrower than 640px (`mg-table--cards`). Mark\nthe cells with `card` so they find their place in the card.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -827,7 +827,7 @@
         },
         "select": {
           "name": "select",
-          "description": "Let js/magik.js move the current row (`data-mg-select`): a click on a row, or ↑ ↓ j k from a\r\nrow, makes it current and fires `magik:select` (see `onRowSelect`). Use with `interactive`.",
+          "description": "Let js/magik.js move the current row (`data-mg-select`): a click on a row, or ↑ ↓ j k from a\nrow, makes it current and fires `magik:select` (see `onRowSelect`). Use with `interactive`.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -843,7 +843,7 @@
         },
         "onRowSelect": {
           "name": "onRowSelect",
-          "description": "Called when js/magik.js makes another row current (the `magik:select` event of this table).\r\nRead only: the script owns `aria-current` on the rows, so there is no `current` prop. Find your\r\nrecord from the row, for example from a `data-*` attribute you put on `TableRow`.",
+          "description": "Called when js/magik.js makes another row current (the `magik:select` event of this table).\nRead only: the script owns `aria-current` on the rows, so there is no `current` prop. Find your\nrecord from the row, for example from a `data-*` attribute you put on `TableRow`.",
           "type": {
             "required": false,
             "name": "function",

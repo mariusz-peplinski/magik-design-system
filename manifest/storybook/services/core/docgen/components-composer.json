@@ -135,7 +135,7 @@
             "type": {
               "name": "number"
             },
-            "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\r\nits text).",
+            "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\nits text).",
             "defaultValue": {
               "value": "2"
             },
@@ -165,7 +165,7 @@
                 }
               ]
             },
-            "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\r\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
+            "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
             "defaultValue": {
               "value": "'ctrl-enter'"
             },
@@ -228,7 +228,7 @@
             "type": {
               "name": "(text: string, event: SubmitEvent<HTMLFormElement>) => void"
             },
-            "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\r\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
+            "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
             "defaultValue": null,
             "parent": {
               "name": "ComposerProps",
@@ -247,7 +247,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\r\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
+            "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
             "defaultValue": null,
             "parent": {
               "name": "ComposerProps",
@@ -353,7 +353,7 @@
         },
         "rows": {
           "name": "rows",
-          "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\r\nits text).",
+          "description": "Rows of the textarea where `field-sizing: content` is not supported (elsewhere it grows with\nits text).",
           "type": {
             "required": false,
             "name": "number"
@@ -369,7 +369,7 @@
         },
         "sendKey": {
           "name": "sendKey",
-          "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\r\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
+          "description": "The key that sends from the textarea. `ctrl-enter`: Ctrl+Enter (or ⌘+Enter) sends and Enter\nadds a line. `enter`: Enter sends and Shift+Enter adds a line. The send button shows the keys.",
           "type": {
             "required": false,
             "raw": "\"ctrl-enter\" | \"enter\"",
@@ -423,7 +423,7 @@
         },
         "onSend": {
           "name": "onSend",
-          "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\r\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
+          "description": "Called on submit (the send button, the send key, or Enter in a single-line input of the\noptions row) with the textarea's text. The browser's own submit is prevented when it is set.",
           "type": {
             "required": false,
             "name": "function",
@@ -437,7 +437,7 @@
         },
         "options": {
           "name": "options",
-          "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\r\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
+          "description": "The options row, before the send button: `--sm` chips and `--xs` controls (a ghost `Button`\nor a `Menu` with `size=\"xs\"`, selects, steppers, segmented controls).",
           "type": {
             "required": false,
             "name": "other",

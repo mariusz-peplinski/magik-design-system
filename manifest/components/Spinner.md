@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Spinner/Spinner.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Spinner/Spinner.tsx or its stories. -->
 # Spinner
 
 Decorative (aria-hidden) ASCII activity mark: braille sand by default, at most 12 fps.

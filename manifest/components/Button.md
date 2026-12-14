@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Button/Button.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Button/Button.tsx or its stories. -->
 # Button
 
 Action button: primary (inverse ink, one per view), secondary, ghost or danger (red outline with ×).

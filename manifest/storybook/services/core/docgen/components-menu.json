@@ -46,7 +46,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\r\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
+            "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
             "defaultValue": null,
             "parent": {
               "name": "MenuProps",
@@ -65,7 +65,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\r\nsuch as \"Task actions\". Defaults to `label`.",
+            "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\nsuch as \"Task actions\". Defaults to `label`.",
             "defaultValue": null,
             "parent": {
               "name": "MenuProps",
@@ -93,7 +93,7 @@
                 }
               ]
             },
-            "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\r\nmenu in a row or toolbar.",
+            "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\nmenu in a row or toolbar.",
             "defaultValue": {
               "value": "'secondary'"
             },
@@ -187,7 +187,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\r\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
+            "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
             "defaultValue": {
               "value": "true"
             },
@@ -217,7 +217,7 @@
                 }
               ]
             },
-            "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\r\nwindow.",
+            "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\nwindow.",
             "defaultValue": {
               "value": "'start'"
             },
@@ -247,7 +247,7 @@
                 }
               ]
             },
-            "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\r\nof the screen. The script still flips the list when the other side has more room.",
+            "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\nof the screen. The script still flips the list when the other side has more room.",
             "defaultValue": {
               "value": "'down'"
             },
@@ -268,7 +268,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\r\na group, then choose.",
+            "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\na group, then choose.",
             "defaultValue": {
               "value": "false"
             },
@@ -298,7 +298,7 @@
                 }
               ]
             },
-            "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\r\nkeeps the open list inside the window and any clipping ancestor.",
+            "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\nkeeps the open list inside the window and any clipping ancestor.",
             "defaultValue": {
               "value": "'auto'"
             },
@@ -319,7 +319,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\r\nstates or a list inside a panel.",
+            "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\nstates or a list inside a panel.",
             "defaultValue": {
               "value": "false"
             },
@@ -340,7 +340,7 @@
             "type": {
               "name": "(open: boolean) => void"
             },
-            "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\r\nso there is no `open` prop.",
+            "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\nso there is no `open` prop.",
             "defaultValue": null,
             "parent": {
               "name": "MenuProps",
@@ -539,7 +539,7 @@
       "argTypes": {
         "label": {
           "name": "label",
-          "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\r\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
+          "description": "The trigger's visible label. With `iconOnly` it becomes the trigger's accessible name\n(`aria-label`) instead. Ignored on a `static` menu, which has no trigger.",
           "type": {
             "required": true,
             "name": "string"
@@ -552,7 +552,7 @@
         },
         "listLabel": {
           "name": "listLabel",
-          "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\r\nsuch as \"Task actions\". Defaults to `label`.",
+          "description": "The menu's accessible name (`aria-label` on the `role=\"menu\"` list): what the actions act on,\nsuch as \"Task actions\". Defaults to `label`.",
           "type": {
             "required": false,
             "name": "string"
@@ -565,7 +565,7 @@
         },
         "variant": {
           "name": "variant",
-          "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\r\nmenu in a row or toolbar.",
+          "description": "The trigger's weight: `secondary` (outlined) for a labelled menu, `ghost` for a quiet `…`\nmenu in a row or toolbar.",
           "type": {
             "required": false,
             "raw": "\"secondary\" | \"ghost\"",
@@ -637,7 +637,7 @@
         },
         "chevron": {
           "name": "chevron",
-          "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\r\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
+          "description": "The trailing chevron of a labelled trigger. Set `false` for a trigger whose glyph already says\nwhat it opens, such as the composer's `+ Attach`. An `iconOnly` trigger never has one.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -653,7 +653,7 @@
         },
         "align": {
           "name": "align",
-          "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\r\nwindow.",
+          "description": "Edge of the trigger the list lines up with. Use `end` for a menu at the right edge of a row or\nwindow.",
           "type": {
             "required": false,
             "raw": "\"start\" | \"end\"",
@@ -674,7 +674,7 @@
         },
         "side": {
           "name": "side",
-          "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\r\nof the screen. The script still flips the list when the other side has more room.",
+          "description": "Preferred side to open on. Use `up` for a menu in a dialog footer or a composer at the bottom\nof the screen. The script still flips the list when the other side has more room.",
           "type": {
             "required": false,
             "raw": "\"down\" | \"up\"",
@@ -695,7 +695,7 @@
         },
         "keepOpen": {
           "name": "keepOpen",
-          "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\r\na group, then choose.",
+          "description": "Keep the menu open after an item is chosen (`data-mg-keep-open`): for pickers where you switch\na group, then choose.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -711,7 +711,7 @@
         },
         "placement": {
           "name": "placement",
-          "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\r\nkeeps the open list inside the window and any clipping ancestor.",
+          "description": "`off` leaves the list where the CSS puts it (`data-mg-place=\"off\"`); by default js/magik.js\nkeeps the open list inside the window and any clipping ancestor.",
           "type": {
             "required": false,
             "raw": "\"auto\" | \"off\"",
@@ -732,7 +732,7 @@
         },
         "static": {
           "name": "static",
-          "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\r\nstates or a list inside a panel.",
+          "description": "Show the list in place, always open, with no trigger (`mg-menu--static`): for documenting\nstates or a list inside a panel.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -748,7 +748,7 @@
         },
         "onOpenChange": {
           "name": "onOpenChange",
-          "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\r\nso there is no `open` prop.",
+          "description": "Called when js/magik.js opens or closes the list. Read only: the script owns the open state,\nso there is no `open` prop.",
           "type": {
             "required": false,
             "name": "function",

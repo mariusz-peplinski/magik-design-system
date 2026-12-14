@@ -231,7 +231,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\r\ntooltip unless `title` says otherwise.",
+                "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\ntooltip unless `title` says otherwise.",
                 "defaultValue": null,
                 "parent": {
                   "name": "SwatchProps",
@@ -269,7 +269,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\r\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
+                "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
                 "defaultValue": null,
                 "parent": {
                   "name": "SwatchProps",
@@ -288,7 +288,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\r\n`<input type=\"radio\">`.",
+                "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\n`<input type=\"radio\">`.",
                 "defaultValue": null,
                 "parent": {
                   "name": "SwatchProps",
@@ -350,7 +350,7 @@
             },
             "label": {
               "name": "label",
-              "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\r\ntooltip unless `title` says otherwise.",
+              "description": "The swatch's name (\"Red\", \"Violet (in use)\"): read out by screen readers (`mg-sr`), and the\ntooltip unless `title` says otherwise.",
               "type": {
                 "required": true,
                 "name": "string"
@@ -376,7 +376,7 @@
             },
             "value": {
               "name": "value",
-              "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\r\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
+              "description": "What the radio submits and what `onValueChange` receives: the colour name by default (an\nempty string for `none`). Use a hex fill (`#e06479`) to store the colour itself.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -389,7 +389,7 @@
             },
             "className": {
               "name": "className",
-              "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\r\n`<input type=\"radio\">`.",
+              "description": "Classes for the `<label class=\"mg-swatch\">`. Every other prop, and `ref`, go to the native\n`<input type=\"radio\">`.",
               "type": {
                 "required": false,
                 "name": "string"

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Message/Message.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Message/Message.tsx or its stories. -->
 # Message
 
 Chat message: a person's bubble (other, user), an agent's answer (speaker line over dense prose) or a system notice.

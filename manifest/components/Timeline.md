@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Timeline/Timeline.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Timeline/Timeline.tsx or its stories. -->
 # Timeline
 
 Ordered steps on one rule, each marked with a registration +; stacks below 860px.

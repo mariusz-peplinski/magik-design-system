@@ -142,7 +142,7 @@
                     }
                   ]
                 },
-                "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\r\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\r\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\r\nits line breaks and scrolls sideways.",
+                "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\nits line breaks and scrolls sideways.",
                 "defaultValue": {
                   "value": "'media'"
                 },
@@ -163,7 +163,7 @@
                 "type": {
                   "name": "boolean"
                 },
-                "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\r\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\r\na picture; on paper the frame grows to show all of it.",
+                "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\na picture; on paper the frame grows to show all of it.",
                 "defaultValue": {
                   "value": "false"
                 },
@@ -184,7 +184,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\r\na focus ring.",
+                "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\na focus ring.",
                 "defaultValue": null,
                 "parent": {
                   "name": "FrameProps",
@@ -221,7 +221,7 @@
           "argTypes": {
             "variant": {
               "name": "variant",
-              "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\r\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\r\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\r\nits line breaks and scrolls sideways.",
+              "description": "What it frames. `media` (`mg-frame`) holds an image, video, iframe, canvas or svg. `sample`\n(`mg-frame--sample`) a text sample (a type specimen, a quoted message, UI copy) in the reading\nsize on the panel plane. `mono` (`mg-frame--mono`, a `<pre>`) terminal output or a log: it keeps\nits line breaks and scrolls sideways.",
               "type": {
                 "required": false,
                 "raw": "\"media\" | \"sample\" | \"mono\"",
@@ -243,7 +243,7 @@
             },
             "crop": {
               "name": "crop",
-              "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\r\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\r\na picture; on paper the frame grows to show all of it.",
+              "description": "Cut it to `--mg-frame-ratio` (16 / 10) from `--mg-frame-position` (top left), so portrait and\nlandscape shots line up in a row (`mg-frame--crop`). On `mono`, lines past the box are cut like\na picture; on paper the frame grows to show all of it.",
               "type": {
                 "required": false,
                 "name": "boolean"
@@ -259,7 +259,7 @@
             },
             "href": {
               "name": "href",
-              "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\r\na focus ring.",
+              "description": "Make the frame a link to the full picture or output (`a.mg-frame--link`), with a hover edge and\na focus ring.",
               "type": {
                 "required": false,
                 "name": "string"

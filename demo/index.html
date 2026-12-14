@@ -316,9 +316,14 @@
     <p>Hooks are feedback, not a barrier: the gate is CI on a clean install, with the workflow and the lint configs behind a human review. A deterministic check covers 15 of the 30 Fixed rules, 5 of the 16 Adjustable ones and 8 of the 12 Forbidden ones. The rest need a reviewer.</p>
 
     <h3>Start a project</h3>
-    <pre><code>npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+    <pre><code>npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 npx magik init --all</code></pre>
-    <p><code>init</code> writes the <code>AGENTS.md</code> block, <code>CLAUDE.md</code>, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own. The full guide is <a href="https://github.com/mariusz-peplinski/magik-design-system/blob/main/docs/agents.md">docs/agents.md</a>; an empty project with all of it in place is <a href="https://github.com/mariusz-peplinski/magik-starter">magik-starter</a>.</p>
+    <p><code>init</code> writes the <code>AGENTS.md</code> block, <code>CLAUDE.md</code>, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own. The full guide is <a href="https://github.com/mariusz-peplinski/magik-design-system/blob/main/docs/agents.md">docs/agents.md</a>.</p>
+
+    <h3>Starter</h3>
+    <p><a href="https://github.com/mariusz-peplinski/magik-starter">magik-starter</a> is an empty React and Vite project where <code>init --all</code> has already run. It adds Playwright tests that run the audit and axe on the built app, and a harness that measures whether the setup changes what an agent produces.</p>
+    <pre><code>git clone --depth 1 https://github.com/mariusz-peplinski/magik-starter.git my-app
+cd my-app &amp;&amp; npm install &amp;&amp; npm run check</code></pre>
   </div>
 </section>
 

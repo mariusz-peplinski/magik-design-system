@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Drawer/Drawer.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Drawer/Drawer.tsx or its stories. -->
 # Drawer
 
 Off-canvas modal panel (sidebar, filters) for narrow layouts, from the left or right; opened and closed through `open`.

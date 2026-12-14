@@ -52,7 +52,7 @@
                 }
               ]
             },
-            "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\r\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\r\ndrop-down.",
+            "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\ndrop-down.",
             "defaultValue": {
               "value": "'md'"
             },
@@ -73,7 +73,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\r\nother prop, and `ref`, go to the native `<select>`.",
+            "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\nother prop, and `ref`, go to the native `<select>`.",
             "defaultValue": null,
             "parent": {
               "name": "SelectProps",
@@ -129,7 +129,7 @@
       "argTypes": {
         "size": {
           "name": "size",
-          "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\r\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\r\ndrop-down.",
+          "description": "Height: `md` 36px, `sm` 30px for sorting and toolbars (as wide as its text), `xs` 24px\ninside chips. Replaces the native `size` attribute (rows shown); a Select is always a\ndrop-down.",
           "type": {
             "required": false,
             "raw": "\"md\" | \"sm\" | \"xs\"",
@@ -151,7 +151,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\r\nother prop, and `ref`, go to the native `<select>`.",
+          "description": "Classes for the wrapper that draws the chevron (`mg-select`), the box you lay out. Every\nother prop, and `ref`, go to the native `<select>`.",
           "type": {
             "required": false,
             "name": "string"

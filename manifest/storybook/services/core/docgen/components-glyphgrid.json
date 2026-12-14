@@ -34,7 +34,7 @@
             "type": {
               "name": "GlyphGridFont | undefined"
             },
-            "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\r\nCSS `font-family` value. Unset, the grid shows Mono.",
+            "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\nCSS `font-family` value. Unset, the grid shows Mono.",
             "defaultValue": null,
             "parent": {
               "name": "GlyphGridProps",
@@ -157,7 +157,7 @@
                 "type": {
                   "name": "ReactNode"
                 },
-                "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\r\npoint (`U+0105`).",
+                "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\npoint (`U+0105`).",
                 "defaultValue": null,
                 "parent": {
                   "name": "GlyphGridItemProps",
@@ -188,7 +188,7 @@
             },
             "code": {
               "name": "code",
-              "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\r\npoint (`U+0105`).",
+              "description": "The caption under it, in Mono: the code point, a name or a key. Defaults to the glyph's code\npoint (`U+0105`).",
               "type": {
                 "required": false,
                 "name": "other",
@@ -206,7 +206,7 @@
       "argTypes": {
         "font": {
           "name": "font",
-          "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\r\nCSS `font-family` value. Unset, the grid shows Mono.",
+          "description": "The face the glyphs are shown in (`--mg-glyphs-font`): `mono`, `sans`, `ornament`, or any\nCSS `font-family` value. Unset, the grid shows Mono.",
           "type": {
             "required": false,
             "name": "other",

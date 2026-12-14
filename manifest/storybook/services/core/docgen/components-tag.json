@@ -8,7 +8,7 @@
       "summary": "Category marker: a small palette square + word (never a pill); `inline` inside headings and text.",
       "jsDocTags": {
         "mention": [
-          ", where it takes the text's font\r\nand colour.",
+          ", where it takes the text's font\nand colour.",
           "."
         ],
         "summary": [
@@ -74,7 +74,7 @@
                 }
               ]
             },
-            "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\r\ncategory that needs no colour of its own.",
+            "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\ncategory that needs no colour of its own.",
             "defaultValue": null,
             "parent": {
               "name": "TagProps",
@@ -93,7 +93,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\r\nthe place of `color`.",
+            "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\nthe place of `color`.",
             "defaultValue": {
               "value": "false"
             },
@@ -153,7 +153,7 @@
       "argTypes": {
         "color": {
           "name": "color",
-          "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\r\ncategory that needs no colour of its own.",
+          "description": "Colour of the square, from the extended palette. Leave it out for a grey square, for a\ncategory that needs no colour of its own.",
           "type": {
             "required": false,
             "raw": "\"red\" | \"orange\" | \"yellow\" | \"green\" | \"cyan\" | \"blue\" | \"violet\"",
@@ -176,7 +176,7 @@
         },
         "outline": {
           "name": "outline",
-          "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\r\nthe place of `color`.",
+          "description": "A hollow square instead of a filled one, for a provisional category such as \"draft\". Takes\nthe place of `color`.",
           "type": {
             "required": false,
             "name": "boolean"

@@ -59,7 +59,7 @@
                 }
               ]
             },
-            "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\r\n`×`) and the default key word.",
+            "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\n`×`) and the default key word.",
             "defaultValue": {
               "value": "'info'"
             },
@@ -80,7 +80,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\r\ndefault. Give your own in the product's language.",
+            "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\ndefault. Give your own in the product's language.",
             "defaultValue": null,
             "parent": {
               "name": "AlertProps",
@@ -99,7 +99,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\r\n\"Retry\", \"Dismiss\".",
+            "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\n\"Retry\", \"Dismiss\".",
             "defaultValue": null,
             "parent": {
               "name": "AlertProps",
@@ -127,7 +127,7 @@
                 }
               ]
             },
-            "description": "`status` for information; `alert` only for an error that needs attention now, as screen\r\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
+            "description": "`status` for information; `alert` only for an error that needs attention now, as screen\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
             "defaultValue": {
               "value": "tone === 'error' ? 'alert' : 'status'"
             },
@@ -231,7 +231,7 @@
       "argTypes": {
         "tone": {
           "name": "tone",
-          "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\r\n`×`) and the default key word.",
+          "description": "The kind of message. It picks the colour, the glyph in the outlined square (`i`, `✓`, `!`,\n`×`) and the default key word.",
           "type": {
             "required": false,
             "raw": "\"info\" | \"ok\" | \"warn\" | \"error\"",
@@ -254,7 +254,7 @@
         },
         "label": {
           "name": "label",
-          "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\r\ndefault. Give your own in the product's language.",
+          "description": "The key word before the message, in small capitals: \"Info\", \"Done\", \"Warning\", \"Error\" by\ndefault. Give your own in the product's language.",
           "type": {
             "required": false,
             "name": "other",
@@ -268,7 +268,7 @@
         },
         "actions": {
           "name": "actions",
-          "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\r\n\"Retry\", \"Dismiss\".",
+          "description": "Small buttons (`size=\"sm\"`) at the end of the row, below the message on narrow screens:\n\"Retry\", \"Dismiss\".",
           "type": {
             "required": false,
             "name": "other",
@@ -282,7 +282,7 @@
         },
         "role": {
           "name": "role",
-          "description": "`status` for information; `alert` only for an error that needs attention now, as screen\r\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
+          "description": "`status` for information; `alert` only for an error that needs attention now, as screen\nreaders interrupt for it. Defaults to `alert` for `tone=\"error\"`, `status` otherwise.",
           "type": {
             "required": false,
             "raw": "\"status\" | \"alert\"",

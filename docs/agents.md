@@ -44,7 +44,7 @@ is written twice by hand, so the channels cannot drift apart.
 ## Set up a project
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 npx magik init --all
 ```
 
@@ -77,8 +77,21 @@ The index is always in the agent's context on purpose. A compact index that is a
 skills the agent had to decide to open in Vercel's published agent evals (100% against 53–79%), and
 it costs about 2,000 tokens.
 
-[magik-starter](https://github.com/mariusz-peplinski/magik-starter) is an empty project with all of
-this in place, plus a harness that measures whether it helps.
+### Or start from the starter
+
+[magik-starter](https://github.com/mariusz-peplinski/magik-starter) is an empty React and Vite
+project where `init --all` has already run, so there is nothing to wire by hand:
+
+```sh
+git clone --depth 1 https://github.com/mariusz-peplinski/magik-starter.git my-app
+cd my-app && npm install && npm run check
+```
+
+Besides what `init` writes it has two Playwright specs (the rendered app in four themes against
+Magik's reference values, and axe in dark and light), an empty `.magik-disables.json`, and
+`evals/`: a harness that runs an agent on a set of tasks with parts of the setup removed and scores
+what it produced, so you can measure whether a part helps before you keep it. Its README lists
+every file and who reads it. Each release of the starter pins one tag of Magik.
 
 ## How an agent works with it
 
@@ -192,7 +205,7 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |
-| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. |
+| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. It was the one fault left in our tests: 17 of 100 Sonnet runs with 0.5.0 ended with it on the rendered page, and 0 of 100 with this rule and the rest of 0.6.0. |
 
 The JS rules are one plugin that runs under oxlint (its JS plugin support) and under ESLint, with
 the same findings. oxlint is the default because it is several times faster than ESLint on the same

@@ -52,7 +52,7 @@
             "type": {
               "name": "AsciiFrameFunction"
             },
-            "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\r\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\r\non the server, without the script and under reduced motion.",
+            "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\non the server, without the script and under reduced motion.",
             "defaultValue": null,
             "parent": {
               "name": "AsciiPieceProps",
@@ -149,7 +149,7 @@
       "argTypes": {
         "frame": {
           "name": "frame",
-          "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\r\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\r\non the server, without the script and under reduced motion.",
+          "description": "The piece: a pure function of the time `t` in seconds that returns one string per layer\n(lines joined with `\\n`). `frame(0)` is rendered into the markup, so the piece is finished\non the server, without the script and under reduced motion.",
           "type": {
             "required": true,
             "name": "other",

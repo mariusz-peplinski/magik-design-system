@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Composer/Composer.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Composer/Composer.tsx or its stories. -->
 # Composer
 
 Chat prompt box: growing textarea, options row and a primary Send (Ctrl+Enter, or Enter with `sendKey`).

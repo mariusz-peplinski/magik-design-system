@@ -42,7 +42,7 @@
             "type": {
               "name": "string"
             },
-            "description": "What the number counts (\"Parallel agents\"): the group's accessible name, and the input's\r\nunless `inputLabel` is given.",
+            "description": "What the number counts (\"Parallel agents\"): the group's accessible name, and the input's\nunless `inputLabel` is given.",
             "defaultValue": null,
             "parent": {
               "name": "StepperOwnProps",
@@ -61,7 +61,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The input's accessible name when it should say more than `label`: the unit\r\n(\"Timeout in seconds\", \"Copies (times)\"), or the plain name when `label` adds a state\r\n(\"Workers (locked)\" on the group, \"Workers\" on the input).",
+            "description": "The input's accessible name when it should say more than `label`: the unit\n(\"Timeout in seconds\", \"Copies (times)\"), or the plain name when `label` adds a state\n(\"Workers (locked)\" on the group, \"Workers\" on the input).",
             "defaultValue": null,
             "parent": {
               "name": "StepperOwnProps",
@@ -155,7 +155,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Fit a value of one or two digits (`mg-stepper--narrow`), as in chips. Set any other width\r\nwith `--mg-stepper-value-w` in `style`.",
+            "description": "Fit a value of one or two digits (`mg-stepper--narrow`), as in chips. Set any other width\nwith `--mg-stepper-value-w` in `style`.",
             "defaultValue": {
               "value": "false"
             },
@@ -235,7 +235,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Classes for the `mg-stepper` group, the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"number\">`.",
+            "description": "Classes for the `mg-stepper` group, the box you lay out. Every other prop, and `ref`, go to\nthe native `<input type=\"number\">`.",
             "defaultValue": null,
             "parent": {
               "name": "StepperOwnProps",
@@ -272,7 +272,7 @@
       "argTypes": {
         "label": {
           "name": "label",
-          "description": "What the number counts (\"Parallel agents\"): the group's accessible name, and the input's\r\nunless `inputLabel` is given.",
+          "description": "What the number counts (\"Parallel agents\"): the group's accessible name, and the input's\nunless `inputLabel` is given.",
           "type": {
             "required": true,
             "name": "string"
@@ -285,7 +285,7 @@
         },
         "inputLabel": {
           "name": "inputLabel",
-          "description": "The input's accessible name when it should say more than `label`: the unit\r\n(\"Timeout in seconds\", \"Copies (times)\"), or the plain name when `label` adds a state\r\n(\"Workers (locked)\" on the group, \"Workers\" on the input).",
+          "description": "The input's accessible name when it should say more than `label`: the unit\n(\"Timeout in seconds\", \"Copies (times)\"), or the plain name when `label` adds a state\n(\"Workers (locked)\" on the group, \"Workers\" on the input).",
           "type": {
             "required": false,
             "name": "string"
@@ -352,7 +352,7 @@
         },
         "narrow": {
           "name": "narrow",
-          "description": "Fit a value of one or two digits (`mg-stepper--narrow`), as in chips. Set any other width\r\nwith `--mg-stepper-value-w` in `style`.",
+          "description": "Fit a value of one or two digits (`mg-stepper--narrow`), as in chips. Set any other width\nwith `--mg-stepper-value-w` in `style`.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -410,7 +410,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Classes for the `mg-stepper` group, the box you lay out. Every other prop, and `ref`, go to\r\nthe native `<input type=\"number\">`.",
+          "description": "Classes for the `mg-stepper` group, the box you lay out. Every other prop, and `ref`, go to\nthe native `<input type=\"number\">`.",
           "type": {
             "required": false,
             "name": "string"

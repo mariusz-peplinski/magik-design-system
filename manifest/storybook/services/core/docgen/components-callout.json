@@ -41,7 +41,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\r\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
+            "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
             "defaultValue": null,
             "parent": {
               "name": "CalloutProps",
@@ -99,7 +99,7 @@
       "argTypes": {
         "label": {
           "name": "label",
-          "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\r\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
+          "description": "The label notched into the top edge (\"In brief\", \"Disclaimer\", \"Method\"), also the aside's\n`aria-label`, so it is a named landmark. A word or two: it stays on one line.",
           "type": {
             "required": true,
             "name": "string"

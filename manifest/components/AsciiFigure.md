@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/AsciiFigure/AsciiFigure.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/AsciiFigure/AsciiFigure.tsx or its stories. -->
 # AsciiFigure
 
 Captioned ASCII figure; `plate` frames it with the caption notched in the top edge.

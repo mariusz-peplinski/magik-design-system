@@ -52,7 +52,7 @@
                 }
               ]
             },
-            "description": "The element: `article` for a piece that stands on its own (a post, release notes), `div` for\r\ntext inside something else (a chat answer, a panel), `section` for a part of a page.",
+            "description": "The element: `article` for a piece that stands on its own (a post, release notes), `div` for\ntext inside something else (a chat answer, a panel), `section` for a part of a page.",
             "defaultValue": {
               "value": "'div'"
             },
@@ -73,7 +73,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Dense prose (`mg-prose--dense`) for chat answers and tool output: 14/22 text, headings in\r\nsmall steps, tight gaps, compact code and tables, grey carets. It fills its container; give the\r\ncontainer the width.",
+            "description": "Dense prose (`mg-prose--dense`) for chat answers and tool output: 14/22 text, headings in\nsmall steps, tight gaps, compact code and tables, grey carets. It fills its container; give the\ncontainer the width.",
             "defaultValue": {
               "value": "false"
             },
@@ -94,7 +94,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Reading mode on this block only (`mg-reading` on the prose element): running text 16/27 and\r\nthe wider reading measure (760px instead of 680px). Use it when this one article is the long\r\ntext; to put a whole section in reading mode (the prose with its figures, tables and other\r\ntext), wrap the section in `Reading` instead. Leave it off when the page root already has\r\n`mg-reading` (a site or document).",
+            "description": "Reading mode on this block only (`mg-reading` on the prose element): running text 16/27 and\nthe wider reading measure (760px instead of 680px). Use it when this one article is the long\ntext; to put a whole section in reading mode (the prose with its figures, tables and other\ntext), wrap the section in `Reading` instead. Leave it off when the page root already has\n`mg-reading` (a site or document).",
             "defaultValue": {
               "value": "false"
             },
@@ -115,7 +115,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Rendered Markdown as an HTML string, from your Markdown renderer; it is set with\r\n`dangerouslySetInnerHTML`, so sanitize anything a person or a model wrote before passing it.\r\nLeave `children` out when you use it.",
+            "description": "Rendered Markdown as an HTML string, from your Markdown renderer; it is set with\n`dangerouslySetInnerHTML`, so sanitize anything a person or a model wrote before passing it.\nLeave `children` out when you use it.",
             "defaultValue": null,
             "parent": {
               "name": "ProseProps",
@@ -193,7 +193,7 @@
                     }
                   ]
                 },
-                "description": "The heading level: 1 when the article is the page's main content, 2 when the page has its own\r\n`h1` above it.",
+                "description": "The heading level: 1 when the article is the page's main content, 2 when the page has its own\n`h1` above it.",
                 "defaultValue": {
                   "value": "2"
                 },
@@ -232,7 +232,7 @@
           "argTypes": {
             "level": {
               "name": "level",
-              "description": "The heading level: 1 when the article is the page's main content, 2 when the page has its own\r\n`h1` above it.",
+              "description": "The heading level: 1 when the article is the page's main content, 2 when the page has its own\n`h1` above it.",
               "type": {
                 "required": false,
                 "raw": "1 | 2 | 3",
@@ -400,7 +400,7 @@
       "argTypes": {
         "as": {
           "name": "as",
-          "description": "The element: `article` for a piece that stands on its own (a post, release notes), `div` for\r\ntext inside something else (a chat answer, a panel), `section` for a part of a page.",
+          "description": "The element: `article` for a piece that stands on its own (a post, release notes), `div` for\ntext inside something else (a chat answer, a panel), `section` for a part of a page.",
           "type": {
             "required": false,
             "raw": "\"div\" | \"article\" | \"section\"",
@@ -422,7 +422,7 @@
         },
         "dense": {
           "name": "dense",
-          "description": "Dense prose (`mg-prose--dense`) for chat answers and tool output: 14/22 text, headings in\r\nsmall steps, tight gaps, compact code and tables, grey carets. It fills its container; give the\r\ncontainer the width.",
+          "description": "Dense prose (`mg-prose--dense`) for chat answers and tool output: 14/22 text, headings in\nsmall steps, tight gaps, compact code and tables, grey carets. It fills its container; give the\ncontainer the width.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -438,7 +438,7 @@
         },
         "reading": {
           "name": "reading",
-          "description": "Reading mode on this block only (`mg-reading` on the prose element): running text 16/27 and\r\nthe wider reading measure (760px instead of 680px). Use it when this one article is the long\r\ntext; to put a whole section in reading mode (the prose with its figures, tables and other\r\ntext), wrap the section in `Reading` instead. Leave it off when the page root already has\r\n`mg-reading` (a site or document).",
+          "description": "Reading mode on this block only (`mg-reading` on the prose element): running text 16/27 and\nthe wider reading measure (760px instead of 680px). Use it when this one article is the long\ntext; to put a whole section in reading mode (the prose with its figures, tables and other\ntext), wrap the section in `Reading` instead. Leave it off when the page root already has\n`mg-reading` (a site or document).",
           "type": {
             "required": false,
             "name": "boolean"
@@ -454,7 +454,7 @@
         },
         "html": {
           "name": "html",
-          "description": "Rendered Markdown as an HTML string, from your Markdown renderer; it is set with\r\n`dangerouslySetInnerHTML`, so sanitize anything a person or a model wrote before passing it.\r\nLeave `children` out when you use it.",
+          "description": "Rendered Markdown as an HTML string, from your Markdown renderer; it is set with\n`dangerouslySetInnerHTML`, so sanitize anything a person or a model wrote before passing it.\nLeave `children` out when you use it.",
           "type": {
             "required": false,
             "name": "string"

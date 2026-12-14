@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/CommandPalette/CommandPalette.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/CommandPalette/CommandPalette.tsx or its stories. -->
 # CommandPalette
 
 Searchable list of commands in a modal (Ctrl K); the script filters ignoring diacritics, arrows move, Enter runs.
@@ -34,7 +34,7 @@ A command palette: a modal dialog with a search field and a listbox of commands 
 | inputLabel | `string` | `'Command'` | The search field's accessible name. |
 | listLabel | `string` | `'Commands'` | The list's accessible name. |
 | emptyText | `ReactNode` | `'No commands match.'` | What the palette says when no option matches (`mg-palette__empty`). |
-| footer | `ReactNode` | `(   <>     <span>       <Kbd>↑</Kbd>       <Kbd>↓</Kbd> select     </span>     <span>       <Kbd>Enter</Kbd> run     </span>   </> )` | The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. |
+| footer | `ReactNode` | `(   <>     <span>       <Kbd>↑</Kbd>       <Kbd>↓</Kbd> select     </span>     <span>       <Kbd>Enter</Kbd> run     </span>   </> )` | The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. |
 | static | `boolean` | `false` | Draw it in place (`mg-palette--static`, `role="presentation"`) with `placeholder` as plain text instead of a field, for documentation. |
 | children | `ReactNode` |  | `CommandPaletteOption` elements. |
 

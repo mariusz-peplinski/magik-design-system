@@ -61,7 +61,7 @@
                 }
               ]
             },
-            "description": "Who wrote it: `other` (a person, bubble on the left), `user` (you, bubble on the right),\r\n`agent` (an answer: a speaker line over dense prose, the full width of the thread), `system`\r\n(a quiet notice across the thread).",
+            "description": "Who wrote it: `other` (a person, bubble on the left), `user` (you, bubble on the right),\n`agent` (an answer: a speaker line over dense prose, the full width of the thread), `system`\n(a quiet notice across the thread).",
             "defaultValue": {
               "value": "'other'"
             },
@@ -82,7 +82,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "A small caps label over the bubble (\"You · 14:02\"), for a message with no speaker line. Not on\r\n`agent` or `system`.",
+            "description": "A small caps label over the bubble (\"You · 14:02\"), for a message with no speaker line. Not on\n`agent` or `system`.",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -163,7 +163,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The meta, in Mono, in one piece: time, model, duration and tokens joined with `·`, the most\r\nimportant part first, because a short line cuts it from its end.",
+            "description": "The meta, in Mono, in one piece: time, model, duration and tokens joined with `·`, the most\nimportant part first, because a short line cuts it from its end.",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -182,7 +182,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The meta's `title`, the full text for a mouse user when the line cuts it. Defaults to `meta`\r\nwhen it is a string and the actions are revealed (the only case where the meta is cut).",
+            "description": "The meta's `title`, the full text for a mouse user when the line cuts it. Defaults to `meta`\nwhen it is a string and the actions are revealed (the only case where the meta is cut).",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -201,7 +201,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Anything else in the speaker line, between the name and the meta, such as a status label for\r\na failed answer. It keeps its width; only the meta gives way.",
+            "description": "Anything else in the speaker line, between the name and the meta, such as a status label for\na failed answer. It keeps its width; only the meta gives way.",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -239,7 +239,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Show the actions only on hover and keyboard focus (`mg-msg__actions--reveal`). Until then they\r\ntake no room; they appear over the end of the line, so nothing moves under the pointer. On\r\ntouch screens they always show.",
+            "description": "Show the actions only on hover and keyboard focus (`mg-msg__actions--reveal`). Until then they\ntake no room; they appear over the end of the line, so nothing moves under the pointer. On\ntouch screens they always show.",
             "defaultValue": {
               "value": "false"
             },
@@ -260,7 +260,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "The body is rendered Markdown, set as dense `Prose`, instead of plain text that keeps its line\r\nbreaks. Defaults to true on `agent` and when `html` is given.",
+            "description": "The body is rendered Markdown, set as dense `Prose`, instead of plain text that keeps its line\nbreaks. Defaults to true on `agent` and when `html` is given.",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -322,7 +322,7 @@
           "import": "import { Mention } from 'magik-design-system/react';",
           "jsDocTags": {
             "mention": [
-              "in message text (`.mg-mention`): ink and medium against the grey answer text, kept on\r\none line. With `swatch` it also carries the person's square, as an inline tag."
+              "in message text (`.mg-mention`): ink and medium against the grey answer text, kept on\none line. With `swatch` it also carries the person's square, as an inline tag."
             ],
             "summary": [
               "Mention of a person in a message body; `swatch` adds the person's colour square."
@@ -450,7 +450,7 @@
       "argTypes": {
         "variant": {
           "name": "variant",
-          "description": "Who wrote it: `other` (a person, bubble on the left), `user` (you, bubble on the right),\r\n`agent` (an answer: a speaker line over dense prose, the full width of the thread), `system`\r\n(a quiet notice across the thread).",
+          "description": "Who wrote it: `other` (a person, bubble on the left), `user` (you, bubble on the right),\n`agent` (an answer: a speaker line over dense prose, the full width of the thread), `system`\n(a quiet notice across the thread).",
           "type": {
             "required": false,
             "raw": "\"other\" | \"user\" | \"agent\" | \"system\"",
@@ -473,7 +473,7 @@
         },
         "label": {
           "name": "label",
-          "description": "A small caps label over the bubble (\"You · 14:02\"), for a message with no speaker line. Not on\r\n`agent` or `system`.",
+          "description": "A small caps label over the bubble (\"You · 14:02\"), for a message with no speaker line. Not on\n`agent` or `system`.",
           "type": {
             "required": false,
             "name": "other",
@@ -524,7 +524,7 @@
         },
         "meta": {
           "name": "meta",
-          "description": "The meta, in Mono, in one piece: time, model, duration and tokens joined with `·`, the most\r\nimportant part first, because a short line cuts it from its end.",
+          "description": "The meta, in Mono, in one piece: time, model, duration and tokens joined with `·`, the most\nimportant part first, because a short line cuts it from its end.",
           "type": {
             "required": false,
             "name": "other",
@@ -538,7 +538,7 @@
         },
         "metaTitle": {
           "name": "metaTitle",
-          "description": "The meta's `title`, the full text for a mouse user when the line cuts it. Defaults to `meta`\r\nwhen it is a string and the actions are revealed (the only case where the meta is cut).",
+          "description": "The meta's `title`, the full text for a mouse user when the line cuts it. Defaults to `meta`\nwhen it is a string and the actions are revealed (the only case where the meta is cut).",
           "type": {
             "required": false,
             "name": "string"
@@ -551,7 +551,7 @@
         },
         "status": {
           "name": "status",
-          "description": "Anything else in the speaker line, between the name and the meta, such as a status label for\r\na failed answer. It keeps its width; only the meta gives way.",
+          "description": "Anything else in the speaker line, between the name and the meta, such as a status label for\na failed answer. It keeps its width; only the meta gives way.",
           "type": {
             "required": false,
             "name": "other",
@@ -579,7 +579,7 @@
         },
         "revealActions": {
           "name": "revealActions",
-          "description": "Show the actions only on hover and keyboard focus (`mg-msg__actions--reveal`). Until then they\r\ntake no room; they appear over the end of the line, so nothing moves under the pointer. On\r\ntouch screens they always show.",
+          "description": "Show the actions only on hover and keyboard focus (`mg-msg__actions--reveal`). Until then they\ntake no room; they appear over the end of the line, so nothing moves under the pointer. On\ntouch screens they always show.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -595,7 +595,7 @@
         },
         "markdown": {
           "name": "markdown",
-          "description": "The body is rendered Markdown, set as dense `Prose`, instead of plain text that keeps its line\r\nbreaks. Defaults to true on `agent` and when `html` is given.",
+          "description": "The body is rendered Markdown, set as dense `Prose`, instead of plain text that keeps its line\nbreaks. Defaults to true on `agent` and when `html` is given.",
           "type": {
             "required": false,
             "name": "boolean"

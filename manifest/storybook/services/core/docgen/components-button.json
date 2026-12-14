@@ -67,7 +67,7 @@
                 }
               ]
             },
-            "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\r\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
+            "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
             "defaultValue": {
               "value": "'secondary'"
             },
@@ -121,7 +121,7 @@
             "type": {
               "name": "string"
             },
-            "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\r\nan icon font. Ignored on `danger`, which always shows `×`.",
+            "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\nan icon font. Ignored on `danger`, which always shows `×`.",
             "defaultValue": null,
             "parent": {
               "name": "ButtonOwnProps",
@@ -140,7 +140,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\r\naccessible name; `children` are not rendered.",
+            "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\naccessible name; `children` are not rendered.",
             "defaultValue": {
               "value": "false"
             },
@@ -185,7 +185,7 @@
                 "name": "string"
               }
             },
-            "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\r\nIt greys out with the button when disabled. It does not bind the keys.",
+            "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\nIt greys out with the button when disabled. It does not bind the keys.",
             "defaultValue": null,
             "parent": {
               "name": "ButtonOwnProps",
@@ -204,7 +204,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Ask once before acting: the first click arms the button and announces this text to screen\r\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\r\narmed state of your own.",
+            "description": "Ask once before acting: the first click arms the button and announces this text to screen\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\narmed state of your own.",
             "defaultValue": null,
             "parent": {
               "name": "ButtonOwnProps",
@@ -223,7 +223,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\r\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
+            "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
             "defaultValue": null,
             "parent": {
               "name": "ButtonOwnProps",
@@ -283,7 +283,7 @@
       "argTypes": {
         "variant": {
           "name": "variant",
-          "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\r\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
+          "description": "Visual weight. `primary` is inverse ink, at most one per view. `secondary` is outlined,\n`ghost` is bare. `danger` is outlined in palette red and always shows `×` before the label.",
           "type": {
             "required": false,
             "raw": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
@@ -328,7 +328,7 @@
         },
         "glyph": {
           "name": "glyph",
-          "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\r\nan icon font. Ignored on `danger`, which always shows `×`.",
+          "description": "One glyph before the label, from the Mono font's set (`+`, `#`, `…`, `→`), never an emoji or\nan icon font. Ignored on `danger`, which always shows `×`.",
           "type": {
             "required": false,
             "name": "string"
@@ -341,7 +341,7 @@
         },
         "iconOnly": {
           "name": "iconOnly",
-          "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\r\naccessible name; `children` are not rendered.",
+          "description": "Show only the glyph, as a square button. Requires `aria-label`, which becomes the\naccessible name; `children` are not rendered.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -373,7 +373,7 @@
         },
         "shortcut": {
           "name": "shortcut",
-          "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\r\nIt greys out with the button when disabled. It does not bind the keys.",
+          "description": "Keyboard shortcut shown as key caps after the label, one entry per key: `['Ctrl', 'S']`.\nIt greys out with the button when disabled. It does not bind the keys.",
           "type": {
             "required": false,
             "raw": "readonly string[]",
@@ -390,7 +390,7 @@
         },
         "confirm": {
           "name": "confirm",
-          "description": "Ask once before acting: the first click arms the button and announces this text to screen\r\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\r\narmed state of your own.",
+          "description": "Ask once before acting: the first click arms the button and announces this text to screen\nreaders, the second separate click runs `onClick`. Handled by js/magik.js; do not keep an\narmed state of your own.",
           "type": {
             "required": false,
             "name": "string"
@@ -403,7 +403,7 @@
         },
         "pressed": {
           "name": "pressed",
-          "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\r\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
+          "description": "Toggle state of a toggle button (`aria-pressed`). Leave undefined for an ordinary button.\nIgnored with `href`: a link cannot be pressed, so a toggle is always a `<button>`.",
           "type": {
             "required": false,
             "name": "boolean"

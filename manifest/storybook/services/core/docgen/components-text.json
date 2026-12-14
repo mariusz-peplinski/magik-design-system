@@ -84,7 +84,7 @@
                 }
               ]
             },
-            "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\r\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\r\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\r\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\r\nnumbers and times.",
+            "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\nnumbers and times.",
             "defaultValue": null,
             "parent": {
               "name": "TextProps",
@@ -151,7 +151,7 @@
                 }
               ]
             },
-            "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\r\nheading, `p` for a paragraph).",
+            "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\nheading, `p` for a paragraph).",
             "defaultValue": {
               "value": "'p' for `lead`, `body` and `quote`; 'span' for the rest"
             },
@@ -228,7 +228,7 @@
       "argTypes": {
         "variant": {
           "name": "variant",
-          "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\r\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\r\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\r\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\r\nnumbers and times.",
+          "description": "The step of the type scale. `hero` 66–132px, light, for one statement on a site's first\nscreen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead`\nfor an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small`\n12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs,\nnumbers and times.",
           "type": {
             "required": true,
             "raw": "\"hero\" | \"display\" | \"title\" | \"quote\" | \"heading\" | \"subhead\" | \"lead\" | \"body\" | \"ui\" | \"small\" | \"label\" | \"mono\"",
@@ -256,7 +256,7 @@
         },
         "as": {
           "name": "as",
-          "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\r\nheading, `p` for a paragraph).",
+          "description": "The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a\nheading, `p` for a paragraph).",
           "type": {
             "required": false,
             "raw": "\"span\" | \"p\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\" | \"figcaption\" | \"label\" | \"time\" | \"strong\" | \"em\"",

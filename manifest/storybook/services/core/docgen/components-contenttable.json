@@ -62,7 +62,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\r\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\r\nsmall.",
+            "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\nsmall.",
             "defaultValue": {
               "value": "false"
             },
@@ -83,7 +83,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\r\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\r\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\r\n`TableCell`, which read it from here.",
+            "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\n`TableCell`, which read it from here.",
             "defaultValue": {
               "value": "true"
             },
@@ -207,7 +207,7 @@
                 "type": {
                   "name": "boolean"
                 },
-                "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+                "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\nlater change of this prop is ignored.",
                 "defaultValue": {
                   "value": "false"
                 },
@@ -227,7 +227,7 @@
           "argTypes": {
             "defaultCurrent": {
               "name": "defaultCurrent",
-              "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\r\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\r\nlater change of this prop is ignored.",
+              "description": "The row starts as the current one (`aria-current=\"true\"`, on the raised plane). Read once,\nwhen the row mounts: in a `select` table js/magik.js moves the current row after that, and a\nlater change of this prop is ignored.",
               "type": {
                 "required": false,
                 "name": "boolean"
@@ -284,7 +284,7 @@
                     }
                   ]
                 },
-                "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+                "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\ncontent tables, in ink).",
                 "defaultValue": {
                   "value": "'col'"
                 },
@@ -351,7 +351,7 @@
           "argTypes": {
             "scope": {
               "name": "scope",
-              "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\r\ncontent tables, in ink).",
+              "description": "`col` for a column header in the head; `row` for the header of a row, its first cell (in\ncontent tables, in ink).",
               "type": {
                 "required": false,
                 "raw": "\"col\" | \"row\"",
@@ -482,7 +482,7 @@
                     }
                   ]
                 },
-                "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+                "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
                 "defaultValue": null,
                 "parent": {
                   "name": "TableCellProps",
@@ -501,7 +501,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+                "description": "The column name shown above the value when a content table stacks its rows below 560px\n(`data-label`). Repeat the column header's text.",
                 "defaultValue": null,
                 "parent": {
                   "name": "TableCellProps",
@@ -558,7 +558,7 @@
             },
             "card": {
               "name": "card",
-              "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\r\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
+              "description": "Where the cell goes when rows turn into cards (`cards` on the table): `title` first and full\nwidth, `meta` small and muted, `end` pushed to the right (a status).",
               "type": {
                 "required": false,
                 "raw": "\"title\" | \"meta\" | \"end\"",
@@ -577,7 +577,7 @@
             },
             "label": {
               "name": "label",
-              "description": "The column name shown above the value when a content table stacks its rows below 560px\r\n(`data-label`). Repeat the column header's text.",
+              "description": "The column name shown above the value when a content table stacks its rows below 560px\n(`data-label`). Repeat the column header's text.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -622,7 +622,7 @@
         },
         "reading": {
           "name": "reading",
-          "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\r\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\r\nsmall.",
+          "description": "Set the cells in the reading size, 16/27 (`mg-table--reading`), for pages in reading mode\n(`mg-reading` on the root, or inside `Reading`: sites and documents). Headers and labels stay\nsmall.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -638,7 +638,7 @@
         },
         "roles": {
           "name": "roles",
-          "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\r\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\r\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\r\n`TableCell`, which read it from here.",
+          "description": "Give every part its ARIA role (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`,\n`cell`), so the table keeps its semantics when narrow rows are shown as blocks: some browsers\ndrop them otherwise. The parts are `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and\n`TableCell`, which read it from here.",
           "type": {
             "required": false,
             "name": "boolean"

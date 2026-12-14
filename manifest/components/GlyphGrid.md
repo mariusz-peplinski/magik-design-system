@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/GlyphGrid/GlyphGrid.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/GlyphGrid/GlyphGrid.tsx or its stories. -->
 # GlyphGrid
 
 Specimen grid of a font's characters, one per cell with a mono code point or name under it.

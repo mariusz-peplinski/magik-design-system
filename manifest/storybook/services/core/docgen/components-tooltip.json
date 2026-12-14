@@ -90,7 +90,7 @@
                 }
               ]
             },
-            "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\r\nbubble below by itself when it would leave the window.",
+            "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\nbubble below by itself when it would leave the window.",
             "defaultValue": {
               "value": "'top'"
             },
@@ -120,7 +120,7 @@
                 }
               ]
             },
-            "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\r\n`start` bubble to the end by itself when it would leave the window.",
+            "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\n`start` bubble to the end by itself when it would leave the window.",
             "defaultValue": {
               "value": "'start'"
             },
@@ -141,7 +141,7 @@
             "type": {
               "name": "ReactElement<{ 'aria-describedby'?: string | undefined; }, string | JSXElementConstructor<any>>"
             },
-            "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\r\npointing at the bubble, kept with any ids it already has.",
+            "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\npointing at the bubble, kept with any ids it already has.",
             "defaultValue": null,
             "parent": {
               "name": "TooltipProps",
@@ -190,7 +190,7 @@
         },
         "side": {
           "name": "side",
-          "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\r\nbubble below by itself when it would leave the window.",
+          "description": "The side the bubble opens on (`data-mg-side=\"bottom\"` for `bottom`). The script flips a `top`\nbubble below by itself when it would leave the window.",
           "type": {
             "required": false,
             "raw": "\"top\" | \"bottom\"",
@@ -211,7 +211,7 @@
         },
         "align": {
           "name": "align",
-          "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\r\n`start` bubble to the end by itself when it would leave the window.",
+          "description": "The trigger edge the bubble lines up with (`data-mg-align=\"end\"` for `end`). The script aligns a\n`start` bubble to the end by itself when it would leave the window.",
           "type": {
             "required": false,
             "raw": "\"start\" | \"end\"",
@@ -232,7 +232,7 @@
         },
         "children": {
           "name": "children",
-          "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\r\npointing at the bubble, kept with any ids it already has.",
+          "description": "The trigger: one focusable element, usually a `Button`. The tooltip adds `aria-describedby`\npointing at the bubble, kept with any ids it already has.",
           "type": {
             "required": true,
             "name": "other",

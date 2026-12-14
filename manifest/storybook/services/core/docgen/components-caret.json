@@ -50,7 +50,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "The hover form (`mg-caret--mute`): mute grey instead of the accent, for the row or nav item\r\nunder the pointer rather than the current one.",
+            "description": "The hover form (`mg-caret--mute`): mute grey instead of the accent, for the row or nav item\nunder the pointer rather than the current one.",
             "defaultValue": {
               "value": "false"
             },
@@ -202,7 +202,7 @@
       "argTypes": {
         "mute": {
           "name": "mute",
-          "description": "The hover form (`mg-caret--mute`): mute grey instead of the accent, for the row or nav item\r\nunder the pointer rather than the current one.",
+          "description": "The hover form (`mg-caret--mute`): mute grey instead of the accent, for the row or nav item\nunder the pointer rather than the current one.",
           "type": {
             "required": false,
             "name": "boolean"

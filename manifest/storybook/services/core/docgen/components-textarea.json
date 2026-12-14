@@ -60,7 +60,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\r\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\r\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\r\nthe size; label it, since the big text is content, not a label.",
+            "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\nthe size; label it, since the big text is content, not a label.",
             "defaultValue": {
               "value": "false"
             },
@@ -96,7 +96,7 @@
         },
         "sample": {
           "name": "sample",
-          "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\r\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\r\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\r\nthe size; label it, since the big text is content, not a label.",
+          "description": "A sample field: the text is the thing on show, a type tester or a heading preview, in the\nornament face at 40px by default (`mg-input--sample`). Set `--mg-sample-font`,\n`--mg-sample-size` and `--mg-sample-leading` on it or on an ancestor to change the face and\nthe size; label it, since the big text is content, not a label.",
           "type": {
             "required": false,
             "name": "boolean"

@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS, one small scr
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 ```
 
 ```tsx
@@ -44,7 +44,16 @@ npx magik doctor                        # every deterministic check, with rules 
 npx magik audit dist                    # what the built app renders outside Magik, in four themes (or a URL)
 ```
 
-`npx magik mcp` serves the same over MCP. What each part does, what it catches and what it cannot see: [docs/agents.md](docs/agents.md). An empty project with all of it set up, and a harness that measures whether it helps: [magik-starter](https://github.com/mariusz-peplinski/magik-starter).
+`npx magik mcp` serves the same over MCP. What each part does, what it catches and what it cannot see: [docs/agents.md](docs/agents.md).
+
+### Starter
+
+[magik-starter](https://github.com/mariusz-peplinski/magik-starter) is an empty React and Vite project with all of this already set up: the `AGENTS.md` block, the MCP config, both lint presets, the hooks, the skill, the reviewer subagent and the CI workflow. It adds Playwright tests that run the audit and axe on the built app, and a harness that measures whether the setup changes what an agent produces. Start from it instead of wiring a project by hand:
+
+```sh
+git clone --depth 1 https://github.com/mariusz-peplinski/magik-starter.git my-app
+cd my-app && npm install && npm run check
+```
 
 ## Look
 

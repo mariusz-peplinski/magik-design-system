@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "magik-design-system",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "$description": "Generic UI names -> Magik. status: component (a React component renders it), classes (only mg-* classes so far), missing (Magik has nothing; compose from what is named, and report the gap). From tools/build/glossary.json, resolved against this manifest; do not edit.",
   "entries": [

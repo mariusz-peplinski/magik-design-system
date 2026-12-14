@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/KeyValueList/KeyValueList.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/KeyValueList/KeyValueList.tsx or its stories. -->
 # KeyValueList
 
 Key–value facts (executor, time, progress) with dotted leaders; values cut or, with `wrap`, wrapped.

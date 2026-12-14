@@ -79,7 +79,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\r\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\r\naddress needs a domain\"), so the error never rests on colour alone.",
+            "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\naddress needs a domain\"), so the error never rests on colour alone.",
             "defaultValue": null,
             "parent": {
               "name": "FieldProps",
@@ -98,7 +98,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The control's id, which the label points at. By default an id is generated and passed to the\r\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\r\ncontrol of your own, set the same id on it.",
+            "description": "The control's id, which the label points at. By default an id is generated and passed to the\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\ncontrol of your own, set the same id on it.",
             "defaultValue": null,
             "parent": {
               "name": "FieldProps",
@@ -117,7 +117,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\r\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\r\n`Range` goes beside the field, with its own `label`.",
+            "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\n`Range` goes beside the field, with its own `label`.",
             "defaultValue": null,
             "parent": {
               "name": "FieldProps",
@@ -163,7 +163,7 @@
         },
         "error": {
           "name": "error",
-          "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\r\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\r\naddress needs a domain\"), so the error never rests on colour alone.",
+          "description": "The error under the control, in danger red. The control gets `aria-invalid=\"true\"` and the\ncomponent adds the `×` glyph; start the text with a word that names the state (\"Error: the\naddress needs a domain\"), so the error never rests on colour alone.",
           "type": {
             "required": false,
             "name": "other",
@@ -177,7 +177,7 @@
         },
         "controlId": {
           "name": "controlId",
-          "description": "The control's id, which the label points at. By default an id is generated and passed to the\r\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\r\ncontrol of your own, set the same id on it.",
+          "description": "The control's id, which the label points at. By default an id is generated and passed to the\n`Input`, `Textarea`, `Select`, `Range` or `Stepper` inside. Set it here, not on the control; for a\ncontrol of your own, set the same id on it.",
           "type": {
             "required": false,
             "name": "string"
@@ -190,7 +190,7 @@
         },
         "children": {
           "name": "children",
-          "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\r\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\r\n`Range` goes beside the field, with its own `label`.",
+          "description": "One control: `Input`, `Textarea`, `Select`, `Range` or `Stepper`. Each of them takes the\nfield's id, so a second one inside the same field would repeat it: a `Stepper` that mirrors a\n`Range` goes beside the field, with its own `label`.",
           "type": {
             "required": false,
             "name": "other",

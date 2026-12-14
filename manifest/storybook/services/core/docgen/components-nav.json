@@ -64,7 +64,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\r\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
+            "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
             "defaultValue": {
               "value": "false"
             },
@@ -85,7 +85,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\r\nits place.",
+            "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\nits place.",
             "defaultValue": null,
             "parent": {
               "name": "NavProps",
@@ -104,7 +104,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\r\nlanguage switch, a `ThemeToggle`.",
+            "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\nlanguage switch, a `ThemeToggle`.",
             "defaultValue": null,
             "parent": {
               "name": "NavProps",
@@ -335,7 +335,7 @@
         },
         "inline": {
           "name": "inline",
-          "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\r\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
+          "description": "The short form for small sites: the links stay beside the wordmark at every width (scrolling\nsideways if they must) and the end wraps below them when it does not fit. No toggle.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -351,7 +351,7 @@
         },
         "wordmark": {
           "name": "wordmark",
-          "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\r\nits place.",
+          "description": "The wordmark at the start, linked to the home page (a `Wordmark`), or the site's own logo in\nits place.",
           "type": {
             "required": false,
             "name": "other",
@@ -365,7 +365,7 @@
         },
         "end": {
           "name": "end",
-          "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\r\nlanguage switch, a `ThemeToggle`.",
+          "description": "The end of the row: actions such as one primary `Button` (\"Start a log\"), a `NavLangs`\nlanguage switch, a `ThemeToggle`.",
           "type": {
             "required": false,
             "name": "other",

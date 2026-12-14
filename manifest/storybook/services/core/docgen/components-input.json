@@ -52,7 +52,7 @@
                 }
               ]
             },
-            "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\r\nnative `size` attribute (width in characters); set a width with layout instead.",
+            "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\nnative `size` attribute (width in characters); set a width with layout instead.",
             "defaultValue": {
               "value": "'md'"
             },
@@ -73,7 +73,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\r\n(`mg-input--mono`).",
+            "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\n(`mg-input--mono`).",
             "defaultValue": {
               "value": "false"
             },
@@ -94,7 +94,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\r\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\r\non it or on an ancestor to change the face and the size.",
+            "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\non it or on an ancestor to change the face and the size.",
             "defaultValue": {
               "value": "false"
             },
@@ -114,7 +114,7 @@
       "argTypes": {
         "size": {
           "name": "size",
-          "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\r\nnative `size` attribute (width in characters); set a width with layout instead.",
+          "description": "Height: `md` 36px, `sm` 30px for filters and toolbars, `xs` 24px inside chips. Replaces the\nnative `size` attribute (width in characters); set a width with layout instead.",
           "type": {
             "required": false,
             "raw": "\"md\" | \"sm\" | \"xs\"",
@@ -136,7 +136,7 @@
         },
         "mono": {
           "name": "mono",
-          "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\r\n(`mg-input--mono`).",
+          "description": "Set the value in Mono at the Mono size, for commands, paths, IDs and JSON\n(`mg-input--mono`).",
           "type": {
             "required": false,
             "name": "boolean"
@@ -152,7 +152,7 @@
         },
         "sample": {
           "name": "sample",
-          "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\r\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\r\non it or on an ancestor to change the face and the size.",
+          "description": "A sample field: the text is the thing on show, in the ornament face at 40px by default\n(`mg-input--sample`). Set `--mg-sample-font`, `--mg-sample-size` and `--mg-sample-leading`\non it or on an ancestor to change the face and the size.",
           "type": {
             "required": false,
             "name": "boolean"

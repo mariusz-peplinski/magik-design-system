@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/ThemeToggle/ThemeToggle.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/ThemeToggle/ThemeToggle.tsx or its stories. -->
 # ThemeToggle
 
 Light-theme switch (ghost button), handled by js/magik.js; hidden until the script runs.

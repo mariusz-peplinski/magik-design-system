@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "magik-design-system",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "$description": "What the design system itself renders, per theme and property group: the reference set of `magik audit`. Measured from its own pages by tools/build/computed.mjs (computed styles of every rendered element and pseudo-element, JavaScript on, reduced motion), plus the token values of manifest/tokens.json. Colours are sRGB hex (#rrggbbaa with alpha); line-height is a ratio to the font size and letter-spacing is in em. Generated; do not edit.",
   "source": {

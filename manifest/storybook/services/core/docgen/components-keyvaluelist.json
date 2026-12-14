@@ -38,7 +38,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Let long values wrap (`mg-kv--wrap`) instead of being cut with an ellipsis: addresses, lists,\r\nsentences. A value still takes at most 62% of the row and the key keeps its leader.",
+            "description": "Let long values wrap (`mg-kv--wrap`) instead of being cut with an ellipsis: addresses, lists,\nsentences. A value still takes at most 62% of the row and the key keeps its leader.",
             "defaultValue": {
               "value": "false"
             },
@@ -125,7 +125,7 @@
                 "type": {
                   "name": "boolean"
                 },
-                "description": "The value is measured (a time, a percentage, a size): set it in Mono (`mg-mono` on the `dd`).\r\nWords and names stay in Sans.",
+                "description": "The value is measured (a time, a percentage, a size): set it in Mono (`mg-mono` on the `dd`).\nWords and names stay in Sans.",
                 "defaultValue": {
                   "value": "false"
                 },
@@ -178,7 +178,7 @@
             },
             "mono": {
               "name": "mono",
-              "description": "The value is measured (a time, a percentage, a size): set it in Mono (`mg-mono` on the `dd`).\r\nWords and names stay in Sans.",
+              "description": "The value is measured (a time, a percentage, a size): set it in Mono (`mg-mono` on the `dd`).\nWords and names stay in Sans.",
               "type": {
                 "required": false,
                 "name": "boolean"
@@ -212,7 +212,7 @@
       "argTypes": {
         "wrap": {
           "name": "wrap",
-          "description": "Let long values wrap (`mg-kv--wrap`) instead of being cut with an ellipsis: addresses, lists,\r\nsentences. A value still takes at most 62% of the row and the key keeps its leader.",
+          "description": "Let long values wrap (`mg-kv--wrap`) instead of being cut with an ellipsis: addresses, lists,\nsentences. A value still takes at most 62% of the row and the key keeps its leader.",
           "type": {
             "required": false,
             "name": "boolean"

@@ -60,7 +60,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\r\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\r\nopened only by its `hotkey` or by `data-mg-open` openers.",
+            "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\nopened only by its `hotkey` or by `data-mg-open` openers.",
             "defaultValue": null,
             "parent": {
               "name": "CommandPaletteProps",
@@ -79,7 +79,7 @@
             "type": {
               "name": "OpenChangeHandler"
             },
-            "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\r\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\r\n`open` state here.",
+            "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\n`open` state here.",
             "defaultValue": null,
             "parent": {
               "name": "CommandPaletteProps",
@@ -98,7 +98,7 @@
             "type": {
               "name": "(command: string, option: HTMLElement) => void"
             },
-            "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\r\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\r\ntheme switch, `data-mg-open`) run it as well.",
+            "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\ntheme switch, `data-mg-open`) run it as well.",
             "defaultValue": null,
             "parent": {
               "name": "CommandPaletteProps",
@@ -117,7 +117,7 @@
             "type": {
               "name": "string"
             },
-            "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\r\nIt works anywhere on the page while no other modal is open.",
+            "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\nIt works anywhere on the page while no other modal is open.",
             "defaultValue": null,
             "parent": {
               "name": "CommandPaletteProps",
@@ -220,9 +220,9 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\r\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
+            "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
             "defaultValue": {
-              "value": "(\r\n  <>\r\n    <span>\r\n      <Kbd>↑</Kbd>\r\n      <Kbd>↓</Kbd> select\r\n    </span>\r\n    <span>\r\n      <Kbd>Enter</Kbd> run\r\n    </span>\r\n  </>\r\n)"
+              "value": "(\n  <>\n    <span>\n      <Kbd>↑</Kbd>\n      <Kbd>↓</Kbd> select\n    </span>\n    <span>\n      <Kbd>Enter</Kbd> run\n    </span>\n  </>\n)"
             },
             "parent": {
               "name": "CommandPaletteProps",
@@ -241,7 +241,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\r\ninstead of a field, for documentation. No filtering, no keys.",
+            "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\ninstead of a field, for documentation. No filtering, no keys.",
             "defaultValue": {
               "value": "false"
             },
@@ -309,7 +309,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\r\nand the palette's `returnValue`.",
+                "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\nand the palette's `returnValue`.",
                 "defaultValue": null,
                 "parent": {
                   "name": "CommandPaletteOptionProps",
@@ -368,7 +368,7 @@
           "argTypes": {
             "command": {
               "name": "command",
-              "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\r\nand the palette's `returnValue`.",
+              "description": "The command name (`data-mg-command`) that `onCommand` and the `magik:command` event receive,\nand the palette's `returnValue`.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -429,7 +429,7 @@
         },
         "open": {
           "name": "open",
-          "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\r\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\r\nopened only by its `hotkey` or by `data-mg-open` openers.",
+          "description": "Whether the palette is open. Changing it opens it as a modal with an empty search\n(`Magik.dialog.open`) or closes it (`Magik.dialog.close`). Leave it undefined for a palette\nopened only by its `hotkey` or by `data-mg-open` openers.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -442,7 +442,7 @@
         },
         "onOpenChange": {
           "name": "onOpenChange",
-          "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\r\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\r\n`open` state here.",
+          "description": "Called when the palette opens or closes by anything other than the `open` prop: the `hotkey`,\nan opener, Escape, the backdrop, or a command run (its `returnValue` is the command). Set your\n`open` state here.",
           "type": {
             "required": false,
             "name": "other",
@@ -456,7 +456,7 @@
         },
         "onCommand": {
           "name": "onCommand",
-          "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\r\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\r\ntheme switch, `data-mg-open`) run it as well.",
+          "description": "Called when a person runs an option (Enter or a click), after the palette starts closing, with\nthe option's `command` (`magik:command`). Options that carry a `data-mg-*` action (a toast, a\ntheme switch, `data-mg-open`) run it as well.",
           "type": {
             "required": false,
             "name": "function",
@@ -470,7 +470,7 @@
         },
         "hotkey": {
           "name": "hotkey",
-          "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\r\nIt works anywhere on the page while no other modal is open.",
+          "description": "A shortcut that toggles the palette (`data-mg-hotkey`); `\"mod+k\"` is Ctrl K, or ⌘ K on a Mac.\nIt works anywhere on the page while no other modal is open.",
           "type": {
             "required": false,
             "name": "string"
@@ -548,7 +548,7 @@
         },
         "footer": {
           "name": "footer",
-          "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\r\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
+          "description": "The hints at the foot (`mg-palette__foot`, hidden from screen readers), as `<span>`s. By default\n\"↑ ↓ select\" and \"Enter run\"; `null` leaves the foot out.",
           "type": {
             "required": false,
             "name": "other",
@@ -559,13 +559,13 @@
               "summary": "ReactNode"
             },
             "defaultValue": {
-              "summary": "(\r\n  <>\r\n    <span>\r\n      <Kbd>↑</Kbd>\r\n      <Kbd>↓</Kbd> select\r\n    </span>\r\n    <span>\r\n      <Kbd>Enter</Kbd> run\r\n    </span>\r\n  </>\r\n)"
+              "summary": "(\n  <>\n    <span>\n      <Kbd>↑</Kbd>\n      <Kbd>↓</Kbd> select\n    </span>\n    <span>\n      <Kbd>Enter</Kbd> run\n    </span>\n  </>\n)"
             }
           }
         },
         "static": {
           "name": "static",
-          "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\r\ninstead of a field, for documentation. No filtering, no keys.",
+          "description": "Draw it in place (`mg-palette--static`, `role=\"presentation\"`) with `placeholder` as plain text\ninstead of a field, for documentation. No filtering, no keys.",
           "type": {
             "required": false,
             "name": "boolean"

@@ -60,7 +60,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\r\nFor output, in a caption without the copy button.",
+            "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\nFor output, in a caption without the copy button.",
             "defaultValue": null,
             "parent": {
               "name": "CodeBlockProps",
@@ -79,7 +79,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\r\nreads \"Copied\" for 1.6 s after a copy.",
+            "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\nreads \"Copied\" for 1.6 s after a copy.",
             "defaultValue": {
               "value": "true"
             },
@@ -140,7 +140,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\r\ncopy button is then extra small.",
+            "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\ncopy button is then extra small.",
             "defaultValue": {
               "value": "false"
             },
@@ -180,7 +180,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\r\nLines given as `CodeLine`s are joined with line breaks for you.",
+            "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\nLines given as `CodeLine`s are joined with line breaks for you.",
             "defaultValue": null,
             "parent": {
               "name": "CodeBlockProps",
@@ -398,7 +398,7 @@
         },
         "meta": {
           "name": "meta",
-          "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\r\nFor output, in a caption without the copy button.",
+          "description": "Text at the end of the caption, in Mono (`mg-mono`): an exit code, a duration (\"exit 0 · 1.4 s\").\nFor output, in a caption without the copy button.",
           "type": {
             "required": false,
             "name": "other",
@@ -412,7 +412,7 @@
         },
         "copy": {
           "name": "copy",
-          "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\r\nreads \"Copied\" for 1.6 s after a copy.",
+          "description": "A Copy button in the caption that copies the code (`data-mg-copy`, run by js/magik.js). It\nreads \"Copied\" for 1.6 s after a copy.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -457,7 +457,7 @@
         },
         "compact": {
           "name": "compact",
-          "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\r\ncopy button is then extra small.",
+          "description": "A 30px caption and tighter text (`mg-code--compact`), for chat answers, cards and dialogs; the\ncopy button is then extra small.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -486,7 +486,7 @@
         },
         "children": {
           "name": "children",
-          "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\r\nLines given as `CodeLine`s are joined with line breaks for you.",
+          "description": "The code: a string, or one `CodeLine` per line (numbered), whose tokens can be `CodeToken`s.\nLines given as `CodeLine`s are joined with line breaks for you.",
           "type": {
             "required": false,
             "name": "other",

@@ -1,4 +1,4 @@
-/* magik-design-system 0.5.0 */
+/* magik-design-system 0.6.0 */
 /* Magik Design System
    One link for everything: fonts, tokens, opt-in base (under .mg) and components (.mg-*).
    This file chains the parts with @import, for file:// and static sites (<link rel="stylesheet">).

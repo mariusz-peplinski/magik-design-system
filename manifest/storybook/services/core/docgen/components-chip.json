@@ -150,7 +150,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\r\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\r\nor a control inside keeps working unless you disable it too.",
+            "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\nor a control inside keeps working unless you disable it too.",
             "defaultValue": {
               "value": "false"
             },
@@ -171,7 +171,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\r\n`onClick`: the chip keeps no state of its own.",
+            "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\n`onClick`: the chip keeps no state of its own.",
             "defaultValue": null,
             "parent": {
               "name": "ChipAsToggleProps",
@@ -190,7 +190,7 @@
             "type": {
               "name": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
             },
-            "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\r\nlist in it.",
+            "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\nlist in it.",
             "defaultValue": null,
             "parent": {
               "name": "ChipAsSpanProps",
@@ -228,7 +228,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\r\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
+            "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
             "defaultValue": null,
             "parent": {
               "name": "ChipAsSpanProps",
@@ -318,7 +318,7 @@
         },
         "disabled": {
           "name": "disabled",
-          "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\r\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\r\nor a control inside keeps working unless you disable it too.",
+          "description": "Grey the chip out (never dashed). On a toggle chip this disables the button; on a chip with\ncontrols it sets `aria-disabled=\"true\"`, which greys the inert parts only: a remove button\nor a control inside keeps working unless you disable it too.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -334,7 +334,7 @@
         },
         "pressed": {
           "name": "pressed",
-          "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\r\n`onClick`: the chip keeps no state of its own.",
+          "description": "Make the chip a toggle button and say whether it is on (`aria-pressed`). Flip it in\n`onClick`: the chip keeps no state of its own.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -347,7 +347,7 @@
         },
         "onRemove": {
           "name": "onRemove",
-          "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\r\nlist in it.",
+          "description": "Show the remove `×` at the end and call this when it is clicked. Remove the chip from your\nlist in it.",
           "type": {
             "required": false,
             "name": "function",
@@ -374,7 +374,7 @@
         },
         "children": {
           "name": "children",
-          "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\r\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
+          "description": "Inline controls after the label, at the extra-small size: `Select size=\"xs\"`,\n`Stepper size=\"xs\"` or `Button size=\"xs\"`, each with its own `aria-label`.",
           "type": {
             "required": false,
             "name": "other",

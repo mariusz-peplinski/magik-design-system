@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Legend/Legend.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Legend/Legend.tsx or its stories. -->
 # Legend
 
 Key of a segmented CharacterBar: square swatch in the segment's colour, name and value.

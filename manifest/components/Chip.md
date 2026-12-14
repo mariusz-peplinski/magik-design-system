@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.5.0). Do not edit: change the JSDoc in src/components/Chip/Chip.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Chip/Chip.tsx or its stories. -->
 # Chip
 
 Framed item with a palette tag square, label and meta; with controls or a remove ×, or a toggle with `pressed`.
