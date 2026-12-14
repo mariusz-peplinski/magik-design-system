@@ -292,7 +292,7 @@ export function planInit({ project, data, parts, opts = {} }) {
   }
 
   if (parts.includes('hooks') && !parts.includes('agents') && !(read('AGENTS.md') ?? '').includes('BEGIN:magik-design-system')) {
-    notes.push('Hooks without the Magik block in AGENTS.md: the hooks hand findings back, they do not tell the agent the rules. In our tests one model built with the system from hooks alone; a smaller one kept a conflicting request through 10 to 30 findings a session. Run `npx magik init` for the block.');
+    notes.push('Hooks without the Magik block in AGENTS.md: the hooks hand findings back, they do not tell the agent the rules. Run `npx magik init` for the block.');
   }
 
   if ((parts.includes('mcp') || parts.includes('hooks')) && !exists(script)) {

@@ -56,8 +56,7 @@ describe('magik init: default parts', () => {
     assert.equal(check.code, 0, check.stdout);
   });
 
-  // 3.75 KB since the block ends with "Before you report" (about 340 bytes): as a section of its
-  // own the rendered check was run in 58 of 60 test sessions, as a clause of step 4 in 16 of 22
+  // 3.75 KB since the block ends with "Before you report" (about 340 bytes), a section of its own
   test('the block stays small: under 3.75 KB with this manifest', () => {
     const bytes = Buffer.byteLength(renderBlock(openData(FIXTURE)));
     assert.ok(bytes < 3840, `block is ${bytes} bytes`);

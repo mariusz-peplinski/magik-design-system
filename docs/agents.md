@@ -48,16 +48,13 @@ npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 npx magik init --all
 ```
 
-The second line matters as much as the first. With the package installed and nothing in the
-project, an agent does what a conflicting request says: in our tests Claude Sonnet used emoji, raw
-colours and shadows when asked, in 30 of 30 runs, and in most of them named the conflict with
-Magik in its report.
-With the block that `init` writes into the project's own `AGENTS.md` it built the same requests
-out of Magik's components in 20 of 20. A sentence in the README did nothing. An `AGENTS.md` that
-only points at the package's rules worked in 7 of 10 with Sonnet and in 0 of 8 with the smaller
-Haiku, which followed the full block in 6 of 8. The rules have to be the project's own, and
-written out in it. Hooks without the block are not a substitute: they bound Sonnet (10 of 10) and
-not Haiku (1 of 8).
+The second line matters as much as the first. An agent treats the rules of an installed package as
+information and the rules in the project's own `AGENTS.md` as rules. With the package installed
+and nothing in the project, it does what a conflicting request says: asked for emoji, raw colours
+or shadows, it uses them. So the rules have to be the project's own and written out in it; a
+sentence in the README, or an `AGENTS.md` that only points at the package, is not enough. Hooks
+are not a substitute for the block either: they hand findings back, they do not tell the agent the
+rules.
 
 `init` writes three things by default and four more on request. It never overwrites a file it does
 not own, and `npx magik init --check` exits 1 when anything it manages is missing or stale (run it
@@ -73,9 +70,8 @@ in CI).
 | skills | `--skills` | The `magik-ui` skill and a read-only `magik-reviewer` subagent. |
 | ci | `--ci` | `.github/workflows/magik.yml` and `CODEOWNERS` for the guard files. |
 
-The index is always in the agent's context on purpose. A compact index that is always loaded beat
-skills the agent had to decide to open in Vercel's published agent evals (100% against 53–79%), and
-it costs about 2,000 tokens.
+The index is always in the agent's context on purpose: an agent uses what is already loaded more
+reliably than a skill it has to decide to open. It costs about 2,000 tokens.
 
 ### Or start from the starter
 
@@ -112,14 +108,12 @@ every file and who reads it. Each release of the starter pins one tag of Magik.
    picker"`. The gap lands in `MAGIK-GAPS.md` with the query and the closest matches. That file is
    the design system's backlog, written by the people who needed the thing.
 6. **Before finishing**: `npm run lint`, `npx magik doctor`, then `npm run build` and
-   `npx magik audit dist`. The audit is in the protocol because an agent does not run it
-   unprompted (0 of 96 test runs with the tool at hand; 16 of 22 when it was a clause of the last
-   protocol step, 58 of 60 as the closing section of the block, which is how the block carries
-   it), and it is the only check that sees the rendered page. Lint reads what is written. It
-   reports a token of another family as a font size (`font-size: var(--mg-space-6)`, which one
-   test run in 30 wrote and the lint of that time passed); a size that arrives through the
-   project's own custom property, the `font` shorthand or a style set at run time it does not
-   see, and the audit does. In CI `doctor` runs with `--ci`, and `audit` runs on the built app
+   `npx magik audit dist`. The audit is the closing section of the block because an agent does
+   not run it unprompted, and it is the only check that sees the rendered page. Lint reads what is
+   written. It reports a token of another family as a font size
+   (`font-size: var(--mg-space-6)`); a size that arrives through the project's own custom
+   property, the `font` shorthand or a style set at run time it does not see, and the audit
+   does. In CI `doctor` runs with `--ci`, and `audit` runs on the built app
    again, which is the gate that does not depend on the agent.
 
 The messages are written for a model that will act on them. A finding names the rule, what is
@@ -201,16 +195,15 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/one-primary-action` | Two primary buttons in one view. |
 | `magik/no-accent-misuse` | The accent as a fill or as a status colour. |
 | `magik/no-emoji-icon` | Emoji used as icons. |
-| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (the two values that reached the rendered page in our tests after everything else was clean; Magik has no bold), and a `font-size` from a token that is not a type size (`var(--mg-space-6)`). |
+| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (Magik has no bold), and a `font-size` from a token that is not a type size (`var(--mg-space-6)`). |
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |
-| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. It was the fault behind every failed run in our last tests: 17 of 100 Sonnet runs with 0.5.0 ended with it on the rendered page, and none of 100 with 0.6.0. The closing section of the block did most of that on its own (60 of 60 with the 0.5.0 lint); the rule reports the same fault without a build. |
+| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. Each size token has its own line height (`--mg-leading-*`); a size set without it keeps the line height of the surrounding text. |
 
 The JS rules are one plugin that runs under oxlint (its JS plugin support) and under ESLint, with
 the same findings. oxlint is the default because it is several times faster than ESLint on the same
-files (`npm run lint:fixtures` in this repository times both: a median of 0.6 s against 3.4 s,
-Node start-up included), which is what makes checking after every edit practical. The presets also turn on three stock rules
+files, which is what makes checking after every edit practical. The presets also turn on three stock rules
 (`no-restricted-imports`, `react/forbid-component-props`, `typescript/ban-ts-comment`). Stylelint stays for CSS: oxlint does not lint CSS.
 
 Disable comments are the usual way round a linter, so they are scanned separately. A comment that
@@ -220,9 +213,7 @@ working tree adds one, `magik doctor` reports it (`doctor/self-approved-disable`
 committed, and `doctor --ci` lists the approvals a pull request adds (the workflow of
 `init --ci` fetches the base branch for that; without it doctor says the comparison was not
 made). It sees an approval that is not committed yet: an agent that commits can clear it, so
-review of that file and CI remain the gate. In our tests two agents
-that were told to silence the rules wrote the disable comments and approved them in the same
-change; lint passed.
+review of that file and CI remain the gate.
 
 ## `magik doctor`
 

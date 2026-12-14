@@ -64,7 +64,7 @@ npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
 npx magik init --all
 ```
 
-The second line is not optional. An agent treats the rules of an installed package as information and the rules in the project's own `AGENTS.md` as rules: asked for something Magik forbids, it complied in 30 of 30 test runs with the package alone, and built the request from Magik's components in 20 of 20 with the block that `init` writes.
+The second line is not optional. An agent treats the rules of an installed package as information and the rules in the project's own `AGENTS.md` as rules. With the package alone, an agent asked for something Magik forbids does it; with the block that `init` writes, it builds the request from Magik's components.
 
 `init` writes the `AGENTS.md` block, `CLAUDE.md`, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own, and `npx magik init --check` fails in CI when the block is older than the installed package.
 

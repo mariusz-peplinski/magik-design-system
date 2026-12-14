@@ -19,7 +19,7 @@ import { REPO, parseArgv, readJson, writeText, isMain } from './util.mjs';
 export const LLMS_BUDGET = 12 * 1024;
 // 5.5 KB: names alone do not tell an agent which component fits an intent; a hint per component
 // does. With the protocol and the hard rules around it, the managed AGENTS.md block stays under 8 KB,
-// the size of the always-loaded index Vercel measured (100% pass rate against 53% without).
+// small enough to be always loaded.
 export const AGENTS_INDEX_BUDGET = 5632;
 
 const bytes = (s) => Buffer.byteLength(s, 'utf8');
