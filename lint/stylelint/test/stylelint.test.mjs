@@ -104,6 +104,24 @@ describe('magik/no-forbidden', () => {
   });
 });
 
+describe('magik/only-tokens: font weight and line height', () => {
+  it('reports a literal weight, with the nearest token, and says there is no bold', async () => {
+    const w = await lint('.a { font-weight: 700; }\n.b { font-weight: bold; }\n.c { font-weight: 600; }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
+    assert.match(w[0].text, /nearest to 700 is var\(--mg-weight-semibold\) \(600\)/);
+    assert.match(w[0].text, /no bold/);
+  });
+  it('reports a literal line height: a ratio, a length, a percentage', async () => {
+    const w = await lint('.a { font-size: var(--mg-text-title); line-height: 1.1; }\n.b { line-height: 22px; }\n.c { line-height: 150%; }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
+    assert.match(w[0].text, /--mg-leading-\* token that pairs with the size/);
+    assert.match(w[1].text, /nearest to 22px is var\(--mg-leading-/);
+  });
+  it('accepts tokens, keywords, and the line heights 1 and 0', async () => {
+    assert.deepEqual(await rulesOf('.a { font-weight: var(--mg-weight-semibold); line-height: var(--mg-leading-ui); }\n.b { font-weight: normal; line-height: normal; }\n.c { font-weight: inherit; line-height: 1; }\n.d { line-height: 0; }\n.e { line-height: calc(var(--mg-leading-ui) + var(--mg-space-1)); }'), []);
+  });
+});
+
 describe('magik/paired-leading', () => {
   it('reports a type-scale size in a rule with no line height, with the paired token', async () => {
     const w = await lint('.stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; }');

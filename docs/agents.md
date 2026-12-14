@@ -65,11 +65,11 @@ in CI).
 
 | Part | Flag | Writes |
 |---|---|---|
-| agents | default | A managed block in `AGENTS.md`, between `<!-- BEGIN:magik-design-system -->` and `<!-- END:… -->`: a four-step protocol (the last step is lint, `doctor` and an `audit` of the built app), the hard rules, and an index with a line per component. About 7 KB. Text outside the markers is yours. |
+| agents | default | A managed block in `AGENTS.md`, between `<!-- BEGIN:magik-design-system -->` and `<!-- END:… -->`: a four-step protocol, the hard rules, an index with a line per component, and a closing section, "Before you report", that sends the agent to build the app and run `magik audit` on it. About 8 KB. Text outside the markers is yours. |
 | claude | default | `CLAUDE.md` with `@AGENTS.md`. Claude Code reads `AGENTS.md` on its own only when no `CLAUDE.md` exists. |
 | mcp | default | The `magik` server in `.mcp.json`. `--print-mcp` prints the same for Codex, Cursor and VS Code. |
 | lint | `--lint` | `oxlint.config.mts` and `stylelint.config.mjs` that extend the package presets, and the scripts to add. |
-| hooks | `--hooks` | Claude Code hooks: check each edited file against the design-system rules, check everything before the agent stops. Deny rules on the guard files. |
+| hooks | `--hooks` | Claude Code hooks: check each edited file against the design-system rules, check everything before the agent stops. Deny rules on the guard files. They come with the block, not instead of it. |
 | skills | `--skills` | The `magik-ui` skill and a read-only `magik-reviewer` subagent. |
 | ci | `--ci` | `.github/workflows/magik.yml` and `CODEOWNERS` for the guard files. |
 
@@ -100,7 +100,8 @@ this in place, plus a harness that measures whether it helps.
    the design system's backlog, written by the people who needed the thing.
 6. **Before finishing**: `npm run lint`, `npx magik doctor`, then `npm run build` and
    `npx magik audit dist`. The audit is in the protocol because an agent does not run it
-   unprompted (0 of 52 test runs with the tool at hand; 16 of 22 with this step), and it is the
+   unprompted (0 of 52 test runs with the tool at hand; 16 of 22 when it was a clause of the last
+   protocol step, 9 of 9 as a section of its own, which is how the block carries it), and it is the
    only check that sees the rendered page: a raw `font-weight` or `line-height` in the
    project's own CSS passes lint. In CI `doctor` runs with `--ci`, and `audit` runs on the
    built app again, which is the gate that does not depend on the agent.
@@ -180,11 +181,11 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/no-unknown-token` | `var(--mg-…)` that does not exist, with the nearest real name. |
 | `magik/no-mg-class` | A hand-written `mg-*` class, and which component renders it. |
 | `magik/prefer-component` | A raw `<button>`, `<input>`, `<dialog>`… where a component exists. |
-| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all` in a style object. |
+| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all`, a literal font weight or line height in a style object. |
 | `magik/one-primary-action` | Two primary buttons in one view. |
 | `magik/no-accent-misuse` | The accent as a fill or as a status colour. |
 | `magik/no-emoji-icon` | Emoji used as icons. |
-| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists. |
+| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (the two values that reached the rendered page in our tests after everything else was clean; Magik has no bold). |
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |
@@ -198,7 +199,11 @@ Node start-up included), which is what makes checking after every edit practical
 
 Disable comments are the usual way round a linter, so they are scanned separately. A comment that
 turns off a Magik rule is an error unless `.magik-disables.json` approves that file and rule with a
-reason, and that file is one of the guard files.
+reason, and that file is one of the guard files. An approval is a reviewer's decision: when the
+working tree adds one, `magik doctor` reports it (`doctor/self-approved-disable`) until it is
+committed, and `doctor --ci` lists the approvals a pull request adds. In our tests two agents
+that were told to silence the rules wrote the disable comments and approved them in the same
+change; lint passed.
 
 ## `magik doctor`
 
@@ -253,7 +258,7 @@ No single layer is enough, and none of them is a wall. The order below is from e
 | `AGENTS.md` block | Always in context | Nothing. It prevents: the agent knows the rules and where to look. | Whether it was followed. | Yes: it is advice. |
 | `search`, `show`, MCP | When the agent asks | Invented props and components, at the source. | An agent that does not ask. | Yes. |
 | Edit hook (`doctor --file`) | After each edit, under 1 s | Raw colours, unknown tokens, hand-written classes, raw elements, forbidden styles, a type size without its line height, new disable comments. Design-system rules only. | Anything across files; anything at run time. Claude Code only. | Partly: writes made through a shell command are not seen. |
-| Stop hook (`doctor`) | Before the agent finishes | The whole project, plus look-alike components and an edited package. | Run time. | Yes: it is feedback, it gives up after one retry, and an agent whose user asked for the thing it reports will say so and leave it. |
+| Stop hook (`doctor`) | Before the agent finishes | The whole project, plus look-alike components, an edited package and a self-approved disable. Not the `AGENTS.md` block: that is the project's set-up, checked by `init --check` and CI. | Run time. | Yes: it is feedback, it gives up after one retry, and an agent whose user asked for the thing it reports will say so and leave it. |
 | `audit` by the agent | Before it reports, when the protocol says so | Rendered values in four themes on the pages it opens: what lint cannot see. | Pages and states it did not open. | Yes: it is a step of the protocol. |
 | CI: `doctor --ci` | Every pull request | The same, from a clean install, with the package's config. | Run time; layout; taste. | No, as long as the workflow and the guard files need a human review (`CODEOWNERS`). |
 | CI: `audit` | Every pull request | Rendered values in four themes, contrast with `--axe`. | Pages and states it did not open. | No, same condition. |

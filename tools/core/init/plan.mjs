@@ -291,6 +291,10 @@ export function planInit({ project, data, parts, opts = {} }) {
     if (auditTarget === 'dist' && created('.github/workflows/magik.yml')) notes.push('.github/workflows/magik.yml audits the folder "dist" after `npm run build`: change it if your build writes elsewhere, or point it at a running server.');
   }
 
+  if (parts.includes('hooks') && !parts.includes('agents') && !(read('AGENTS.md') ?? '').includes('BEGIN:magik-design-system')) {
+    notes.push('Hooks without the Magik block in AGENTS.md: the hooks hand findings back, they do not tell the agent the rules. In our tests one model built with the system from hooks alone; a smaller one kept a conflicting request through 10 to 30 findings a session. Run `npx magik init` for the block.');
+  }
+
   if ((parts.includes('mcp') || parts.includes('hooks')) && !exists(script)) {
     notes.push(`${script} is not in this project yet: install ${pkg.name} here, or the MCP server and the hooks cannot start.`);
   }

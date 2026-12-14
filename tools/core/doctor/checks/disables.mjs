@@ -2,6 +2,11 @@
 // the installed package) is a finding unless the project's .magik-disables.json approves it with a
 // reason; approved ones are counted. The approved ones also mark lines where lint findings are not
 // reported (oxlint honours inline disables, ESLint's agent preset does not: one rule for both).
+//
+// An approval is a reviewer's decision, so one that the same change adds is reported: against HEAD
+// in a working tree (an error: whoever wrote the disable comment also approved it), against the
+// base branch under --ci (a note for the reviewer: a pull request is where approvals are added).
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -66,6 +71,34 @@ export function approvedLines(root, allowed) {
   return map;
 }
 
+const entryKey = (e) => `${e?.path}\u0000${e?.pattern}`;
+const entriesOf = (text) => {
+  try {
+    const allow = JSON.parse(text)?.allow;
+    return Array.isArray(allow) ? allow : [];
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Approvals in .magik-disables.json that the revision `rev` does not have.
+ * @returns {{ path: string, pattern: string }[] | null} null when git cannot say (no repository, no such revision)
+ */
+export function newApprovals(root, rev) {
+  const git = (args) => spawnSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true });
+  if (git(['rev-parse', '--verify', '--quiet', `${rev}^{commit}`]).status !== 0) return null;
+  let now;
+  try {
+    now = entriesOf(readFileSync(join(root, ALLOW_FILE), 'utf8'));
+  } catch {
+    return [];
+  }
+  const shown = git(['show', `${rev}:./${ALLOW_FILE}`]);
+  const before = new Set((shown.status === 0 ? entriesOf(shown.stdout) : []).map(entryKey));
+  return now.filter((e) => !before.has(entryKey(e)));
+}
+
 /**
  * @param {import('../index.mjs').Context} ctx
  */
@@ -89,6 +122,24 @@ export async function disablesCheck(ctx) {
     }
   }
   const notes = [`${r.files} files scanned, ${r.allowed.length} approved disable comment(s)${r.allowed.length ? ` (${ALLOW_FILE})` : ''}`];
+  if (ctx.mode === 'full') {
+    const base = ctx.opts.ci ? (ctx.env.MAGIK_BASE_REF || (ctx.env.GITHUB_BASE_REF ? `origin/${ctx.env.GITHUB_BASE_REF}` : null)) : 'HEAD';
+    const added = base ? newApprovals(ctx.root, base) : null;
+    const name = (e) => `(${e.path}, ${e.pattern})`;
+    if (added?.length && ctx.opts.ci) notes.push(`${added.length} approval(s) added against ${base}: ${added.map(name).join(', ')}. For the reviewers who own the design rules (CODEOWNERS).`);
+    else if (added?.length) {
+      for (const e of added) {
+        findings.push({
+          rule: 'doctor/self-approved-disable',
+          severity: 'error',
+          file: ALLOW_FILE,
+          line: null,
+          column: null,
+          message: `The approval ${name(e)} is not in the last commit: this change adds it. An approval is the decision of a reviewer who owns the design rules (CODEOWNERS), not of the change that needs it. Fix the code and remove the disable comment and this entry; if the finding has to stay, leave it failing and say so in your report. (A person who means to approve it commits ${ALLOW_FILE}: this check compares with HEAD.)`,
+        });
+      }
+    }
+  }
   const detail = r.allowed.length ? `${r.allowed.length} approved` : '';
   return { findings, notes, detail };
 }

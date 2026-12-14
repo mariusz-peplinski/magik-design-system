@@ -11,6 +11,8 @@ ruleTester.run('magik/no-forbidden-style', rule, {
     tsx('const a = <div style={{ fontFamily: "var(--mg-font-mono)" }} />;'),
     tsx('const a = <div style={{ fontFamily: "inherit", fontSize: "1em" }} />;'),
     tsx('const a = <div style={{ zIndex: "var(--mg-z-menu)" }} />;'),
+    tsx('const a = <div style={{ fontWeight: "var(--mg-weight-semibold)", lineHeight: "var(--mg-leading-ui)" }} />;'),
+    tsx('const a = <div style={{ fontWeight: "normal", lineHeight: 1 }} />;'),
     tsx('const a = <div style={{ filter: "grayscale(1)" }} />;'),
     tsx('const a = <div style={{ width: "linear" }} />;'),
     // linear and steps() are fine for progress and frames
@@ -53,6 +55,12 @@ ruleTester.run('magik/no-forbidden-style', rule, {
       errors: [{ messageId: 'fontSize', data: { prop: 'font-size', value: '14px', hint: ': the nearest step to 14px is var(--mg-text-ui) (14px)' } }],
     }),
     tsx('const a = <div style={{ fontSize: "0.875rem" }} />;', { errors: errs('fontSize') }),
+    // weight and line height
+    tsx('const a = <div style={{ fontWeight: 700 }} />;', {
+      errors: [{ messageId: 'fontWeight', data: { prop: 'font-weight', value: '700', hint: '; the nearest to 700 is var(--mg-weight-semibold) (600)' } }],
+    }),
+    tsx('const a = <div style={{ fontWeight: "bold", lineHeight: 1.1 }} />;', { errors: [{ messageId: 'fontWeight' }, { messageId: 'lineHeight' }] }),
+    tsx('const a = <div style={{ lineHeight: "22px" }} />;', { errors: errs('lineHeight') }),
     // z-index
     tsx('const a = <div style={{ zIndex: 9999 }} />;', { errors: [{ messageId: 'zIndex', data: { prop: 'z-index', value: '9999', min: 30 } }] }),
     // re-declared tokens

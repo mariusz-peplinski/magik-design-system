@@ -56,9 +56,11 @@ describe('magik init: default parts', () => {
     assert.equal(check.code, 0, check.stdout);
   });
 
-  test('the block stays small: under 3.5 KB with this manifest', () => {
+  // 3.75 KB since the block ends with "Before you report" (about 340 bytes): as a section of its
+  // own the rendered check was run in 9 of 9 test sessions, as a clause of step 4 in 16 of 22
+  test('the block stays small: under 3.75 KB with this manifest', () => {
     const bytes = Buffer.byteLength(renderBlock(openData(FIXTURE)));
-    assert.ok(bytes < 3584, `block is ${bytes} bytes`);
+    assert.ok(bytes < 3840, `block is ${bytes} bytes`);
   });
 
   test('content above and below an existing block is kept byte for byte', async (t) => {
@@ -238,6 +240,23 @@ describe('checkInit (used by magik doctor)', () => {
     assert.ok(current.items.some((i) => i.part === 'hooks'), 'installed opt-in parts are detected');
     writeFileSync(join(dir, 'AGENTS.md'), read(dir, 'AGENTS.md').replace('Protocol', 'Protokol'));
     assert.equal(checkInit({ cwd: dir, root: FIXTURE }).items.find((i) => i.part === 'agents').status, 'stale');
+  });
+});
+
+describe('hooks and the block', () => {
+  test('hooks without the block: init says they are not a substitute; with the block it says nothing', async (t) => {
+    const dir = project(t);
+    const alone = await init(dir, ['--only', 'hooks']);
+    assert.equal(alone.code, 0, alone.stderr);
+    assert.match(alone.stdout, /Hooks without the Magik block in AGENTS\.md/);
+    const both = await init(project(t), ['--hooks']);
+    assert.doesNotMatch(both.stdout, /Hooks without the Magik block/);
+    assert.equal((await init(dir)).code, 0);
+    assert.doesNotMatch((await init(dir, ['--only', 'hooks'])).stdout, /Hooks without the Magik block/, 'the block is there now');
+  });
+
+  test('the Stop hook leaves the agents check to init --check and CI', (t) => {
+    assert.match(readFileSync(join(REPO, 'tools', 'templates', 'hooks', 'magik-stop.mjs'), 'utf8'), /runDoctor\(project, doctor, \['--skip', 'agents'\]/);
   });
 });
 

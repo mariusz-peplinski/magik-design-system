@@ -20,7 +20,7 @@ Everything an agent reads is generated from four sources: the components and the
 | Usage metadata | JSDoc tags on every component (`@useWhen`, `@avoidWhen`, `@alternative`, `@must`, `@mustNot`) | When to use a component, when not, and what to use instead. You see it on every component page here. |
 | Manifest | `manifest/` in the package | The same facts as data: props, story code, the classes each component renders, 58 rules with a level, generic UI names mapped to Magik. |
 | `llms.txt` | Package root, 11 KB | The hard rules, a component index and the token families, small enough to load whole. |
-| `AGENTS.md` block | Written into a project by `npx magik init` | A four-step protocol, the hard rules and a line per component, always in the agent's context. |
+| `AGENTS.md` block | Written into a project by `npx magik init` | A four-step protocol, the hard rules, a line per component and a closing "Before you report" section (build, then `magik audit`), always in the agent's context. |
 | Command line | `npx magik search`, `show`, `token nearest`, `rules`, `gap` | Answers one question at a time, in text or `--json`. |
 | MCP server | `npx magik mcp` | The same answers as tools, and Storybook's docs tools without a Storybook server. |
 | Lint | `magik-design-system/oxlint`, `/eslint`, `/stylelint` | What is wrong in a file, and the replacement, in the message. |

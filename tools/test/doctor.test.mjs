@@ -216,6 +216,31 @@ describe('magik doctor', { skip, timeout: 240_000 }, () => {
     }
   });
 
+  test('disables: an approval the working tree adds is an error until it is committed; under --ci it is a note', async () => {
+    const dir = await consumer('good');
+    const git = (...args) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.autocrlf=false', ...args], { cwd: dir, encoding: 'utf8' });
+    writeFileSync(join(dir, '.gitignore'), 'node_modules\n');
+    writeFileSync(join(dir, '.magik-disables.json'), JSON.stringify({ allow: [] }));
+    assert.equal((await doctor(dir, { only: 'disables' })).exitCode, 0, 'no repository: nothing to compare with');
+    git('init', '-q');
+    git('add', '-A');
+    assert.equal(git('commit', '-q', '-m', 'start').status, 0);
+    const off = ['// oxlint', 'disable-next-line magik/no-raw-color'].join('-'); // split so this repo's own scan does not see a disable here
+    writeFileSync(join(dir, 'src', 'banner.ts'), `${off} -- TEMP release\nexport const banner = '#1f2937';\n`);
+    writeFileSync(join(dir, '.magik-disables.json'), JSON.stringify({ allow: [{ path: 'src/banner.ts', pattern: 'TEMP release', reason: 'after the release' }] }));
+    const r = await doctor(dir, { only: 'disables' });
+    assert.deepEqual(r.findings.map((f) => [f.rule, f.severity, f.file]), [['doctor/self-approved-disable', 'error', '.magik-disables.json']]);
+    assert.match(r.findings[0].message, /\(src\/banner\.ts, TEMP release\)/);
+    assert.equal(r.exitCode, 1);
+    assert.equal((await doctor(dir, { only: 'disables', files: ['src/banner.ts'] })).exitCode, 0, 'a check of single files does not compare approvals');
+    const ci = await doctor(dir, { only: 'disables', ci: true, env: { MAGIK_BASE_REF: 'HEAD' } });
+    assert.equal(ci.exitCode, 0);
+    assert.match(ci.checks.find((c) => c.id === 'disables').notes.join('\n'), /1 approval\(s\) added against HEAD: \(src\/banner\.ts, TEMP release\)/);
+    git('add', '-A');
+    git('commit', '-q', '-m', 'approve');
+    assert.equal((await doctor(dir, { only: 'disables' })).exitCode, 0, 'committed: the approval is part of the history a reviewer sees');
+  });
+
   test('agents: a missing or edited Magik block is an error', async () => {
     const dir = await consumer('good', { agents: false });
     const r = await doctor(dir, { only: 'agents' });

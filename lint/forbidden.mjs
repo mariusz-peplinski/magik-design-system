@@ -58,6 +58,14 @@ export const KINDS = {
     category: 'token',
     text: "Literal font size '{{value}}' in '{{prop}}': use the type scale{{hint}} (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…).",
   },
+  fontWeight: {
+    category: 'token',
+    text: "Literal font weight '{{value}}' in '{{prop}}': use var(--mg-weight-regular) (400), var(--mg-weight-medium) (500) or var(--mg-weight-semibold) (600){{hint}}. Magik has no bold: 600 is its heaviest weight, and emphasis comes from size and space.",
+  },
+  lineHeight: {
+    category: 'token',
+    text: "Literal line height '{{value}}' in '{{prop}}': use the --mg-leading-* token that pairs with the size{{hint}} (var(--mg-leading-ui) with --mg-text-ui, var(--mg-leading-title) with --mg-text-title…; `npx magik tokens leading`), or the component that sets both (<Text variant=\"…\">). 'normal', 1 and 0 are fine.",
+  },
   zIndex: {
     category: 'token',
     text: "Literal z-index {{value}} in '{{prop}}': layers above the page use var(--mg-z-menu) (30) for menus and popovers or var(--mg-z-toast) (60) for toasts. Small local values (below {{min}}) are fine for stacking inside one component.",
@@ -141,6 +149,19 @@ function textScale(data) {
   }
   return out;
 }
+
+/** Magik tokens of one family with a plain numeric (or px) value: [{name, n}]. */
+function numericTokens(data, family, unit = '') {
+  const out = [];
+  const re = new RegExp(`^([\\d.]+)${unit}$`);
+  for (const [name, list] of data?.tokenValues ?? []) {
+    if (!name.startsWith(family)) continue;
+    const v = re.exec(list[0]?.value ?? '');
+    if (v) out.push({ name, n: Number(v[1]) });
+  }
+  return out;
+}
+const nearest = (list, n) => list.reduce((a, b) => (Math.abs(b.n - n) < Math.abs(a.n - n) ? b : a));
 
 function minZ(data) {
   let min = Infinity;
@@ -302,6 +323,34 @@ export function checkDeclaration(prop, value, data) {
     return out;
   }
 
+  if (p === 'font-weight') {
+    const n = top.find((x) => x.type === 'word');
+    if (!n) return out;
+    const w = n.value.toLowerCase();
+    const weight = { bold: 700, bolder: 700, lighter: 300 }[w] ?? (/^\d+(?:\.\d+)?$/.test(w) ? Number(w) : undefined);
+    if (weight === undefined) return out; // normal, a token, a keyword of no weight
+    const scale = numericTokens(data, 'mg-weight-');
+    const best = scale.length ? nearest(scale, weight) : null;
+    add('fontWeight', n.value, { hint: best ? `; the nearest to ${weight} is var(--${best.name}) (${best.n})` : '' });
+    return out;
+  }
+
+  if (p === 'line-height') {
+    for (const n of top) {
+      if (n.type !== 'word') continue;
+      const u = valueParser.unit(n.value);
+      if (!u) continue; // normal
+      const num = Number(u.number);
+      const unit = u.unit.toLowerCase();
+      if (unit === '' && (num === 0 || num === 1)) continue;
+      const asPx = px(n.value);
+      const scale = unit === '' ? [] : numericTokens(data, 'mg-leading-', 'px');
+      const best = asPx !== undefined && scale.length ? nearest(scale, asPx) : null;
+      add('lineHeight', n.value, { hint: best ? ` (the nearest to ${Math.round(asPx * 10) / 10}px is var(--${best.name}), ${best.n}px)` : '' });
+    }
+    return out;
+  }
+
   if (p === 'z-index') {
     const min = minZ(data);
     const n = top.find((x) => x.type === 'word');
@@ -315,5 +364,5 @@ export function checkDeclaration(prop, value, data) {
 /** Properties checkDeclaration looks at (besides gradients, which it finds in any property). */
 export const FORBIDDEN_PROPS = new Set([
   ...SHADOW_PROPS, ...BACKDROP_PROPS, ...TRANSITION_PROPS, ...DURATION_PROPS, ...EASING_PROPS, ...RADIUS_PROPS,
-  'filter', 'transition-property', 'font-family', 'font', 'font-size', 'z-index',
+  'filter', 'transition-property', 'font-family', 'font', 'font-size', 'font-weight', 'line-height', 'z-index',
 ]);
