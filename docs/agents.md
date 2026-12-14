@@ -100,11 +100,12 @@ this in place, plus a harness that measures whether it helps.
    the design system's backlog, written by the people who needed the thing.
 6. **Before finishing**: `npm run lint`, `npx magik doctor`, then `npm run build` and
    `npx magik audit dist`. The audit is in the protocol because an agent does not run it
-   unprompted (0 of 52 test runs with the tool at hand; 16 of 22 when it was a clause of the last
-   protocol step, 9 of 9 as a section of its own, which is how the block carries it), and it is the
-   only check that sees the rendered page: a raw `font-weight` or `line-height` in the
-   project's own CSS passes lint. In CI `doctor` runs with `--ci`, and `audit` runs on the
-   built app again, which is the gate that does not depend on the agent.
+   unprompted (0 of 96 test runs with the tool at hand; 16 of 22 when it was a clause of the last
+   protocol step, 58 of 60 as the closing section of the block, which is how the block carries
+   it), and it is the only check that sees the rendered page. Lint reads what is written: a
+   spacing token used as a font size is a token, and passes. In CI `doctor` runs with `--ci`,
+   and `audit` runs on the built app again, which is the gate that does not depend on the
+   agent.
 
 The messages are written for a model that will act on them. A finding names the rule, what is
 wrong, and the replacement:
