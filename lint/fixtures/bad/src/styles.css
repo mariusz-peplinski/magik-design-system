@@ -32,6 +32,8 @@
 /* stylelint-disable-next-line magik/only-tokens -- seed:css-disable */
 .legacy { color: #333333; }
 
+.stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; } /* seed:css-size-without-leading */
+
 @media (prefers-color-scheme: dark) { /* seed:css-color-scheme */
   .card { background: var(--mg-panel); }
 }

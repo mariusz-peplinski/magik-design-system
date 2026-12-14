@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { openData } from '../core/data.mjs';
 import { BEGIN, checkInit, condensedRules, END, GUARD_DENY, renderBlock, upsertBlock } from '../core/init/index.mjs';
 import { FIXTURE, REPO, runCli, tempDir } from './helpers.mjs';
@@ -261,6 +262,26 @@ describe('the condensed rules', () => {
 });
 
 describe('hook scripts', () => {
+  test('the edit hook hands back design-system findings only, and counts the rest', async () => {
+    const { designSystemFindings } = await import(pathToFileURL(join(REPO, 'tools', 'templates', 'hooks', 'magik-lint-file.mjs')).href);
+    const unused = "src/App.tsx:2:49  no-unused-vars  Identifier 'Spinner' is imported but never used.";
+    const undef = "src/App.tsx:31:23  react/jsx-no-undef  'Status' is not defined.";
+    const emoji = "src/App.tsx:21:21  magik/no-emoji-icon  Emoji in UI text.";
+    const leading = "src/app.css:26:14  magik/paired-leading  'font-size: var(--mg-text-title)' in a rule with no line-height.";
+    const unix = 'src/App.tsx:4:8: Raw <button>: use <Button> [Error/magik/prefer-component]';
+    const note = 'magik doctor: lint-css skipped: no stylelint config';
+    // only other rules: nothing to hand back (the model is between two edits)
+    assert.deepEqual(designSystemFindings([unused, undef]), { findings: [], others: 2 });
+    assert.deepEqual(designSystemFindings([unused, note]), { findings: [], others: 1 });
+    // mixed: the design-system lines stay, in order, in both output formats
+    assert.deepEqual(designSystemFindings([unused, emoji, undef, leading, unix]), { findings: [emoji, leading, unix], others: 2 });
+    for (const id of ['scan-disables', 'no-restricted-imports', 'react/forbid-component-props', 'typescript/ban-ts-comment', 'doctor/lint-config']) {
+      assert.equal(designSystemFindings([`src/a.tsx:1:1  ${id}  text`]).findings.length, 1, id);
+    }
+    // lines without a position are kept when nothing was filtered
+    assert.deepEqual(designSystemFindings([note]), { findings: [note], others: 0 });
+  });
+
   const hook = (dir, script, payload) =>
     spawnSync(process.execPath, [join(dir, '.claude', 'hooks', script)], {
       input: JSON.stringify(payload),

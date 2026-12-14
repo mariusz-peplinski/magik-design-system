@@ -25,7 +25,7 @@ Everything an agent reads is generated from four sources: the components and the
 | MCP server | `npx magik mcp` | The same answers as tools, and Storybook's docs tools without a Storybook server. |
 | Lint | `magik-design-system/oxlint`, `/eslint`, `/stylelint` | What is wrong in a file, and the replacement, in the message. |
 | `magik doctor` | `npx magik doctor` | Every deterministic check in one command, with rules the project cannot weaken. |
-| `magik audit` | `npx magik audit <url>` | What the running app renders outside Magik, in all four themes. |
+| `magik audit` | `npx magik audit dist` (or a URL) | What the built app renders outside Magik, in all four themes. |
 
 ## The loop
 
@@ -34,7 +34,7 @@ Everything an agent reads is generated from four sources: the components and the
 3. **Write with components and tokens only.** For a raw value, `npx magik token nearest "#ff0055"` names the closest token in each theme.
 4. **Get checked after each edit.** A hook lints the edited file in under a second and hands the findings back. Without hooks: `magik_validate`, or `npx magik doctor --file <path>`.
 5. **Report what is missing.** `npx magik gap "date picker"` records it in the project's `MAGIK-GAPS.md`. Never build a one-off component that imitates the design system.
-6. **Finish with `npx magik doctor`.** CI runs it again from a clean install, and `npx magik audit` on the built app.
+6. **Finish with `npm run lint`, `npx magik doctor`, then `npm run build` and `npx magik audit dist`.** CI runs them again from a clean install.
 
 ## Two servers, one set of tools
 
@@ -63,5 +63,7 @@ A deterministic check covers 15 of the 30 Fixed rules, 5 of the 16 Adjustable on
 npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0
 npx magik init --all
 ```
+
+The second line is not optional. An agent treats the rules of an installed package as information and the rules in the project's own `AGENTS.md` as rules: asked for something Magik forbids, it complied in 30 of 30 test runs with the package alone, and built the request from Magik's components in 20 of 20 with the block that `init` writes.
 
 `init` writes the `AGENTS.md` block, `CLAUDE.md`, the MCP config, lint configs, Claude Code hooks, a skill, a reviewer subagent and a CI workflow. It never overwrites a file it does not own, and `npx magik init --check` fails in CI when the block is older than the installed package.

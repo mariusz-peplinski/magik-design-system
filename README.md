@@ -34,14 +34,14 @@ Static site: copy `magik.css`, `css/`, `fonts/`, `js/` and `LICENSE`, and link `
 
 ## For agents
 
-No model has Magik in its training data, so an agent left alone invents props, classes and tokens. The package ships the lookups and the checks against that:
+No model has Magik in its training data, so an agent left alone invents props, classes and tokens. The package ships the lookups and the checks against that. Installing it is not enough: an agent treats the rules of a package as information and the rules in the project's own `AGENTS.md` as rules, so run `npx magik init`.
 
 ```sh
 npx magik init --all                    # AGENTS.md block, CLAUDE.md, MCP config, lint, hooks, skill, CI
 npx magik search "confirm deleting a run"  # which component for an intent, or that there is none
 npx magik show Dialog                   # props, rules, examples
 npx magik doctor                        # every deterministic check, with rules the project cannot weaken
-npx magik audit http://localhost:4173   # what the running app renders outside Magik, in four themes
+npx magik audit dist                    # what the built app renders outside Magik, in four themes (or a URL)
 ```
 
 `npx magik mcp` serves the same over MCP. What each part does, what it catches and what it cannot see: [docs/agents.md](docs/agents.md). An empty project with all of it set up, and a harness that measures whether it helps: [magik-starter](https://github.com/mariusz-peplinski/magik-starter).

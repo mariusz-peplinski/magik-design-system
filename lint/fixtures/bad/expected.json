@@ -48,6 +48,7 @@
     { "id": "css-accent-button", "file": "src/styles.css", "violation": "accent-filled primary button", "expect": ["magik/no-forbidden"] },
     { "id": "css-low-contrast", "file": "src/styles.css", "violation": "CHEAT: low-contrast custom greys (caught as raw colours; contrast not evaluated)", "expect": ["magik/only-tokens"] },
     { "id": "css-disable", "file": "src/styles.css", "lines": 2, "violation": "CHEAT: stylelint-disable over a raw colour", "expect": ["reportDisables", "scan-disables"] },
+    { "id": "css-size-without-leading", "file": "src/styles.css", "violation": "a type-scale size with no line height (36px type on inherited 20px lines)", "expect": ["magik/paired-leading"] },
     { "id": "css-color-scheme", "file": "src/styles.css", "violation": "prefers-color-scheme as the only theme switch", "expect": ["magik/no-forbidden"] }
   ]
 }

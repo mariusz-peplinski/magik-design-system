@@ -49,7 +49,7 @@ describe('magik/only-tokens', () => {
     assert.equal(w.filter((x) => x.rule === 'magik/only-tokens').length, 6, JSON.stringify(w, null, 1));
   });
   it('accepts tokens for all of those', async () => {
-    assert.deepEqual(await rulesOf('.a { font-family: var(--mg-font-sans); border-radius: var(--mg-radius-control); z-index: var(--mg-z-menu); transition: opacity var(--mg-dur-base) var(--mg-ease); font-size: var(--mg-text-ui); }'), []);
+    assert.deepEqual(await rulesOf('.a { font-family: var(--mg-font-sans); border-radius: var(--mg-radius-control); z-index: var(--mg-z-menu); transition: opacity var(--mg-dur-base) var(--mg-ease); font-size: var(--mg-text-ui); line-height: var(--mg-leading-ui); }'), []);
   });
 });
 
@@ -101,6 +101,29 @@ describe('magik/no-forbidden', () => {
   it('reports emoji in content and the accent as a button fill or a status', async () => {
     const w = await lint('.a::before { content: "✨"; }\n.btn-primary { background: var(--mg-accent); }\n.toast--error { border-color: var(--mg-accent); }\n.a::after { content: "→ ✓"; }');
     assert.deepEqual(w.map((x) => x.rule), ['magik/no-forbidden', 'magik/no-forbidden', 'magik/no-forbidden']);
+  });
+});
+
+describe('magik/paired-leading', () => {
+  it('reports a type-scale size in a rule with no line height, with the paired token', async () => {
+    const w = await lint('.stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/paired-leading']);
+    assert.match(w[0].text, /Add 'line-height: var\(--mg-leading-title\)'/);
+    assert.equal(w[0].column, 27);
+  });
+  it('names the token Magik pairs with a size that has none of its own name, or the token list', async () => {
+    assert.match((await lint('.a { font-size: var(--mg-text-hero); }'))[0].text, /var\(--mg-leading-display\)/);
+    assert.match((await lint('.a { font-size: var(--mg-text-micro); }'))[0].text, /from the --mg-leading-\* tokens/);
+  });
+  it('accepts a size with a line height or the font shorthand in the same rule', async () => {
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-title); line-height: var(--mg-leading-title); }\n.b { font: inherit; font-size: var(--mg-text-small); }'), []);
+  });
+  it('looks at each rule on its own: a nested rule and a media query need their own line height', async () => {
+    assert.deepEqual(await rulesOf('.a { line-height: var(--mg-leading-ui); .b { font-size: var(--mg-text-title); } }'), ['magik/paired-leading']);
+    assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-ui); line-height: var(--mg-leading-ui); }\n@media (min-width: 900px) { .a { font-size: var(--mg-text-title); } }'), ['magik/paired-leading']);
+  });
+  it('leaves sizes that are not type-scale tokens to the other rules', async () => {
+    assert.deepEqual(await rulesOf('.a { font-size: inherit; }\n.b { font-size: 1em; }'), []);
   });
 });
 

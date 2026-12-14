@@ -122,6 +122,13 @@
       "fixable": false
     },
     {
+      "id": "magik/paired-leading",
+      "linter": "stylelint",
+      "enforces": ["fixed.type.use-the-type-scale-tokens"],
+      "level": "error",
+      "fixable": false
+    },
+    {
       "id": "scan-disables",
       "linter": "node",
       "enforces": ["Every lint and type check stays on: a disable comment needs an approved entry with a reason in .magik-disables.json"],

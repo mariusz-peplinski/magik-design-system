@@ -183,6 +183,7 @@
       "checks": [
         "magik/no-forbidden-style",
         "magik/only-tokens",
+        "magik/paired-leading",
         "audit/font-size",
         "audit/font-weight",
         "audit/letter-spacing",

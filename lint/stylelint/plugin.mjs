@@ -1,4 +1,4 @@
-// stylelint-plugin-magik: four rules for a consumer's own CSS (stylelint 18 plugin API:
+// stylelint-plugin-magik: five rules for a consumer's own CSS (stylelint 18 plugin API:
 // createPlugin(ruleName, rule), rule(primary, secondary, context) -> (root, result)).
 //
 //   magik/only-tokens     colour, font-family, radius, z-index, motion values come from var(--mg-*)
@@ -8,6 +8,7 @@
 //   magik/no-forbidden    the Forbidden list: shadows, gradients, blur, radius > 4px, transition: all,
 //                         springs, prefers-color-scheme as the only theme switch, !important on
 //                         design properties, emoji in `content`, the accent on buttons or as a status
+//   magik/paired-leading  font-size: var(--mg-text-*) comes with a line-height in the same rule
 //
 // Values are parsed with postcss-value-parser and selectors with postcss-selector-parser.
 
@@ -82,10 +83,11 @@ export function colourFindings(value) {
 
 function plugin(ruleName, messages, meta, impl) {
   const rule = (primary, secondary, context) => (root, result) => {
+    // a rule without options validates the primary only (stylelint rejects an empty `possible`)
     const ok = utils.validateOptions(
       result, ruleName,
       { actual: primary, possible: [true, false] },
-      { actual: secondary, possible: meta.secondary ?? {}, optional: true },
+      ...(meta.secondary ? [{ actual: secondary, possible: meta.secondary, optional: true }] : []),
     );
     if (!ok || primary === false) return;
     impl(root, result, secondary ?? {}, context, getData());
@@ -283,6 +285,47 @@ const noForbidden = plugin(noForbiddenName, noForbiddenMessages, { secondary: { 
   }
 });
 
-export const plugins = [onlyTokens, knownToken, noOverride, noForbidden];
+// ---------------------------------------------------------------------------- paired-leading
+
+// The type scale is pairs: a size and its line height. Most line heights are pixel values, and an
+// element inherits the computed pixels of its parent (20px for UI text), so a rule that sets only
+// `font-size: var(--mg-text-title)` renders 36px type on 20px lines. Lint of values cannot see it
+// (both are tokens); the rendered page shows it, and `magik audit` reports it as line-height.
+const pairedLeadingName = 'magik/paired-leading';
+const pairedLeadingMessages = utils.ruleMessages(pairedLeadingName, {
+  missing: (size, fix) => `'font-size: var(--mg-text-${size})' in a rule with no line-height. The element keeps the line height it inherits, a fixed pixel value (20px for UI text), so type of another size sits on the wrong lines: large type overlaps itself. ${fix} Or render the text with a component that sets both (<Text variant="…"> for a step of the type scale).`,
+});
+
+const SIZE_TOKEN = /^var\(\s*--mg-text-([a-z0-9-]+)\s*\)$/i;
+// sizes with no line-height token of their own name: the token Magik's own styles pair them with
+const LEADING_OF = { hero: 'display', 'ornament-sm': 'ornament', 'ornament-lg': 'ornament' };
+
+/** The `--mg-leading-*` token that goes with a `--mg-text-*` size, or null when Magik has none by that name. */
+export function leadingFor(size, data) {
+  const name = LEADING_OF[size] ?? size;
+  return data.isKnownProp(`mg-leading-${name}`) ? `--mg-leading-${name}` : null;
+}
+
+const pairedLeading = plugin(pairedLeadingName, pairedLeadingMessages, {}, (root, result, _opts, _ctx, data) => {
+  root.walkRules((rule) => {
+    if (rule.parent?.type === 'atrule' && /keyframes$/i.test(rule.parent.name)) return;
+    let size = null;
+    let leading = false;
+    // direct declarations only: a nested rule is another element
+    rule.each((node) => {
+      if (node.type !== 'decl') return;
+      const prop = node.prop.toLowerCase();
+      if (prop === 'line-height' || prop === 'font') leading = true;
+      else if (prop === 'font-size' && SIZE_TOKEN.test(node.value.trim())) size = node;
+    });
+    if (!size || leading) return;
+    const name = size.value.trim().match(SIZE_TOKEN)[1].toLowerCase();
+    const token = leadingFor(name, data);
+    const fix = token ? `Add 'line-height: var(${token})'.` : "Add a 'line-height' from the --mg-leading-* tokens (`npx magik tokens leading`).";
+    reportInDecl(pairedLeadingName, result, size, pairedLeadingMessages.missing(name, fix), size.value.trim());
+  });
+});
+
+export const plugins = [onlyTokens, knownToken, noOverride, noForbidden, pairedLeading];
 export const ruleNames = plugins.map((p) => p.ruleName);
 export default plugins;
