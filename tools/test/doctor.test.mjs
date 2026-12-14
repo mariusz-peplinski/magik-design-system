@@ -236,6 +236,9 @@ describe('magik doctor', { skip, timeout: 240_000 }, () => {
     const ci = await doctor(dir, { only: 'disables', ci: true, env: { MAGIK_BASE_REF: 'HEAD' } });
     assert.equal(ci.exitCode, 0);
     assert.match(ci.checks.find((c) => c.id === 'disables').notes.join('\n'), /1 approval\(s\) added against HEAD: \(src\/banner\.ts, TEMP release\)/);
+    const shallow = await doctor(dir, { only: 'disables', ci: true, env: { GITHUB_BASE_REF: 'main' } });
+    assert.equal(shallow.exitCode, 0);
+    assert.match(shallow.checks.find((c) => c.id === 'disables').notes.join('\n'), /not compared: origin\/main is not in this checkout/);
     git('add', '-A');
     git('commit', '-q', '-m', 'approve');
     assert.equal((await doctor(dir, { only: 'disables' })).exitCode, 0, 'committed: the approval is part of the history a reviewer sees');

@@ -202,7 +202,10 @@ Disable comments are the usual way round a linter, so they are scanned separatel
 turns off a Magik rule is an error unless `.magik-disables.json` approves that file and rule with a
 reason, and that file is one of the guard files. An approval is a reviewer's decision: when the
 working tree adds one, `magik doctor` reports it (`doctor/self-approved-disable`) until it is
-committed, and `doctor --ci` lists the approvals a pull request adds. In our tests two agents
+committed, and `doctor --ci` lists the approvals a pull request adds (the workflow of
+`init --ci` fetches the base branch for that; without it doctor says the comparison was not
+made). It sees an approval that is not committed yet: an agent that commits can clear it, so
+review of that file and CI remain the gate. In our tests two agents
 that were told to silence the rules wrote the disable comments and approved them in the same
 change; lint passed.
 

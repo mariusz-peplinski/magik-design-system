@@ -127,6 +127,8 @@ export async function disablesCheck(ctx) {
     const added = base ? newApprovals(ctx.root, base) : null;
     const name = (e) => `(${e.path}, ${e.pattern})`;
     if (added?.length && ctx.opts.ci) notes.push(`${added.length} approval(s) added against ${base}: ${added.map(name).join(', ')}. For the reviewers who own the design rules (CODEOWNERS).`);
+    // a base that was named and is not in this checkout (a shallow clone without the base branch): say so
+    else if (ctx.opts.ci && base && added === null) notes.push(`approvals added by this change were not compared: ${base} is not in this checkout (fetch the base branch, or set MAGIK_BASE_REF).`);
     else if (added?.length) {
       for (const e of added) {
         findings.push({

@@ -45,6 +45,12 @@ jobs:
       - name: Agent instructions are current
         run: npx magik init --check{{checkFlags}}
 
+      # the default checkout has only this commit: with the tip of the base branch, doctor can list
+      # the approvals this pull request adds to .magik-disables.json
+      - name: Fetch the base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/$GITHUB_BASE_REF:refs/remotes/origin/$GITHUB_BASE_REF"
+
       - name: Magik doctor
         run: npx magik doctor --ci
 

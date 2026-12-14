@@ -668,7 +668,7 @@
     "tools/core/audit/serve.mjs": "1f8a4f82949f1f4465221c218181a884634d38aa6d651f867036d48673c1491b",
     "tools/core/data.mjs": "eab7d87807ef36215f749a488b068b6e853abd81d6da80dd8fb67e5214ef27b6",
     "tools/core/doctor/checks/agents.mjs": "c28951d40cb87a86a72b403b9c4fae1ccd3a9d70309d07fb431ff3c249e3fdb4",
-    "tools/core/doctor/checks/disables.mjs": "7a3adebf06e309e5961c3c5382734b6d84bfc496ebc22a0fb5e3fc17f6203407",
+    "tools/core/doctor/checks/disables.mjs": "e7a03ec01fb87b363c5294db38502298585b0be5b5ffa633550cc99d01219767",
     "tools/core/doctor/checks/gaps.mjs": "37c1bc5b8acd8f7c4e0d07366b16e46f86660b0a29e24cd631d5f766ff7064b5",
     "tools/core/doctor/checks/integrity.mjs": "60c9f22586d5707b010ee98c7a9ea0078ad23fba4eac5c23b722fe47412c048c",
     "tools/core/doctor/checks/lint.mjs": "badd8ffb8fd463bc191ffe747fa92a8eb7e938470b0f0f1d3c95cf05634193b2",
