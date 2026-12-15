@@ -8,6 +8,10 @@ data, so all three are the default here.
 This page describes what the package ships against that, how an agent uses it, and what each part
 can and cannot catch.
 
+Which of these parts change what an agent builds was tested in an experiment:
+[the article](https://cyrkumfleks.pl/en/articles/coding-agents-design-system/) ([po polsku](https://cyrkumfleks.pl/artykuly/agenci-ai-design-system/)), [the full report](https://cyrkumfleks.pl/en/reports/coding-agent-design-system/),
+[the session records](https://github.com/mariusz-peplinski/magik-agent-evals).
+
 - [What is in the package](#what-is-in-the-package)
 - [Set up a project](#set-up-a-project)
 - [How an agent works with it](#how-an-agent-works-with-it)

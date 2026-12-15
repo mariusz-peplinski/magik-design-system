@@ -2,6 +2,8 @@
 
 Monochrome, dark first, one accent, ASCII for ornament. Plain CSS, one small script, and typed React components over them. Prepared for AI coding agents: they can look it up, and what they write gets checked.
 
+What makes a coding agent follow a design system, tested on Magik: [the article](https://cyrkumfleks.pl/en/articles/coding-agents-design-system/) ([po polsku](https://cyrkumfleks.pl/artykuly/agenci-ai-design-system/)), [the full report](https://cyrkumfleks.pl/en/reports/coding-agent-design-system/), [the session records](https://github.com/mariusz-peplinski/magik-agent-evals).
+
 ![App example, dark](docs/screenshots/app-dark.png)
 
 ![Site example, dark](docs/screenshots/site-dark.png)
