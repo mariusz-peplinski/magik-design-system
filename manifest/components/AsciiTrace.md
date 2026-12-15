@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/AsciiTrace/AsciiTrace.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/AsciiTrace/AsciiTrace.tsx or its stories. -->
 # AsciiTrace
 
 Decorative ASCII ridge (footer signature), drawn by js/magik.js to its width; `live` drifts at 6 fps.

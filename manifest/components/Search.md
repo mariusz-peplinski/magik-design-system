@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Search/Search.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Search/Search.tsx or its stories. -->
 # Search
 
 Search field (native type="search") with an optional key hint such as `/`.

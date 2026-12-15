@@ -1,9 +1,8 @@
 # Known gaps
 
-What the React line does not have yet, found while the components were ported and their stories
-rewritten to use each other. Each gap names the canonical markup that has no component form, so a
-product that needs it today can still copy the demo block. New gaps found in products arrive in
-their `MAGIK-GAPS.md` (`npx magik gap`).
+What the React components do not have yet. Each gap names the canonical markup that has no
+component form, so a product that needs it today can still copy the demo block. New gaps found in
+products arrive in their `MAGIK-GAPS.md` (`npx magik gap`).
 
 ## No component
 

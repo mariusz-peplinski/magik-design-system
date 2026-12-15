@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Tabs/Tabs.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Tabs/Tabs.tsx or its stories. -->
 # Tabs
 
 Tabs that switch panels of content (role="tablist"); React owns the selection, the script slides the accent line.

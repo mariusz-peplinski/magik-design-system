@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/RunLog/RunLog.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/RunLog/RunLog.tsx or its stories. -->
 # RunLog
 
 Mono run log: time, kind and message per line in a fixed grid; tones for ok, warn, error, info.

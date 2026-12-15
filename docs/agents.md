@@ -44,7 +44,7 @@ is written twice by hand, so the channels cannot drift apart.
 ## Set up a project
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.1
 npx magik init --all
 ```
 
@@ -165,12 +165,11 @@ It starts in about a quarter of a second and its nine tool definitions take abou
 | `magik_validate` | Lint a snippet before writing it, or files after. |
 | `magik_report_gap` | Record a gap. |
 
-The server computes on the project's code and on the installed version of the package. It does not
-fetch anything, and it has no tool that only returns static documentation the command line cannot.
+The server computes on the project's code and on the installed version of the package, offline.
 
-Why a server of our own, when Storybook has one: Storybook's MCP runs inside the design system's
-dev server, so it helps the people who work on Magik. A product that installs Magik has no such
-server. This one ships in the package and serves the same docs tools from a file.
+Storybook's own MCP runs inside a dev server, which only the design system's repository has, so it
+helps the people who work on Magik. This server ships in the package and serves the same docs tools
+from a file, so a product that installs Magik has them too.
 
 ## Lint
 

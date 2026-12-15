@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Layer/Layer.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Layer/Layer.tsx or its stories. -->
 # Layer
 
 A depth plane: 0 frame (window, sidebar), 1 panel (lists), 2 raised (detail, dialog); tone + 1px line.

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Reading/Reading.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Reading/Reading.tsx or its stories. -->
 # Reading
 
 Reading mode for a section: running text at 16/27 and a 760px prose measure; for sites and documents.

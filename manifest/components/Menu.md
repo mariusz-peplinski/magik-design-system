@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Menu/Menu.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Menu/Menu.tsx or its stories. -->
 # Menu
 
 Button that opens a list of actions (role="menu"); the script supplies open/close, outside click and arrow keys.

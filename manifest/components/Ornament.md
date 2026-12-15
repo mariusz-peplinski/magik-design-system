@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Ornament/Ornament.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Ornament/Ornament.tsx or its stories. -->
 # Ornament
 
 Pixel-blackletter heading (40/60/80px) for one masthead or chapter heading per page, on sites and documents only.

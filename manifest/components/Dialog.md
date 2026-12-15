@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Dialog/Dialog.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Dialog/Dialog.tsx or its stories. -->
 # Dialog
 
 Modal dialog (native `<dialog>`): title, description, scrolling body, footer; opened and closed through `open`.

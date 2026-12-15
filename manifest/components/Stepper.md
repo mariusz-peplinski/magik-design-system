@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Stepper/Stepper.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Stepper/Stepper.tsx or its stories. -->
 # Stepper
 
 Number input with − and + buttons that js/magik.js steps within min/max/step, firing onChange.

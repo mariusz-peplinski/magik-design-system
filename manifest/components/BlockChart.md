@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/BlockChart/BlockChart.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/BlockChart/BlockChart.tsx or its stories. -->
 # BlockChart
 
 Multi-row chart of values in eighth blocks, drawn by js/magik.js to its width; aria-hidden, with a required text summary.

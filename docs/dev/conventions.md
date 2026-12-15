@@ -1,8 +1,8 @@
 # Porting a component to React
 
 For whoever adds or changes a Magik component in `src/components/`, human or agent. Every block of
-`demo/index.html` is ported (70 components); the first three ports, `Button`, `Spinner` and `Menu`,
-are the shortest to read, and `Tabs`, `Dialog`, `CharacterBar` and `Field` show the harder cases. The CSS and `js/magik.js` stay as they
+`demo/index.html` has its component (70 in all); `Button`, `Spinner` and `Menu` are the shortest to
+read, and `Tabs`, `Dialog`, `CharacterBar` and `Field` show the harder cases. The CSS and `js/magik.js` stay as they
 are; a component renders the canonical markup from `demo/index.html` and lets the script do the
 rest. If a component cannot be expressed without a CSS change, stop and report it.
 
@@ -118,9 +118,7 @@ has JSDoc; a default sits both in the destructuring and in `@default`, and they 
 
 The script is loaded once by the app (`import 'magik-design-system'`) and must stay optional:
 call it as `window.Magik?.…`, never during render (SSR). Read the header of `js/magik.js` to see
-which kind a component is. Only confirm-once, the menu and the spinner have been tried in React;
-every kind below has since been verified with contract stories and, where event order matters,
-with real Playwright events.
+which kind a component is.
 
 | Kind | Examples | What the component does |
 |---|---|---|
@@ -128,8 +126,8 @@ with real Playwright events.
 | Needs `Magik.init` on mount | spinner, nav toggle, theme toggle, every drawn piece | `ref={useMergedRefs(ref, useMagikInit())}` on the element (or root) the script must set up. |
 | React owns the state, the script shows it | tabs, segmented control, sidebar current item | Props are the truth (`value`/`onValueChange`, controlled or uncontrolled). Segmented control: call `Magik.refresh(root)` in an effect when the value changes (React sets the `checked` property, which the script's observer cannot see). Tabs: the script's click handler still writes `aria-selected`; `TabList` listens for `magik:tabchange` and writes back what React rendered, so that event is not a usable signal: use `onValueChange`. |
 | The script owns a native `<dialog>` | dialog, drawer, command palette | `useModal(ref, open, onOpenChange)` in `src/internal/`: the `open` prop drives `Magik.dialog.open/close` in an effect (falls back to `showModal()`/`close()`), and the native `close` event reports back. A person's close is reported, never undone; `busy` is how a dialog stays open. |
-| Read once at init | spinner (verified) | `ref={useMergedRefs(ref, useMagikInit())}`; put every prop the script reads into the root element's `key`, so a change mounts a fresh element that the script inits. |
-| State the script owns | menu `hidden` and `aria-expanded`, `data-mg-armed`, `data-mg-opened` (verified) | Render the first value as a constant, never from state or props. To report it, watch the attribute with a `MutationObserver` in an effect and call `on<Thing>Change`. |
+| Read once at init | spinner | `ref={useMergedRefs(ref, useMagikInit())}`; put every prop the script reads into the root element's `key`, so a change mounts a fresh element that the script inits. |
+| State the script owns | menu `hidden` and `aria-expanded`, `data-mg-armed`, `data-mg-opened` | Render the first value as a constant, never from state or props. To report it, watch the attribute with a `MutationObserver` in an effect and call `on<Thing>Change`. |
 | Children the script draws | bars, sparklines, block charts, traces, fields, the copy button's label | See "Script-drawn pieces" below. |
 
 Also:
@@ -176,8 +174,8 @@ Keys and props:
 - Decorative ASCII is `aria-hidden`. A piece that carries data has a required text alternative
   (`CharacterBarRow label`, `BlockChart summary`, `AsciiFigure description`).
 
-Every script-drawn or script-driven piece has a `SurvivesRerender` contract story, and each of its
-claims was proven once with a negative control (break the component, see the story fail).
+Every script-drawn or script-driven piece has a `SurvivesRerender` contract story. Prove each claim
+of a new one with a negative control: break the component and see the story fail.
 
 ## Usage metadata (JSDoc tags)
 
@@ -280,7 +278,7 @@ parameters: {
     demo: 'menu',        // block id in demo/index.html (default: the component name in lower case);
                          // or several: ['prose', 'dense'], or { block: 'x', whole: true } for a block without stages
     examples: [0],       // which [data-demo-example] stages count (default: all)
-    demoOnly: { 'class:mg-status': 'Status label, its own component (not ported yet)' },
+    demoOnly: { 'class:mg-status': 'Status label in the demo block, its own component' },
     reactOnly: {},       // tokens only the stories may have, each with its reason
   },
 },

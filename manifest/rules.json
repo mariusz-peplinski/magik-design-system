@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "magik-design-system",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "$description": "docs/guidelines.md as records. text is the rule verbatim; level is derived from the tier (Fixed: must, or must-not when the rule opens with No/Never; Adjustable: should; Forbidden: must-not). checks lists every deterministic check that enforces it: lint rule ids and doctor/<check> as a `magik doctor --json` finding names them in rule, audit/<rule> for the rule of a `magik audit` finding (magik/* first, then other lint rules, audit, doctor; from lint/rules.json, tools/core/audit/check.mjs and tools/build/rule-checks.json); check is the first of them, or null when no check enforces it (review only). Generated; do not edit.",
   "authority": "When a rule and a product need collide, the order of authority is: accessibility, then Fixed, then the product need, then Adjustable defaults.",

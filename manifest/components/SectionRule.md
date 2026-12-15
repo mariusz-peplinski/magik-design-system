@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/SectionRule/SectionRule.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/SectionRule/SectionRule.tsx or its stories. -->
 # SectionRule
 
 Section heading drawn as a rule: ──┤ LABEL ├── meta ──; `sub` for group headings in panels.

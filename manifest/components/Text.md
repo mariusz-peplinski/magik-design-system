@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Text/Text.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Text/Text.tsx or its stories. -->
 # Text
 
 Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.

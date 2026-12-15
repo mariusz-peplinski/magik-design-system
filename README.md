@@ -13,7 +13,7 @@ Monochrome, dark first, one accent, ASCII for ornament. Plain CSS, one small scr
 ## Use
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.1
 ```
 
 ```tsx
@@ -112,6 +112,6 @@ Live: [components](https://mariusz-peplinski.github.io/magik-design-system/demo/
 | [tokens/tokens.json](tokens/tokens.json) | tokens for tooling; [tokens/tokens.dtcg.json](tokens/tokens.dtcg.json) is the same in DTCG 2025.10 |
 | [docs/dev/conventions.md](docs/dev/conventions.md) | working on the React components |
 | [docs/dev/gaps.md](docs/dev/gaps.md) | what the React line does not have yet |
-| [archive/specimens](archive/specimens) | the seven variants this was chosen from |
+| [archive/specimens](archive/specimens) | seven specimen variants of the look |
 
 MIT, including the Magik Glyphs face. IBM Plex Sans is bundled under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)), Source Code Pro too ([fonts/OFL-SourceCodePro.txt](fonts/OFL-SourceCodePro.txt), unmodified, Reserved Font Name "Source"), and so is the ornament face, [Old English Gothic Pixel PL](https://github.com/mariusz-peplinski/old-english-gothic-pixel-pl) ([fonts/OFL-OldEnglishGothicPixelPL.txt](fonts/OFL-OldEnglishGothicPixelPL.txt)).

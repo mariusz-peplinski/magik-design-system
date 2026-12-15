@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "magik-design-system",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "$description": "Stand-alone Storybook docs pages (MDX): id for docs-show, title and summary. Generated; do not edit.",
   "docs": [

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Toast/Toast.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Toast/Toast.tsx or its stories. -->
 # ToastRegion
 
 The bottom-right live region that `toast()` fills; mount once near the app root.

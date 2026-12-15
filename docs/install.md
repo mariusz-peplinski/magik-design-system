@@ -20,17 +20,17 @@ Copy `magik.css`, `css/`, `fonts/` (it holds `OFL.txt` and `OFL-OldEnglishGothic
   <meta charset="utf-8">
   <!-- 1. a theme snippet of your own, if any (Follow the OS on the first visit, below) -->
   <!-- 2. the stylesheet: one of the three -->
-  <link rel="stylesheet" href="/magik-0.6.0/magik.css">
-  <!-- <link rel="stylesheet" href="/magik-0.6.0/dist/magik.css"> -->
-  <!-- <link rel="stylesheet" href="/magik-0.6.0/dist/magik.min.css"> -->
+  <link rel="stylesheet" href="/magik-0.6.1/magik.css">
+  <!-- <link rel="stylesheet" href="/magik-0.6.1/dist/magik.css"> -->
+  <!-- <link rel="stylesheet" href="/magik-0.6.1/dist/magik.min.css"> -->
   <!-- 3. the script, without defer: it restores the stored theme before the first paint -->
-  <script src="/magik-0.6.0/js/magik.js"></script>
+  <script src="/magik-0.6.1/js/magik.js"></script>
 </head>
 ```
 
 The order in `<head>`: a theme snippet first, then the stylesheet, then `magik.js`. A plain script after a stylesheet waits for it to download, so the snippet goes before it and sets `data-theme` at once. Anywhere in `<head>` it still runs before the first paint, unless it is `defer`, `async` or a module: those can run after the page has painted once.
 
-Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.6.0`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
+Put the version in the folder name, as above, so an update is never served from a stale cache. A query string (`?v=0.6.1`) only reaches the file it is on: enough for `dist/magik.css` and `js/magik.js`, not for `magik.css`, whose imported files would still come from the cache.
 
 ### Preload the fonts of the first screen
 
@@ -43,16 +43,16 @@ Put the lines above the stylesheet. The `href` must be the URL the stylesheet as
 
 ```html
 <!-- static layout: the release folder as above -->
-<link rel="preload" href="/magik-0.6.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/magik-0.6.0/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/magik-0.6.0/dist/magik.min.css">
+<link rel="preload" href="/magik-0.6.1/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/magik-0.6.1/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/magik-0.6.1/dist/magik.min.css">
 ```
 
 ```html
 <!-- vendored layout: the files copied into the site's own assets (dist/ and fonts/ side by side) -->
-<link rel="preload" href="/assets/magik-0.6.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/magik-0.6.0/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/magik-0.6.0/dist/magik.min.css">
+<link rel="preload" href="/assets/magik-0.6.1/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/magik-0.6.1/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/magik-0.6.1/dist/magik.min.css">
 ```
 
 Preload no more than these two: every preload competes with the stylesheet. Mono, Medium and the rest load when the page first uses them. A bundled app (Vite) renames the files with a hash, so a static `<link>` cannot name them; an app has no hero to move, so skip the preload there. To check the lines, open the page with the console showing: the browser warns about a preload it did not use within a few seconds (a wrong `href` or a missing `crossorigin`).
@@ -62,10 +62,10 @@ Preload no more than these two: every preload competes with the stylesheet. Mono
 Install from GitHub, pinned to a release tag:
 
 ```sh
-npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0
+npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.1
 ```
 
-npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.6.0` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
+npm 11 records it its own way, whichever form you type: `github:mariusz-peplinski/magik-design-system#v0.6.1` in `package.json` and a `git+ssh://git@github.com/…` URL with the commit in `package-lock.json`. That does not make SSH necessary: `npm ci` downloads the locked commit over HTTPS as a tarball from `codeload.github.com`, so it works on machines and CI runners without SSH keys for GitHub. The tag says which release you meant; the lockfile pins the commit.
 
 ```tsx
 // main.tsx
@@ -78,7 +78,7 @@ import { Button } from 'magik-design-system/react';   // React components, optio
 <html lang="en" class="mg">
 ```
 
-Use `dist/magik.css` (also the package's `style` field) in every bundler. Some bundlers do not follow the `@import url(…)` chain inside `magik.css` and drop it without an error: with Tailwind 4's Vite plugin, both ways of importing `magik.css` gave no Magik rules at all.
+Use `dist/magik.css` (also the package's `style` field) in every bundler. Some bundlers do not follow the `@import url(…)` chain inside `magik.css` and drop it without an error: Tailwind 4's Vite plugin is one of them.
 
 Fonts are bundled woff2 files referenced relatively, so nothing is fetched from a CDN (works offline and under a strict CSP).
 
@@ -161,7 +161,7 @@ The CSS never reads `prefers-color-scheme`. To start from the OS setting and kee
         document.documentElement.setAttribute('data-theme', 'light');
     } catch (e) {}
   </script>
-  <script src="/magik-0.6.0/js/magik.js"></script>
+  <script src="/magik-0.6.1/js/magik.js"></script>
 </head>
 ```
 
@@ -274,7 +274,7 @@ import './index.css';                          // the stylesheet with @import "t
 import 'magik-design-system/dist/magik.css';
 ```
 
-What is known: `@import "magik-design-system/magik.css"` in the Tailwind stylesheet, with or without `layer(components)`, produced no Magik rules and no error. Importing the flat file from inside the Tailwind stylesheet has not been tested.
+An `@import "magik-design-system/magik.css"` inside the Tailwind stylesheet, with or without `layer(components)`, yields no Magik rules and no error.
 
 Magik's CSS is unlayered, so on the same element it wins over Tailwind 4's layered utilities, whatever the import order. Use Magik for components and Tailwind utilities only for layout (`flex`, `grid`, `gap`, spacing). Map the framework's theme to tokens instead of the other way round (for example daisyUI `--color-base-100: var(--mg-bg)`), and remove the framework's component classes (`btn`, `input`, `card`, `badge`) as you replace them.
 

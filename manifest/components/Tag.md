@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Tag/Tag.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Tag/Tag.tsx or its stories. -->
 # Tag
 
 Category marker: a small palette square + word (never a pill); `inline` inside headings and text.

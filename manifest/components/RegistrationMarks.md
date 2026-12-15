@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/RegistrationMarks/RegistrationMarks.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/RegistrationMarks/RegistrationMarks.tsx or its stories. -->
 # RegistrationMarks
 
 Four + marks on the corners of the one important frame of a screen; `hover` shows them on hover or focus.

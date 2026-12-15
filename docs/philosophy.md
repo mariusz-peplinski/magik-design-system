@@ -26,6 +26,6 @@ Not a SaaS landing page, not a neon cyberpunk terminal, not brutalism for its ow
 - The 1px frames and mono labels of a developer-tool marketing page.
 - The layered surfaces and quiet density of a modern issue tracker.
 - The accent red-pink of [cyrkumfleks.pl](https://cyrkumfleks.pl) and its circumflex `^`.
-- The extended palette of [Baba Is Dark](https://github.com/mariusz-peplinski/baba-is-dark) (warm).
+- The extended palette of Baba Is Dark, a dark terminal colour scheme in a Baba Is You palette (warm).
 
-Seven specimen variants were built to find the mix; they are kept in [`archive/specimens`](../archive/specimens) as reference. Variant G is the system.
+Seven specimen variants of this mix are in [`archive/specimens`](../archive/specimens). Variant G is the system.

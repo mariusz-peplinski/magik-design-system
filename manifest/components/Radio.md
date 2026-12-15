@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Radio/Radio.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Radio/Radio.tsx or its stories. -->
 # Radio
 
 Native radio with a CSS-drawn diamond and its label; group them in a Fieldset with one name.

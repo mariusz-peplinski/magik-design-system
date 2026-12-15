@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "magik-design-system",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "$description": "Every mg-* class in css/*.css: its BEM block, the React component that owns the block (null when none does yet), the components that render it and the demo blocks that show it. stateClasses are is-* classes: demo-only unless listed as an exception or set by js/magik.js. Generated; do not edit.",
   "classes": [

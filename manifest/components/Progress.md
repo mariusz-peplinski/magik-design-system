@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Progress/Progress.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Progress/Progress.tsx or its stories. -->
 # Progress
 
 4px progress line with a label and a Mono value; `tone` warn/danger near a limit; no value = indeterminate.

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/CharacterBar/CharacterBar.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/CharacterBar/CharacterBar.tsx or its stories. -->
 # CharacterBar
 
 One-line bar of squares ▪▫ for a share, planned work or coloured segments; aria-hidden, with its number next to it.

@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/SegmentedControl/SegmentedControl.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/SegmentedControl/SegmentedControl.tsx or its stories. -->
 # SegmentedControl
 
 A few short options in a frame (radios), one chosen; the script slides a box to the choice.

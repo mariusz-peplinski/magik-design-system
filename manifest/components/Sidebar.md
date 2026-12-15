@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/Sidebar/Sidebar.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/Sidebar/Sidebar.tsx or its stories. -->
 # Sidebar
 
 App sidebar (workspace switch, section links, user) on the frame layer, `--mg-rail` wide.

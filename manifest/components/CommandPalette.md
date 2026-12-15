@@ -1,4 +1,4 @@
-<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.0). Do not edit: change the JSDoc in src/components/CommandPalette/CommandPalette.tsx or its stories. -->
+<!-- Generated from the component source by tools/build/docs.mjs (magik-design-system 0.6.1). Do not edit: change the JSDoc in src/components/CommandPalette/CommandPalette.tsx or its stories. -->
 # CommandPalette
 
 Searchable list of commands in a modal (Ctrl K); the script filters ignoring diacritics, arrows move, Enter runs.
