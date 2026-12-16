@@ -9,7 +9,8 @@ const two = (n) => Math.round(Math.max(0, Math.min(1, n)) * 255).toString(16).pa
 
 /**
  * A token value as one CSS-like string: colours as hex (#rrggbbaa when translucent), dimensions
- * and durations with their unit, the rest as the CSS the token builder wrote.
+ * and durations with their unit, the rest as the CSS the token builder wrote. A typography token
+ * is resolved afterwards, from the values of the tokens its CSS names (see readTokens).
  * @param {string} type @param {any} value @param {string} css
  */
 function valueString(type, value, css) {
@@ -64,6 +65,7 @@ export function readTokens(file) {
             group,
             values: {},
             css: {},
+            ...(ext.letterSpacing !== undefined ? { letterSpacing: ext.letterSpacing } : {}),
           };
           tokens.set(id, rec);
         }
@@ -72,6 +74,20 @@ export function readTokens(file) {
       }
     };
     walk(dtcg[theme], []);
+  }
+
+  // a typography token reads as its font shorthand with every var() replaced by that token's value:
+  // "400 36px / 40px "IBM Plex Sans", …" (its css keeps the var() form)
+  const byName = new Map([...tokens.values()].map((t) => [t.name, t]));
+  for (const t of tokens.values()) {
+    if (t.type !== 'typography') continue;
+    for (const theme of THEMES) {
+      t.values[theme] = t.css[theme].replace(/var\((--mg-[a-z0-9-]+)\)/g, (m, name) => {
+        const part = byName.get(name);
+        if (!part || part.type === 'typography') throw new Error(`${file}: ${theme}.${t.path}: ${m} is not a token`);
+        return part.values[theme];
+      });
+    }
   }
 
   const list = [...tokens.values()].map((t) => {
@@ -89,6 +105,7 @@ export function readTokens(file) {
       ...(translucent ? { translucent: true } : {}),
       values: t.values,
       ...(cssDiffers ? { css: t.css } : {}),
+      ...(t.letterSpacing !== undefined ? { letterSpacing: t.letterSpacing } : {}),
     };
   });
   for (const t of list) {

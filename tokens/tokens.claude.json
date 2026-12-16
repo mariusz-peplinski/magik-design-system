@@ -647,6 +647,14 @@
             "fontWeight": 400,
             "letterSpacing": "0",
             "usage": "IDs, times, numbers (tabular figures)."
+          },
+          {
+            "name": "mg-text-readout",
+            "fontSize": "36px",
+            "lineHeight": "40px",
+            "fontWeight": 400,
+            "letterSpacing": "-0.03em",
+            "usage": "One measured value, the main thing in its place (tabular figures)."
           }
         ]
       }

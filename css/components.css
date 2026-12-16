@@ -67,7 +67,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   border: 0;
 }
 .mg-text-display {
-  font: var(--mg-weight-light) var(--mg-text-display) / var(--mg-leading-display) var(--mg-font-sans);
+  font: var(--mg-type-display);
   letter-spacing: var(--mg-tracking-display);
   color: var(--mg-ink);
   text-wrap: balance;
@@ -76,7 +76,7 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
    display leading and tracking. It never goes below 66px: on a phone keep it to short words. Prints
    at the display size. */
 .mg-text-hero {
-  font: var(--mg-weight-light) var(--mg-text-hero) / var(--mg-leading-display) var(--mg-font-sans);
+  font: var(--mg-type-hero);
   letter-spacing: var(--mg-tracking-display);
   color: var(--mg-ink);
   text-wrap: balance;
@@ -103,56 +103,64 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   .mg-text-ornament--lg { --mg-ornament-size: var(--mg-text-ornament); }
 }
 .mg-text-title {
-  font: var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans);
+  font: var(--mg-type-title);
   letter-spacing: var(--mg-tracking-title);
   color: var(--mg-ink);
   text-wrap: balance;
 }
 .mg-text-quote {
-  font: var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans);
+  font: var(--mg-type-quote);
   letter-spacing: var(--mg-tracking-quote);
   color: var(--mg-ink);
 }
 .mg-text-heading {
-  font: var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans);
+  font: var(--mg-type-heading);
   letter-spacing: var(--mg-tracking-heading);
   color: var(--mg-ink);
 }
 .mg-text-subhead {
-  font: var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans);
+  font: var(--mg-type-subhead);
   letter-spacing: var(--mg-tracking-ui);
   color: var(--mg-ink);
 }
 .mg-text-lead {
-  font: var(--mg-weight-regular) var(--mg-text-lead) / var(--mg-leading-lead) var(--mg-font-sans);
+  font: var(--mg-type-lead);
   letter-spacing: var(--mg-tracking-ui);
   color: var(--mg-ink-2);
   text-wrap: pretty;
 }
 .mg-text-body {
-  font: var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans);
+  font: var(--mg-type-body);
   letter-spacing: var(--mg-tracking-ui);
   color: var(--mg-ink-2);
 }
 .mg-text-ui {
-  font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans);
+  font: var(--mg-type-ui);
   letter-spacing: var(--mg-tracking-ui);
 }
 .mg-text-small {
-  font: var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans);
+  font: var(--mg-type-small);
   letter-spacing: var(--mg-tracking-ui);
   color: var(--mg-mute);
 }
 .mg-text-label {
-  font: var(--mg-weight-medium) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-sans);
+  font: var(--mg-type-label);
   letter-spacing: var(--mg-tracking-caps);
   text-transform: uppercase;
   color: var(--mg-mute);
 }
 .mg-text-mono {
-  font: var(--mg-weight-regular) var(--mg-text-mono) / var(--mg-leading-mono) var(--mg-font-mono);
+  font: var(--mg-type-mono);
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
+}
+/* One measured value that is the main thing in its place: a count, a duration, a rate. Mono at the
+   title size and leading, with tabular figures. */
+.mg-text-readout {
+  font: var(--mg-type-readout);
+  letter-spacing: var(--mg-tracking-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--mg-ink);
 }
 
 /* ==========================================================================

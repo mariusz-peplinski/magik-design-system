@@ -168,6 +168,12 @@ function rankIn(docs, query, minScore) {
     .sort((a, b) => b.score - a.score || a.key.localeCompare(b.key));
 }
 
+/** Tokens ranked for a query; on a tie a type-scale step (--mg-type-*) comes before its parts. */
+function rankTokens(ix, query) {
+  const step = (r) => Number(ix.tokens[r.i].type === 'typography');
+  return rankIn(ix.tokDocs, query, WEAK).sort((a, b) => b.score - a.score || step(b) - step(a));
+}
+
 /**
  * Tokens matching a query (name, path, description, group, type), best first.
  * @param {import('./data.mjs').Data} data
@@ -177,7 +183,7 @@ function rankIn(docs, query, minScore) {
  */
 export function searchTokens(data, query, { limit = 10, type } = {}) {
   const ix = indexesOf(data);
-  return rankIn(ix.tokDocs, query, WEAK)
+  return rankTokens(ix, query)
     .map((r) => ({ token: ix.tokens[r.i], score: r.score }))
     .filter((r) => !type || r.token.type === type)
     .slice(0, limit);
@@ -230,7 +236,7 @@ export function search(data, query, { limit = 5, theme = 'dark-cool' } = {}) {
       };
     });
   /** @type {TokenHit[]} */
-  const tokens = rank(ix.tokDocs, WEAK)
+  const tokens = rankTokens(ix, query)
     .slice(0, limit)
     .map((r) => {
       const t = ix.tokens[r.i];

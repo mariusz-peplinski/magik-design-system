@@ -34,7 +34,8 @@ export class ManifestMissingError extends Error {
  *   replaces: { selector: string, element: string, className: string, component: string }[], demoBlock: string | null,
  *   source: string, storiesFile: string, docs: { storybookId: string, markdown: string } }} Component
  * @typedef {{ name: string, path: string, type: string, group: string, description: string, themed: boolean,
- *   translucent?: boolean, values: Record<string, string>, css?: Record<string, string> }} Token
+ *   translucent?: boolean, values: Record<string, string>, css?: Record<string, string>,
+ *   letterSpacing?: string }} Token
  * @typedef {{ id: string, tier: 'fixed'|'adjustable'|'forbidden', level: 'must'|'must-not'|'should'|'should-not',
  *   topic: string, text: string, lead?: string, default?: string, range?: string, notes?: string, check: string | null, checks?: string[] }} Rule
  * @typedef {{ terms: string[], status: 'component'|'classes'|'missing', components: string[], classes: string[],

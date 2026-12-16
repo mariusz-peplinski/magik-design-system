@@ -29,6 +29,11 @@ describe('live data (manifest/ or the package sources)', () => {
     assert.ok(d.isKnownProp('mg-progress'), 'component parameter read by the CSS');
     assert.ok(!d.isKnownProp('mg-colour-bg'));
   });
+  it('knows the type-scale steps: the tokens each sets and the letter-spacing that goes with it', () => {
+    assert.deepEqual(d.typeSteps.get('mg-type-title'), { size: 'mg-text-title', leading: 'mg-leading-title', weight: 'mg-weight-regular', family: 'mg-font-sans', mono: false, letterSpacing: 'var(--mg-tracking-title)' });
+    assert.equal(d.typeSteps.get('mg-type-readout').mono, true);
+    assert.equal(d.typeSteps.has('mg-text-title'), false);
+  });
   it('resolves files from the package, not from the cwd', () => {
     const cwd = process.cwd();
     try {
@@ -47,6 +52,10 @@ describe('frozen test data', () => {
     assert.match(d.source.tokens, /MAGIK_LINT_DATA/);
     assert.equal(d.componentNames.size, 19);
     assert.equal(d.elementMap['input[type=checkbox]'], 'Checkbox');
+  });
+  it('reads the type-scale steps from the source map of tokens.json', () => {
+    assert.equal(d.typeSteps.get('mg-type-heading').size, 'mg-text-heading');
+    assert.equal(d.typeSteps.get('mg-type-mono').mono, true);
   });
 });
 

@@ -4,7 +4,7 @@
       "id": "components-text",
       "name": "Text",
       "path": "./src/components/Text/Text.stories.tsx",
-      "import": "import { Text } from 'magik-design-system/react';",
+      "import": "import { Reading, Text } from 'magik-design-system/react';",
       "stories": {
         "components-text--title": {
           "id": "components-text--title",
@@ -122,6 +122,47 @@
           ],
           "description": "One statement on a site's first screen, 1.5× display: a name or a masthead line of a few short\nwords, once per page. On paper it prints at the display size.",
           "summary": "Site hero: one short statement per page, 1.5× display, as the page's `h1`."
+        },
+        "components-text--readout": {
+          "id": "components-text--readout",
+          "name": "Readout",
+          "snippet": "const Readout = () => <div>\n  <Text variant=\"label\" as=\"div\">Median run time</Text>\n  <Text variant=\"readout\" as=\"div\">2m 14s</Text>\n  <Text variant=\"small\" as=\"p\">Across 128 runs today</Text>\n</div>;",
+          "template": [
+            "const Readout = () => <div>\n  <Text variant=\"label\" as=\"div\">Median run time</Text>\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"readout\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "2m 14s"
+            },
+            "</Text>\n  <Text variant=\"small\" as=\"p\">Across 128 runs today</Text>\n</div>;"
+          ],
+          "description": "One measured value that is the main thing in its place: Source Code Pro at the title size and\nleading (36/40), with tabular figures. A caps label names it; a small line gives its context.",
+          "summary": "A large measured value (count, duration, rate) under a caps label."
         }
       }
     }
@@ -131,12 +172,22 @@
       "components-text--scale": {
         "id": "components-text--scale",
         "name": "Scale",
-        "snippet": "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n  </div>\n);",
+        "snippet": "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n    <Text variant=\"readout\">2m 14s</Text>\n  </div>\n);",
         "template": [
-          "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n  </div>\n);"
+          "const Scale = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    <Text variant=\"display\" as=\"h1\">Każdy ślad</Text>\n    <Text variant=\"title\" as=\"h2\">Every run leaves a trace</Text>\n    <Text variant=\"quote\" as=\"blockquote\">“Zażółć gęślą jaźń” now passes the whole pipeline.</Text>\n    <Text variant=\"heading\" as=\"h3\">Migrate database to Postgres 17</Text>\n    <Text variant=\"subhead\" as=\"h4\">Run parameters</Text>\n    <Text variant=\"lead\">Gżegżółka records what people and agents did, in one log you can still read half a year later.</Text>\n    <Text variant=\"body\">Long text for articles and changelogs: 16/27. Pchnąć w tę łódź jeża lub ośm skrzyń fig.</Text>\n    <Text variant=\"ui\" as=\"p\">Interface text: 14/20, the default for controls and tables.</Text>\n    <Text variant=\"small\" as=\"p\">Meta and hints: 12.5/17 in the mute tone.</Text>\n    <Text variant=\"label\">Caps label</Text>\n    <Text variant=\"mono\">GŻ-412 · 14:02:11 · 47/59 · 0123456789</Text>\n    <Text variant=\"readout\">2m 14s</Text>\n  </div>\n);"
         ],
         "description": "Every step of the scale, top to bottom, with the element each one usually takes.",
         "summary": "The whole type scale, from display to mono."
+      },
+      "components-text--own-css": {
+        "id": "components-text--own-css",
+        "name": "Own Css",
+        "snippet": "const OwnCss = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    {Object.entries(OWN_CSS).map(([step, { sample, ...rest }]) => (\n      <div key={step}>\n        <Text variant={step as TextVariant} as=\"div\" data-testid={`text-${step}`}>{sample}</Text>\n        <div data-testid={`css-${step}`} style={{ font: `var(--mg-type-${step})`, ...rest }}>{sample}</div>\n      </div>\n    ))}\n    <Reading>\n      <Text variant=\"body\" as=\"div\" data-testid=\"reading-text-body\">{OWN_CSS.body.sample}</Text>\n      <div data-testid=\"reading-css-body\" style={{ font: 'var(--mg-type-body)', letterSpacing: OWN_CSS.body.letterSpacing }}>{OWN_CSS.body.sample}</div>\n    </Reading>\n  </div>\n);",
+        "template": [
+          "const OwnCss = () => (\n  <div style={{ display: 'grid', gap: 18 }}>\n    {Object.entries(OWN_CSS).map(([step, { sample, ...rest }]) => (\n      <div key={step}>\n        <Text variant={step as TextVariant} as=\"div\" data-testid={`text-${step}`}>{sample}</Text>\n        <div data-testid={`css-${step}`} style={{ font: `var(--mg-type-${step})`, ...rest }}>{sample}</div>\n      </div>\n    ))}\n    <Reading>\n      <Text variant=\"body\" as=\"div\" data-testid=\"reading-text-body\">{OWN_CSS.body.sample}</Text>\n      <div data-testid=\"reading-css-body\" style={{ font: 'var(--mg-type-body)', letterSpacing: OWN_CSS.body.letterSpacing }}>{OWN_CSS.body.sample}</div>\n    </Reading>\n  </div>\n);"
+        ],
+        "description": "Type in your own CSS: `font: var(--mg-type-<step>)` sets weight, size, line height and family in\none declaration; the letter-spacing the token names follows it, and `tabular-nums` comes after\n`font`. Each step shows Text above and the same step set in CSS below; they compute the same,\nalso inside Reading.",
+        "summary": "Each step set with its `--mg-type-*` token in CSS, beside Text."
       },
       "components-text--small": {
         "id": "components-text--small",

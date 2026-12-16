@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { openData } from '../core/data.mjs';
 import { deltaE, listTokens, nearestToken, parseColor, parseMeasure, UsageError } from '../core/tokens.mjs';
-import { FIXTURE } from './helpers.mjs';
+import { FIXTURE, REPO } from './helpers.mjs';
 
 const data = openData(FIXTURE);
 const hexOf = (name, theme = 'dark-cool') => data.tokens().find((t) => t.name === name).values[theme];
@@ -116,5 +116,27 @@ describe('listTokens', () => {
     assert.ok(listTokens(data, { group: 'spacing' }).tokens.every((t) => t.group.startsWith('spacing')));
     assert.equal(listTokens(data, { query: 'hover' }).tokens[0].name, '--mg-hover');
     assert.throws(() => listTokens(data, { type: 'colour' }), UsageError);
+  });
+});
+
+describe('type-scale steps (--mg-type-*), on the manifest of this repository', () => {
+  const live = openData(REPO);
+  test('a step reads as its font shorthand, with the letter-spacing that goes with it', () => {
+    const t = listTokens(live, { query: 'title', limit: 1 }).tokens[0];
+    assert.equal(t.name, '--mg-type-title', 'on a tie the step comes before its parts');
+    assert.equal(t.type, 'typography');
+    assert.match(t.value, /^400 36px \/ 40px "IBM Plex Sans"/);
+    assert.equal(t.letterSpacing, 'var(--mg-tracking-title)');
+  });
+  test('a font size names the steps of that size and how to set them', () => {
+    const r = nearestToken(live, '36px', { family: 'font-size' });
+    const step = r.families[0].nearest[0];
+    assert.equal(step.name, '--mg-text-title');
+    assert.deepEqual(step.steps.map((s) => s.name), ['--mg-type-title', '--mg-type-readout']);
+    assert.equal(step.steps[0].css, 'font: var(--mg-type-title); letter-spacing: var(--mg-tracking-title)');
+    assert.match(r.advice, /<Text variant="title">, or font: var\(--mg-type-title\); letter-spacing: var\(--mg-tracking-title\)/);
+  });
+  test('a length that is no font size gets no type advice', () => {
+    assert.doesNotMatch(nearestToken(live, '16px', { family: 'space' }).advice, /--mg-type-/);
   });
 });

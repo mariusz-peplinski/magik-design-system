@@ -760,8 +760,8 @@
     "components-text": {
       "id": "components-text",
       "name": "Text",
-      "description": "Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,\nheadings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.\nUnder `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain\nparagraphs need no Text.",
-      "summary": "Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.",
+      "description": "Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,\nheadings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.\nUnder `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain\nparagraphs need no Text. `readout` is the large measured value: a count, a duration or a rate\nthat is the main thing in its place, such as the figure a card exists to show.",
+      "summary": "Text in one step of the type scale (hero, display, title … small, label, mono, readout); `as` picks the element.",
       "docgen": {
         "$ref": "../services/core/docgen/components-text.json#/components/components-text"
       },

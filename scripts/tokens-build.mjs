@@ -15,7 +15,7 @@ import { dirname, resolve as resolvePath } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseRules, STATES, themeSets } from './lib/tokens.mjs';
 import {
-  colorHex, cssName, emitCss, formatJson, isEmitted, literalCss, loadModel, NS, permutationId,
+  colorHex, cssName, emitCss, formatJson, isEmitted, letterSpacingCss, literalCss, loadModel, NS, permutationId,
   permutations, resolve, ROOT, tokenCss,
 } from './lib/tokens-dtcg.mjs';
 
@@ -105,11 +105,17 @@ function dtcgJson(model, resolved) {
         node = node[t.path[i]] ||= (groupDescriptions.has(key) ? { $description: groupDescriptions.get(key) } : {});
       }
       const aliasOf = publicAlias(t, set);
+      const typography = t.$type === 'typography';
       node[t.path.at(-1)] = {
         $type: t.$type,
-        $value: t.resolved,
+        $value: typography ? typographyValue(t.resolved) : t.resolved,
         $description: t.$description,
-        $extensions: { [NS]: { cssProperty: cssName(t.id), css: tokenCss(t, set), ...(aliasOf ? { aliasOf } : {}) } },
+        $extensions: { [NS]: {
+          cssProperty: cssName(t.id),
+          css: tokenCss(t, set),
+          ...(aliasOf ? { aliasOf } : {}),
+          ...(typography ? { letterSpacing: letterSpacingCss(t, set) } : {}),
+        } },
       };
     }
     const scheme = model.modifiers.theme.extensions.cssScheme;
@@ -121,6 +127,15 @@ function dtcgJson(model, resolved) {
 
 /** The first emitted token on an alias chain (private primitives are never named in an output). */
 const publicAlias = (t, set) => t.aliasChain.find((id) => isEmitted(set.tokens.get(id)));
+
+/** A resolved typography value as DTCG defines it: the line height as a multiple of the size
+ *  (the source may give it in px). */
+function typographyValue(v) {
+  const lh = v.lineHeight;
+  if (typeof lh === 'number') return v;
+  if (lh.unit !== v.fontSize.unit) throw new Error(`typography: line height ${lh.value}${lh.unit} and size ${v.fontSize.value}${v.fontSize.unit} in different units`);
+  return { ...v, lineHeight: Math.round((lh.value / v.fontSize.value) * 1e4) / 1e4 };
+}
 
 function collectGroupDescriptions(model, set) {
   const out = new Map();
@@ -219,7 +234,8 @@ function claudeJson(model, resolved, sets, version) {
     spacing: { tokens: family((t) => t.path[0] === 'spacing') },
     radius: { tokens: family((t) => t.path[0] === 'shape') },
     size: { tokens: family((t) => t.path[0] === 'size') },
-    typeScale: { tokens: family((t) => t.path[0] === 'typography' && t.$type !== 'fontFamily') },
+    // the composites are the styles of `type.groups` already
+    typeScale: { tokens: family((t) => t.path[0] === 'typography' && t.$type !== 'fontFamily' && t.$type !== 'typography') },
     zIndex: { tokens: family((t) => t.path[0] === 'layer') },
   };
   checkClaude(doc);

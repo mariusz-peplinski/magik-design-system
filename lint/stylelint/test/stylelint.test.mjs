@@ -114,7 +114,8 @@ describe('magik/only-tokens: font weight and line height', () => {
   it('reports a literal line height: a ratio, a length, a percentage', async () => {
     const w = await lint('.a { font-size: var(--mg-text-title); line-height: 1.1; }\n.b { line-height: 22px; }\n.c { line-height: 150%; }');
     assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
-    assert.match(w[0].text, /--mg-leading-\* token that pairs with the size/);
+    assert.match(w[0].text, /font: var\(--mg-type-…\)/);
+    assert.match(w[0].text, /--mg-leading-\* token that pairs with it/);
     assert.match(w[1].text, /nearest to 22px is var\(--mg-leading-/);
   });
   it('accepts tokens, keywords, and the line heights 1 and 0', async () => {
@@ -127,9 +128,14 @@ describe('magik/only-tokens: a font size from another family of tokens', () => {
     const w = await lint('.a { font-size: var(--mg-space-6); line-height: var(--mg-leading-title); }\n.b { font-size: var(--mg-control-md); line-height: 1; }\n.c { font-size: calc(var(--mg-space-4) * 2); line-height: 1; }');
     assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
     assert.match(w[0].text, /--mg-space-6 \(32px\) is not a type size/);
-    assert.match(w[0].text, /nearest step to 32px is var\(--mg-text-title\) \(36px\)/);
-    assert.match(w[0].text, /line height that pairs with it/);
+    assert.match(w[0].text, /nearest step to 32px is title \(36px\): <Text variant="title">, or font: var\(--mg-type-title\)/);
+    assert.match(w[0].text, /line height of its step/);
     assert.equal(w[0].column, 17);
+  });
+  it('names the font form of a step token given as a font size', async () => {
+    const w = await lint('.a { font-size: var(--mg-type-heading); line-height: var(--mg-leading-heading); }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens']);
+    assert.match(w[0].text, /together: <Text variant="heading">, or font: var\(--mg-type-heading\)/);
   });
   it('accepts the type scale, the ASCII size, a component parameter, an own property, and a sum that starts from a size', async () => {
     assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-title); line-height: var(--mg-leading-title); }\n.b { font-size: var(--mg-ascii-size); line-height: var(--mg-ascii-leading); }\n.c { font-size: var(--mg-glyphs-size, 40px); line-height: 1; }\n.d { font-size: var(--app-size); }\n.e { font-size: calc(var(--mg-text-ui) + var(--mg-space-1)); line-height: 1; }'), []);
@@ -143,16 +149,45 @@ describe('magik/only-tokens: a font size from another family of tokens', () => {
   });
 });
 
+describe('magik/only-tokens: the font shorthand', () => {
+  it('reports one Magik token that is not a step, which the browser drops', async () => {
+    const w = await lint('.a { font: var(--mg-text-title); }\n.b { font: var(--mg-font-sans); }\n.c { font: var(--mg-text-control); }');
+    assert.deepEqual(w.map((x) => x.rule), ['magik/only-tokens', 'magik/only-tokens', 'magik/only-tokens']);
+    assert.match(w[0].text, /is not a font/);
+    assert.match(w[0].text, /Set the whole step: <Text variant="title">, or font: var\(--mg-type-title\)/);
+    assert.match(w[1].text, /font: var\(--mg-type-…\)/);
+  });
+  it('accepts a step, the full shorthand, keywords, a system font and an own property', async () => {
+    assert.deepEqual(await rulesOf([
+      '.a { font: var(--mg-type-ui); letter-spacing: var(--mg-tracking-ui); }',
+      '.b { font: var(--mg-type-label, 12px sans-serif); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; }',
+      '.c { font: var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans); }',
+      '.d { font: inherit; }',
+      '.e { font: caption; }',
+      '.f { font: var(--app-font); }',
+    ].join('\n')), []);
+  });
+});
+
 describe('magik/paired-leading', () => {
   it('reports a type-scale size in a rule with no line height, with the paired token', async () => {
     const w = await lint('.stat__value { font-size: var(--mg-text-title); font-variant-numeric: tabular-nums; }');
     assert.deepEqual(w.map((x) => x.rule), ['magik/paired-leading']);
-    assert.match(w[0].text, /Add 'line-height: var\(--mg-leading-title\)'/);
+    assert.match(w[0].text, /Set the whole step instead: <Text variant="title">, or font: var\(--mg-type-title\)/);
+    assert.match(w[0].text, /<Text variant="readout">, or font: var\(--mg-type-readout\)/);
+    assert.match(w[0].text, /add 'line-height: var\(--mg-leading-title\)'/);
     assert.equal(w[0].column, 27);
+  });
+  it('offers the pair alone where no step has the size', async () => {
+    const w = await lint('.a { font-size: var(--mg-text-control); }');
+    assert.match(w[0].text, /<Text variant="…">\), or add a 'line-height'/);
   });
   it('names the token Magik pairs with a size that has none of its own name, or the token list', async () => {
     assert.match((await lint('.a { font-size: var(--mg-text-hero); }'))[0].text, /var\(--mg-leading-display\)/);
     assert.match((await lint('.a { font-size: var(--mg-text-micro); }'))[0].text, /from the --mg-leading-\* tokens/);
+  });
+  it('accepts a step set as one value, with its letter-spacing', async () => {
+    assert.deepEqual(await rulesOf('.a { font: var(--mg-type-title); letter-spacing: var(--mg-tracking-title); }\n.b { font: var(--mg-type-readout); letter-spacing: var(--mg-tracking-title); font-variant-numeric: tabular-nums; }'), []);
   });
   it('accepts a size with a line height or the font shorthand in the same rule', async () => {
     assert.deepEqual(await rulesOf('.a { font-size: var(--mg-text-title); line-height: var(--mg-leading-title); }\n.b { font: inherit; font-size: var(--mg-text-small); }'), []);

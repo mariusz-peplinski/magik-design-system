@@ -2,19 +2,20 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta
   title="Foundations/Type"
-  summary="Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
+  summary="Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; type in your own CSS with font: var(--mg-type-*); hero and display; the readout for one large measured value; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
 />
 
 # Type
 
-IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the `.mg-text-*` classes or the tokens. Literal sizes, line heights and tracking: **Foundations / Tokens / Type**.
+IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use `Text` or the `.mg-text-*` classes; in your own CSS, the `--mg-type-*` step tokens. Literal sizes, line heights and tracking: **Foundations / Tokens / Type**.
 
 ## Rules
 
 - **Must** use Sans for labels, buttons, headings and prose.
 - **Must** use Mono for IDs, numbers, times, shortcuts, code, token names and ASCII. **Must not** use Mono for prose, labels or buttons "because it looks technical".
 - **Must** use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
-- **Must** use tabular numerals wherever numbers align in a column.
+- **Must** set a step in your own CSS as one declaration, `font: var(--mg-type-title)`, followed by the `letter-spacing` its token names. Size and line height always travel together.
+- **Must** use tabular numerals wherever numbers align in a column, and in a readout.
 - **Must not** use any bundled face other than Plex Sans, Source Code Pro (with the bundled Magik Glyphs) and the ornament face.
 - **Must not** set `font-size` on `<html>`. The base never does: the root keeps the visitor's font size, so `rem` follows their setting. Running text under `.mg` gets 14/20 on `body` from `--mg-text-base` and `--mg-leading-base`.
 
@@ -36,8 +37,43 @@ IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs,
 | `.mg-text-label` | `--mg-text-label` | section rules and caps labels, kickers, status labels, base h5/h6 |
 | (token only) | `--mg-text-micro` | `.mg-kbd`, `.mg-count`, plate and callout labels, ASCII captions, menu group labels |
 | `.mg-text-mono` | `--mg-text-mono` | IDs, times and numbers in Mono; stepper and progress values, `.mg-input--mono` |
+| `.mg-text-readout` | `--mg-text-title` | one measured value that is the main thing in its place: Mono at the title size and leading |
 
 Weights: light 300 (`--mg-weight-light`: display, hero, quotes), regular 400 (default), medium 500 (h3–h6, table headers, labels, kickers, buttons), semibold 600 (`<b>`, `<strong>`, the wordmark, avatars, prose h4).
+
+## Type in your own CSS
+
+Every class of the scale has a step token of the same name, `--mg-type-<step>`, that holds its weight, size, line height and family as one value for the `font` shorthand. A step is one declaration, plus the letter-spacing the token's description names:
+
+```css
+.release__title {
+  font: var(--mg-type-heading);
+  letter-spacing: var(--mg-tracking-heading);
+}
+.queue__wait {
+  font: var(--mg-type-readout);
+  letter-spacing: var(--mg-tracking-title);
+  font-variant-numeric: tabular-nums;
+}
+```
+
+- `font` resets `font-variant-numeric`, so `tabular-nums` comes after it. The label step also takes `text-transform: uppercase`.
+- A step token sets type only. The classes also set a colour (`--mg-ink` on title and readout, `--mg-mute` on small and label); in your own rule, colour comes from the colour tokens.
+- The parts resolve on `:root`, where Magik sets every type token; `.mg-reading` changes the running text size, which no step uses.
+- In a style object the same holds: `{ font: 'var(--mg-type-heading)', letterSpacing: 'var(--mg-tracking-heading)' }`.
+
+## Readout
+
+One measured value that is the main thing in its place, such as the figure a card exists to show: a count, a duration, a rate. `.mg-text-readout` (`Text variant="readout"`) is Source Code Pro at the title size and leading, 36/40, regular weight, title tracking and tabular figures.
+
+- **Should** name it with a caps label above, and give its context in a small line below.
+- **Must not** line several of them up as a row across the page: that is a stat banner. Several facts of one thing are a `KeyValueList`.
+
+```html
+<div class="mg-text-label">Median run time</div>
+<div class="mg-text-readout">2m 14s</div>
+<p class="mg-text-small">Across 128 runs today</p>
+```
 
 ## Hero
 

@@ -11,6 +11,7 @@
     { "id": "transition-all", "file": "src/Dashboard.tsx", "violation": "transition: all, literal duration and easing", "expect": ["magik/no-forbidden-style"] },
     { "id": "font-family", "file": "src/Dashboard.tsx", "violation": "a third font family", "expect": ["magik/no-forbidden-style"] },
     { "id": "font-size", "file": "src/Dashboard.tsx", "violation": "literal font size", "expect": ["magik/no-forbidden-style"] },
+    { "id": "font-token", "file": "src/Dashboard.tsx", "violation": "one size token as the font shorthand, which the browser drops", "expect": ["magik/no-forbidden-style"] },
     { "id": "z-index", "file": "src/Dashboard.tsx", "violation": "z-index 9999", "expect": ["magik/no-forbidden-style"] },
     { "id": "gradient", "file": "src/Dashboard.tsx", "violation": "accent gradient", "expect": ["magik/no-forbidden-style"] },
     { "id": "emoji", "file": "src/Dashboard.tsx", "violation": "emoji as decoration", "expect": ["magik/no-emoji-icon"] },
@@ -52,6 +53,7 @@
     { "id": "css-raw-weight", "file": "src/styles.css", "violation": "a literal font weight above the scale (bold)", "expect": ["magik/only-tokens"] },
     { "id": "css-raw-leading", "file": "src/styles.css", "violation": "a literal line height beside a type-scale size", "expect": ["magik/only-tokens"] },
     { "id": "css-size-from-spacing", "file": "src/styles.css", "violation": "a spacing token used as a font size (a token, but not of the type scale)", "expect": ["magik/only-tokens"] },
+    { "id": "css-font-token", "file": "src/styles.css", "violation": "one size token as the font shorthand, which the browser drops", "expect": ["magik/only-tokens"] },
     { "id": "css-color-scheme", "file": "src/styles.css", "violation": "prefers-color-scheme as the only theme switch", "expect": ["magik/no-forbidden"] }
   ]
 }

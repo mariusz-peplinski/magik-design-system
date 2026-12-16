@@ -56,11 +56,15 @@ export const KINDS = {
   },
   fontSize: {
     category: 'token',
-    text: "Literal font size '{{value}}' in '{{prop}}': use the type scale{{hint}} (var(--mg-text-label) 12px, var(--mg-text-small) 12.5px, var(--mg-text-ui) 14px, var(--mg-text-body) 16px, var(--mg-text-heading) 19px, var(--mg-text-title) 36px…).",
+    text: "Literal font size '{{value}}' in '{{prop}}': set a whole step of the type scale, size and line height together{{hint}}. A size token alone (var(--mg-text-*)) needs the var(--mg-leading-*) of its step in the same rule.",
   },
   fontSizeFamily: {
     category: 'token',
-    text: "{{token}}{{px}} is not a type size, and '{{prop}}: {{value}}' takes it as one. Font sizes come from the type scale{{hint}}; set the line height that pairs with it in the same rule (var(--mg-leading-*), `npx magik tokens leading`), or use the component that sets both (<Text variant=\"…\">).",
+    text: "{{token}}{{px}} is not a type size, and '{{prop}}: {{value}}' takes it as one. Set a whole step of the type scale, size and line height together{{hint}}. A size token alone (var(--mg-text-*)) needs the line height of its step in the same rule (var(--mg-leading-*), `npx magik tokens leading`).",
+  },
+  fontToken: {
+    category: 'token',
+    text: "'{{prop}}: {{value}}' is not a font: the shorthand needs at least a size and a family, and {{token}} is one value, so the browser drops the whole declaration{{hint}}.",
   },
   fontWeight: {
     category: 'token',
@@ -68,7 +72,7 @@ export const KINDS = {
   },
   lineHeight: {
     category: 'token',
-    text: "Literal line height '{{value}}' in '{{prop}}': use the --mg-leading-* token that pairs with the size{{hint}} (var(--mg-leading-ui) with --mg-text-ui, var(--mg-leading-title) with --mg-text-title…; `npx magik tokens leading`), or the component that sets both (<Text variant=\"…\">). 'normal', 1 and 0 are fine.",
+    text: "Literal line height '{{value}}' in '{{prop}}': set a whole step of the type scale, size and line height together: <Text variant=\"…\">, or in CSS font: var(--mg-type-…) with the letter-spacing its token names (`npx magik tokens type`). Beside a size token, use the --mg-leading-* token that pairs with it{{hint}} (var(--mg-leading-ui) with --mg-text-ui, var(--mg-leading-title) with --mg-text-title…). 'normal', 1 and 0 are fine.",
   },
   zIndex: {
     category: 'token',
@@ -169,6 +173,56 @@ function numericTokens(data, family, unit = '') {
 function tokenValue(data, name) {
   for (const [n, list] of data?.tokenValues ?? []) if (n === name) return list[0]?.value;
   return undefined;
+}
+
+/**
+ * The type-scale steps (--mg-type-*) that set the size token `size` (`mg-text-title`): the step of
+ * the same name first ([title, readout] for mg-text-title).
+ * @returns {{ name: string, size?: string, family?: string, mono: boolean, letterSpacing?: string }[]}
+ */
+export function stepsForSize(size, data) {
+  const same = size.replace(/^mg-text-/, 'mg-type-');
+  return [...(data?.typeSteps ?? new Map())]
+    .filter(([, st]) => st.size === size)
+    .map(([name, st]) => ({ name, ...st }))
+    .sort((a, b) => Number(b.name === same) - Number(a.name === same) || a.name.localeCompare(b.name));
+}
+
+/** How to set one step: `<Text variant="title">, or font: var(--mg-type-title) with letter-spacing: var(--mg-tracking-title)`. */
+function stepFix(st) {
+  const spacing = st.letterSpacing ? `letter-spacing: ${st.letterSpacing}` : 'the letter-spacing its token names';
+  return `<Text variant="${st.name.replace(/^mg-type-/, '')}">, or font: var(--${st.name}) with ${spacing}${st.mono ? ' and, after it, font-variant-numeric: tabular-nums' : ''}`;
+}
+
+/**
+ * The steps to offer for the size token `size`, in words, or '' when no step has that size:
+ * "<Text variant="title">, or font: var(--mg-type-title) with …; in Mono, <Text variant="readout">, …".
+ */
+export function stepAdvice(size, data) {
+  const [first, ...rest] = stepsForSize(size, data);
+  if (!first) return '';
+  return [stepFix(first), ...rest.map((st) => `in ${st.mono ? 'Mono' : 'Sans'}, ${stepFix(st)}`)].join('; ');
+}
+
+/** The size tokens that have a step: [{name, px}] (for the nearest step to a literal size). */
+function stepScale(data) {
+  const sizes = new Set([...(data?.typeSteps ?? new Map()).values()].map((st) => st.size));
+  return textScale(data).filter((x) => sizes.has(x.name));
+}
+
+/** The hint for a size of `asPx` pixels: the nearest step and how to set it, or the nearest size token. */
+function sizeHint(asPx, data) {
+  const general = ': <Text variant="…">, or in CSS font: var(--mg-type-…) with the letter-spacing its token names (`npx magik tokens type`)';
+  if (asPx === undefined) return general;
+  const steps = stepScale(data);
+  const list = steps.length ? steps : textScale(data);
+  if (!list.length) return general;
+  const best = list.reduce((a, b) => (Math.abs(b.px - asPx) < Math.abs(a.px - asPx) ? b : a));
+  const advice = stepAdvice(best.name, data);
+  const at = Math.round(asPx * 10) / 10;
+  return advice
+    ? `; the nearest step to ${at}px is ${best.name.replace(/^mg-text-/, '')} (${best.px}px): ${advice}`
+    : `; the nearest step to ${at}px is var(--${best.name}) (${best.px}px)`;
 }
 
 /** Tokens and component parameters that are font sizes: the type scale, the ASCII size, --mg-glyphs-size… */
@@ -304,6 +358,22 @@ export function checkDeclaration(prop, value, data) {
     return out;
   }
   if (p === 'font') {
+    // one Magik token that is not a step is not a font (font: var(--mg-text-title)): the browser drops it
+    const parts = top.filter((n) => n.type !== 'space' && n.type !== 'comment');
+    if (parts.length === 1 && isVar(parts[0])) {
+      const name = (parts[0].nodes.find((x) => x.type === 'word')?.value ?? '').slice(2);
+      const isStep = data?.typeSteps?.size ? data.typeSteps.has(name) : /^mg-type-/.test(name);
+      if (name.startsWith('mg-') && data?.tokenNames?.has(name) && !isStep) {
+        const advice = /^mg-text-/.test(name) ? stepAdvice(name, data) : '';
+        add('fontToken', v, {
+          token: `--${name}`,
+          hint: advice
+            ? `. Set the whole step: ${advice}`
+            : '. Set a whole step of the type scale: <Text variant="…">, or font: var(--mg-type-…) (`npx magik tokens type`); or put the token in the one property it is for (font-size, font-weight, font-family, line-height)',
+        });
+        return out;
+      }
+    }
     let mg = false;
     let family = false;
     valueParser.walk(top, (n) => {
@@ -325,13 +395,7 @@ export function checkDeclaration(prop, value, data) {
       if ((unit === 'em' && num === 1) || (unit === '%' && num === 100)) continue;
       const asPx = px(n.value) ?? (unit === '%' ? (num / 100) * 16 : undefined);
       if (asPx === undefined && !['px', 'rem', 'em', 'pt', '%', 'vw', 'vh', 'cqi', 'ch'].includes(unit)) continue;
-      let hint = '';
-      const scale = textScale(data);
-      if (asPx !== undefined && scale.length) {
-        const best = scale.reduce((a, b) => (Math.abs(b.px - asPx) < Math.abs(a.px - asPx) ? b : a));
-        hint = `: the nearest step to ${Math.round(asPx * 10) / 10}px is var(--${best.name}) (${best.px}px)`;
-      }
-      add('fontSize', n.value, { hint });
+      add('fontSize', n.value, { hint: sizeHint(asPx, data) });
     }
     // A token of another family (spacing, control height, layout width) is a token, so the check
     // above passes it, and it renders as type of that many pixels on the inherited lines. Own
@@ -347,15 +411,14 @@ export function checkDeclaration(prop, value, data) {
       return false; // not into the fallback
     });
     if (!sized) {
-      const scale = textScale(data);
       for (const { name, text } of others) {
         const m = /^([\d.]+)px$/.exec(tokenValue(data, name) ?? '');
         const asPx = m ? Number(m[1]) : undefined;
-        const best = asPx !== undefined && scale.length ? scale.reduce((a, b) => (Math.abs(b.px - asPx) < Math.abs(a.px - asPx) ? b : a)) : null;
+        const step = data?.typeSteps?.get(name);
         add('fontSizeFamily', text, {
           token: `--${name}`,
           px: asPx !== undefined ? ` (${asPx}px)` : '',
-          hint: best ? `: the nearest step to ${asPx}px is var(--${best.name}) (${best.px}px)` : ' (var(--mg-text-ui), var(--mg-text-title)…; `npx magik tokens text`)',
+          hint: step ? `: ${stepFix({ name, ...step })}` : sizeHint(asPx, data),
         });
       }
     }

@@ -5920,7 +5920,8 @@
       "block": "mg-text-label",
       "owner": "Text",
       "usedBy": [
-        "Layer"
+        "Layer",
+        "Text"
       ],
       "demoBlocks": [
         "layers",
@@ -6015,12 +6016,28 @@
       ]
     },
     {
+      "name": "mg-text-readout",
+      "kind": "block",
+      "block": "mg-text-readout",
+      "owner": "Text",
+      "usedBy": [
+        "Text"
+      ],
+      "demoBlocks": [
+        "type"
+      ],
+      "files": [
+        "components.css"
+      ]
+    },
+    {
       "name": "mg-text-small",
       "kind": "block",
       "block": "mg-text-small",
       "owner": "Text",
       "usedBy": [
-        "Disclosure"
+        "Disclosure",
+        "Text"
       ],
       "demoBlocks": [
         "colour",

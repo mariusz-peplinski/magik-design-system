@@ -82,14 +82,37 @@ const stripDashes = (n) => String(n).replace(/^--/, '');
 // ---------------------------------------------------------------- tokens
 
 /**
- * Normalise any of the token shapes we accept into { names: Set, values: Map<name, {theme,value}[]> }.
- * Accepted: tokens/tokens.json ({constant, theme:{<theme>:{...}}, source}), an array or {tokens: []}
- * of {name|cssVar, value?, values?: {<theme>: value}}, or a flat {name: value} map.
+ * A type-scale step (a --mg-type-* token) from its CSS, the font shorthand of four tokens:
+ * "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans)".
+ * @returns {{ size?: string, leading?: string, weight?: string, family?: string, mono: boolean } | null}
+ */
+function parseStep(css) {
+  if (typeof css !== 'string') return null;
+  const refs = [...css.matchAll(/var\(\s*--(mg-[a-z0-9-]+)\s*\)/g)].map((m) => m[1]);
+  const find = (prefix) => refs.find((r) => r.startsWith(prefix));
+  const family = find('mg-font-');
+  return { size: find('mg-text-'), leading: find('mg-leading-'), weight: find('mg-weight-'), family, mono: family === 'mg-font-mono' };
+}
+
+/**
+ * Normalise any of the token shapes we accept into { names: Set, values: Map<name, {theme,value}[]>,
+ * steps: Map<name, step> }. Accepted: tokens/tokens.json ({constant, theme:{<theme>:{...}}, source}),
+ * an array or {tokens: []} of {name|cssVar, value?, values?: {<theme>: value}, type?, css?,
+ * letterSpacing?} (manifest/tokens.json), or a flat {name: value} map. A step is a typography token
+ * (or, where no type is given, a --mg-type-* name) with the tokens its CSS names and, from the
+ * manifest, the letter-spacing that goes with it.
  */
 function normalizeTokens(json) {
   if (!json || typeof json !== 'object') return undefined;
   const names = new Set();
   const values = new Map();
+  /** @type {Map<string, { size?: string, leading?: string, weight?: string, family?: string, mono: boolean, letterSpacing?: string }>} */
+  const steps = new Map();
+  const step = (name, css, letterSpacing) => {
+    const n = stripDashes(name);
+    const parsed = parseStep(css);
+    if (parsed) steps.set(n, { ...parsed, ...(typeof letterSpacing === 'string' ? { letterSpacing } : {}) });
+  };
   const add = (name, theme, value) => {
     const n = stripDashes(name);
     if (!n.startsWith('mg-')) return;
@@ -103,6 +126,7 @@ function normalizeTokens(json) {
     for (const [n, v] of Object.entries(json.constant ?? {})) add(n, 'all themes', v);
     for (const [theme, map] of Object.entries(json.theme ?? {})) for (const [n, v] of Object.entries(map)) add(n, theme, v);
     for (const n of Object.keys(json.source ?? {})) add(n, 'source', undefined);
+    for (const [n, v] of Object.entries(json.source ?? {})) if (/^(--)?mg-type-/.test(n)) step(n, v);
   } else {
     const list = Array.isArray(json) ? json : Array.isArray(json.tokens) ? json.tokens : null;
     if (list) {
@@ -116,12 +140,16 @@ function normalizeTokens(json) {
         if (per && t.themed !== false) for (const [theme, v] of Object.entries(per)) add(name, theme, pick(v));
         else if (per) add(name, 'all themes', pick(Object.values(per)[0]));
         else add(name, 'all themes', typeof t.value === 'string' ? t.value : t.$value);
+        if (t.type === 'typography' || (t.type === undefined && /^(--)?mg-type-/.test(name))) {
+          const css = t.css && typeof t.css === 'object' ? Object.values(t.css)[0] : t.css;
+          step(name, typeof css === 'string' && css.includes('var(') ? css : undefined, t.letterSpacing);
+        }
       }
     } else {
       for (const [n, v] of Object.entries(json)) if (!n.startsWith('$')) add(n, 'all themes', typeof v === 'string' ? v : v?.value ?? v?.$value);
     }
   }
-  return names.size ? { names, values } : undefined;
+  return names.size ? { names, values, steps } : undefined;
 }
 
 // ---------------------------------------------------------------- classes
@@ -286,7 +314,7 @@ function load(dataDir) {
   }
   if (!tokens) {
     warnings.push('no token list found: every var(--mg-*) will be reported as unknown');
-    tokens = { names: new Set(), values: new Map() };
+    tokens = { names: new Set(), values: new Map(), steps: new Map() };
   }
 
   // classes
@@ -392,6 +420,9 @@ function load(dataDir) {
     /** A real --mg-* name: a token or a component parameter. */
     isKnownProp: (name) => tokens.names.has(name) || internalProps.has(name),
     tokenValues: tokens.values,
+    /** The type-scale steps (--mg-type-*, names without --): the size, line height, weight and
+     *  family tokens each one sets, and its letter-spacing where the data has it. */
+    typeSteps: tokens.steps,
     byColor,
     classes,
     components,

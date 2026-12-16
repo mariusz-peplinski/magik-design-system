@@ -28,12 +28,12 @@
   "counts": {
     "components": 70,
     "subcomponents": 60,
-    "stories": 327,
-    "tokens": 155,
-    "classes": 401,
+    "stories": 329,
+    "tokens": 168,
+    "classes": 402,
     "stateClasses": 8,
     "rules": 58,
-    "glossary": 57,
+    "glossary": 58,
     "docs": 23,
     "storybookFiles": 165
   },

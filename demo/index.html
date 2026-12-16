@@ -380,7 +380,7 @@ cd my-app &amp;&amp; npm install &amp;&amp; npm run check</code></pre>
 
   <div class="demo-comp" id="type">
     <h3 class="mg-text-heading">Type scale</h3>
-    <p>IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the <code>.mg-text-*</code> classes or the tokens. The base never sets a size on <code>&lt;html&gt;</code>: the root keeps the visitor's font size (so <code>rem</code> follows their setting), and running text under <code>.mg</code> gets 14/20 on <code>body</code> from <code>--mg-text-base</code> / <code>--mg-leading-base</code>.</p>
+    <p>IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the <code>.mg-text-*</code> classes. In your own CSS one step is one declaration, <code>font: var(--mg-type-title)</code>, followed by the <code>letter-spacing</code> its token names (<code>var(--mg-tracking-title)</code>), so size and line height always travel together; <code>font</code> also resets <code>font-variant-numeric</code>, so <code>tabular-nums</code> comes after it. The base never sets a size on <code>&lt;html&gt;</code>: the root keeps the visitor's font size (so <code>rem</code> follows their setting), and running text under <code>.mg</code> gets 14/20 on <code>body</code> from <code>--mg-text-base</code> / <code>--mg-leading-base</code>.</p>
     <div class="demo-stage demo-stage--block">
       <div class="demo-type">
         <div><code>.mg-text-display</code><span class="mg-text-display">Każdy ślad</span></div>
@@ -394,11 +394,20 @@ cd my-app &amp;&amp; npm install &amp;&amp; npm run check</code></pre>
         <div><code>.mg-text-small</code><span class="mg-text-small">Meta and hints: 12.5/17 in the mute tone.</span></div>
         <div><code>.mg-text-label</code><span class="mg-text-label">Caps label</span></div>
         <div><code>.mg-text-mono</code><span class="mg-text-mono">GŻ-412 · 14:02:11 · 47/59 · 0123456789</span></div>
+        <div><code>.mg-text-readout</code><span class="mg-text-readout">2m 14s</span></div>
       </div>
     </div>
     <p>A site's first screen may carry one statement larger than display: <code>.mg-text-hero</code> (<code>--mg-text-hero</code>) is exactly 1.5× display, 66px on a phone to 132px on a wide screen, with the same leading, tracking and light weight. Use it once per page, for a name or a masthead line of a few short words; everything else stays at display or below. On paper it prints at the display size.</p>
     <div class="demo-stage demo-stage--block" data-demo-example>
       <h1 class="mg-text-hero">Każdy ślad</h1>
+    </div>
+    <p>One measured value that is the main thing in its place, such as the figure a card exists to show, is a readout: <code>.mg-text-readout</code> (<code>--mg-type-readout</code>), Source Code Pro at the title size and leading, 36/40, with tabular figures. A caps label names it and a small line can give its context. Several facts of one thing stay a <code>.mg-kv</code> list.</p>
+    <div class="demo-stage demo-stage--block" data-demo-example>
+      <div>
+        <div class="mg-text-label">Median run time</div>
+        <div class="mg-text-readout">2m 14s</div>
+        <p class="mg-text-small">Across 128 runs today</p>
+      </div>
     </div>
   </div>
 

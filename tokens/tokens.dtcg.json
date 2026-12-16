@@ -3,7 +3,7 @@
   "dark-cool": {
     "$description": "Dark, cool: theme=dark, temperature=cool.",
     "typography": {
-      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.",
+      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, each step as one font value, line lengths and ASCII sizes. Sizes are px.",
       "font": {
         "$description": "Font stacks. Plex Sans speaks, Source Code Pro measures; the ornament is one decorative heading.",
         "sans": {
@@ -340,6 +340,360 @@
           "$value": 0.12,
           "$description": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6).",
           "$extensions": { "magik-design-system": { "cssProperty": "--mg-tracking-caps", "css": "0.12em" } }
+        }
+      },
+      "type": {
+        "$description": "One type-scale step, size with its line height. font: var(--mg-type-title) sets weight, size, line height and family in one declaration. Letter-spacing travels apart from font: add the one each step names. font also resets font-variant-numeric, so tabular-nums comes after it. The parts resolve on :root, where Magik sets every type token.",
+        "hero": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 132, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -5.544, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Hero step as one font value: Sans 300, size fluid 66–132px, line height 0.98 (.mg-text-hero). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-hero",
+              "css": "var(--mg-weight-light) var(--mg-text-hero) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "display": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 88, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -3.696, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Display step as one font value: Sans 300, size fluid 44–88px, line height 0.98 (.mg-text-display). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-display",
+              "css": "var(--mg-weight-light) var(--mg-text-display) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "title": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Title step as one font value: Sans 400, size 36px, line height 40px (.mg-text-title). Add letter-spacing: var(--mg-tracking-title).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-title",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
+        },
+        "quote": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 23, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -0.506, "unit": "px" },
+            "lineHeight": 1.3913
+          },
+          "$description": "Quote step as one font value: Sans 300, size 23px, line height 32px (.mg-text-quote). Add letter-spacing: var(--mg-tracking-quote).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-quote",
+              "css": "var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-quote)"
+            }
+          }
+        },
+        "heading": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 19, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.342, "unit": "px" },
+            "lineHeight": 1.3684
+          },
+          "$description": "Heading step as one font value: Sans 500, size 19px, line height 26px (.mg-text-heading). Add letter-spacing: var(--mg-tracking-heading).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-heading",
+              "css": "var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-heading)"
+            }
+          }
+        },
+        "subhead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 15, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.15, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Subhead step as one font value: Sans 500, size 15px, line height 20px (.mg-text-subhead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-subhead",
+              "css": "var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "lead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 18, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.18, "unit": "px" },
+            "lineHeight": 1.5556
+          },
+          "$description": "Lead step as one font value: Sans 400, size 18px, line height 28px (.mg-text-lead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-lead",
+              "css": "var(--mg-weight-regular) var(--mg-text-lead) / var(--mg-leading-lead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "body": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 16, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.16, "unit": "px" },
+            "lineHeight": 1.6875
+          },
+          "$description": "Body step as one font value: Sans 400, size 16px, line height 27px (.mg-text-body). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-body",
+              "css": "var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "ui": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 14, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.14, "unit": "px" },
+            "lineHeight": 1.4286
+          },
+          "$description": "UI step as one font value: Sans 400, size 14px, line height 20px (.mg-text-ui). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-ui",
+              "css": "var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "small": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.125, "unit": "px" },
+            "lineHeight": 1.36
+          },
+          "$description": "Small step as one font value: Sans 400, size 12.5px, line height 17px (.mg-text-small). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-small",
+              "css": "var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "label": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": 1.44, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Label step as one font value: Sans 500, size 12px, line height 16px (.mg-text-label). Add letter-spacing: var(--mg-tracking-caps) and text-transform: uppercase.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-label",
+              "css": "var(--mg-weight-medium) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-caps)"
+            }
+          }
+        },
+        "mono": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": 0, "unit": "px" },
+            "lineHeight": 1.6
+          },
+          "$description": "Mono step as one font value: Source Code Pro 400, size 12.5px, line height 20px (.mg-text-mono), for IDs, times and numbers. Add letter-spacing: 0 and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-mono",
+              "css": "var(--mg-weight-regular) var(--mg-text-mono) / var(--mg-leading-mono) var(--mg-font-mono)",
+              "letterSpacing": "0"
+            }
+          }
+        },
+        "readout": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Readout step as one font value: Source Code Pro 400, size 36px, line height 40px (.mg-text-readout), for one measured value that is the main thing in its place: a big number, a duration, a count. Add letter-spacing: var(--mg-tracking-title) and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-readout",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-mono)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
         }
       },
       "measure": {
@@ -1262,7 +1616,7 @@
   "light-cool": {
     "$description": "Light, cool: theme=light, temperature=cool.",
     "typography": {
-      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.",
+      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, each step as one font value, line lengths and ASCII sizes. Sizes are px.",
       "font": {
         "$description": "Font stacks. Plex Sans speaks, Source Code Pro measures; the ornament is one decorative heading.",
         "sans": {
@@ -1599,6 +1953,360 @@
           "$value": 0.12,
           "$description": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6).",
           "$extensions": { "magik-design-system": { "cssProperty": "--mg-tracking-caps", "css": "0.12em" } }
+        }
+      },
+      "type": {
+        "$description": "One type-scale step, size with its line height. font: var(--mg-type-title) sets weight, size, line height and family in one declaration. Letter-spacing travels apart from font: add the one each step names. font also resets font-variant-numeric, so tabular-nums comes after it. The parts resolve on :root, where Magik sets every type token.",
+        "hero": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 132, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -5.544, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Hero step as one font value: Sans 300, size fluid 66–132px, line height 0.98 (.mg-text-hero). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-hero",
+              "css": "var(--mg-weight-light) var(--mg-text-hero) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "display": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 88, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -3.696, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Display step as one font value: Sans 300, size fluid 44–88px, line height 0.98 (.mg-text-display). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-display",
+              "css": "var(--mg-weight-light) var(--mg-text-display) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "title": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Title step as one font value: Sans 400, size 36px, line height 40px (.mg-text-title). Add letter-spacing: var(--mg-tracking-title).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-title",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
+        },
+        "quote": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 23, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -0.506, "unit": "px" },
+            "lineHeight": 1.3913
+          },
+          "$description": "Quote step as one font value: Sans 300, size 23px, line height 32px (.mg-text-quote). Add letter-spacing: var(--mg-tracking-quote).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-quote",
+              "css": "var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-quote)"
+            }
+          }
+        },
+        "heading": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 19, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.342, "unit": "px" },
+            "lineHeight": 1.3684
+          },
+          "$description": "Heading step as one font value: Sans 500, size 19px, line height 26px (.mg-text-heading). Add letter-spacing: var(--mg-tracking-heading).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-heading",
+              "css": "var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-heading)"
+            }
+          }
+        },
+        "subhead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 15, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.15, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Subhead step as one font value: Sans 500, size 15px, line height 20px (.mg-text-subhead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-subhead",
+              "css": "var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "lead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 18, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.18, "unit": "px" },
+            "lineHeight": 1.5556
+          },
+          "$description": "Lead step as one font value: Sans 400, size 18px, line height 28px (.mg-text-lead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-lead",
+              "css": "var(--mg-weight-regular) var(--mg-text-lead) / var(--mg-leading-lead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "body": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 16, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.16, "unit": "px" },
+            "lineHeight": 1.6875
+          },
+          "$description": "Body step as one font value: Sans 400, size 16px, line height 27px (.mg-text-body). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-body",
+              "css": "var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "ui": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 14, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.14, "unit": "px" },
+            "lineHeight": 1.4286
+          },
+          "$description": "UI step as one font value: Sans 400, size 14px, line height 20px (.mg-text-ui). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-ui",
+              "css": "var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "small": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.125, "unit": "px" },
+            "lineHeight": 1.36
+          },
+          "$description": "Small step as one font value: Sans 400, size 12.5px, line height 17px (.mg-text-small). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-small",
+              "css": "var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "label": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": 1.44, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Label step as one font value: Sans 500, size 12px, line height 16px (.mg-text-label). Add letter-spacing: var(--mg-tracking-caps) and text-transform: uppercase.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-label",
+              "css": "var(--mg-weight-medium) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-caps)"
+            }
+          }
+        },
+        "mono": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": 0, "unit": "px" },
+            "lineHeight": 1.6
+          },
+          "$description": "Mono step as one font value: Source Code Pro 400, size 12.5px, line height 20px (.mg-text-mono), for IDs, times and numbers. Add letter-spacing: 0 and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-mono",
+              "css": "var(--mg-weight-regular) var(--mg-text-mono) / var(--mg-leading-mono) var(--mg-font-mono)",
+              "letterSpacing": "0"
+            }
+          }
+        },
+        "readout": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Readout step as one font value: Source Code Pro 400, size 36px, line height 40px (.mg-text-readout), for one measured value that is the main thing in its place: a big number, a duration, a count. Add letter-spacing: var(--mg-tracking-title) and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-readout",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-mono)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
         }
       },
       "measure": {
@@ -2519,7 +3227,7 @@
   "dark-warm": {
     "$description": "Dark, warm: theme=dark, temperature=warm.",
     "typography": {
-      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.",
+      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, each step as one font value, line lengths and ASCII sizes. Sizes are px.",
       "font": {
         "$description": "Font stacks. Plex Sans speaks, Source Code Pro measures; the ornament is one decorative heading.",
         "sans": {
@@ -2856,6 +3564,360 @@
           "$value": 0.12,
           "$description": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6).",
           "$extensions": { "magik-design-system": { "cssProperty": "--mg-tracking-caps", "css": "0.12em" } }
+        }
+      },
+      "type": {
+        "$description": "One type-scale step, size with its line height. font: var(--mg-type-title) sets weight, size, line height and family in one declaration. Letter-spacing travels apart from font: add the one each step names. font also resets font-variant-numeric, so tabular-nums comes after it. The parts resolve on :root, where Magik sets every type token.",
+        "hero": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 132, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -5.544, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Hero step as one font value: Sans 300, size fluid 66–132px, line height 0.98 (.mg-text-hero). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-hero",
+              "css": "var(--mg-weight-light) var(--mg-text-hero) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "display": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 88, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -3.696, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Display step as one font value: Sans 300, size fluid 44–88px, line height 0.98 (.mg-text-display). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-display",
+              "css": "var(--mg-weight-light) var(--mg-text-display) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "title": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Title step as one font value: Sans 400, size 36px, line height 40px (.mg-text-title). Add letter-spacing: var(--mg-tracking-title).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-title",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
+        },
+        "quote": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 23, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -0.506, "unit": "px" },
+            "lineHeight": 1.3913
+          },
+          "$description": "Quote step as one font value: Sans 300, size 23px, line height 32px (.mg-text-quote). Add letter-spacing: var(--mg-tracking-quote).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-quote",
+              "css": "var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-quote)"
+            }
+          }
+        },
+        "heading": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 19, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.342, "unit": "px" },
+            "lineHeight": 1.3684
+          },
+          "$description": "Heading step as one font value: Sans 500, size 19px, line height 26px (.mg-text-heading). Add letter-spacing: var(--mg-tracking-heading).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-heading",
+              "css": "var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-heading)"
+            }
+          }
+        },
+        "subhead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 15, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.15, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Subhead step as one font value: Sans 500, size 15px, line height 20px (.mg-text-subhead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-subhead",
+              "css": "var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "lead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 18, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.18, "unit": "px" },
+            "lineHeight": 1.5556
+          },
+          "$description": "Lead step as one font value: Sans 400, size 18px, line height 28px (.mg-text-lead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-lead",
+              "css": "var(--mg-weight-regular) var(--mg-text-lead) / var(--mg-leading-lead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "body": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 16, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.16, "unit": "px" },
+            "lineHeight": 1.6875
+          },
+          "$description": "Body step as one font value: Sans 400, size 16px, line height 27px (.mg-text-body). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-body",
+              "css": "var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "ui": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 14, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.14, "unit": "px" },
+            "lineHeight": 1.4286
+          },
+          "$description": "UI step as one font value: Sans 400, size 14px, line height 20px (.mg-text-ui). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-ui",
+              "css": "var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "small": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.125, "unit": "px" },
+            "lineHeight": 1.36
+          },
+          "$description": "Small step as one font value: Sans 400, size 12.5px, line height 17px (.mg-text-small). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-small",
+              "css": "var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "label": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": 1.44, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Label step as one font value: Sans 500, size 12px, line height 16px (.mg-text-label). Add letter-spacing: var(--mg-tracking-caps) and text-transform: uppercase.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-label",
+              "css": "var(--mg-weight-medium) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-caps)"
+            }
+          }
+        },
+        "mono": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": 0, "unit": "px" },
+            "lineHeight": 1.6
+          },
+          "$description": "Mono step as one font value: Source Code Pro 400, size 12.5px, line height 20px (.mg-text-mono), for IDs, times and numbers. Add letter-spacing: 0 and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-mono",
+              "css": "var(--mg-weight-regular) var(--mg-text-mono) / var(--mg-leading-mono) var(--mg-font-mono)",
+              "letterSpacing": "0"
+            }
+          }
+        },
+        "readout": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Readout step as one font value: Source Code Pro 400, size 36px, line height 40px (.mg-text-readout), for one measured value that is the main thing in its place: a big number, a duration, a count. Add letter-spacing: var(--mg-tracking-title) and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-readout",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-mono)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
         }
       },
       "measure": {
@@ -3778,7 +4840,7 @@
   "light-warm": {
     "$description": "Light, warm: theme=light, temperature=warm.",
     "typography": {
-      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.",
+      "$description": "Type: families, weights, the size scale with its line heights and letter-spacing, each step as one font value, line lengths and ASCII sizes. Sizes are px.",
       "font": {
         "$description": "Font stacks. Plex Sans speaks, Source Code Pro measures; the ornament is one decorative heading.",
         "sans": {
@@ -4115,6 +5177,360 @@
           "$value": 0.12,
           "$description": "Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6).",
           "$extensions": { "magik-design-system": { "cssProperty": "--mg-tracking-caps", "css": "0.12em" } }
+        }
+      },
+      "type": {
+        "$description": "One type-scale step, size with its line height. font: var(--mg-type-title) sets weight, size, line height and family in one declaration. Letter-spacing travels apart from font: add the one each step names. font also resets font-variant-numeric, so tabular-nums comes after it. The parts resolve on :root, where Magik sets every type token.",
+        "hero": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 132, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -5.544, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Hero step as one font value: Sans 300, size fluid 66–132px, line height 0.98 (.mg-text-hero). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-hero",
+              "css": "var(--mg-weight-light) var(--mg-text-hero) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "display": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 88, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -3.696, "unit": "px" },
+            "lineHeight": 0.98
+          },
+          "$description": "Display step as one font value: Sans 300, size fluid 44–88px, line height 0.98 (.mg-text-display). $value is the largest size. Add letter-spacing: var(--mg-tracking-display).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-display",
+              "css": "var(--mg-weight-light) var(--mg-text-display) / var(--mg-leading-display) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-display)"
+            }
+          }
+        },
+        "title": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Title step as one font value: Sans 400, size 36px, line height 40px (.mg-text-title). Add letter-spacing: var(--mg-tracking-title).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-title",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
+        },
+        "quote": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 23, "unit": "px" },
+            "fontWeight": 300,
+            "letterSpacing": { "value": -0.506, "unit": "px" },
+            "lineHeight": 1.3913
+          },
+          "$description": "Quote step as one font value: Sans 300, size 23px, line height 32px (.mg-text-quote). Add letter-spacing: var(--mg-tracking-quote).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-quote",
+              "css": "var(--mg-weight-light) var(--mg-text-quote) / var(--mg-leading-quote) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-quote)"
+            }
+          }
+        },
+        "heading": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 19, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.342, "unit": "px" },
+            "lineHeight": 1.3684
+          },
+          "$description": "Heading step as one font value: Sans 500, size 19px, line height 26px (.mg-text-heading). Add letter-spacing: var(--mg-tracking-heading).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-heading",
+              "css": "var(--mg-weight-medium) var(--mg-text-heading) / var(--mg-leading-heading) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-heading)"
+            }
+          }
+        },
+        "subhead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 15, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": -0.15, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Subhead step as one font value: Sans 500, size 15px, line height 20px (.mg-text-subhead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-subhead",
+              "css": "var(--mg-weight-medium) var(--mg-text-subhead) / var(--mg-leading-subhead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "lead": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 18, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.18, "unit": "px" },
+            "lineHeight": 1.5556
+          },
+          "$description": "Lead step as one font value: Sans 400, size 18px, line height 28px (.mg-text-lead). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-lead",
+              "css": "var(--mg-weight-regular) var(--mg-text-lead) / var(--mg-leading-lead) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "body": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 16, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.16, "unit": "px" },
+            "lineHeight": 1.6875
+          },
+          "$description": "Body step as one font value: Sans 400, size 16px, line height 27px (.mg-text-body). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-body",
+              "css": "var(--mg-weight-regular) var(--mg-text-body) / var(--mg-leading-body) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "ui": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 14, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.14, "unit": "px" },
+            "lineHeight": 1.4286
+          },
+          "$description": "UI step as one font value: Sans 400, size 14px, line height 20px (.mg-text-ui). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-ui",
+              "css": "var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "small": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -0.125, "unit": "px" },
+            "lineHeight": 1.36
+          },
+          "$description": "Small step as one font value: Sans 400, size 12.5px, line height 17px (.mg-text-small). Add letter-spacing: var(--mg-tracking-ui).",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-small",
+              "css": "var(--mg-weight-regular) var(--mg-text-small) / var(--mg-leading-small) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-ui)"
+            }
+          }
+        },
+        "label": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "IBM Plex Sans",
+              "Segoe UI",
+              "system-ui",
+              "-apple-system",
+              "Roboto",
+              "Helvetica Neue",
+              "Arial",
+              "sans-serif"
+            ],
+            "fontSize": { "value": 12, "unit": "px" },
+            "fontWeight": 500,
+            "letterSpacing": { "value": 1.44, "unit": "px" },
+            "lineHeight": 1.3333
+          },
+          "$description": "Label step as one font value: Sans 500, size 12px, line height 16px (.mg-text-label). Add letter-spacing: var(--mg-tracking-caps) and text-transform: uppercase.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-label",
+              "css": "var(--mg-weight-medium) var(--mg-text-label) / var(--mg-leading-label) var(--mg-font-sans)",
+              "letterSpacing": "var(--mg-tracking-caps)"
+            }
+          }
+        },
+        "mono": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 12.5, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": 0, "unit": "px" },
+            "lineHeight": 1.6
+          },
+          "$description": "Mono step as one font value: Source Code Pro 400, size 12.5px, line height 20px (.mg-text-mono), for IDs, times and numbers. Add letter-spacing: 0 and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-mono",
+              "css": "var(--mg-weight-regular) var(--mg-text-mono) / var(--mg-leading-mono) var(--mg-font-mono)",
+              "letterSpacing": "0"
+            }
+          }
+        },
+        "readout": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": [
+              "Magik Glyphs",
+              "Source Code Pro",
+              "ui-monospace",
+              "Cascadia Mono",
+              "Consolas",
+              "Liberation Mono",
+              "Menlo",
+              "monospace"
+            ],
+            "fontSize": { "value": 36, "unit": "px" },
+            "fontWeight": 400,
+            "letterSpacing": { "value": -1.08, "unit": "px" },
+            "lineHeight": 1.1111
+          },
+          "$description": "Readout step as one font value: Source Code Pro 400, size 36px, line height 40px (.mg-text-readout), for one measured value that is the main thing in its place: a big number, a duration, a count. Add letter-spacing: var(--mg-tracking-title) and, after font, font-variant-numeric: tabular-nums.",
+          "$extensions": {
+            "magik-design-system": {
+              "cssProperty": "--mg-type-readout",
+              "css": "var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-mono)",
+              "letterSpacing": "var(--mg-tracking-title)"
+            }
+          }
         }
       },
       "measure": {

@@ -26,8 +26,8 @@ When a rule and a product need collide, the order of authority is: accessibility
 
 ### Type
 - **IBM Plex Sans speaks, Source Code Pro measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans. The only other bundled face is the ornament (see Adjustable): one decorative heading on a site, nothing else.
-- Use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
-- Tabular numerals wherever numbers align in a column.
+- Use the type scale tokens. Set a step with `Text`, or in CSS with `font: var(--mg-type-title)` plus its letter-spacing. Size and line height always travel together: a `.mg-text-*` class or a `--mg-type-*` token carries both. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.
+- Tabular numerals wherever numbers align in a column, and in a readout. A readout is the one measured value that is the main thing in its place (a count, a duration, a rate): `Text variant="readout"`, Mono at the title size. Several facts stay a `KeyValueList`.
 
 ### Shape
 - Controls `3px`, panels/windows/dialogs `4px` (small marks `2px`). Nothing rounder. No pills, no circles (the radio is a diamond, the switch is a rectangle).

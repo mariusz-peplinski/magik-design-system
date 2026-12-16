@@ -41,8 +41,8 @@ Depth:
 12. Depth is **surface tone plus a 1px line**. `bg` → `surface` → `surface-2`, each step one layer up. [fixed.depth.depth-is-surface-tone-plus]
 Type:
 13. **IBM Plex Sans speaks, Source Code Pro measures.** Mono is for IDs, numbers, times, shortcuts, code, token names and ASCII. Labels, buttons, headings and prose are Sans. The only other bundled face is the ornament (see Adjustable): one decorative heading on a site, nothing else. [fixed.type.ibm-plex-sans-speaks-source]
-14. Use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold. [fixed.type.use-the-type-scale-tokens]
-15. Tabular numerals wherever numbers align in a column. [fixed.type.tabular-numerals-wherever-numbers-align]
+14. Use the type scale tokens. Set a step with `Text`, or in CSS with `font: var(--mg-type-title)` plus its letter-spacing. Size and line height always travel together: a `.mg-text-*` class or a `--mg-type-*` token carries both. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold. [fixed.type.use-the-type-scale-tokens]
+15. Tabular numerals wherever numbers align in a column, and in a readout. A readout is the one measured value that is the main thing in its place (a count, a duration, a rate): `Text variant="readout"`, Mono at the title size. Several facts stay a `KeyValueList`. [fixed.type.tabular-numerals-wherever-numbers-align]
 Shape:
 16. Controls `3px`, panels/windows/dialogs `4px` (small marks `2px`). Nothing rounder. No pills, no circles (the radio is a diamond, the switch is a rectangle). [fixed.shape.controls-3px-panels-windows-dialogs]
 17. Lines are 1px. Focus ring is 2px accent with 2px offset. [fixed.shape.lines-are-1px-focus-ring]
@@ -111,7 +111,7 @@ Accessibility:
 - **Layer** (Foundations): A depth plane: 0 frame (window, sidebar), 1 panel (lists), 2 raised (detail, dialog); tone + 1px line. Use when: A layout of your own needs the frame, panel or raised plane: an app shell, a list panel, a detail panel.
 - **Ornament** (Foundations): Pixel-blackletter heading (40/60/80px) for one masthead or chapter heading per page, on sites and documents only. Use when: A site or document wants one decorative heading: a masthead, a chapter opening, a 404, a poster name.
 - **Reading** (Foundations): Reading mode for a section: running text at 16/27 and a 760px prose measure; for sites and documents. Use when: A site page or a document shows long running text: an article, a changelog, documentation.
-- **Text** (Foundations): Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element. Use when: Text outside a component needs a step of the type scale: a page heading, an intro, a caps label, a measured value.
+- **Text** (Foundations): Text in one step of the type scale (hero, display, title … small, label, mono, readout); `as` picks the element. Use when: Text outside a component needs a step of the type scale: a page heading, an intro, a caps label, a measured value; One number, duration or count is the main thing in its place (a big number, a metric): `variant="readout"`, with a `label` above it.
 - **Caret** (Marks): Decorative `^` mark (accent): the brand mark and the marker of what is current. Use when: Marking what is current: the current nav item, table row or palette option, a kicker; Building a wordmark: use `Wordmark`, which renders the caret for you.
 - **Plate** (Marks): Framed box with its label notched into the top edge, for a short record or a few values. Use when: A short record or a few values deserve a frame and a name: an entry, a run, a parameter set.
 - **RegistrationMarks** (Marks): Four + marks on the corners of the one important frame of a screen; `hover` shows them on hover or focus. Use when: One frame on the screen matters most: the screenshot of a case study, the figure of a report.
@@ -231,6 +231,7 @@ Accessibility:
 - image frame, figure, screenshot frame, media -> React: Figure
 - app shell, layout, window, dashboard layout -> React: Window. A frame with the sidebar, an inset panel with the list and an inset raised detail panel; the full screen is demo/app.html.
 - hero, landing hero, headline, display heading -> React: Text. Light weight; no bento grids, feature cards, stat banners or logo strips.
+- big number, metric, stat, stat card, KPI, readout, large number -> React: Text. One measured value in Mono at the title size, under a caps label; several facts of one thing stay a KeyValueList.
 - colour swatch, color picker, swatch, colour choice -> React: Swatches. Picks one of the seven palette colours, not a free colour.
 - date picker, calendar, date input, time picker -> does not exist
 - carousel, image slider, slideshow -> does not exist
@@ -489,35 +490,43 @@ Renders `mg-reading`. Use the props; never write these classes by hand next to t
 
 ### Text
 
-Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.
+Text in one step of the type scale (hero, display, title … small, label, mono, readout); `as` picks the element.
 
 `import { Text } from 'magik-design-system/react';` · group: Foundations · Storybook id: `components-text`
 
 Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,
 headings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.
 Under `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain
-paragraphs need no Text.
+paragraphs need no Text. `readout` is the large measured value: a count, a duration or a rate
+that is the main thing in its place, such as the figure a card exists to show.
 
 #### Use when
 
 - Text outside a component needs a step of the type scale: a page heading, an intro, a caps label, a measured value.
+- One number, duration or count is the main thing in its place (a big number, a metric): `variant="readout"`, with a `label` above it.
+
+#### Avoid when
+
+- Several numbers line up as a row across the page: that is a stat banner; give each its place, or list them in a KeyValueList or a Table.
 
 #### Alternatives
 
 - **Ornament**: the one blackletter heading of a site or document.
 - **Prose**: rendered Markdown, where the elements carry the sizes.
+- **KeyValueList**: several facts of one thing, values in Mono.
 
 #### Rules
 
 - MUST: Use `hero` at most once per page, for a name or a masthead line of a few short words on a site's first screen.
-- MUST NOT: Use `mono` for prose, labels or buttons: Mono is for IDs, numbers, times, shortcuts, code and ASCII.
+- MUST: In your own CSS, set a step with `font: var(--mg-type-<variant>)` and the `letter-spacing` its token names, never a size token alone.
+- MUST NOT: Use `mono` or `readout` for prose, labels or buttons: Mono is for IDs, numbers, times, shortcuts, code and ASCII.
 - SHOULD: Take emphasis from size and space, not bold: headings are light or regular weight.
 
 #### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| variant (required) | `'hero'\|'display'\|'title'\|'quote'\|'heading'\|'subhead'\|'lead'\|'body'\|'ui'\|'small'\|'label'\|'mono'` |  | The step of the type scale. `hero` 66–132px, light, for one statement on a site's first screen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead` for an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small` 12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs, numbers and times. |
+| variant (required) | `'hero'\|'display'\|'title'\|'quote'\|'heading'\|'subhead'\|'lead'\|'body'\|'ui'\|'small'\|'label'\|'mono'\|'readout'` |  | The step of the type scale. `hero` 66–132px, light, for one statement on a site's first screen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead` for an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small` 12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs, numbers and times; `readout` Source Code Pro at 36/40 with tabular figures, for the one measured value that is the main thing in its place. |
 | as | `'span'\|'p'\|'div'\|'h1'\|'h2'\|'h3'\|'h4'\|'h5'\|'h6'\|'blockquote'\|'figcaption'\|'label'\|'time'\|'strong'\|'em'` | `'p' for `lead`, `body` and `quote`; 'span' for the rest` | The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a heading, `p` for a paragraph). |
 | htmlFor | `string` |  | For `as="label"`: the id of the control it names. |
 | dateTime | `string` |  | For `as="time"`: the machine-readable date or time. |
@@ -559,15 +568,30 @@ One statement on a site's first screen, 1.5× display: a name or a masthead line
 const Hero = () => <Text variant="hero" as="h1">Każdy ślad</Text>;
 ```
 
+##### Readout
+
+A large measured value (count, duration, rate) under a caps label.
+
+One measured value that is the main thing in its place: Source Code Pro at the title size and leading (36/40), with tabular figures. A caps label names it; a small line gives its context.
+
+```tsx
+const Readout = () => <div>
+  <Text variant="label" as="div">Median run time</Text>
+  <Text variant="readout" as="div">2m 14s</Text>
+  <Text variant="small" as="p">Across 128 runs today</Text>
+</div>;
+```
+
 #### Other stories
 
 - Scale: The whole type scale, from display to mono. (variant, no snippet)
+- Own Css: Each step set with its `--mg-type-*` token in CSS, beside Text. (variant, no snippet)
 - Small: Meta and hints (12.5/17, mute). (variant, no snippet)
 - Label: Caps label over a group or column. (variant, no snippet)
 
 #### Classes
 
-Renders `mg-text-hero`. Use the props; never write these classes by hand next to the component.
+Renders `mg-text-hero`, `mg-text-label`, `mg-text-readout`, `mg-text-small`. Use the props; never write these classes by hand next to the component.
 
 #### See
 
@@ -8042,7 +8066,7 @@ Colour always, and space, size and motion wherever a step exists, through `--mg-
 
 ### typography
 
-Type: families, weights, the size scale with its line heights and letter-spacing, line lengths and ASCII sizes. Sizes are px.
+Type: families, weights, the size scale with its line heights and letter-spacing, each step as one font value, line lengths and ASCII sizes. Sizes are px.
 
 | Token | Type | dark-cool | light-cool | Description |
 |---|---|---|---|---|
@@ -8127,6 +8151,26 @@ Letter-spacing in em, stored as the em multiplier (DTCG dimensions allow only px
 | `--mg-tracking-heading` | number | `-0.018em` | same | Letter-spacing of h3, in em (.mg-text-heading, prose and base h3). |
 | `--mg-tracking-ui` | number | `-0.01em` | same | Letter-spacing of interface, body, lead, small and subhead text and of running text under .mg, in em. |
 | `--mg-tracking-caps` | number | `0.12em` | same | Letter-spacing of uppercase labels, in em (.mg-text-label, kickers, rules, switch state, base h5/h6). |
+
+### typography.type
+
+One type-scale step, size with its line height. font: var(--mg-type-title) sets weight, size, line height and family in one declaration. Letter-spacing travels apart from font: add the one each step names. font also resets font-variant-numeric, so tabular-nums comes after it. The parts resolve on :root, where Magik sets every type token.
+
+| Token | Type | dark-cool | light-cool | Description |
+|---|---|---|---|---|
+| `--mg-type-hero` | typography | `300 132px / 0.98 "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Hero step as one font value: Sans 300, size fluid 66–132px, line height 0.98 (.mg-text-hero). $value is the largest size. Add letter-spacing: var(--mg-tracking-display). |
+| `--mg-type-display` | typography | `300 88px / 0.98 "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Display step as one font value: Sans 300, size fluid 44–88px, line height 0.98 (.mg-text-display). $value is the largest size. Add letter-spacing: var(--mg-tracking-display). |
+| `--mg-type-title` | typography | `400 36px / 40px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Title step as one font value: Sans 400, size 36px, line height 40px (.mg-text-title). Add letter-spacing: var(--mg-tracking-title). |
+| `--mg-type-quote` | typography | `300 23px / 32px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Quote step as one font value: Sans 300, size 23px, line height 32px (.mg-text-quote). Add letter-spacing: var(--mg-tracking-quote). |
+| `--mg-type-heading` | typography | `500 19px / 26px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Heading step as one font value: Sans 500, size 19px, line height 26px (.mg-text-heading). Add letter-spacing: var(--mg-tracking-heading). |
+| `--mg-type-subhead` | typography | `500 15px / 20px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Subhead step as one font value: Sans 500, size 15px, line height 20px (.mg-text-subhead). Add letter-spacing: var(--mg-tracking-ui). |
+| `--mg-type-lead` | typography | `400 18px / 28px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Lead step as one font value: Sans 400, size 18px, line height 28px (.mg-text-lead). Add letter-spacing: var(--mg-tracking-ui). |
+| `--mg-type-body` | typography | `400 16px / 27px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Body step as one font value: Sans 400, size 16px, line height 27px (.mg-text-body). Add letter-spacing: var(--mg-tracking-ui). |
+| `--mg-type-ui` | typography | `400 14px / 20px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | UI step as one font value: Sans 400, size 14px, line height 20px (.mg-text-ui). Add letter-spacing: var(--mg-tracking-ui). |
+| `--mg-type-small` | typography | `400 12.5px / 17px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Small step as one font value: Sans 400, size 12.5px, line height 17px (.mg-text-small). Add letter-spacing: var(--mg-tracking-ui). |
+| `--mg-type-label` | typography | `500 12px / 16px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif` | same | Label step as one font value: Sans 500, size 12px, line height 16px (.mg-text-label). Add letter-spacing: var(--mg-tracking-caps) and text-transform: uppercase. |
+| `--mg-type-mono` | typography | `400 12.5px / 20px "Magik Glyphs", "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace` | same | Mono step as one font value: Source Code Pro 400, size 12.5px, line height 20px (.mg-text-mono), for IDs, times and numbers. Add letter-spacing: 0 and, after font, font-variant-numeric: tabular-nums. |
+| `--mg-type-readout` | typography | `400 36px / 40px "Magik Glyphs", "Source Code Pro", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace` | same | Readout step as one font value: Source Code Pro 400, size 36px, line height 40px (.mg-text-readout), for one measured value that is the main thing in its place: a big number, a duration, a count. Add letter-spacing: var(--mg-tracking-title) and, after font, font-variant-numeric: tabular-nums. |
 
 ### typography.ascii
 
@@ -8426,6 +8470,7 @@ Every `mg-*` class in css/, by BEM block, with the React component that owns the
 - `mg-text-mono` — React: Text — demo #type
 - `mg-text-ornament` --lg --sm — React: Ornament — demo #ornament
 - `mg-text-quote` — React: Text — demo #type
+- `mg-text-readout` — React: Text — demo #type
 - `mg-text-small` — React: Text — demo #colour
 - `mg-text-subhead` — React: Text — demo #type
 - `mg-text-title` — React: Text — demo #type
@@ -8464,8 +8509,8 @@ State classes (`is-*`) draw states in the documentation only; never ship them, e
 - `foundations-tokens-shape--docs` Foundations/Tokens/Shape: Shape tokens: corner radii (2px marks, 3px controls, 4px panels), line width 1px, focus ring width 2px.
 - `foundations-tokens-size--docs` Foundations/Tokens/Size: Size tokens: control heights (24/28/34, input 36), row 44, rail 216, drawer, detail, inset, wrap, and z-index levels.
 - `foundations-tokens-spacing--docs` Foundations/Tokens/Spacing: Spacing tokens: the 4px-base scale --mg-space-1 to 9 (4 to 128px), the fine steps, and --mg-section.
-- `foundations-tokens-type--docs` Foundations/Tokens/Type: Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, measure, ASCII size.
-- `foundations-type--docs` Foundations/Type: Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page.
+- `foundations-tokens-type--docs` Foundations/Tokens/Type: Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, the --mg-type-* steps for the font shorthand, measure, ASCII size.
+- `foundations-type--docs` Foundations/Type: Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; type in your own CSS with font: var(--mg-type-*); hero and display; the readout for one large measured value; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page.
 - `guidelines-adjustable--docs` Guidelines/Adjustable: The Adjustable rules of Magik: what a product may change without permission, with default and allowed range for each (grey temperature, theme, density, section whitespace, sidebar width, line length, display size, accent shades and frequency, ASCII, ornament face, layout).
 - `guidelines-bending--docs` Guidelines/Bending: How to make a product feel like itself without breaking Magik: the six axes you may move along (temperature, density, ASCII role, layout and rhythm, which extended colours, display voice) and what to do when a change is on none of them.
 - `guidelines-fixed--docs` Guidelines/Fixed: The Fixed rules of Magik, the brand: break one and the result is no longer Magik. Every rule is labelled Must or Must not. Covers colour, tokens, depth, type, shape, marks, ASCII, motion and accessibility.

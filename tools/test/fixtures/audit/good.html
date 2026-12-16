@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="../../../../dist/magik.css">
 <script src="../../../../js/magik.js"></script>
 <style>
-  /* layout only: grid, gaps, widths and spacing tokens; every look comes from Magik */
+  /* layout from grid, gaps, widths and spacing tokens, and one type step as a font value; every look comes from Magik */
   .layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mg-space-5); padding: var(--mg-space-6); max-width: 960px; margin: 0 auto; }
   .stack { display: flex; flex-direction: column; gap: var(--mg-space-3); }
   .row { display: flex; align-items: center; gap: var(--mg-space-2); }
+  .queue { font: var(--mg-type-heading); letter-spacing: var(--mg-tracking-heading); }
 </style>
 </head>
 <body>
@@ -25,6 +26,9 @@
     </div>
   </section>
   <section class="stack">
+    <p class="mg-text-label">Median run time</p>
+    <p class="mg-text-readout">2m 14s</p>
+    <p class="queue">4 runs queued</p>
     <p class="mg-text-small">Status</p>
     <div class="row"><span class="mg-tag">draft</span><code>run-0042</code></div>
     <a class="mg-link" href="#top">Back to top</a>

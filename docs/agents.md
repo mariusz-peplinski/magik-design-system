@@ -34,7 +34,7 @@ is written twice by hand, so the channels cannot drift apart.
 |---|---|---|
 | React components | `magik-design-system/react` | 70 typed components that render the canonical markup. A product never writes an `mg-*` class. |
 | Usage metadata | JSDoc tags on every component: `@useWhen`, `@avoidWhen`, `@alternative`, `@must`, `@mustNot`, `@should`, `@shouldNot` | When to use a component and when not, in the place the code is. Storybook carries the tags into its manifest. |
-| Manifest | `manifest/` (`components.json`, `classes.json`, `tokens.json`, `rules.json`, `glossary.json`, `components/<Name>.md`) | The same facts as data: props, stories with code, the classes each component renders, 58 rules with a level, 57 generic UI names mapped to Magik. |
+| Manifest | `manifest/` (`components.json`, `classes.json`, `tokens.json`, `rules.json`, `glossary.json`, `components/<Name>.md`) | The same facts as data: props, stories with code, the classes each component renders, 58 rules with a level, 58 generic UI names mapped to Magik. |
 | Text for a context window | `llms.txt` (11 KB), `llms-full.txt`, `docs/react.md` | The hard rules, the component index and the token families in one small file; everything in one large one. |
 | Command line | `npx magik …` | Look things up, check a project, set a project up. 14 commands, each with `--json`. |
 | MCP server | `npx magik mcp` (stdio) | The same lookups as tools, plus Storybook's own docs tools served from the static manifest. No dev server. |
@@ -42,7 +42,7 @@ is written twice by hand, so the channels cannot drift apart.
 | `magik doctor` | `npx magik doctor` | Every deterministic check in one command, with the package's own rule config. |
 | `magik audit` | `npx magik audit <url>` | Opens the running app in four themes and reports what it renders outside Magik. |
 | `magik init` | `npx magik init` | Writes the agent instructions and config into a project and keeps them current. |
-| Tokens | `tokens/tokens.dtcg.json`, `tokens/tokens.claude.json`, `css/tokens.css` | 155 tokens with a description each, the value per theme, and the same comments in the CSS. |
+| Tokens | `tokens/tokens.dtcg.json`, `tokens/tokens.claude.json`, `css/tokens.css` | 168 tokens with a description each, the value per theme, and the same comments in the CSS. |
 | Storybook | [the published Storybook](https://mariusz-peplinski.github.io/magik-design-system/storybook/) | Stories, guidelines and tokens for people; in development it also serves an MCP endpoint at `/mcp`. |
 
 ## Set up a project
@@ -115,9 +115,10 @@ every file and who reads it. Each release of the starter pins one tag of Magik.
    `npx magik audit dist`. The audit is the closing section of the block because an agent does
    not run it unprompted, and it is the only check that sees the rendered page. Lint reads what is
    written. It reports a token of another family as a font size
-   (`font-size: var(--mg-space-6)`); a size that arrives through the project's own custom
-   property, the `font` shorthand or a style set at run time it does not see, and the audit
-   does. In CI `doctor` runs with `--ci`, and `audit` runs on the built app
+   (`font-size: var(--mg-space-6)`) and one size token given to the `font` shorthand
+   (`font: var(--mg-text-title)`, which the browser drops); a size that arrives through the
+   project's own custom property, a full `font` shorthand or a style set at run time it does not
+   see, and the audit does. In CI `doctor` runs with `--ci`, and `audit` runs on the built app
    again, which is the gate that does not depend on the agent.
 
 The messages are written for a model that will act on them. A finding names the rule, what is
@@ -194,15 +195,15 @@ export default { extends: ['magik-design-system/stylelint'] };
 | `magik/no-unknown-token` | `var(--mg-…)` that does not exist, with the nearest real name. |
 | `magik/no-mg-class` | A hand-written `mg-*` class, and which component renders it. |
 | `magik/prefer-component` | A raw `<button>`, `<input>`, `<dialog>`… where a component exists. |
-| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all`, a literal font weight or line height, a font size from a token of another family, in a style object. |
+| `magik/no-forbidden-style` | Shadows, gradients, blur, radius above 4px, `transition: all`, a literal font weight or line height, a font size from a token of another family, one token that is not a type step as `font`, in a style object. Type findings offer `<Text variant>` or `font: var(--mg-type-*)` first. |
 | `magik/one-primary-action` | Two primary buttons in one view. |
 | `magik/no-accent-misuse` | The accent as a fill or as a status colour. |
 | `magik/no-emoji-icon` | Emoji used as icons. |
-| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, and a literal `font-weight` or `line-height` (Magik has no bold), and a `font-size` from a token that is not a type size (`var(--mg-space-6)`). |
+| `magik/only-tokens` (CSS) | A raw colour, font stack or off-scale value where a token exists, a literal `font-weight` or `line-height` (Magik has no bold), a `font-size` from a token that is not a type size (`var(--mg-space-6)`), and `font:` with one token that is not a type step (`font: var(--mg-text-title)`). |
 | `magik/known-token` (CSS) | An unknown `--mg-*` name. |
 | `magik/no-ds-override` (CSS) | A product stylesheet that restyles an `.mg-*` class. |
 | `magik/no-forbidden` (CSS) | The same forbidden styles in CSS. |
-| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. Each size token has its own line height (`--mg-leading-*`); a size set without it keeps the line height of the surrounding text. |
+| `magik/paired-leading` (CSS) | `font-size: var(--mg-text-*)` in a rule that sets no line height. A size set without it keeps the line height of the surrounding text. The fix it offers first is the whole step, `<Text variant>` or `font: var(--mg-type-*)` with its letter-spacing; then the `--mg-leading-*` token that pairs with the size. |
 
 The JS rules are one plugin that runs under oxlint (its JS plugin support) and under ESLint, with
 the same findings. oxlint is the default because it is several times faster than ESLint on the same

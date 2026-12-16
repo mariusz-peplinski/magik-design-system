@@ -1038,6 +1038,28 @@
     },
     {
       "terms": [
+        "big number",
+        "metric",
+        "stat",
+        "stat card",
+        "KPI",
+        "readout",
+        "large number"
+      ],
+      "status": "component",
+      "components": [
+        "Text"
+      ],
+      "classes": [
+        "mg-text-readout"
+      ],
+      "demoBlocks": [
+        "type"
+      ],
+      "note": "One measured value in Mono at the title size, under a caps label; several facts of one thing stay a KeyValueList."
+    },
+    {
+      "terms": [
         "colour swatch",
         "color picker",
         "swatch",

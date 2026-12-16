@@ -12,7 +12,7 @@ export default function define({ v, data }) {
     description:
       'Find --mg-* design tokens by name or meaning, one search per term ("surface", "hover", "danger", "space"), with the value in a theme and what the token is for. ' +
       'Fuzzy; `limit` applies per term. For a raw value you already have (#1e2024, 13px, 150ms) use magik_nearest_token instead. ' +
-      'The term "*" lists every token (about 155): a last resort.',
+      'The term "*" lists every token (about 170): a last resort.',
     schema: v.object({
       terms: v.pipe(v.array(v.pipe(v.string(), v.minLength(1), v.maxLength(80))), v.minLength(1), v.maxLength(10), v.description('Search terms, each searched on its own.')),
       type: v.optional(v.pipe(v.picklist(types), v.description('Only tokens of this $type.'))),
@@ -28,7 +28,8 @@ export default function define({ v, data }) {
         if (!r.tokens.length) out.push('No token matches. Try a broader word or magik_nearest_token with a value.');
         for (const t of r.tokens) {
           const themed = t.values && term !== '*' ? ` (themed: ${themes.map((th) => t.values[th]).join(' / ')})` : '';
-          out.push(`- ${t.name} = ${t.value}${t.translucent ? ' (translucent)' : ''}${themed}: ${firstSentence(t.description, 140)}`);
+          const spacing = t.letterSpacing ? ` Use with letter-spacing: ${t.letterSpacing}.` : '';
+          out.push(`- ${t.name} = ${t.value}${t.translucent ? ' (translucent)' : ''}${themed}: ${firstSentence(t.description, 140)}${spacing}`);
         }
         out.push('');
       }

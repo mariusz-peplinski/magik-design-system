@@ -84,12 +84,12 @@
     {
       "id": "foundations-tokens-type--docs",
       "title": "Foundations/Tokens/Type",
-      "summary": "Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, measure, ASCII size."
+      "summary": "Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, the --mg-type-* steps for the font shorthand, measure, ASCII size."
     },
     {
       "id": "foundations-type--docs",
       "title": "Foundations/Type",
-      "summary": "Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; hero and display; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
+      "summary": "Magik type rules: IBM Plex Sans speaks, Source Code Pro measures; the .mg-text-* scale and when each class is used; type in your own CSS with font: var(--mg-type-*); hero and display; the readout for one large measured value; the ornament face (.mg-text-ornament, one heading per page, 40/60/80px, no tracking) and reading mode (.mg-reading, 16/27). Sizes are on the Tokens/Type page."
     },
     {
       "id": "guidelines-adjustable--docs",

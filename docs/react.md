@@ -273,35 +273,43 @@ Renders `mg-reading`. Use the props; never write these classes by hand next to t
 
 ### Text
 
-Text in one step of the type scale (hero, display, title … small, label, mono); `as` picks the element.
+Text in one step of the type scale (hero, display, title … small, label, mono, readout); `as` picks the element.
 
 `import { Text } from 'magik-design-system/react';` · group: Foundations · Storybook id: `components-text`
 
 Text set in one step of Magik's type scale (`mg-text-*`). IBM Plex Sans speaks: words, labels,
 headings and prose. Source Code Pro (`mono`) measures: IDs, numbers, times, shortcuts and code.
 Under `.mg` running text already gets 14/20 on `body` (16/27 under `Reading`), so plain
-paragraphs need no Text.
+paragraphs need no Text. `readout` is the large measured value: a count, a duration or a rate
+that is the main thing in its place, such as the figure a card exists to show.
 
 #### Use when
 
 - Text outside a component needs a step of the type scale: a page heading, an intro, a caps label, a measured value.
+- One number, duration or count is the main thing in its place (a big number, a metric): `variant="readout"`, with a `label` above it.
+
+#### Avoid when
+
+- Several numbers line up as a row across the page: that is a stat banner; give each its place, or list them in a KeyValueList or a Table.
 
 #### Alternatives
 
 - **Ornament**: the one blackletter heading of a site or document.
 - **Prose**: rendered Markdown, where the elements carry the sizes.
+- **KeyValueList**: several facts of one thing, values in Mono.
 
 #### Rules
 
 - MUST: Use `hero` at most once per page, for a name or a masthead line of a few short words on a site's first screen.
-- MUST NOT: Use `mono` for prose, labels or buttons: Mono is for IDs, numbers, times, shortcuts, code and ASCII.
+- MUST: In your own CSS, set a step with `font: var(--mg-type-<variant>)` and the `letter-spacing` its token names, never a size token alone.
+- MUST NOT: Use `mono` or `readout` for prose, labels or buttons: Mono is for IDs, numbers, times, shortcuts, code and ASCII.
 - SHOULD: Take emphasis from size and space, not bold: headings are light or regular weight.
 
 #### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| variant (required) | `'hero'\|'display'\|'title'\|'quote'\|'heading'\|'subhead'\|'lead'\|'body'\|'ui'\|'small'\|'label'\|'mono'` |  | The step of the type scale. `hero` 66–132px, light, for one statement on a site's first screen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead` for an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small` 12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs, numbers and times. |
+| variant (required) | `'hero'\|'display'\|'title'\|'quote'\|'heading'\|'subhead'\|'lead'\|'body'\|'ui'\|'small'\|'label'\|'mono'\|'readout'` |  | The step of the type scale. `hero` 66–132px, light, for one statement on a site's first screen; `display`, `title`, `quote`, `heading`, `subhead` for headings and pull quotes; `lead` for an intro; `body` 16/27 for articles and changelogs; `ui` 14/20 for interface text; `small` 12.5/17 in the mute tone for meta and hints; `label` caps; `mono` Source Code Pro for IDs, numbers and times; `readout` Source Code Pro at 36/40 with tabular figures, for the one measured value that is the main thing in its place. |
 | as | `'span'\|'p'\|'div'\|'h1'\|'h2'\|'h3'\|'h4'\|'h5'\|'h6'\|'blockquote'\|'figcaption'\|'label'\|'time'\|'strong'\|'em'` | `'p' for `lead`, `body` and `quote`; 'span' for the rest` | The element. The variant only sets the look: pick the element for the meaning (`h1`–`h6` for a heading, `p` for a paragraph). |
 | htmlFor | `string` |  | For `as="label"`: the id of the control it names. |
 | dateTime | `string` |  | For `as="time"`: the machine-readable date or time. |
@@ -343,15 +351,30 @@ One statement on a site's first screen, 1.5× display: a name or a masthead line
 const Hero = () => <Text variant="hero" as="h1">Każdy ślad</Text>;
 ```
 
+##### Readout
+
+A large measured value (count, duration, rate) under a caps label.
+
+One measured value that is the main thing in its place: Source Code Pro at the title size and leading (36/40), with tabular figures. A caps label names it; a small line gives its context.
+
+```tsx
+const Readout = () => <div>
+  <Text variant="label" as="div">Median run time</Text>
+  <Text variant="readout" as="div">2m 14s</Text>
+  <Text variant="small" as="p">Across 128 runs today</Text>
+</div>;
+```
+
 #### Other stories
 
 - Scale: The whole type scale, from display to mono. (variant, no snippet)
+- Own Css: Each step set with its `--mg-type-*` token in CSS, beside Text. (variant, no snippet)
 - Small: Meta and hints (12.5/17, mute). (variant, no snippet)
 - Label: Caps label over a group or column. (variant, no snippet)
 
 #### Classes
 
-Renders `mg-text-hero`. Use the props; never write these classes by hand next to the component.
+Renders `mg-text-hero`, `mg-text-label`, `mg-text-readout`, `mg-text-small`. Use the props; never write these classes by hand next to the component.
 
 #### See
 

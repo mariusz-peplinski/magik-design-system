@@ -178,7 +178,7 @@
       "tier": "fixed",
       "level": "must",
       "topic": "Type",
-      "text": "Use the type scale tokens. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.",
+      "text": "Use the type scale tokens. Set a step with `Text`, or in CSS with `font: var(--mg-type-title)` plus its letter-spacing. Size and line height always travel together: a `.mg-text-*` class or a `--mg-type-*` token carries both. Headings are light or regular weight with tight tracking; emphasis comes from size and space, not from bold.",
       "check": "magik/no-forbidden-style",
       "checks": [
         "magik/no-forbidden-style",
@@ -195,7 +195,7 @@
       "tier": "fixed",
       "level": "must",
       "topic": "Type",
-      "text": "Tabular numerals wherever numbers align in a column.",
+      "text": "Tabular numerals wherever numbers align in a column, and in a readout. A readout is the one measured value that is the main thing in its place (a count, a duration, a rate): `Text variant=\"readout\"`, Mono at the title size. Several facts stay a `KeyValueList`.",
       "check": null,
       "checks": []
     },

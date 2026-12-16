@@ -14,6 +14,12 @@ ruleTester.run('magik/no-forbidden-style', rule, {
     tsx('const a = <div style={{ fontWeight: "var(--mg-weight-semibold)", lineHeight: "var(--mg-leading-ui)" }} />;'),
     tsx('const a = <div style={{ fontWeight: "normal", lineHeight: 1 }} />;'),
     tsx('const a = <div style={{ fontSize: "var(--mg-ascii-size)" }} />;'),
+    // a type-scale step as one value
+    tsx('const a = <div style={{ font: "var(--mg-type-heading)", letterSpacing: "var(--mg-tracking-heading)" }} />;'),
+    tsx('const a = <div style={{ font: "var(--mg-type-readout)", letterSpacing: "var(--mg-tracking-title)", fontVariantNumeric: "tabular-nums" }} />;'),
+    tsx('const a = <div style={{ font: "inherit" }} />;'),
+    tsx('const a = <div style={{ font: "var(--app-font)" }} />;'),
+    tsx('const a = <div style={{ font: "var(--mg-weight-regular) var(--mg-text-ui) / var(--mg-leading-ui) var(--mg-font-sans)" }} />;'),
     tsx('const a = <div style={{ fontSize: "calc(var(--mg-text-ui) + var(--mg-space-1))" }} />;'),
     tsx('const a = <div style={{ fontSize: "var(--app-size)" }} />;'),
     tsx('const a = <div style={{ filter: "grayscale(1)" }} />;'),
@@ -55,14 +61,17 @@ ruleTester.run('magik/no-forbidden-style', rule, {
     tsx('const a = <div style={{ fontFamily: "Inter, sans-serif" }} />;', { errors: errs('fontFamily') }),
     tsx('const a = <div style={{ font: "600 14px/1.4 Inter, system-ui" }} />;', { errors: errs('fontFamily') }),
     tsx('const a = <div style={{ fontSize: 14 }} />;', {
-      errors: [{ messageId: 'fontSize', data: { prop: 'font-size', value: '14px', hint: ': the nearest step to 14px is var(--mg-text-ui) (14px)' } }],
+      errors: [{ messageId: 'fontSize', data: { prop: 'font-size', value: '14px', hint: '; the nearest step to 14px is ui (14px): <Text variant="ui">, or font: var(--mg-type-ui) with the letter-spacing its token names' } }],
     }),
     tsx('const a = <div style={{ fontSize: "0.875rem" }} />;', { errors: errs('fontSize') }),
     // a token of another family as a font size
     tsx('const a = <div style={{ fontSize: "var(--mg-space-6)" }} />;', {
-      errors: [{ messageId: 'fontSizeFamily', data: { prop: 'font-size', value: 'var(--mg-space-6)', token: '--mg-space-6', px: ' (32px)', hint: ': the nearest step to 32px is var(--mg-text-title) (36px)' } }],
+      errors: [{ messageId: 'fontSizeFamily', data: { prop: 'font-size', value: 'var(--mg-space-6)', token: '--mg-space-6', px: ' (32px)', hint: '; the nearest step to 32px is title (36px): <Text variant="title">, or font: var(--mg-type-title) with the letter-spacing its token names; in Mono, <Text variant="readout">, or font: var(--mg-type-readout) with the letter-spacing its token names and, after it, font-variant-numeric: tabular-nums' } }],
     }),
     tsx('const a = <div style={{ fontSize: "var(--mg-row)" }} />;', { errors: errs('fontSizeFamily') }),
+    // one token that is not a step is not a font
+    tsx('const a = <div style={{ font: "var(--mg-text-title)" }} />;', { errors: errs('fontToken') }),
+    tsx('const a = <div style={{ font: "var(--mg-font-mono)" }} />;', { errors: errs('fontToken') }),
     // weight and line height
     tsx('const a = <div style={{ fontWeight: 700 }} />;', {
       errors: [{ messageId: 'fontWeight', data: { prop: 'font-weight', value: '700', hint: '; the nearest to 700 is var(--mg-weight-semibold) (600)' } }],

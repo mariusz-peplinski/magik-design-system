@@ -39,6 +39,7 @@ export function Dashboard({ runs }: { runs: Run[] }) {
       <svg width="16" height="16" aria-hidden="true">
         <path d="M0 0h16v16H0z" fill="white" /> {/* seed:named-color-svg */}
       </svg>
+      <strong style={{ font: 'var(--mg-text-title)' }}>{runs.length}</strong> {/* seed:font-token */}
       <Button variant="primary">Deploy</Button>
       <Button variant="primary">Deploy all</Button> {/* seed:two-primaries */}
       <Button style={{ background: 'var(--mg-accent)' }}>Retry</Button> {/* seed:accent-button */}

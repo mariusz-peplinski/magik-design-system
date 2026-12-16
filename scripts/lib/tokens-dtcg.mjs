@@ -8,7 +8,8 @@
 //     later-wins merging, alias resolution after merging.
 //   Format module: groups with inherited $type, tokens with $value / $type / $description /
 //     $extensions / $deprecated, whole-value curly-brace aliases "{group.token}" with type checks
-//     and cycle detection. Not used here and refused: $ref, $extends, $root, composite types.
+//     and cycle detection, and the typography composite, whose members are aliases or literals.
+//     Not used here and refused: $ref, $extends, $root, the other composite types.
 //
 // Token path -> CSS custom property: drop the first path segment (the category: color, role,
 // typography, spacing, shape, size, motion, layer) and join the rest with "-" after "--mg-":
@@ -24,6 +25,13 @@
 //   private  on a group: primitives that are never emitted (the temperature greys).
 //   cssScheme on the theme modifier: the --mg-scheme property, which carries the context name.
 //   styles   on the typography group: the .mg-text-* type styles, for exports.
+//   letterSpacing  on a typography token: the CSS letter-spacing that goes with it, one reference
+//            to a number token in em ("{typography.tracking.title}") or "0". The font shorthand the
+//            token emits cannot carry letter-spacing; $value.letterSpacing holds the same spacing
+//            in the unit of the $value size, and resolve() fails when the two disagree.
+//
+// A typography token emits the font shorthand of its members, each a var() of the token it
+// references: var(--mg-weight-regular) var(--mg-text-title) / var(--mg-leading-title) var(--mg-font-sans).
 import { readFileSync } from 'node:fs';
 import { dirname, relative, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +42,16 @@ export const SRC_DIR = resolvePath(ROOT, 'tokens', 'src');
 export const RESOLVER_PATH = resolvePath(SRC_DIR, 'magik.resolver.json');
 export const DIST_DIR = resolvePath(ROOT, 'tokens', 'dist');
 
-const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number']);
+const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number', 'typography']);
+/** The members of a typography value and the token types each may hold (DTCG 2025.10; a line
+ *  height may also be a dimension, as Terrazzo accepts). The first type is the type of a literal. */
+export const TYPOGRAPHY_MEMBERS = {
+  fontFamily: ['fontFamily'],
+  fontSize: ['dimension'],
+  fontWeight: ['fontWeight'],
+  letterSpacing: ['dimension'],
+  lineHeight: ['number', 'dimension'],
+};
 const ALIAS_RE = /^\{([^{}]+)\}$/;
 const REF_RE = /\{([^{}\s]+)\}/g;
 const toPosix = (p) => p.split(sep).join('/');
@@ -181,12 +198,64 @@ export function resolve(model, input) {
     }
     t.aliasChain = chain;
     t.resolved = cur.$value;
+    t.aliasTarget = cur;
     if (t.$type === undefined) t.$type = cur.$type;
     if (t.$type === undefined) throw new Error(`${t.file}: ${t.id}: no $type`);
     if (cur.$type !== undefined && cur.$type !== t.$type) throw new Error(`${t.file}: ${t.id}: $type ${t.$type} aliases ${cur.id} of $type ${cur.$type}`);
-    checkValue(t, t.resolved);
+    if (t.$type !== 'typography') checkValue(t, t.resolved);
+  }
+  // composites: their members alias tokens resolved above (a composite aliasing a composite takes its members)
+  for (const t of tokens.values()) if (t.$type === 'typography' && t === t.aliasTarget) resolveTypography(t, tokens);
+  for (const t of tokens.values()) {
+    if (t.$type !== 'typography' || t === t.aliasTarget) continue;
+    t.members = t.aliasTarget.members;
+    t.resolved = t.aliasTarget.resolved;
   }
   return { input: inp, id: permutationId(inp), tokens, declared };
+}
+
+/** Resolve the members of a typography token: t.members[key] = { ref, chain, $type, value }, and
+ *  t.resolved = the value with every member a literal. */
+function resolveTypography(t, tokens) {
+  const v = t.$value;
+  const bad = (msg) => { throw new Error(`${t.file}: ${t.id}: ${msg}`); };
+  if (!v || typeof v !== 'object' || Array.isArray(v)) bad(`expected a typography object: ${JSON.stringify(v)}`);
+  const keys = Object.keys(v);
+  for (const k of keys) if (!(k in TYPOGRAPHY_MEMBERS)) bad(`typography member ${k} is not supported`);
+  for (const k of Object.keys(TYPOGRAPHY_MEMBERS)) if (!keys.includes(k)) bad(`typography member ${k} is missing`);
+  t.members = {};
+  t.resolved = {};
+  for (const [k, allowed] of Object.entries(TYPOGRAPHY_MEMBERS)) {
+    const m = v[k];
+    if (typeof m === 'string' && ALIAS_RE.test(m)) {
+      const id = m.match(ALIAS_RE)[1];
+      const target = tokens.get(id);
+      if (!target) bad(`${k} aliases missing token {${id}}`);
+      if (target.$type === 'typography') bad(`${k} aliases the composite {${id}}`);
+      if (!allowed.includes(target.$type)) bad(`${k} aliases {${id}} of $type ${target.$type}; expected ${allowed.join(' or ')}`);
+      t.members[k] = { ref: id, chain: [id, ...target.aliasChain], $type: target.$type, value: target.resolved };
+    } else {
+      const type = k === 'lineHeight' && typeof m === 'number' ? 'number' : allowed[0];
+      checkValue({ ...t, id: `${t.id}.${k}`, $type: type }, m);
+      t.members[k] = { ref: undefined, chain: [], $type: type, value: m };
+    }
+    t.resolved[k] = t.members[k].value;
+  }
+  const ext = t.$extensions?.[NS]?.letterSpacing;
+  if (ext !== undefined) {
+    const size = t.resolved.fontSize;
+    let em;
+    if (ext === '0') em = 0;
+    else {
+      const id = typeof ext === 'string' && ext.match(ALIAS_RE)?.[1];
+      const target = id && tokens.get(id);
+      if (!target || target.$type !== 'number') bad(`letterSpacing extension ${JSON.stringify(ext)}: expected "0" or one reference to a number token`);
+      em = target.resolved;
+    }
+    const want = { value: Math.round(em * size.value * 1e4) / 1e4 || 0, unit: size.unit };
+    const got = t.resolved.letterSpacing;
+    if (got.value !== want.value || got.unit !== want.unit) bad(`$value.letterSpacing is ${got.value}${got.unit}; ${ext} at ${size.value}${size.unit} is ${want.value}${want.unit}`);
+  }
 }
 
 function checkValue(t, v) {
@@ -241,6 +310,11 @@ export function literalCss(type, v) {
     case 'number': case 'fontWeight': return fmtNum(v);
     case 'fontFamily': return (Array.isArray(v) ? v : [v]).map(quoteFamily).join(', ');
     case 'cubicBezier': return `cubic-bezier(${v.map(fmtBezierNum).join(', ')})`;
+    case 'typography': {
+      // a line height is a number or a dimension (in the source); the font shorthand takes both
+      const lh = typeof v.lineHeight === 'number' ? fmtNum(v.lineHeight) : literalCss('dimension', v.lineHeight);
+      return `${fmtNum(v.fontWeight)} ${literalCss('dimension', v.fontSize)} / ${lh} ${literalCss('fontFamily', v.fontFamily)}`;
+    }
     default: throw new Error('unsupported type ' + type);
   }
 }
@@ -265,7 +339,32 @@ export function tokenCss(t, set) {
     if (isEmitted(target)) return `var(${cssName(id)})`;
     if (target.$extensions?.[NS]?.css !== undefined) return tokenCss(target, set);
   }
+  if (t.$type === 'typography') {
+    const css = (k) => memberCss(t.members[k], set);
+    return `${css('fontWeight')} ${css('fontSize')} / ${css('lineHeight')} ${css('fontFamily')}`;
+  }
   return literalCss(t.$type, t.resolved);
+}
+
+/** The CSS of one typography member: a var() to the first emitted token it aliases, else its literal. */
+function memberCss(m, set) {
+  for (const id of m.chain) {
+    const target = set.tokens.get(id);
+    if (isEmitted(target)) return `var(${cssName(id)})`;
+    if (target.$extensions?.[NS]?.css !== undefined) return tokenCss(target, set);
+  }
+  return literalCss(m.$type, m.value);
+}
+
+/** The CSS letter-spacing that goes with a typography token (its letterSpacing extension, with
+ *  references as var()), or its $value letter-spacing when it has none. */
+export function letterSpacingCss(t, set) {
+  const ext = t.$extensions?.[NS]?.letterSpacing;
+  if (ext === undefined) return literalCss('dimension', t.resolved.letterSpacing);
+  return ext.replace(REF_RE, (m, ref) => {
+    if (!set.tokens.get(ref)) throw new Error(`${t.file}: ${t.id}: letterSpacing references missing token {${ref}}`);
+    return `var(${cssName(ref)})`;
+  });
 }
 
 // ---------------------------------------------------------------- CSS layout

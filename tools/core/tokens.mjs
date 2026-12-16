@@ -40,6 +40,7 @@ const tokenOut = (t, theme, score) => ({
   value: t.values[theme] ?? t.values[Object.keys(t.values)[0]],
   ...(t.themed ? { values: t.values } : {}),
   ...(t.translucent ? { translucent: true } : {}),
+  ...(t.letterSpacing !== undefined ? { letterSpacing: t.letterSpacing } : {}),
   description: t.description,
   ...(score !== undefined ? { score } : {}),
 });
@@ -200,6 +201,28 @@ function nearestColor(data, input, color, { theme, limit }) {
   };
 }
 
+/** The type-scale steps (--mg-type-*) by the size token they set: { '--mg-text-title': [step, …] }, the step of the same name first. */
+function stepsBySize(data) {
+  /** @type {Map<string, { name: string, letterSpacing?: string }[]>} */
+  const out = new Map();
+  for (const t of data.tokens()) {
+    if (t.type !== 'typography') continue;
+    const css = t.css?.[Object.keys(t.css)[0]] ?? '';
+    const size = css.match(/var\((--mg-text-[a-z0-9-]+)\)/)?.[1];
+    if (!size) continue;
+    if (!out.has(size)) out.set(size, []);
+    out.get(size).push({ name: t.name, ...(t.letterSpacing !== undefined ? { letterSpacing: t.letterSpacing } : {}) });
+  }
+  for (const [size, list] of out) {
+    const same = size.replace('--mg-text-', '--mg-type-');
+    list.sort((a, b) => Number(b.name === same) - Number(a.name === same) || a.name.localeCompare(b.name));
+  }
+  return out;
+}
+
+/** "font: var(--mg-type-title); letter-spacing: var(--mg-tracking-title)" */
+const stepCss = (s) => `font: var(${s.name})${s.letterSpacing ? `; letter-spacing: ${s.letterSpacing}` : ''}`;
+
 function nearestMeasure(data, input, measure, { limit, family }) {
   const want = measure.kind === 'duration' ? ['duration'] : FAMILY_ORDER.filter((f) => f !== 'duration');
   const all = data
@@ -220,25 +243,36 @@ function nearestMeasure(data, input, measure, { limit, family }) {
     byFamily.get(x.family).push(x);
   }
   const order = (f) => (want.includes(f) ? want.indexOf(f) : want.length);
+  const bySize = stepsBySize(data);
   const families = [...byFamily.entries()]
     .map(([name, list]) => {
       const steps = list
-        .map((x) => ({ name: x.t.name, value: x.t.values[Object.keys(x.t.values)[0]], diff: Math.round((x.m.amount - measure.amount) * 100) / 100 }))
+        .map((x) => ({
+          name: x.t.name,
+          value: x.t.values[Object.keys(x.t.values)[0]],
+          diff: Math.round((x.m.amount - measure.amount) * 100) / 100,
+          ...(bySize.has(x.t.name) ? { steps: bySize.get(x.t.name).map((s) => ({ ...s, css: stepCss(s) })) } : {}),
+        }))
         .sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff) || a.diff - b.diff || a.name.localeCompare(b.name));
       return { family: name, nearest: steps.slice(0, limit) };
     })
     .sort((a, b) => Math.abs(a.nearest[0].diff) - Math.abs(b.nearest[0].diff) || order(a.family) - order(b.family) || a.family.localeCompare(b.family));
   const exact = families.filter((f) => f.nearest[0].diff === 0).map((f) => f.nearest[0].name);
+  // a font size: offer the whole step (size and line height together) before the size token
+  const step = families.find((f) => f.family === 'font-size')?.nearest.find((s) => s.steps)?.steps[0];
+  const typeAdvice = step
+    ? ` If it is a font size, set the whole step, size and line height together: <Text variant="${step.name.replace('--mg-type-', '')}">, or ${step.css}.`
+    : '';
   return {
     input,
     kind: measure.kind,
     amount: measure.amount,
     unit: measure.unit,
     families,
-    advice: exact.length
+    advice: (exact.length
       ? `Exact: ${exact.join(', ')}. Pick the family that matches what the value is for (space for gaps and padding, radius for corners, control or size for heights).`
       : measure.kind === 'duration'
         ? 'No exact step: use the nearest --mg-dur-* (motion is 140–240 ms).'
-        : 'No exact step: use the nearest step of the family that fits the use. A value between steps (a 1px nudge, an optical offset) may stay literal (rule fixed.tokens.colour-always-through-tokens-spacing).',
+        : 'No exact step: use the nearest step of the family that fits the use. A value between steps (a 1px nudge, an optical offset) may stay literal (rule fixed.tokens.colour-always-through-tokens-spacing).') + typeAdvice,
   };
 }

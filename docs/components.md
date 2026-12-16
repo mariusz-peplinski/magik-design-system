@@ -44,12 +44,22 @@ Three planes, never shadows: `.mg-layer-0` frame (window, sidebar), `.mg-layer-1
 
 ### Type scale
 
-IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the `.mg-text-*` classes or the tokens. The base never sets a size on `<html>`: the root keeps the visitor's font size (so `rem` follows their setting), and running text under `.mg` gets 14/20 on `body` from `--mg-text-base` / `--mg-leading-base`.
+IBM Plex Sans for words, Source Code Pro only for things that are measured: IDs, numbers, times, shortcuts, code and ASCII. Use the `.mg-text-*` classes. In your own CSS one step is one declaration, `font: var(--mg-type-title)`, followed by the `letter-spacing` its token names (`var(--mg-tracking-title)`), so size and line height always travel together; `font` also resets `font-variant-numeric`, so `tabular-nums` comes after it. The base never sets a size on `<html>`: the root keeps the visitor's font size (so `rem` follows their setting), and running text under `.mg` gets 14/20 on `body` from `--mg-text-base` / `--mg-leading-base`.
 
 A site's first screen may carry one statement larger than display: `.mg-text-hero` (`--mg-text-hero`) is exactly 1.5× display, 66px on a phone to 132px on a wide screen, with the same leading, tracking and light weight. Use it once per page, for a name or a masthead line of a few short words; everything else stays at display or below. On paper it prints at the display size.
 
+One measured value that is the main thing in its place, such as the figure a card exists to show, is a readout: `.mg-text-readout` (`--mg-type-readout`), Source Code Pro at the title size and leading, 36/40, with tabular figures. A caps label names it and a small line can give its context. Several facts of one thing stay a `.mg-kv` list.
+
 ```html
 <h1 class="mg-text-hero">Każdy ślad</h1>
+```
+
+```html
+<div>
+  <div class="mg-text-label">Median run time</div>
+  <div class="mg-text-readout">2m 14s</div>
+  <p class="mg-text-small">Across 128 runs today</p>
+</div>
 ```
 
 ### Ornament face

@@ -19,7 +19,7 @@ import { accentMisuse, ACCENT_MESSAGES } from '../accent.mjs';
 import { COLOR_FUNCTIONS, COLOR_KEYWORDS, NAMED_COLORS } from '../colors.mjs';
 import { COLOR_ONLY_PROPS, COLOR_PROPS } from '../css-props.mjs';
 import { getData, nearest } from '../data.mjs';
-import { checkDeclaration } from '../forbidden.mjs';
+import { checkDeclaration, stepAdvice } from '../forbidden.mjs';
 import { findEmoji } from '../glyphs.mjs';
 import { tokenHint } from '../eslint-plugin/rules/no-raw-color.mjs';
 
@@ -293,7 +293,7 @@ const noForbidden = plugin(noForbiddenName, noForbiddenMessages, { secondary: { 
 // (both are tokens); the rendered page shows it, and `magik audit` reports it as line-height.
 const pairedLeadingName = 'magik/paired-leading';
 const pairedLeadingMessages = utils.ruleMessages(pairedLeadingName, {
-  missing: (size, fix) => `'font-size: var(--mg-text-${size})' in a rule with no line-height. The element keeps the line height it inherits, a fixed pixel value (20px for UI text), so type of another size sits on the wrong lines: large type overlaps itself. ${fix} Or render the text with a component that sets both (<Text variant="…"> for a step of the type scale).`,
+  missing: (size, fix) => `'font-size: var(--mg-text-${size})' in a rule with no line-height. The element keeps the line height it inherits, a fixed pixel value (20px for UI text), so type of another size sits on the wrong lines: large type overlaps itself. ${fix}`,
 });
 
 const SIZE_TOKEN = /^var\(\s*--mg-text-([a-z0-9-]+)\s*\)$/i;
@@ -321,7 +321,11 @@ const pairedLeading = plugin(pairedLeadingName, pairedLeadingMessages, {}, (root
     if (!size || leading) return;
     const name = size.value.trim().match(SIZE_TOKEN)[1].toLowerCase();
     const token = leadingFor(name, data);
-    const fix = token ? `Add 'line-height: var(${token})'.` : "Add a 'line-height' from the --mg-leading-* tokens (`npx magik tokens leading`).";
+    const step = stepAdvice(`mg-text-${name}`, data);
+    const pair = token ? `add 'line-height: var(${token})'` : "add a 'line-height' from the --mg-leading-* tokens (`npx magik tokens leading`)";
+    const fix = step
+      ? `Set the whole step instead: ${step}. Or keep the size and ${pair}.`
+      : `Render the text with a component that sets both (<Text variant="…">), or ${pair}.`;
     reportInDecl(pairedLeadingName, result, size, pairedLeadingMessages.missing(name, fix), size.value.trim());
   });
 });

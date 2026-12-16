@@ -602,6 +602,21 @@
     },
     {
       "terms": [
+        "big number",
+        "metric",
+        "stat",
+        "stat card",
+        "KPI",
+        "readout",
+        "large number"
+      ],
+      "classes": [
+        "mg-text-readout"
+      ],
+      "note": "One measured value in Mono at the title size, under a caps label; several facts of one thing stay a KeyValueList."
+    },
+    {
+      "terms": [
         "colour swatch",
         "color picker",
         "swatch",

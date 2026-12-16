@@ -156,10 +156,11 @@ pages.push({
   file: 'Type.mdx',
   title: 'Type',
   summary:
-    'Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, measure, ASCII size.',
+    'Typography tokens: font stacks (Plex Sans, Source Code Pro + Magik Glyphs, ornament face), weights, the size and line-height scale with the class that uses each, tracking, the --mg-type-* steps for the font shorthand, measure, ASCII size.',
   intro:
     'IBM Plex Sans for words, Source Code Pro for things that are measured. Sizes are tokens; the `.mg-text-*` classes apply them. Where a size is fluid (`clamp(...)`) the value shown is the CSS, and the description gives the range. For the rules, see the Type page under Foundations.',
   sections: [
+    { h: 'Steps', p: 'One step of the scale as one value for `font`: `font: var(--mg-type-title)` sets weight, size, line height and family, as the `.mg-text-*` class of the same name does. Add the letter-spacing each description names; `font` resets `font-variant-numeric`, so `tabular-nums` comes after it.', list: take(pick(/^typography\.type\./)) },
     { h: 'Font families', list: take(pick(/^typography\.font\./)) },
     { h: 'Weights', list: take(pick(/^typography\.weight\./)) },
     { h: 'Sizes', p: 'Largest to smallest. `--mg-text-base` is the running size under `.mg`.', list: take(pick(/^typography\.text\./)) },

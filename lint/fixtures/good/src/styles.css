@@ -21,6 +21,12 @@
   line-height: var(--mg-leading-heading);
 }
 
+.deploys__wait {
+  font: var(--mg-type-readout);
+  letter-spacing: var(--mg-tracking-title);
+  font-variant-numeric: tabular-nums;
+}
+
 .deploys__actions {
   display: flex;
   gap: var(--mg-space-2);

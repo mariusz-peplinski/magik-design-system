@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve as resolvePath } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compute, parseRules, readTokensCss, STATES, themeSets } from './lib/tokens.mjs';
-import { colorHex, cssName, flatten, isEmitted, literalCss, loadModel, NS, permutations, resolve, RESOLVER_PATH, ROOT } from './lib/tokens-dtcg.mjs';
+import { colorHex, cssName, flatten, isEmitted, letterSpacingCss, literalCss, loadModel, NS, permutations, resolve, RESOLVER_PATH, ROOT, tokenCss } from './lib/tokens-dtcg.mjs';
 import { derivedChanges } from './tokens-derive.mjs';
 import { buildOutputs, serialise, TARGETS } from './tokens-build.mjs';
 
@@ -159,16 +159,18 @@ for (const set of perms) {
   for (const t of set.tokens.values()) {
     if (!isEmitted(t)) continue;
     n++;
-    const name = cssName(t.id), got = s[name], css = t.$extensions?.[NS]?.css;
+    const name = cssName(t.id), css = t.$extensions?.[NS]?.css;
+    let got = s[name];
     let want;
     if (t.$type === 'color') want = colorHex(t.resolved);
     else if (css && /^clamp\(/.test(css)) { want = literalCss(t.$type, t.resolved); const max = norm(got).match(/^clamp\(.*, ([^,]+)\)$/)?.[1]; if (max === want) continue; }
     else if (css && t.$type === 'number') want = `${t.resolved}em`;
+    else if (t.$type === 'typography') { want = literalCss(t.$type, t.resolved); got = norm(got).replace(/clamp\([^()]*, ([^,()]+)\)/g, '$1'); }
     else want = literalCss(t.$type, t.resolved);
     if (norm(want) !== norm(got)) bad.push(`${name} $value ${want}, CSS ${got}`);
   }
   if (bad.length) fail(`${set.id}: ${bad.join('; ')}`);
-  else ok(`${set.id.padEnd(10)} ${n} tokens (colour mixes, clamp() maxima, em tracking included)`);
+  else ok(`${set.id.padEnd(10)} ${n} tokens (colour mixes, clamp() maxima, em tracking, type composites included)`);
 }
 {
   const { changes } = derivedChanges(model);
@@ -221,6 +223,14 @@ section('8. Type styles ($extensions styles) against the .mg-text-* rules in css
   const typo = model.files.find((f) => f.doc.typography).doc.typography;
   const styles = typo.$extensions[NS].styles;
   const ref = (s) => (/^\{(.+)\}$/.test(s) ? `var(${cssName(s.slice(1, -1))})` : s);
+  const fontOf = (s) => `${ref(s.fontWeight)} ${ref(s.fontSize)} / ${ref(s.lineHeight)} ${ref(s.fontFamily)}`;
+  // the type composites: a rule may set `font: var(--mg-type-x)`, which stands for the composite's shorthand
+  const set = perms[0];
+  const composites = [...set.tokens.values()].filter((t) => t.$type === 'typography' && isEmitted(t));
+  const expand = (font) => {
+    const t = composites.find((c) => norm(font) === `var(${cssName(c.id)})`);
+    return t ? tokenCss(t, set) : font;
+  };
   const bad = [];
   for (const s of styles) {
     const base = s.name.replace(/--.*$/, '');
@@ -229,16 +239,23 @@ section('8. Type styles ($extensions styles) against the .mg-text-* rules in css
     const variant = s.name !== base ? rules.get(s.name) : null;
     const prop = (b, p) => b?.match(new RegExp(`(?:^|;|\\s)${p}:\\s*([^;]+);`))?.[1].trim();
     const sizeVar = prop(variant, '--mg-ornament-size') || prop(body, '--mg-ornament-size');
-    const font = prop(body, 'font').replace('var(--mg-ornament-size)', sizeVar || 'var(--mg-ornament-size)');
-    const want = `${ref(s.fontWeight)} ${ref(s.fontSize)} / ${ref(s.lineHeight)} ${ref(s.fontFamily)}`;
+    const font = expand(prop(body, 'font')).replace('var(--mg-ornament-size)', sizeVar || 'var(--mg-ornament-size)');
+    const want = fontOf(s);
     if (norm(font) !== norm(want)) bad.push(`${s.name}: font ${font} vs ${want}`);
     if (norm(prop(body, 'letter-spacing') ?? '') !== norm(ref(s.letterSpacing))) bad.push(`${s.name}: letter-spacing ${prop(body, 'letter-spacing')} vs ${ref(s.letterSpacing)}`);
     if ((prop(body, 'text-transform') === 'uppercase') !== (s.textTransform === 'uppercase')) bad.push(`${s.name}: text-transform`);
   }
   const missing = [...rules.keys()].filter((n) => !styles.some((s) => s.name === n));
   if (missing.length) bad.push(`no style for .${missing.join(', .')}`);
+  // every composite is the font and letter-spacing of the style of the same step
+  for (const t of composites) {
+    const s = styles.find((x) => x.name === `mg-text-${t.path.at(-1)}`);
+    if (!s) { bad.push(`${cssName(t.id)}: no style mg-text-${t.path.at(-1)}`); continue; }
+    if (norm(tokenCss(t, set)) !== norm(fontOf(s))) bad.push(`${cssName(t.id)}: ${tokenCss(t, set)} vs ${s.name} ${fontOf(s)}`);
+    if (norm(letterSpacingCss(t, set)) !== norm(ref(s.letterSpacing))) bad.push(`${cssName(t.id)}: letter-spacing ${letterSpacingCss(t, set)} vs ${s.name} ${ref(s.letterSpacing)}`);
+  }
   if (bad.length) fail(bad.join('; '));
-  else ok(`${styles.length} styles match ${rules.size} rules (font shorthand, letter-spacing, text-transform)`);
+  else ok(`${styles.length} styles match ${rules.size} rules (font shorthand, letter-spacing, text-transform); ${composites.length} type composites match their styles`);
 }
 
 // ---- optional tools, from the repo or $MAGIK_TOOLS_DIR
