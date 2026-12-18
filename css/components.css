@@ -81,6 +81,9 @@ html:not(.mg-js) .mg-js-only { display: none !important; }
   color: var(--mg-ink);
   text-wrap: balance;
 }
+@media print {
+  .mg-text-hero { font-size: var(--mg-text-display); }
+}
 /* The ornament: a pixel blackletter for one decorative heading on a site or a document (a masthead,
    a chapter opening, a 404), never for interface or running text. The sizes are fixed multiples of
    20px because one font pixel is 1/20 em; anything between them blurs. No tracking, one weight, no

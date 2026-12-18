@@ -5910,7 +5910,6 @@
         "type"
       ],
       "files": [
-        "base.css",
         "components.css"
       ]
     },

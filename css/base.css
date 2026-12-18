@@ -205,7 +205,6 @@
   .mg-print-flow :where(pre, blockquote, figure, img, svg, tr, li, dl, .mg-card, .mg-figure, .mg-alert, .mg-callout, .mg-msg) { break-inside: auto; }
   :where(.mg) :where(p) { orphans: 3; widows: 3; }
   :where(.mg) pre:not(.mg-ascii__art) { white-space: pre-wrap !important; overflow: visible !important; }
-  /* paper: the hero statement at the display size; a cropped Mono frame shows all of its text */
-  :where(.mg) .mg-text-hero { font-size: var(--mg-text-display); }
+  /* paper: a cropped Mono frame shows all of its text */
   :where(.mg) .mg-frame--mono.mg-frame--crop { aspect-ratio: auto; }
 }
